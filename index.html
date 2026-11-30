@@ -29,6 +29,8 @@
 
     body {
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       background-color: var(--bg-dark);
       background-image:
         radial-gradient(circle at 50% 0%, rgba(219, 39, 119, 0.22) 0%, transparent 50%),
@@ -37,7 +39,7 @@
       background-attachment: fixed;
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--text-main);
-      padding-bottom: 80px;
+      padding-bottom: 0;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -85,6 +87,8 @@
     .container {
       position: relative;
       z-index: 3;
+      flex: 1 0 auto;
+      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
@@ -234,11 +238,6 @@
       }
       .trust-divider {
         display: none;
-      }
-      .privacy-notice-strip {
-        border-radius: 14px;
-        padding: 10px 16px;
-        font-size: 0.78rem;
       }
     }
 
@@ -760,28 +759,174 @@
       line-height: 1.6;
     }
 
-    /* Cam kết bảo mật dữ liệu */
-    .privacy-notice-strip {
-      margin: 36px auto 16px;
+    /* ==================== FOOTER BAR (MULTI-COLUMN) ==================== */
+    .site-footer {
+      position: relative;
+      z-index: 3;
+      flex-shrink: 0;
+      width: 100%;
+      margin-top: 72px;
+      background: rgba(11, 5, 24, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 20px 26px;
+    }
+
+    .footer-top-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .footer-brand-col {
+      max-width: 320px;
+    }
+
+    .footer-brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      text-decoration: none;
+    }
+
+    .footer-logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(255, 42, 133, 0.2), rgba(253, 224, 71, 0.16));
+      border: 1px solid rgba(255, 42, 133, 0.4);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 22px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      max-width: 90%;
-      line-height: 1.5;
-      text-align: center;
-      backdrop-filter: blur(8px);
+      flex-shrink: 0;
     }
 
-    .privacy-notice-strip .privacy-icon {
-      font-size: 0.95rem;
-      flex-shrink: 0;
+    .footer-brand-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .footer-brand-desc {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .footer-social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 42, 133, 0.08);
+      border: 1px solid rgba(255, 42, 133, 0.22);
+      color: #f9a8d4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .footer-social-btn:hover {
+      background: rgba(255, 42, 133, 0.2);
+      border-color: rgba(255, 42, 133, 0.5);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .footer-help-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .footer-help-desc {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .footer-col-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .footer-link-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #94a3b8;
+      text-decoration: none;
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.18s ease, transform 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-link-btn:hover {
+      color: #ffffff;
+      transform: translateX(2px);
+    }
+
+    .footer-bottom-bar {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copyright {
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 900px) {
+      .footer-top-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+      .footer-brand-col {
+        grid-column: 1 / -1;
+        max-width: 100%;
+      }
     }
 
     /* ==================== 6. NON-INTRUSIVE FOMO NOTIFICATION ==================== */
@@ -852,36 +997,30 @@
       margin-bottom: 20px;
     }
 
-    /* Floating Support Button */
-    .floating-support-btn {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 85;
+    /* Footer Support Button */
+    .footer-support-btn {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       padding: 10px 18px;
-      border-radius: 999px;
-      background: rgba(18, 9, 34, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff2a85 0%, #db2777 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 8px 22px rgba(255, 42, 133, 0.35);
       transition: all 0.25s ease;
       user-select: none;
+      flex-shrink: 0;
     }
 
-    .floating-support-btn:hover {
-      background: rgba(28, 14, 52, 0.98);
-      border-color: #38bdf8;
+    .footer-support-btn:hover {
+      background: linear-gradient(135deg, #ff4796 0%, #ec4899 100%);
       transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75), 0 0 24px rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 26px rgba(255, 42, 133, 0.52);
     }
 
     .floating-online-dot {
@@ -1211,11 +1350,21 @@
     }
 
     @media (max-width: 640px) {
-      .floating-support-btn {
-        bottom: 16px;
-        right: 16px;
-        padding: 8px 14px;
-        font-size: 0.76rem;
+      .footer-inner {
+        padding: 32px 16px 22px;
+      }
+      .footer-top-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .footer-bottom-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 24px;
+      }
+      .footer-support-btn {
+        padding: 9px 16px;
+        font-size: 0.8rem;
       }
       .support-card {
         padding: 24px 18px;
@@ -1337,21 +1486,121 @@
           </p>
         </div>
       </div>
-
-      <!-- Cam kết bảo mật dữ liệu khách hàng -->
-      <div class="privacy-notice-strip">
-        <span class="privacy-icon">🔒</span>
-        <span>Dữ liệu hình ảnh và tên của bạn chỉ được sử dụng để tự động tạo món quà 3D này không nhằm mục đích gì khác</span>
-      </div>
     </section>
   </div>
 
-  <!-- Nút Hỗ Trợ Nổi Cố Định (Floating Widget) -->
-  <button type="button" id="floating-support-btn" class="floating-support-btn" onclick="openComplaintModal()" title="Khiếu nại & Hỗ trợ 24/7">
-    <span class="floating-online-dot"></span>
-    <span style="font-size: 1.05rem;">🛡️</span>
-    <span>Khiếu nại & Hỗ trợ</span>
-  </button>
+  <!-- THANH FOOTER CUỐI TRANG -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top-grid">
+        <!-- Cột 1: Thương hiệu, Mạng xã hội & Nút Hỗ trợ nhanh -->
+        <div class="footer-brand-col">
+          <a href="#top" onclick="window.scrollTo({top:0, behavior:'smooth'}); return false;" class="footer-brand-logo">
+            <span class="footer-logo-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#fgHeart)" />
+                <defs>
+                  <linearGradient id="fgHeart" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#ff5ca8" />
+                    <stop offset="1" stop-color="#fde047" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </span>
+            <span class="footer-brand-name">Món Quà 3D</span>
+          </a>
+
+          <p class="footer-brand-desc">
+            Món Quà 3D giúp bạn tạo ra những món quà số hóa 3D ý nghĩa và độc đáo, gửi gắm yêu thương đến những người quan trọng.
+          </p>
+
+          <div class="footer-socials" aria-label="Kênh kết nối">
+            <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="TikTok">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z" />
+              </svg>
+            </a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Facebook">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+              </svg>
+            </a>
+            <a href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Zalo CSKH">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </a>
+            <button type="button" class="footer-social-btn" onclick="openComplaintModal('form')" title="Gửi yêu cầu hỗ trợ">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="footer-help-title">Cần hỗ trợ nhanh?</div>
+          <p class="footer-help-desc">
+            Gửi yêu cầu qua kênh chính thức để được hỗ trợ về tạo quà, tra cứu mã QR hoặc thanh toán 24/7.
+          </p>
+          <button type="button" id="floating-support-btn" class="footer-support-btn" onclick="openComplaintModal()" title="Khiếu nại & Hỗ trợ 24/7">
+            <span class="floating-online-dot"></span>
+            <span style="font-size: 0.98rem;">🛡️</span>
+            <span>Khiếu nại & Hỗ trợ</span>
+          </button>
+        </div>
+
+        <!-- Cột 2: Khám phá -->
+        <div>
+          <h4 class="footer-col-title">Khám phá</h4>
+          <ul class="footer-link-list">
+            <li><button type="button" class="footer-link-btn" onclick="footerSelectCategory('hot')">Mẫu Hot Trend</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="footerSelectCategory('confess')">Tỏ Tình & Kỷ Niệm</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="footerSelectCategory('valentine')">Sinh Nhật & Valentine</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="footerSelectCategory('women')">8/3, 20/10 & Lễ Tết</button></li>
+          </ul>
+        </div>
+
+        <!-- Cột 3: Hỗ trợ -->
+        <div>
+          <h4 class="footer-col-title">Hỗ trợ</h4>
+          <ul class="footer-link-list">
+            <li><button type="button" class="footer-link-btn" onclick="openComplaintModal('lookup')">Trung tâm trợ giúp & Tra đơn</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="openComplaintModal('form')">Gửi phiếu khiếu nại</button></li>
+            <li><a href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="footer-link-btn">Liên hệ Zalo CSKH</a></li>
+          </ul>
+        </div>
+
+        <!-- Cột 4: Về Món Quà 3D -->
+        <div>
+          <h4 class="footer-col-title">Về Món Quà 3D</h4>
+          <ul class="footer-link-list">
+            <li><button type="button" class="footer-link-btn" onclick="openPolicyModal('about')">Về chúng tôi</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="openPolicyModal('terms')">Điều khoản sử dụng</button></li>
+            <li><button type="button" class="footer-link-btn" onclick="openPolicyModal('privacy')">Quyền riêng tư</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Thanh đáy: Bản quyền -->
+      <div class="footer-bottom-bar">
+        <span class="footer-copyright">© 2026 Món Quà 3D. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL CHÍNH SÁCH & THÔNG TIN -->
+  <div id="modal-policy" class="complaint-modal-backdrop hidden" onclick="if(event.target===this) closePolicyModal()">
+    <div class="complaint-modal-card" style="max-width: 520px;">
+      <div class="modal-close-corner" onclick="closePolicyModal()" title="Đóng">✕</div>
+      <div class="complaint-header" style="margin-bottom: 14px;">
+        <h3 id="policy-modal-title" class="complaint-title">🔒 Chính Sách Bảo Mật</h3>
+      </div>
+      <div id="policy-modal-body" style="font-size: 0.86rem; color: #cbd5e1; line-height: 1.7; display: flex; flex-direction: column; gap: 10px;"></div>
+      <div style="margin-top: 18px; display: flex; justify-content: flex-end;">
+        <button type="button" class="btn-lookup-action primary" onclick="closePolicyModal()">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL XỬ LÝ KHIẾU NẠI & HỖ TRỢ KHÁCH HÀNG -->
   <div id="modal-complaint" class="complaint-modal-backdrop hidden" onclick="handleComplaintBackdropClick(event)">
@@ -1695,11 +1944,14 @@
       const grid = document.getElementById('templates-grid');
       grid.innerHTML = '';
 
-      const list = (window.TEMPLATES_CATALOG || []).filter((item) => {
+      let list = (window.TEMPLATES_CATALOG || []).filter((item) => {
         if (selectedCategory === 'hot') return item.isHot === true;
         if (selectedCategory === 'all') return true;
         return item.category === selectedCategory;
       });
+      if (selectedCategory === 'hot') {
+        list = list.slice().sort((a, b) => (a.hotRank || 999) - (b.hotRank || 999)).slice(0, 9);
+      }
 
       const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
@@ -2126,6 +2378,53 @@
       btn.disabled = false;
       btn.innerHTML = '<span>🚀 Gửi Phiếu Khiếu Nại Để Xử Lý Ngay</span>';
       removeComplaintImage();
+    }
+
+    function footerSelectCategory(catId) {
+      selectedCategory = catId;
+      persistSelectedCategory(catId);
+      renderCategoryTabs();
+      renderTemplateCards();
+      const nav = document.getElementById('category-tabs');
+      if (nav) nav.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      requestAnimationFrame(() => scrollToActiveCategoryTab(true));
+    }
+
+    const POLICY_CONTENT = {
+      privacy: {
+        title: '🔒 Chính Sách Bảo Mật & Quyền Riêng Tư',
+        paragraphs: [
+          'Dữ liệu hình ảnh, tên người gửi/nhận, ngày kỷ niệm và lời nhắn của bạn chỉ được sử dụng để tự động tạo món quà 3D này, tuyệt đối không nhằm mục đích thương mại hay chia sẻ cho bên thứ ba.',
+          'Liên kết quà tặng và mã QR được mã hóa theo mã đơn hàng riêng biệt để chỉ người nhận có đường dẫn mới xem được trọn vẹn.'
+        ]
+      },
+      terms: {
+        title: '📜 Điều Khoản Sử Dụng',
+        paragraphs: [
+          'Bạn có thể xem thử miễn phí toàn bộ hiệu ứng 3D trước khi quyết định tạo Link & QR chính thức qua VietQR.',
+          'Nếu gặp sự cố mở khóa tự động sau thanh toán hoặc cần chỉnh sửa thông tin đơn hàng, vui lòng sử dụng mục Khiếu nại & Hỗ trợ 24/7 để được CSKH xử lý ngay.'
+        ]
+      },
+      about: {
+        title: '💝 Về Món Quà 3D',
+        paragraphs: [
+          'Món Quà 3D là nền tảng tạo thiệp & không gian 3D cá nhân hóa độc bản cho các dịp Tỏ Tình, Kỷ Niệm Yêu, Sinh Nhật, Valentine, 8/3, 20/10 và Lễ Tết.',
+          'Chỉ với 3 bước đơn giản (chọn mẫu, nhập tên & ảnh, nhận Link & QR), bạn đã có một món quà trình diễn 3D kèm nhạc nền gửi tặng người thương mọi lúc, mọi nơi.'
+        ]
+      }
+    };
+
+    function openPolicyModal(key) {
+      const data = POLICY_CONTENT[key] || POLICY_CONTENT.privacy;
+      document.getElementById('policy-modal-title').textContent = data.title;
+      document.getElementById('policy-modal-body').innerHTML = data.paragraphs
+        .map((p) => `<p>${p}</p>`)
+        .join('');
+      document.getElementById('modal-policy').classList.remove('hidden');
+    }
+
+    function closePolicyModal() {
+      document.getElementById('modal-policy').classList.add('hidden');
     }
 
     window.addEventListener('DOMContentLoaded', () => {

@@ -29,6 +29,7 @@ const CONFESS_TEMPLATES = [
     id: 'confess_melting_ice_heart',
     category: 'confess',
     isHot: true,
+    hotRank: 6,
     salesCount: 'Mới ra mắt',
     title: 'Trái Tim Băng Tan • Ánh Lửa Ấm Tình Yêu 3D',
     subtitle: 'Chạm hoặc kéo ngọn lửa nhỏ sưởi ấm khối băng pha lê 3D rạn nứt ánh cam-vàng, vỡ tan thành 22 mảnh băng & 4.800 hạt Trái Tim đỏ rực đập nhịp lub-dub cùng đàn Acoustic 66 BPM',
@@ -48,6 +49,7 @@ const CONFESS_TEMPLATES = [
     id: 'confess_red_thread_destiny',
     category: 'confess',
     isHot: true,
+    hotRank: 7,
     salesCount: 'Mới ra mắt',
     title: 'Sợi Chỉ Đỏ Duyên Phận • Nút Thắt Vĩnh Cửu 3D',
     subtitle: 'Hai dải sáng Xanh Dương & Đỏ Thắm uốn lượn giao thoa dưới ánh trăng và 36 đèn trời, xoắn kép thắt Nút Thắt Vĩnh Cửu & morph 4.500 hạt thành Trái Tim 3D cùng bảng tên đôi lứa',
@@ -66,7 +68,6 @@ const CONFESS_TEMPLATES = [
   {
     id: 'confess_love_letter_bottle',
     category: 'confess',
-    isHot: true,
     salesCount: 'Mới ra mắt',
     title: 'Thư Tình Trong Chai • Ánh Sáng Đại Dương 3D',
     subtitle: 'Chiếc chai thủy tinh phát sáng trôi dạt trên mặt biển đêm ánh trăng, bật nút chai vỡ òa thành lời tỏ tình hạt sao & khung ảnh kỷ niệm trên mặt sóng cùng tiếng sóng rì rào',
@@ -85,7 +86,6 @@ const CONFESS_TEMPLATES = [
   {
     id: 'confess_wish_meteor_shower',
     category: 'confess',
-    isHot: true,
     salesCount: 'Mới ra mắt',
     title: 'Mưa Sao Băng Điều Ước • Hai Ngôi Sao Va Chạm',
     subtitle: 'Cơn mưa sao băng rực sáng trên đồi cỏ bông lau và đàn đom đóm lập lòe, dẫn tới khoảnh khắc 2 ngôi sao định mệnh va chạm vỡ òa thành lời tỏ tình & khung ảnh 3D',
@@ -104,7 +104,6 @@ const CONFESS_TEMPLATES = [
   {
     id: 'fireworks_confess',
     category: 'confess',
-    isHot: true,
     salesCount: '3.4k+ đã tạo',
     title: 'Pháo Hoa Chốt Hạ: Làm Người Yêu Anh Nhé?',
     subtitle: 'Bắn 5 lượt pháo hoa liên tiếp kể câu chuyện tình yêu, kết thúc bằng cú nổ chốt hạ siêu đại bác "Làm người yêu anh nhé [Tên]?"',
@@ -129,7 +128,6 @@ const ANNIVERSARY_TEMPLATES = [
   {
     id: 'anniversary_star_hourglass_3d',
     category: 'anniversary',
-    isHot: true,
     salesCount: 'Mới ra mắt',
     title: 'Đồng Hồ Cát Ánh Sáng 3D • Dòng Chảy Thời Gian',
     subtitle: 'Lật đồng hồ cát pha lê 3D dưới bầu trời sao & mặt hồ ánh trăng, đánh thức 4 quả cầu ký ức trước khi bụi sao xếp thành ngày kỷ niệm & khung ảnh 3D của hai bạn',
@@ -149,6 +147,7 @@ const ANNIVERSARY_TEMPLATES = [
     id: 'anniversary_love_tree_3d',
     category: 'anniversary',
     isHot: true,
+    hotRank: 8,
     salesCount: 'Mới ra mắt',
     title: 'Cây Tình Yêu 3D • Đâm Chồi Nảy Lộc',
     subtitle: 'Mầm cây ánh sáng 3D sinh trưởng đâm chồi nở hoa anh đào, treo 6 chiếc đèn lồng kỷ niệm phát sáng lung linh dưới ánh trăng cùng tiếng Piano êm ái',
@@ -167,7 +166,6 @@ const ANNIVERSARY_TEMPLATES = [
   {
     id: 'anniversary_galaxy_flight',
     category: 'anniversary',
-    isHot: true,
     salesCount: 'Mới ra mắt',
     title: 'Chuyến Bay Ngân Hà',
     subtitle: 'Dải Ngân Hà Kỷ Niệm • Khung ảnh Polaroid cặp đôi trôi lơ lửng, camera zoom chậm từng kỷ niệm & nhạc Lofi/Chillout',
@@ -188,6 +186,7 @@ const ANNIVERSARY_TEMPLATES = [
     id: 'galaxy_love_3d',
     category: 'anniversary',
     isHot: true,
+    hotRank: 9,
     salesCount: '1.8k+ đã tạo',
     title: 'Dải Ngân Hà Kỷ Niệm 3D',
     subtitle: '16.000 vì sao xoắn ốc 3D bay quanh trái tim pha lê & khung ảnh Polaroid',
@@ -215,6 +214,7 @@ const BIRTHDAY_TEMPLATES = [
     id: 'birthday_surprise_gift_box',
     category: 'birthday',
     isHot: true,
+    hotRank: 4,
     salesCount: 'Mới ra mắt',
     title: 'Hộp Quà Bất Ngờ 3D • Bật Tung Phép Màu Sinh Nhật',
     subtitle: 'Chạm hoặc nhấn giữ nén lò xo xoắn ốc 9 vòng qua 3 nhịp hé nắp, bật tung nắp nơ 6 cánh 3D & 4.800 hạt Pháo Hoa Morphing 3 chương chữ kèm 6 Khung Ảnh Kỷ Niệm, Bảng Tên 3D & nhạc 114 BPM!',
@@ -234,6 +234,7 @@ const BIRTHDAY_TEMPLATES = [
     id: 'birthday_zodiac_galaxy',
     category: 'birthday',
     isHot: true,
+    hotRank: 5,
     salesCount: 'Mới ra mắt',
     title: 'Dải Ngân Hà Hoàng Đạo • 12 Chòm Sao 3D',
     subtitle: 'Chạm nối từng ngôi sao để thắp sáng chòm sao bản mệnh theo ngày sinh giữa Dải Ngân Hà 9.000 hạt, vòng Astrolabe 12 cung, bảng khắc tên 3D & 6 khung ảnh kỷ niệm bay quanh!',
@@ -252,7 +253,6 @@ const BIRTHDAY_TEMPLATES = [
   {
     id: 'birthday_summer_balloons_3d',
     category: 'birthday',
-    isHot: true,
     salesCount: 'Mới ra mắt',
     title: 'Bong Bóng Mùa Hè 3D • Kỷ Niệm Tuổi Mới',
     subtitle: '28 quả bóng bay Fresnel phát sáng ẩn chứa lõi Ngôi Sao & 6 Khung Ảnh Polaroid 3D bên trong, chạm nổ pháo hoa Dual-Canvas tới Quả Bóng Hoàng Kim bùng tỏa 4.200 hạt Số Tuổi & Trái Tim Nắng Hạ!',
@@ -271,7 +271,6 @@ const BIRTHDAY_TEMPLATES = [
   {
     id: 'birthday_cake_interactive',
     category: 'birthday',
-    isHot: true,
     salesCount: '2.1k+ đã tạo',
     title: 'Bánh Sinh Nhật Thổi Nến & Pháo Hoa',
     subtitle: 'Thổi vào micro hoặc chạm để tắt nến ước nguyện, bầu trời lập tức bắn pháo hoa ghép tên!',
@@ -296,6 +295,7 @@ const VALENTINE_TEMPLATES = [
     id: 'valentine_crystal_puzzle_heart',
     category: 'valentine',
     isHot: true,
+    hotRank: 1,
     salesCount: 'Mới ra mắt',
     title: 'Mảnh Ghép Pha Lê • Trái Tim Rubik Thủy Tinh 3D',
     subtitle: 'Chạm từng nhịp hoặc nhấn giữ tụ lực ghép 116 mảnh pha lê vát cạnh GLSL tán sắc cầu vồng quanh lõi 4.600 hạt ánh sáng, khóa Mảnh Khóa Tâm 180° "KENG!" và xoay Rubik 3 tầng trình diễn lăng kính cùng Glass Harmonica 86 BPM!',
@@ -305,7 +305,7 @@ const VALENTINE_TEMPLATES = [
     engineUrl: 'templates/valentine/crystal-puzzle-heart/index.html',
     previewGradient: 'linear-gradient(135deg, #0b1636 0%, #7c3aed 52%, #f472b6 100%)',
     previewEmoji: '💎',
-    features: ['116 Mảnh Pha Lê vát cạnh GLSL tán sắc + Lõi 4.600 hạt ánh sáng', 'Xoay Rubik 3 tầng lệch pha 360° + Mảnh Khóa Tâm 180° & 6 Khung Ảnh 3D', '4 Preset + Âm thanh Crystal Clink & Glass Harmonica 86 BPM'],
+    features: ['116 Mảnh Pha Lê vát cạnh GLSL tán sắc + Lõi 4.600 hạt ánh sáng', 'Xoay Rubik 3 tầng lệch pha 360° + Mảnh Khóa Tâm 180° & 6 Ô Ảnh Lật Mở', '4 Preset + Âm thanh Crystal Clink & Glass Harmonica 86 BPM'],
     preset: {
       occasion: 'Happy Valentine’s Day 14/2 • Mảnh Ghép Pha Lê',
       theme: 'prism_diamond',
@@ -316,6 +316,7 @@ const VALENTINE_TEMPLATES = [
     id: 'valentine_love_book_3d',
     category: 'valentine',
     isHot: true,
+    hotRank: 2,
     salesCount: 'Mới ra mắt',
     title: 'Cuốn Sách Tình Yêu • Sách Pop-Up 3D Cổ Tích',
     subtitle: 'Chạm mở khóa mề đay trái tim vàng trên cuốn sách da 3D, lật trang giấy uốn cong mềm qua chuỗi 9 trang bay vù vù để dựng nổi Lâu Đài Cổ Tích, Trái Tim Giấy 3 lớp & 6 Khung Ảnh Kỷ Niệm dưới ánh nến ấm cùng Acoustic Guitar 90 BPM',
@@ -336,6 +337,7 @@ const VALENTINE_TEMPLATES = [
     id: 'valentine_rose_vortex',
     category: 'valentine',
     isHot: true,
+    hotRank: 3,
     salesCount: 'Mới ra mắt',
     title: 'Lốc Xoáy Hoa Hồng • Vũ Điệu Waltz 3D',
     subtitle: 'Xoay vòng đánh thức lốc xoáy 220 cánh hoa hồng 3D & 5.200 hạt ánh sáng theo nhịp Waltz 3/4, ngưng đọng thời gian 0.65s rồi kết thành Trái Tim 3D lộng lẫy cùng bảng tên & 6 khung ảnh viền vàng cổ điển',
@@ -355,7 +357,6 @@ const VALENTINE_TEMPLATES = [
   {
     id: 'valentine_cupid_arrow_3d',
     category: 'valentine',
-    isHot: true,
     salesCount: 'Mới ra mắt',
     title: 'Mũi Tên Cupid 3D • Nhịp Đập Trái Tim',
     subtitle: 'Kéo cung ánh sáng bắn mũi tên xé gió "Vút" ghim vào trái tim pha lê đập dồn dập, nứt ánh sáng vàng kim nở rộ tên đôi lứa & vòng cung ảnh 3D',
@@ -401,7 +402,6 @@ const WOMEN_TEMPLATES = [
   {
     id: 'women_crystal_rose_3d',
     category: 'women',
-    isHot: true,
     salesCount: 'Mới ra mắt',
     title: 'Bông Hồng Thủy Tinh 3D • Nụ Hồng Pha Lê Hé Nở',
     subtitle: 'Đóa hồng pha lê trong suốt từ từ hé nở từng lớp cánh trong lồng kính hoàng gia, phát sáng caustics lung linh kèm tiếng đàn Piano thanh khiết & khung ảnh kỷ niệm 3D',
@@ -421,7 +421,6 @@ const WOMEN_TEMPLATES = [
   {
     id: 'women_thousand_wishes',
     category: 'women',
-    isHot: true,
     salesCount: 'Mới ra mắt',
     title: 'Ngàn Lời Chúc • Pháo Hoa Morphing Text',
     subtitle: 'Pháo hoa nở bung thành các cụm chữ "Xinh đẹp", "Giỏi giang", "Hạnh phúc" bay lượn rồi hút tụ lại thành "Chúc mừng 8/3" hoặc "20/10" cùng tên người nhận',
@@ -441,7 +440,6 @@ const WOMEN_TEMPLATES = [
   {
     id: 'women_glowing_flower_garden',
     category: 'women',
-    isHot: true,
     salesCount: 'Mới ra mắt',
     title: 'Vườn Hoa Ánh Sáng 3D • Trăm Hoa Đua Nở',
     subtitle: 'Cánh đồng cỏ 3D đung đưa trong đêm huyền diệu, làn sóng ánh sáng đánh thức hàng trăm đóa hoa phát sáng bung nở dọc màn hình kèm tiếng chim xuân & giai điệu êm dịu',
@@ -461,7 +459,6 @@ const WOMEN_TEMPLATES = [
   {
     id: 'women_flowing_silk_3d',
     category: 'women',
-    isHot: true,
     salesCount: 'Mới ra mắt',
     title: 'Dải Lụa Bay 3D • Vén Màn Kỷ Niệm',
     subtitle: 'Dải lụa satin 3D mềm mại bay uốn lượn trong gió, vuốt vén màn lụa hé lộ vòng cung ảnh kỷ niệm & bảng tên khắc vàng kèm nhạc Chillout êm dịu',
@@ -487,7 +484,6 @@ const HOLIDAY_TEMPLATES = [
   {
     id: 'christmas_tree_3d',
     category: 'holiday',
-    isHot: true,
     salesCount: '2.8k+ đã tạo',
     title: 'Cây Thông Noel 3D Hoàng Gia & Cử Chỉ Tay',
     subtitle: 'Cây thông 3D đính album ảnh, tuyết rơi lãng mạn, biến hình Trái Tim và hỗ trợ điều khiển cử chỉ tay AI',
@@ -505,7 +501,6 @@ const HOLIDAY_TEMPLATES = [
   {
     id: 'holiday_fireworks',
     category: 'holiday',
-    isHot: true,
     salesCount: '1.4k+ đã tạo',
     title: 'Pháo Hoa Giao Thừa & Countdown Tết 2027',
     subtitle: 'Mô phỏng pháo hoa đa tầng chân thực (11 loại pháo hoa), âm thanh nổ sống động, màn chúc Tết thiêng liêng',
@@ -524,7 +519,6 @@ const HOLIDAY_TEMPLATES = [
   {
     id: 'reindeer_sleigh_magic',
     category: 'holiday',
-    isHot: true,
     salesCount: 'Mới ra mắt',
     title: 'Tuần Lộc Chạy Qua • Bụi Tiên Tụ Chữ',
     subtitle: 'Cỗ xe tuần lộc lướt ngang mặt trăng khổng lồ, rải bụi tiên tụ thành lời chúc & đánh rơi hộp quà kỷ niệm',
@@ -543,7 +537,6 @@ const HOLIDAY_TEMPLATES = [
   {
     id: 'spring_blossom_3d',
     category: 'holiday',
-    isHot: true,
     salesCount: 'Mới ra mắt',
     title: 'Hoa Đào / Hoa Mai Rơi 3D • Hái Lộc Đầu Xuân',
     subtitle: 'Camera bay xuyên màn mưa cánh hoa 3D hiệu ứng Bokeh, chạm Nụ Hoa Vàng mở cuốn thư pháp đỏ & tùy chọn Bắc/Nam',
@@ -562,7 +555,6 @@ const HOLIDAY_TEMPLATES = [
   {
     id: 'red_envelope_3d',
     category: 'holiday',
-    isHot: true,
     salesCount: 'Mới ra mắt',
     title: 'Lì Xì Đỏ 3D • Gieo Quẻ Đầu Năm',
     subtitle: 'Vuốt mở bao lì xì 3D (3 skin tùy chọn), hàng trăm đồng xu vàng phun trào xếp chữ "Tài Lộc - Bình An" & chạm Gieo Quẻ Đầu Năm / Voucher',
@@ -581,7 +573,6 @@ const HOLIDAY_TEMPLATES = [
   {
     id: 'snow_globe_magic',
     category: 'holiday',
-    isHot: true,
     salesCount: 'Mới ra mắt',
     title: 'Quả Cầu Tuyết Ma Thuật • Tuyết Tụ Chữ 3D',
     subtitle: 'Quả cầu thủy tinh 3D trên bệ gỗ sồi ấm áp, lắc hoặc chạm để bão tuyết cuộn trào tụ thành lời chúc & mở quà kỷ niệm 3D',

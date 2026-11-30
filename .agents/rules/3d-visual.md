@@ -173,3 +173,11 @@ Mỗi template không được dừng ở mức "cảnh 3D tĩnh/lặp lại nh�
 6. **Kiểm Tra Ảnh Chụp Thực Tế**:
    - Trước khi báo hoàn thành chỉnh sửa/template mới, phải kiểm tra trực tiếp ảnh chụp render trên cả Desktop (`1280×800`+) và Mobile (`375–390px`) để đảm bảo độ nét chữ hạt, tỷ lệ chủ thể/bảng tên và bố cục HUD không tràn mép.
 
+7. **Kiểm Soát Mật Độ & Độ Tan Vệt `#trails-canvas` (Tránh Nhòe Chủ Thể 3D)**:
+   - Không spawn tia sáng `#trails-canvas` đồng loạt trên hàng trăm mảnh cùng lúc khiến `globalCompositeOperation = 'lighter'` cộng dồn thành vệt xám/trắng nhòe chằng chịt đè lên vật thể 3D.
+   - Giới hạn pool hạt/tia đang chạy (tối đa `~60` tia), chỉ phát tia tại điểm chạm hoặc Mảnh Khóa Tâm, và giữ độ xóa nền nhanh (`destination-out` alpha `0.35–0.38`, `decay >= 0.055`) để tia tan sắc nét không gây đục khối pha lê.
+
+8. **Ảnh Kỷ Niệm Gắn Trực Tiếp Lên Ô Bề Mặt & Cơ Chế Lật Mở 3D**:
+   - Khi thiết kế chủ thể ghép mảnh nhiều ô (Rubik/Pha Lê), ưu tiên gắn ảnh trực tiếp lên **6 ô mặt trước** phân bố đều (kèm dấu ấn phát sáng nhẹ gợi ý chạm) để người dùng chạm lật mở 180° ngay trên khối thay vì để ảnh bay lơ lửng xung quanh.
+   - Mặt ảnh ẩn phía sau mảnh phải đặt `rotation.y = Math.PI` với `side: THREE.FrontSide` (và nhô nhẹ `+Z` khi xoay) để khi lật 180° ảnh không va mảnh kề và chữ/ảnh hiển thị thuận chiều, không bị lật gương; đồng bộ trạng thái lật với điều hướng Trước/Tiếp trong Spotlight.
+

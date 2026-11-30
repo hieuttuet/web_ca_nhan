@@ -560,13 +560,20 @@
         renderer.setSize(cw, ch, false);
 
         if (isMobileLayout) {
-          cameraBase.z = aspect < 0.56 ? 9.6 : 8.7;
-          cameraBase.y = 0.22;
-          stageGroup.scale.setScalar(0.86);
+          const narrow = aspect < 0.56;
+          cameraBase.z = narrow ? 10.6 : 9.4;
+          cameraBase.y = 0.20;
+          stageGroup.scale.setScalar(narrow ? 0.88 : 0.90);
+          silkUniforms.uGatherX.value = narrow ? -1.95 : -1.55;
+          silkTextParticles.scale.setScalar(narrow ? 0.72 : 0.85);
+          nameplateMesh.position.y = -1.05;
         } else {
           cameraBase.z = 7.2;
           cameraBase.y = 0.28;
           stageGroup.scale.setScalar(1.0);
+          silkUniforms.uGatherX.value = -0.95;
+          silkTextParticles.scale.setScalar(1.0);
+          nameplateMesh.position.y = -1.2;
         }
       }
 
@@ -575,6 +582,7 @@
         uTime: { value: 0 },
         uOpen: { value: 0 },
         uDissolve: { value: 0 },
+        uGatherX: { value: -0.95 },
         uColorBase: { value: new THREE.Color(THEMES.rose_silk.silkBase) },
         uColorSheen: { value: new THREE.Color(THEMES.rose_silk.silkSheen) },
         uColorRim: { value: new THREE.Color(THEMES.rose_silk.silkRim) }
@@ -584,6 +592,7 @@
         uniform float uTime;
         uniform float uOpen;
         uniform float uDissolve;
+        uniform float uGatherX;
         uniform float uSide;
         varying vec2 vUv;
         varying vec3 vNormalView;
@@ -603,9 +612,9 @@
 
           pos.z += (wave1 + wave2) * (0.4 + 0.6 * seamFactor) + pleat;
 
-          // Parting & gathering toward outer edges when opened
-          float gatherX = uSide * (uOpen * 4.45);
-          float compressX = mix(1.0, 0.42, uOpen);
+          // Parting & gathering gracefully along outer edges when opened
+          float gatherX = uSide * (uOpen * uGatherX);
+          float compressX = mix(1.0, 0.36, uOpen);
           float anchorX = uSide * 2.6;
           pos.x = anchorX + (pos.x - anchorX) * compressX + gatherX;
 
@@ -681,6 +690,7 @@
             uTime: silkUniforms.uTime,
             uOpen: silkUniforms.uOpen,
             uDissolve: silkUniforms.uDissolve,
+            uGatherX: silkUniforms.uGatherX,
             uSide: { value: sideSign },
             uColorBase: silkUniforms.uColorBase,
             uColorSheen: silkUniforms.uColorSheen,
@@ -850,7 +860,7 @@
       }
 
       // ==================== 6B. GRAND FINALE: SILK RIBBON PARTICLES FORMING 3D TEXT ====================
-      const TEXT_PARTICLE_COUNT = 2100;
+      const TEXT_PARTICLE_COUNT = 7500;
       const textPositions = new Float32Array(TEXT_PARTICLE_COUNT * 3);
       const textColors = new Float32Array(TEXT_PARTICLE_COUNT * 3);
       const textTargets = new Float32Array(TEXT_PARTICLE_COUNT * 3);
@@ -866,7 +876,7 @@
       textParticleGeo.setAttribute('color', new THREE.BufferAttribute(textColors, 3));
 
       const textParticleMat = new THREE.PointsMaterial({
-        size: 0.115,
+        size: 0.054,
         map: createGlowSpriteTexture(),
         vertexColors: true,
         transparent: true,
@@ -908,12 +918,12 @@
 
         const imgData = c.getImageData(0, 0, W, H).data;
         const sampled = [];
-        const step = 3;
+        const step = 2;
         for (let y = 0; y < H; y += step) {
           for (let x = 0; x < W; x += step) {
             const idx = (y * W + x) * 4;
             const alpha = imgData[idx + 3];
-            if (alpha > 110) {
+            if (alpha > 95) {
               const isGoldLine = y < 178;
               sampled.push({
                 x: ((x - W / 2) / W) * 5.2,
@@ -966,7 +976,10 @@
 
       function rebuildSilkRibbons() {
         while (silkRibbonGroup.children.length > 0) {
-          silkRibbonGroup.remove(silkRibbonGroup.children[0]);
+          const oldRibbon = silkRibbonGroup.children[0];
+          silkRibbonGroup.remove(oldRibbon);
+          if (oldRibbon.geometry) oldRibbon.geometry.dispose();
+          if (oldRibbon.material) oldRibbon.material.dispose();
         }
         ribbonMeshes.length = 0;
         const t = THEMES[appState.theme] || THEMES.rose_silk;
@@ -1055,7 +1068,7 @@
         return c.toDataURL('image/png');
       }
 
-      function loadCoverTexture(url, onReady) {
+      function loadCoverTexture(url, onReady, fallbackUrl) {
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = () => {
@@ -1084,6 +1097,11 @@
           tex.encoding = THREE.sRGBEncoding;
           onReady(tex);
         };
+        img.onerror = () => {
+          if (fallbackUrl && url !== fallbackUrl) {
+            loadCoverTexture(fallbackUrl, onReady, null);
+          }
+        };
         img.src = url;
       }
 
@@ -1103,29 +1121,60 @@
         return list;
       }
 
+      function getArcLayout(idx, mobile) {
+        if (mobile) {
+          const mobileLayouts = [
+            { x: -1.42, y: 1.62, z: -0.35, ry: 0.24, scale: 0.72 },
+            { x: 1.42, y: 1.62, z: -0.35, ry: -0.24, scale: 0.72 },
+            { x: -1.08, y: -2.28, z: -0.35, ry: 0.18, scale: 0.72 },
+            { x: 1.08, y: -2.28, z: -0.35, ry: -0.18, scale: 0.72 },
+            { x: -0.92, y: 2.66, z: -0.48, ry: 0.12, scale: 0.72 },
+            { x: 0.92, y: 2.66, z: -0.48, ry: -0.12, scale: 0.72 }
+          ];
+          return mobileLayouts[idx % mobileLayouts.length];
+        }
+        const desktopLayouts = [
+          { x: -2.84, y: 1.50, z: -0.55, ry: 0.36, scale: 1.0 },
+          { x: 2.84, y: 1.50, z: -0.55, ry: -0.36, scale: 1.0 },
+          { x: -2.90, y: -0.32, z: -0.75, ry: 0.32, scale: 1.0 },
+          { x: 2.90, y: -0.32, z: -0.75, ry: -0.32, scale: 1.0 },
+          { x: -1.38, y: 2.18, z: -0.95, ry: 0.16, scale: 1.0 },
+          { x: 1.38, y: 2.18, z: -0.95, ry: -0.16, scale: 1.0 }
+        ];
+        return desktopLayouts[idx % desktopLayouts.length];
+      }
+
       function rebuild3DPhotoFrames() {
         while (photoGroup.children.length > 0) {
           const child = photoGroup.children[0];
           photoGroup.remove(child);
+          child.traverse((obj) => {
+            if (obj.geometry) obj.geometry.dispose();
+            if (obj.material) {
+              if (obj.material.map) obj.material.map.dispose();
+              obj.material.dispose();
+            }
+          });
         }
         photoMeshes.length = 0;
 
         const items = getSpotlightItems();
         // Arc positions framing the central 3D silk text at Grand Finale
         const layouts = [
-          { x: -2.78, y: 1.48, z: -0.55, w: 1.45, h: 1.09, ry: 0.36 },
-          { x: 2.78, y: 1.48, z: -0.55, w: 1.45, h: 1.09, ry: -0.36 },
-          { x: -2.52, y: -0.22, z: -0.75, w: 1.35, h: 1.01, ry: 0.32 },
-          { x: 2.52, y: -0.22, z: -0.75, w: 1.35, h: 1.01, ry: -0.32 },
-          { x: -1.35, y: 2.18, z: -0.95, w: 1.32, h: 0.99, ry: 0.16 },
-          { x: 1.35, y: 2.18, z: -0.95, w: 1.32, h: 0.99, ry: -0.16 }
+          { x: -2.84, y: 1.50, z: -0.55, w: 1.45, h: 1.09, ry: 0.36 },
+          { x: 2.84, y: 1.50, z: -0.55, w: 1.45, h: 1.09, ry: -0.36 },
+          { x: -2.90, y: -0.32, z: -0.75, w: 1.35, h: 1.01, ry: 0.32 },
+          { x: 2.90, y: -0.32, z: -0.75, w: 1.35, h: 1.01, ry: -0.32 },
+          { x: -1.38, y: 2.18, z: -0.95, w: 1.32, h: 0.99, ry: 0.16 },
+          { x: 1.38, y: 2.18, z: -0.95, w: 1.32, h: 0.99, ry: -0.16 }
         ];
 
         items.forEach((item, idx) => {
           const lay = layouts[idx];
+          const initArc = getArcLayout(idx, isMobileLayout);
           const frameGroup = new THREE.Group();
-          frameGroup.position.set(lay.x, lay.y, lay.z);
-          frameGroup.rotation.y = lay.ry;
+          frameGroup.position.set(initArc.x, initArc.y, initArc.z);
+          frameGroup.rotation.y = initArc.ry;
 
           // Gold backing plate
           const borderGeo = new THREE.PlaneGeometry(lay.w + 0.14, lay.h + 0.14);
@@ -1167,7 +1216,7 @@
           loadCoverTexture(item.url, (tex) => {
             photoMat.map = tex;
             photoMat.needsUpdate = true;
-          });
+          }, defaultPhotoUrls[idx]);
 
           photoGroup.add(frameGroup);
           photoMeshes.push(photoMesh);
@@ -1257,25 +1306,27 @@
         updateStoryUI();
       }
 
-      function goToGrandFinale() {
-        AudioEngine.autoUnlock();
+      function goToGrandFinale(silent = false) {
+        if (!silent) AudioEngine.autoUnlock();
         appState.storyStep = appState.totalStorySteps + 1;
         appState.curtainsOpened = true;
         targetOpen = 1.0;
-        currentOpen = 0.92;
+        currentOpen = silent ? 1.0 : 0.92;
         targetDissolve = 1.0;
-        currentDissolve = 0.08;
+        currentDissolve = silent ? 0.96 : 0.08;
         targetFinaleMorph = 1.0;
-        currentFinaleMorph = 0.0;
+        currentFinaleMorph = silent ? 0.90 : 0.0;
         curtainSweepTimer = 0.0;
         cinematicFlyTimer = 1.8;
         cameraTarget.rotX = 0;
         cameraTarget.rotY = 0;
-        AudioEngine.playSilkWhoosh();
-        AudioEngine.playFinaleChord();
+        if (!silent) {
+          AudioEngine.playSilkWhoosh();
+          AudioEngine.playFinaleChord();
+        }
         updateStoryUI();
         setTimeout(() => {
-          if (!appState.isViewerMode && appState.storyStep === appState.totalStorySteps + 1) {
+          if (!appState.isViewerMode && !silent && appState.storyStep === appState.totalStorySteps + 1) {
             document.getElementById('btn-pay')?.classList.add('climax-glow');
           }
         }, 1100);
@@ -1366,7 +1417,33 @@
         advanceStoryStep();
       });
 
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        cameraTarget.zoomOffset = Math.max(-1.4, Math.min(1.8, cameraTarget.zoomOffset + e.deltaY * 0.0025));
+      }, { passive: false });
+
       // ==================== 10. THEME, PRESETS & UI SYNC ====================
+      function syncCustomizeModalFields() {
+        const honorInput = document.getElementById('input-honorific');
+        const recInput = document.getElementById('input-receiver');
+        const senderInput = document.getElementById('input-sender');
+        const wishInput = document.getElementById('input-wish');
+        if (honorInput) honorInput.value = appState.honorific;
+        if (recInput) recInput.value = appState.receiver;
+        if (senderInput) senderInput.value = appState.sender;
+        if (wishInput) wishInput.value = appState.wish;
+
+        document.querySelectorAll('.occasion-chip').forEach((c) => {
+          c.classList.toggle('active', c.dataset.occasion === appState.occasionType);
+        });
+        document.querySelectorAll('.theme-chip').forEach((chip) => {
+          chip.classList.toggle('active', chip.dataset.theme === appState.theme);
+        });
+        document.querySelectorAll('.recipient-preset-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.recipient === appState.recipientPreset);
+        });
+      }
+
       function applyThemePalette(themeKey) {
         const t = THEMES[themeKey] || THEMES.rose_silk;
         appState.theme = themeKey;
@@ -1403,10 +1480,7 @@
         appState.wish = p.wish;
         applyThemePalette(p.theme);
 
-        document.querySelectorAll('.recipient-preset-btn').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.recipient === key);
-        });
-
+        syncCustomizeModalFields();
         syncUIAndBanners();
         rebuild3DPhotoFrames();
         if (withSound) {
@@ -1546,10 +1620,7 @@
       document.getElementById('btn-close-wish')?.addEventListener('click', () => closeModal('modal-wish-viewer'));
 
       document.getElementById('btn-customize').addEventListener('click', () => {
-        document.getElementById('input-honorific').value = appState.honorific;
-        document.getElementById('input-receiver').value = appState.receiver;
-        document.getElementById('input-sender').value = appState.sender;
-        document.getElementById('input-wish').value = appState.wish;
+        syncCustomizeModalFields();
         renderCreatorPhotoThumbs();
         openModal('modal-customize');
       });
@@ -1557,9 +1628,7 @@
 
       document.getElementById('input-receiver').addEventListener('input', (e) => {
         const val = e.target.value.trim();
-        if (val && !DEFAULT_RECEIVER_SET.has(val)) {
-          appState.hasCustomReceiver = true;
-        }
+        appState.hasCustomReceiver = Boolean(val && !DEFAULT_RECEIVER_SET.has(val));
       });
 
       document.querySelectorAll('.occasion-chip').forEach((chip) => {
@@ -1704,11 +1773,12 @@
         const N = appState.totalStorySteps;
         photoGroup.children.forEach((frame, idx) => {
           const ud = frame.userData;
-          let tx = ud.arcX;
-          let ty = ud.arcY;
-          let tz = ud.arcZ;
-          let tryRot = ud.arcRy;
-          let tScale = 1.0;
+          const arcLay = getArcLayout(idx, isMobileLayout);
+          let tx = arcLay.x;
+          let ty = arcLay.y;
+          let tz = arcLay.z;
+          let tryRot = arcLay.ry;
+          let tScale = arcLay.scale;
           let tOpacity = 1.0;
           let tBorderOp = 0.88;
 
@@ -1727,11 +1797,11 @@
               tOpacity = 1.0;
               tBorderOp = 1.0;
             } else if (idx < activeIdx) {
-              tx = ud.arcX * 1.04;
-              ty = ud.arcY;
-              tz = ud.arcZ - 0.55;
-              tryRot = ud.arcRy;
-              tScale = 0.78;
+              tx = arcLay.x * 1.04;
+              ty = arcLay.y;
+              tz = arcLay.z - 0.55;
+              tryRot = arcLay.ry;
+              tScale = arcLay.scale * 0.78;
               tOpacity = 0.45;
               tBorderOp = 0.4;
             } else {
@@ -1741,11 +1811,11 @@
             }
           } else {
             // Grand Finale arc
-            tx = ud.arcX;
-            ty = ud.arcY;
-            tz = ud.arcZ;
-            tryRot = ud.arcRy;
-            tScale = 1.0;
+            tx = arcLay.x;
+            ty = arcLay.y;
+            tz = arcLay.z;
+            tryRot = arcLay.ry;
+            tScale = arcLay.scale;
             tOpacity = 1.0;
             tBorderOp = 0.92;
           }
@@ -1767,12 +1837,12 @@
           }
         });
 
-        // Cinematic fly-in on step advance / finale + subtle orbit
+        // Cinematic fly-in on step advance / finale + subtle orbit + wheel zoom
         if (cinematicFlyTimer > 0) {
           cinematicFlyTimer = Math.max(0, cinematicFlyTimer - dt);
         }
         const flyZoom = cinematicFlyTimer > 0 ? Math.sin((cinematicFlyTimer / 1.8) * Math.PI) * -0.85 : 0;
-        const targetZ = cameraBase.z - currentOpen * 0.45 + flyZoom;
+        const targetZ = cameraBase.z - currentOpen * 0.45 + flyZoom + cameraTarget.zoomOffset;
         const camX = Math.sin(cameraTarget.rotY) * targetZ * 0.55;
         const camY = cameraBase.y + cameraTarget.rotX * 2.1;
 
@@ -1803,6 +1873,14 @@
           });
         }
         animate();
+
+        const isPreview = params.get('preview') === '1';
+        if (isPreview) {
+          setTimeout(() => {
+            goToGrandFinale(true);
+          }, 320);
+          return;
+        }
 
         const orderId = params.get('id');
         if (orderId) {

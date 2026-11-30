@@ -724,10 +724,125 @@
       margin-bottom: 28px;
     }
 
+    .reviews-carousel-wrap {
+      position: relative;
+      width: 100%;
+    }
+
     .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      display: flex;
       gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+    }
+
+    .reviews-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .reviews-grid.dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
+      scroll-snap-type: none;
+    }
+
+    .reviews-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .reviews-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(20, 10, 38, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #f8fafc;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: all 0.2s ease;
+    }
+
+    .reviews-nav-prev {
+      left: -19px;
+    }
+
+    .reviews-nav-next {
+      right: -19px;
+    }
+
+    .reviews-nav-btn:hover:not(:disabled) {
+      border-color: rgba(255, 42, 133, 0.7);
+      background: rgba(255, 42, 133, 0.28);
+      color: #ffffff;
+    }
+
+    .reviews-nav-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+
+    .reviews-nav-btn.hidden,
+    .reviews-dots.hidden {
+      display: none;
+    }
+
+    .reviews-dots {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .reviews-dot-btn {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: width 0.22s ease, background 0.22s ease;
+    }
+
+    .reviews-dot-btn.active {
+      width: 24px;
+      background: linear-gradient(90deg, #ff2a85, #f472b6);
+    }
+
+    @media (max-width: 640px) {
+      .reviews-nav-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.85rem;
+      }
+      .reviews-nav-prev {
+        left: -10px;
+      }
+      .reviews-nav-next {
+        right: -10px;
+      }
     }
 
     .review-card {
@@ -1067,7 +1182,6 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 22px;
     }
 
     .footer-social-btn {
@@ -1090,20 +1204,6 @@
       border-color: rgba(255, 42, 133, 0.5);
       color: #ffffff;
       transform: translateY(-2px);
-    }
-
-    .footer-help-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #f8fafc;
-      margin-bottom: 6px;
-    }
-
-    .footer-help-desc {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      line-height: 1.55;
-      margin-bottom: 14px;
     }
 
     .footer-col-title {
@@ -1235,43 +1335,6 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 20px;
-    }
-
-    /* Footer Support Button */
-    .footer-support-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #ff2a85 0%, #db2777 100%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(255, 42, 133, 0.35);
-      transition: all 0.25s ease;
-      user-select: none;
-      flex-shrink: 0;
-    }
-
-    .footer-support-btn:hover {
-      background: linear-gradient(135deg, #ff4796 0%, #ec4899 100%);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(255, 42, 133, 0.52);
-    }
-
-    .floating-online-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
-      animation: pulseGreen 1.8s infinite ease-in-out;
-      display: inline-block;
-      flex-shrink: 0;
     }
 
     .support-badge {
@@ -1602,10 +1665,6 @@
         align-items: flex-start;
         margin-top: 24px;
       }
-      .footer-support-btn {
-        padding: 9px 16px;
-        font-size: 0.8rem;
-      }
       .support-card {
         padding: 24px 18px;
       }
@@ -1676,7 +1735,7 @@
         <span class="trust-divider">•</span>
         <span class="trust-item">🔒 Thanh toán VietQR an toàn</span>
         <span class="trust-divider">•</span>
-        <span class="trust-item">♾️ Lưu giữ kỷ niệm trọn đời</span>
+        <span class="trust-item">♾️ Lưu giữ kỷ niệm</span>
       </div>
     </header>
 
@@ -1696,7 +1755,12 @@
       <p class="section-desc">Những khoảnh khắc bất ngờ và hạnh phúc thật sự</p>
       <div class="reviews-summary-pill" id="reviews-summary-pill">★ 5.0 / 5.0 • 3 đánh giá nổi bật</div>
 
-      <div class="reviews-grid" id="reviews-grid"></div>
+      <div class="reviews-carousel-wrap">
+        <button type="button" class="reviews-nav-btn reviews-nav-prev hidden" id="reviews-prev-btn" aria-label="Trang trước">❮</button>
+        <div class="reviews-grid" id="reviews-grid"></div>
+        <button type="button" class="reviews-nav-btn reviews-nav-next hidden" id="reviews-next-btn" aria-label="Trang sau">❯</button>
+      </div>
+      <div class="reviews-dots hidden" id="reviews-dots"></div>
 
       <!-- Khung tương tác: 1. Gửi đánh giá & sao | 2. Đóng góp ý tưởng cho web -->
       <div class="community-forms-grid">
@@ -1804,16 +1868,6 @@
               </svg>
             </button>
           </div>
-
-          <div class="footer-help-title">Cần hỗ trợ nhanh?</div>
-          <p class="footer-help-desc">
-            Gửi yêu cầu qua kênh chính thức để được hỗ trợ về tạo quà, tra cứu mã QR hoặc thanh toán 24/7.
-          </p>
-          <button type="button" id="floating-support-btn" class="footer-support-btn" onclick="openComplaintModal()" title="Khiếu nại & Hỗ trợ 24/7">
-            <span class="floating-online-dot"></span>
-            <span style="font-size: 0.98rem;">🛡️</span>
-            <span>Khiếu nại & Hỗ trợ</span>
-          </button>
         </div>
 
         <!-- Cột 2: Khám phá -->
@@ -2768,7 +2822,9 @@
 
     let selectedReviewStars = 5;
     let selectedIdeaCategory = 'Mẫu 3D mới';
-    let loadedReviews = [];
+    let loadedUserReviews = [];
+    let currentReviewsSlide = 0;
+    let totalReviewsSlides = 1;
 
     function renderStarPicker(starVal) {
       selectedReviewStars = Math.max(1, Math.min(5, Number(starVal) || 5));
@@ -2780,53 +2836,116 @@
       if (lbl) lbl.textContent = STAR_LABELS[selectedReviewStars] || STAR_LABELS[5];
     }
 
-    function renderReviewsList(items) {
-      const grid = document.getElementById('reviews-grid');
-      const summary = document.getElementById('reviews-summary-pill');
-      if (!grid) return;
-      grid.innerHTML = '';
+    function buildReviewCard(rev) {
+      const card = document.createElement('div');
+      card.className = 'review-card';
 
-      const list = items.length ? items : SEED_REVIEWS;
-      const avg = (list.reduce((acc, r) => acc + Math.max(1, Math.min(5, Number(r.rating) || 5)), 0) / list.length).toFixed(1);
-      if (summary) {
-        summary.textContent = `★ ${avg} / 5.0 • ${list.length} cảm nhận từ người dùng`;
+      const header = document.createElement('div');
+      header.className = 'review-header';
+
+      const author = document.createElement('span');
+      author.className = 'review-author';
+      author.textContent = rev.author_name || 'Khách hàng';
+
+      const stars = document.createElement('span');
+      stars.className = 'review-stars';
+      const rNum = Math.max(1, Math.min(5, Math.round(Number(rev.rating) || 5)));
+      stars.textContent = '★'.repeat(rNum) + '☆'.repeat(5 - rNum);
+
+      header.appendChild(author);
+      header.appendChild(stars);
+
+      const body = document.createElement('p');
+      body.className = 'review-text';
+      body.textContent = `"${rev.comment || ''}"`;
+
+      card.appendChild(header);
+      card.appendChild(body);
+
+      if (rev.template_title) {
+        const tag = document.createElement('span');
+        tag.className = 'review-tpl-tag';
+        tag.textContent = `✨ ${rev.template_title}`;
+        card.appendChild(tag);
       }
 
-      list.slice(0, 9).forEach((rev) => {
-        const card = document.createElement('div');
-        card.className = 'review-card';
+      return card;
+    }
 
-        const header = document.createElement('div');
-        header.className = 'review-header';
-
-        const author = document.createElement('span');
-        author.className = 'review-author';
-        author.textContent = rev.author_name || 'Khách hàng';
-
-        const stars = document.createElement('span');
-        stars.className = 'review-stars';
-        const rNum = Math.max(1, Math.min(5, Math.round(Number(rev.rating) || 5)));
-        stars.textContent = '★'.repeat(rNum) + '☆'.repeat(5 - rNum);
-
-        header.appendChild(author);
-        header.appendChild(stars);
-
-        const body = document.createElement('p');
-        body.className = 'review-text';
-        body.textContent = `"${rev.comment || ''}"`;
-
-        card.appendChild(header);
-        card.appendChild(body);
-
-        if (rev.template_title) {
-          const tag = document.createElement('span');
-          tag.className = 'review-tpl-tag';
-          tag.textContent = `✨ ${rev.template_title}`;
-          card.appendChild(tag);
-        }
-
-        grid.appendChild(card);
+    function updateReviewsSliderUI(slideIdx) {
+      currentReviewsSlide = Math.max(0, Math.min(totalReviewsSlides - 1, slideIdx));
+      const prevBtn = document.getElementById('reviews-prev-btn');
+      const nextBtn = document.getElementById('reviews-next-btn');
+      if (prevBtn) prevBtn.disabled = currentReviewsSlide === 0;
+      if (nextBtn) nextBtn.disabled = currentReviewsSlide >= totalReviewsSlides - 1;
+      document.querySelectorAll('#reviews-dots .reviews-dot-btn').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentReviewsSlide);
       });
+    }
+
+    function goToReviewsSlide(slideIdx, smooth = true) {
+      const track = document.getElementById('reviews-grid');
+      if (!track) return;
+      const clamped = Math.max(0, Math.min(totalReviewsSlides - 1, slideIdx));
+      const targetSlide = track.children[clamped];
+      const targetLeft = targetSlide ? targetSlide.offsetLeft : 0;
+      track.scrollTo({
+        left: targetLeft,
+        behavior: smooth ? 'smooth' : 'auto'
+      });
+      updateReviewsSliderUI(clamped);
+    }
+
+    function renderReviewsList(userItems) {
+      const track = document.getElementById('reviews-grid');
+      const summary = document.getElementById('reviews-summary-pill');
+      const prevBtn = document.getElementById('reviews-prev-btn');
+      const nextBtn = document.getElementById('reviews-next-btn');
+      const dotsWrap = document.getElementById('reviews-dots');
+      if (!track) return;
+      track.innerHTML = '';
+
+      const latestUser = Array.isArray(userItems) ? userItems : [];
+      const allForSummary = latestUser.length ? [...latestUser, ...SEED_REVIEWS] : SEED_REVIEWS;
+      const avg = (allForSummary.reduce((acc, r) => acc + Math.max(1, Math.min(5, Number(r.rating) || 5)), 0) / allForSummary.length).toFixed(1);
+      if (summary) {
+        summary.textContent = `★ ${avg} / 5.0 • ${allForSummary.length} cảm nhận từ người dùng`;
+      }
+
+      // Slide 1: 3 cảm nhận mới nhất từ người dùng | Slide 2: 3 cảm nhận mặc định
+      const slides = latestUser.length > 0
+        ? [latestUser.slice(0, 3), SEED_REVIEWS.slice(0, 3)]
+        : [SEED_REVIEWS.slice(0, 3)];
+
+      totalReviewsSlides = slides.length;
+
+      slides.forEach((groupItems) => {
+        const slideEl = document.createElement('div');
+        slideEl.className = 'reviews-slide';
+        groupItems.forEach((rev) => slideEl.appendChild(buildReviewCard(rev)));
+        track.appendChild(slideEl);
+      });
+
+      const hasMultiSlides = slides.length > 1;
+      if (prevBtn) prevBtn.classList.toggle('hidden', !hasMultiSlides);
+      if (nextBtn) nextBtn.classList.toggle('hidden', !hasMultiSlides);
+
+      if (dotsWrap) {
+        dotsWrap.innerHTML = '';
+        dotsWrap.classList.toggle('hidden', !hasMultiSlides);
+        if (hasMultiSlides) {
+          slides.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'reviews-dot-btn' + (idx === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `Trang cảm nhận ${idx + 1}`);
+            dot.addEventListener('click', () => goToReviewsSlide(idx, true));
+            dotsWrap.appendChild(dot);
+          });
+        }
+      }
+
+      goToReviewsSlide(0, false);
     }
 
     async function initCommunitySections() {
@@ -2857,17 +2976,65 @@
         }
       } catch (e) {}
 
-      // Gộp tránh trùng lặp đơn giản theo author_name + comment
+      // Gộp các cảm nhận người dùng mới nhất (lọc trùng & loại bỏ trùng với seed mặc định)
+      const seedKeys = new Set(SEED_REVIEWS.map((r) => `${r.author_name}|${r.comment}`));
       const seen = new Set();
-      loadedReviews = [];
-      [...apiReviews, ...localReviews, ...SEED_REVIEWS].forEach((r) => {
+      loadedUserReviews = [];
+      [...apiReviews, ...localReviews].forEach((r) => {
         const key = `${r.author_name}|${r.comment}`;
-        if (!seen.has(key)) {
+        if (!seen.has(key) && !seedKeys.has(key)) {
           seen.add(key);
-          loadedReviews.push(r);
+          loadedUserReviews.push(r);
         }
       });
-      renderReviewsList(loadedReviews);
+      renderReviewsList(loadedUserReviews);
+
+      // Gắn sự kiện trượt (nút ❮ ❯, scroll snap và kéo ngang chuột desktop)
+      const revTrack = document.getElementById('reviews-grid');
+      const revPrevBtn = document.getElementById('reviews-prev-btn');
+      const revNextBtn = document.getElementById('reviews-next-btn');
+      if (revPrevBtn) {
+        revPrevBtn.addEventListener('click', () => goToReviewsSlide(currentReviewsSlide - 1, true));
+      }
+      if (revNextBtn) {
+        revNextBtn.addEventListener('click', () => goToReviewsSlide(currentReviewsSlide + 1, true));
+      }
+      if (revTrack) {
+        let revScrollRaf = null;
+        revTrack.addEventListener('scroll', () => {
+          if (revScrollRaf) cancelAnimationFrame(revScrollRaf);
+          revScrollRaf = requestAnimationFrame(() => {
+            const w = revTrack.clientWidth || 1;
+            const idx = Math.round(revTrack.scrollLeft / w);
+            if (idx !== currentReviewsSlide) updateReviewsSliderUI(idx);
+          });
+        }, { passive: true });
+
+        let isDrag = false;
+        let dragStartX = 0;
+        let dragStartLeft = 0;
+        revTrack.addEventListener('mousedown', (e) => {
+          if (totalReviewsSlides <= 1) return;
+          isDrag = true;
+          dragStartX = e.pageX;
+          dragStartLeft = revTrack.scrollLeft;
+          revTrack.classList.add('dragging');
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!isDrag) return;
+          revTrack.scrollLeft = dragStartLeft - (e.pageX - dragStartX);
+        });
+        window.addEventListener('mouseup', () => {
+          if (!isDrag) return;
+          isDrag = false;
+          revTrack.classList.remove('dragging');
+          const w = revTrack.clientWidth || 1;
+          goToReviewsSlide(Math.round(revTrack.scrollLeft / w), true);
+        });
+        window.addEventListener('resize', () => {
+          if (totalReviewsSlides > 1) goToReviewsSlide(currentReviewsSlide, false);
+        });
+      }
 
       // 3. Star rating picker
       renderStarPicker(5);
@@ -2937,8 +3104,8 @@
             localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify([newRev, ...saved].slice(0, 12)));
           } catch (e) {}
 
-          loadedReviews = [newRev, ...loadedReviews];
-          renderReviewsList(loadedReviews);
+          loadedUserReviews = [newRev, ...loadedUserReviews];
+          renderReviewsList(loadedUserReviews);
           revForm.reset();
           renderStarPicker(5);
           msgEl.className = 'community-feedback-msg success';

@@ -126,6 +126,24 @@ const CONFESS_TEMPLATES = [
 // ============================================================================
 const ANNIVERSARY_TEMPLATES = [
   {
+    id: 'anniversary_cosmic_photo_sphere',
+    category: 'anniversary',
+    salesCount: 'Mới ra mắt',
+    title: 'Quả Cầu Ảnh Vũ Trụ 3D • Tâm Thư Kỷ Niệm',
+    subtitle: 'Giữ để thắp sáng dải ngân hà, chữ hạt ánh sáng 3D biến hình thành Quả Cầu Ảnh 63 ô kỷ niệm, xoáy xoắn tới Phong Thư 3D & Tâm thư gõ chữ đầy cảm xúc',
+    badge: '🪐 Mẫu 3D Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/anniversary/cosmic-photo-sphere/index.html',
+    previewGradient: 'linear-gradient(135deg, #24091b 0%, #701a5c 48%, #f472b6 100%)',
+    previewEmoji: '🪐',
+    features: ['Chữ hạt 3D sắc nét & Quả cầu 63 ảnh', 'Xoáy xoắn & Phong thư 3D tim bay', 'Tâm thư gõ chữ + Xoay 360° & Thiệp QR'],
+    preset: {
+      occasion: 'Kỷ Niệm Yêu • Quả Cầu Ảnh Vũ Trụ 3D',
+      theme: 'rose-galaxy'
+    }
+  },
+  {
     id: 'anniversary_star_hourglass_3d',
     category: 'anniversary',
     salesCount: 'Mới ra mắt',

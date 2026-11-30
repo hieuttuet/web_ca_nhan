@@ -5,6 +5,112 @@
  */
 (function () {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  const IS_PREVIEW = /[?&]preview=1(?:&|$)/.test(window.location.search);
+
+  // ==================== CHẾ ĐỘ ?preview=1 (LIVE CARD TRÊN TRANG CHỦ) ====================
+  if (IS_PREVIEW) {
+    // 1. Khóa hoàn toàn âm thanh Web Audio & <audio>/<video> khi xem thử ở card trang chủ
+    try {
+      const mutedMasters = new WeakMap();
+      const origConnect = window.AudioNode && window.AudioNode.prototype.connect;
+      if (origConnect) {
+        window.AudioNode.prototype.connect = function (dest, ...rest) {
+          try {
+            if (dest && dest.context && dest === dest.context.destination) {
+              let master = mutedMasters.get(dest.context);
+              if (!master) {
+                master = dest.context.createGain();
+                master.gain.value = 0;
+                origConnect.call(master, dest);
+                mutedMasters.set(dest.context, master);
+              }
+              return origConnect.call(this, master, ...rest);
+            }
+          } catch (e) {}
+          return origConnect.call(this, dest, ...rest);
+        };
+      }
+      if (window.HTMLMediaElement) {
+        const origPlay = window.HTMLMediaElement.prototype.play;
+        window.HTMLMediaElement.prototype.play = function () {
+          this.muted = true;
+          this.volume = 0;
+          return Promise.resolve();
+        };
+        void origPlay;
+      }
+    } catch (e) {}
+
+    // 2. Ẩn toàn bộ HUD, nút bấm, preset, phase-pill, bottom-dock & modal ngay từ frame đầu tiên
+    if (!document.getElementById('shared-preview-clean-style')) {
+      const pStyle = document.createElement('style');
+      pStyle.id = 'shared-preview-clean-style';
+      pStyle.textContent = `
+        header.top-hud, .top-hud, .top-hud-bar, .top-hud-group, .top-left-group, .top-right-group,
+        .top-bar, .hud-header, .hud-top-right, .top-center-stack, .hud-region-switch,
+        .preset-bar, .presets-bar, .quick-presets-bar, .quick-preset-bar, .anniversary-presets-bar,
+        .galaxy-header, .valentine-header, .rose-header, .silk-header, #rose-header, #garden-header,
+        .phase-pill-wrap, #phase-pill, .phase-pill,
+        [class*="-progress-row"], #book-progress-row, #puzzle-progress-row,
+        .bottom-dock, .bottom-bar, .bottom-hud, .bottom-hud-stack, .hud-bottom-bar, .dock-wrap, .controls-bar,
+        .hud-hint, .hud-hint-bottom, #hud-hint, .hud-occasion-badge, .hud-couple-names, #hud-days,
+        .occasion-pill, .hud-names, .gesture-badge, .bloom-status-pill,
+        .story-caption-pill, .action-hint-pill, .swipe-hint-pill, .swipe-hint-wrap,
+        .sound-unlock-pill, .sound-prompt-pill, .bow-charge-wrap, .stage-badge, .stage-hint,
+        .gift-tap-banner, .ingot-pointer, .webcam-container, .webcam-close-btn,
+        .intro-overlay, .intro-story-overlay, .intro-splash, .modal-backdrop, .spotlight-modal,
+        .photo-spotlight-overlay, .memory-burst-overlay, .ambient-controls,
+        .creator-modal, .form-container, #creator-panel, .ui-panel, .nav-btn, .hud-btn,
+        .toast, .toast-msg, #toast-container, .watermark-btn, #btn-tiktok-mode, .shared-tiktok-btn,
+        .creator-only {
+          display: none !important;
+          opacity: 0 !important;
+          visibility: hidden !important;
+          pointer-events: none !important;
+        }
+        html, body {
+          overflow: hidden !important;
+        }
+      `;
+      document.head.appendChild(pStyle);
+    }
+
+    // 3. Tự động kích hoạt cao trào 3D showcase nếu mẫu có nút vào/bỏ qua màn chờ
+    const runPreviewShowcase = () => {
+      document.querySelectorAll('audio, video').forEach((el) => {
+        el.muted = true;
+        el.volume = 0;
+        try { el.pause(); } catch (e) {}
+      });
+      if (window.musicBox) window.musicBox.isMuted = true;
+      if (window.soundEnabled !== undefined) window.soundEnabled = false;
+
+      setTimeout(() => {
+        const triggerIds = ['btn-skip-climax', 'btn-enter-galaxy', 'btn-enter-gift', 'btn-skip-countdown', 'btn-skip-finale'];
+        for (const id of triggerIds) {
+          const btn = document.getElementById(id);
+          if (btn) {
+            btn.click();
+            break;
+          }
+        }
+        // Riêng birthday-cake: bật đèn thổi nến để thấy bánh kem + pháo hoa
+        const switchLight = document.getElementById('btn-switch-light');
+        if (switchLight) {
+          setTimeout(() => switchLight.click(), 180);
+        }
+      }, 280);
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', runPreviewShowcase);
+    } else {
+      runPreviewShowcase();
+    }
+    return;
+  }
+
   if (document.getElementById('btn-tiktok-mode')) return;
 
   const STYLE_ID = 'shared-tiktok-mode-style';

@@ -114,9 +114,8 @@ Mỗi template không được dừng ở mức "cảnh 3D tĩnh/lặp lại nh�
    - **Ảnh kỷ niệm là nhân vật chính trong 3D**:
      - Các khung ảnh 3D (`PlaneGeometry` / Polaroid / Khung Pha Lê) phải có kích thước rõ nét, bố trí nổi bật quanh chủ thể hoặc bay ra ở khoảnh khắc cao trào (không để quá nhỏ hay trôi khuất ở rìa xa).
      - **Tương tác Chạm vào Ảnh 3D (`Raycaster`)**: Chạm vào bất kỳ khung ảnh 3D nào sẽ đưa bức ảnh đó ra tiêu điểm (zoom camera hoặc mở chế độ ngắm cận cảnh kèm dòng lời nhắn/ký ức gắn với bức ảnh).
-   - **Bộ Preset Cá nhân hóa 1-chạm theo Đối tượng nhận**:
-     - Cung cấp các nút chọn nhanh đối tượng phù hợp với dịp lễ (ví dụ dịp 8/3 & 20/10 chỉ giữ đúng 4 preset gọn: `👵 Mẹ`, `💍 Vợ`, `💕 Người Yêu`, `🌸 Bạn Bè`; dịp Sinh nhật / Tết / Giáng sinh tương ứng).
-     - Khi bấm chọn, tự động đổi ngay **Danh hiệu 3D**, **Lời chúc mẫu ngọt ngào**, **Bảng màu ánh sáng** và **Âm hưởng nhạc nền** ngay trên màn hình Preview.
+   - **Không Đặt Thanh Preset Chọn Nhanh Trên Màn Hình Chính**:
+     - Giữ màn hình chính 3D thông thoáng tối đa — tuyệt đối **không** đặt thanh Bộ 4 Preset (`preset-bar` / `quick-presets-bar`) ở phía trên màn hình chính; các tùy chọn bảng màu, danh hiệu và lời chúc chỉ đặt gọn bên trong modal `🎨 Tùy Chỉnh`.
 
 3. **Mồi Chuyển Đổi Mua Hàng (Live Climax Preview — Không Lặp Nút CTA)**:
    - Khi người dùng nhập thử Tên người nhận + tải ảnh trong modal **Tùy Chỉnh** và bấm **Áp dụng & Xem thử**, tự động tái hiện ngay khoảnh khắc cao trào 3D với đúng tên và ảnh vừa nhập.

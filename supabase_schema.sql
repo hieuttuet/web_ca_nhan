@@ -87,5 +87,55 @@ create policy "Allow read complaints"
   for select
   using (true);
 
+-- ============================================================================
+-- BẢNG ĐÁNH GIÁ & CẢM NHẬN NGƯỜI DÙNG (USER REVIEWS)
+-- ============================================================================
+create table if not exists public.reviews (
+  id uuid default gen_random_uuid() primary key,
+  author_name text not null,
+  template_id text default '',
+  template_title text default '',
+  rating integer not null check (rating >= 1 and rating <= 5),
+  comment text not null,
+  is_visible boolean not null default true,
+  created_at timestamptz default now()
+);
+
+create index if not exists idx_reviews_created_at on public.reviews (created_at desc);
+
+alter table public.reviews enable row level security;
+
+create policy "Allow public read visible reviews"
+  on public.reviews
+  for select
+  using (is_visible = true);
+
+create policy "Allow public submit reviews"
+  on public.reviews
+  for insert
+  with check (rating >= 1 and rating <= 5);
+
+-- ============================================================================
+-- BẢNG Ý TƯỞNG ĐÓNG GÓP CHO WEB (FEATURE IDEAS)
+-- ============================================================================
+create table if not exists public.feature_ideas (
+  id uuid default gen_random_uuid() primary key,
+  author_contact text default '',
+  category text not null default 'Mẫu 3D mới',
+  idea_text text not null,
+  status text not null default 'NEW',
+  created_at timestamptz default now()
+);
+
+create index if not exists idx_feature_ideas_created_at on public.feature_ideas (created_at desc);
+
+alter table public.feature_ideas enable row level security;
+
+create policy "Allow public submit feature ideas"
+  on public.feature_ideas
+  for insert
+  with check (true);
+
+
 
 

@@ -39,7 +39,7 @@ const CONFESS_TEMPLATES = [
     engineUrl: 'templates/confess/melting-ice-heart/index.html',
     previewGradient: 'linear-gradient(135deg, #0c2340 0%, #9f1239 52%, #f97316 100%)',
     previewEmoji: '🧊',
-    features: ['Khối băng GLSL rạn nứt + 22 mảnh băng vỡ & Ngọn lửa 3D', '4.800 hạt Trái Tim đập nhịp lub-dub + Bảng tên & Khung ảnh 3D', 'Âm thanh nứt băng + Acoustic Guitar 66 BPM & Nhịp tim'],
+    features: ['Khối băng tan & Lửa ấm 3D', '4.800 hạt Trái Tim đập nhịp', 'Nhạc Acoustic + Thiệp QR'],
     preset: {
       occasion: 'Tỏ Tình • Trái Tim Băng Tan',
       theme: 'ice_ember'
@@ -59,7 +59,7 @@ const CONFESS_TEMPLATES = [
     engineUrl: 'templates/confess/red-thread-destiny/index.html',
     previewGradient: 'linear-gradient(135deg, #1b0510 0%, #9f1239 48%, #0284c7 100%)',
     previewEmoji: '🪢',
-    features: ['2 Dải sáng Xanh & Đỏ thắt Nút Thắt Vĩnh Cửu 3D', '4.500 hạt Trái Tim + Bảng tên Đôi Lứa & Khung ảnh 3D', 'Hòa tấu Đàn Tranh Ngũ Cung + Strings/Piano 72 BPM'],
+    features: ['Sợi chỉ đỏ & Xanh kết duyên 3D', '4.500 hạt Trái Tim & Bảng tên', 'Hòa tấu Đàn Tranh + Ảnh 3D'],
     preset: {
       occasion: 'Tỏ Tình • Sợi Chỉ Đỏ Duyên Phận',
       theme: 'crimson_azure'
@@ -77,7 +77,7 @@ const CONFESS_TEMPLATES = [
     engineUrl: 'templates/confess/love-letter-bottle/index.html',
     previewGradient: 'linear-gradient(135deg, #041526 0%, #0d4b5c 52%, #2dd4bf 100%)',
     previewEmoji: '🍾',
-    features: ['Biển đêm ánh trăng & Chai Fresnel 3D', 'Bật nút chai vỡ òa chữ hạt & Khung ảnh 3D', 'Tiếng sóng biển vỗ + Nhạc Chill Rhodes'],
+    features: ['Chai thủy tinh trên biển đêm 3D', 'Bật nút chai vỡ òa lời tỏ tình', 'Tiếng sóng biển & Nhạc Chill'],
     preset: {
       occasion: 'Tỏ Tình • Thư Tình Trong Chai',
       theme: 'moonlit_teal'
@@ -95,7 +95,7 @@ const CONFESS_TEMPLATES = [
     engineUrl: 'templates/confess/wish-meteor-shower/index.html',
     previewGradient: 'linear-gradient(135deg, #071326 0%, #311042 52%, #ec4899 100%)',
     previewEmoji: '🌠',
-    features: ['Đồi cỏ bông lau đung đưa & Đom đóm bay', '2 Ngôi sao va chạm & Chữ hạt siêu nét', 'Khung ảnh 3D + Nhạc Lofi & Tiếng sao băng'],
+    features: ['Đồi cỏ đom đóm & Mưa sao băng', '2 Ngôi sao va chạm tỏ tình 3D', 'Khung ảnh 3D & Nhạc Lofi êm dịu'],
     preset: {
       occasion: 'Tỏ Tình Dưới Mưa Sao Băng',
       theme: 'starlight_rose'
@@ -137,7 +137,7 @@ const ANNIVERSARY_TEMPLATES = [
     engineUrl: 'templates/anniversary/star-hourglass-3d/index.html',
     previewGradient: 'linear-gradient(135deg, #090418 0%, #9d174d 50%, #fbbf24 100%)',
     previewEmoji: '⏳',
-    features: ['Đồng hồ cát pha lê GLSL Fresnel & Bụi sao 3D', '4 Quả cầu ký ức + Âm thanh cát chảy & Ballad 68 BPM', 'Morph 3.800 hạt thành Ngày Yêu & Khung ảnh 3D'],
+    features: ['Đồng hồ cát pha lê & Bụi sao 3D', '4 Quả cầu ký ức & Khung ảnh 3D', 'Bụi sao xếp ngày kỷ niệm + Nhạc'],
     preset: {
       occasion: 'Kỷ Niệm Yêu • Đồng Hồ Cát Ánh Sáng 3D',
       theme: 'rose_gold'
@@ -157,7 +157,7 @@ const ANNIVERSARY_TEMPLATES = [
     engineUrl: 'templates/anniversary/love-tree-3d/index.html',
     previewGradient: 'linear-gradient(135deg, #090414 0%, #f43f5e 50%, #fde047 100%)',
     previewEmoji: '🏮',
-    features: ['Cây hoa anh đào 3D nở hoa dưới ánh trăng', '6 Đèn lồng phát sáng lưu giữ kỷ niệm', 'Nhạc đệm Piano êm ái & Bảng tên đôi lứa 3D'],
+    features: ['Cây hoa anh đào 3D nở hoa', '6 Đèn lồng & Mặt Trăng hiện ảnh', 'Nhạc Piano êm ái & Bảng tên 3D'],
     preset: {
       occasion: 'Kỷ Niệm Yêu • Cây Tình Yêu 3D',
       theme: 'emerald_gold'
@@ -175,7 +175,7 @@ const ANNIVERSARY_TEMPLATES = [
     engineUrl: 'templates/anniversary/galaxy-flight-3d/index.html',
     previewGradient: 'linear-gradient(135deg, #16082e 0%, #5b1462 50%, #f472b6 100%)',
     previewEmoji: '🌌',
-    features: ['Khung ảnh Polaroid 3D zoom chậm', 'Nhạc Lofi / Chillout Web Audio', 'Bảng tên & Đếm ngày yêu 3D + QR'],
+    features: ['Khung ảnh Polaroid 3D zoom chậm', 'Nhạc Lofi & Chillout thư giãn', 'Bảng tên & Đếm ngày yêu + QR'],
     preset: {
       occasion: 'Kỷ Niệm Yêu • Chuyến Bay Ngân Hà',
       theme: 'galaxy_rose',
@@ -224,7 +224,7 @@ const BIRTHDAY_TEMPLATES = [
     engineUrl: 'templates/birthday/surprise-gift-box/index.html',
     previewGradient: 'linear-gradient(135deg, #be185d 0%, #7c3aed 52%, #22d3ee 100%)',
     previewEmoji: '🎁',
-    features: ['Lò xo 9 vòng nén 3 nhịp + Nắp bản lề nơ 6 cánh bay parabol', '4.800 hạt Pháo Hoa Morphing 3 chương chữ & 6 Khung Ảnh 3D', '4 Preset + Tải 6 ảnh + Âm thanh Boinggg FM & Nhạc 114 BPM'],
+    features: ['Nén lò xo mở hộp quà bất ngờ 3D', 'Pháo hoa xếp 3 chương chữ + Ảnh', 'Nhạc sôi động & Thiệp QR'],
     preset: {
       occasion: 'Happy Birthday • Hộp Quà Bất Ngờ 3D',
       theme: 'party_neon'
@@ -244,7 +244,7 @@ const BIRTHDAY_TEMPLATES = [
     engineUrl: 'templates/birthday/zodiac-galaxy/index.html',
     previewGradient: 'linear-gradient(135deg, #240c45 0%, #7c3aed 52%, #ec4899 100%)',
     previewEmoji: '🌌',
-    features: ['Đủ 12 Chòm Sao Hoàng Đạo & Tự suy ra từ ngày sinh', 'Ngân hà 9.000 hạt + Vòng Astrolabe + 6 Khung ảnh 3D', '4 Bảng màu + Nhạc Celesta/Harp 68 BPM Web Audio'],
+    features: ['12 Chòm Sao theo ngày sinh', 'Ngân hà 9.000 hạt & 6 Khung ảnh', 'Nhạc Celesta du dương + Thiệp QR'],
     preset: {
       occasion: 'Happy Birthday • Dải Ngân Hà Hoàng Đạo',
       theme: 'royal_amethyst'
@@ -262,7 +262,7 @@ const BIRTHDAY_TEMPLATES = [
     engineUrl: 'templates/birthday/summer-balloons-3d/index.html',
     previewGradient: 'linear-gradient(135deg, #ff7e5f 0%, #feb47b 45%, #4a154b 100%)',
     previewEmoji: '🎈',
-    features: ['28 Bóng Fresnel GLSL ẩn lõi Ảnh Polaroid & Ngôi Sao 3D', '4.200 Hạt Morphing Tuổi + Trái Tim Nắng Hạ & Pháo Hoa Dual-Canvas', 'Tải 6 ảnh thật + 4 Preset & Nhạc Marimba/EP 108 BPM Web Audio'],
+    features: ['28 Bóng bay 3D ẩn ảnh Polaroid', 'Pháo hoa xếp Số Tuổi & Trái Tim', 'Tải 6 ảnh + Nhạc sinh nhật vui'],
     preset: {
       occasion: 'Happy Birthday • Bong Bóng Mùa Hè',
       theme: 'summer_glow'
@@ -305,7 +305,7 @@ const VALENTINE_TEMPLATES = [
     engineUrl: 'templates/valentine/crystal-puzzle-heart/index.html',
     previewGradient: 'linear-gradient(135deg, #0b1636 0%, #7c3aed 52%, #f472b6 100%)',
     previewEmoji: '💎',
-    features: ['116 Mảnh Pha Lê vát cạnh GLSL tán sắc + Lõi 4.600 hạt ánh sáng', 'Xoay Rubik 3 tầng lệch pha 360° + Mảnh Khóa Tâm 180° & 6 Ô Ảnh Lật Mở', '4 Preset + Âm thanh Crystal Clink & Glass Harmonica 86 BPM'],
+    features: ['116 Mảnh Pha Lê ghép Trái Tim', 'Xoay Rubik 3 tầng & Lật 6 ô ảnh', 'Tiếng pha lê leng keng + Thiệp QR'],
     preset: {
       occasion: 'Happy Valentine’s Day 14/2 • Mảnh Ghép Pha Lê',
       theme: 'prism_diamond',
@@ -326,7 +326,7 @@ const VALENTINE_TEMPLATES = [
     engineUrl: 'templates/valentine/love-book-3d/index.html',
     previewGradient: 'linear-gradient(135deg, #2b0612 0%, #881337 54%, #fbbf24 100%)',
     previewEmoji: '📖',
-    features: ['Sách Da 3D & Lật Trang Uốn Cong Mềm 9 Lá Liên Hoàn', 'Pop-Up Lâu Đài Cổ Tích + Trái Tim Giấy 3 Lớp & 6 Khung Ảnh 3D', 'Tiếng lật giấy Pink Noise + Acoustic Guitar 90 BPM & Thiệp QR 14/2'],
+    features: ['Sách da 3D & Lật trang cổ tích', 'Pop-Up Lâu Đài, Trái Tim & 6 ảnh', 'Tiếng lật giấy + Nhạc Acoustic'],
     preset: {
       occasion: 'Happy Valentine’s Day 14/2 • Cuốn Sách Tình Yêu',
       theme: 'royal_burgundy',
@@ -347,7 +347,7 @@ const VALENTINE_TEMPLATES = [
     engineUrl: 'templates/valentine/rose-vortex/index.html',
     previewGradient: 'linear-gradient(135deg, #2b0511 0%, #be123c 54%, #fde047 100%)',
     previewEmoji: '🌹',
-    features: ['220 Cánh Hoa Hồng 3D cong + 5.200 Hạt biến hình Trái Tim', 'Kịch bản Waltz 3/4 + Ngưng đọng thời gian & 6 Khung ảnh vàng', 'Nhạc Waltz 108 BPM Web Audio + Bảng tên & Thiệp QR 14/2'],
+    features: ['220 Cánh hoa hồng xoáy Trái Tim', 'Vũ điệu Waltz & 6 Khung ảnh vàng', 'Nhạc Waltz quý phái + Thiệp QR'],
     preset: {
       occasion: 'Happy Valentine’s Day 14/2 • Lốc Xoáy Hoa Hồng',
       theme: 'crimson_velvet',
@@ -366,7 +366,7 @@ const VALENTINE_TEMPLATES = [
     engineUrl: 'templates/valentine/cupid-arrow-3d/index.html',
     previewGradient: 'linear-gradient(135deg, #2b0614 0%, #be123c 52%, #f43f5e 100%)',
     previewEmoji: '💘',
-    features: ['Kéo cung & Bắn mũi tên 3D', 'Trái tim đập & nứt ánh sáng', 'Âm thanh Vút + Nhạc 14/2 + QR'],
+    features: ['Kéo cung bắn mũi tên 3D', 'Trái tim nứt sáng & Hiện ảnh', 'Âm thanh Vút + Nhạc 14/2'],
     preset: {
       occasion: 'Happy Valentine’s Day 14/2',
       theme: 'ruby_valentine',
@@ -411,7 +411,7 @@ const WOMEN_TEMPLATES = [
     engineUrl: 'templates/women/crystal-rose-3d/index.html',
     previewGradient: 'linear-gradient(135deg, #1a051d 0%, #831843 50%, #f472b6 100%)',
     previewEmoji: '🌹',
-    features: ['Đóa hồng pha lê 3D hé nở đa tầng', 'Ánh sáng Caustics & Khung ảnh 3D', 'Nhạc Grand Piano Web Audio + Thiệp QR'],
+    features: ['Đóa hồng pha lê 3D hé nở đa tầng', 'Ánh sáng Caustics & Khung ảnh 3D', 'Nhạc Piano êm ái + Thiệp QR'],
     preset: {
       occasion: 'Chúc mừng 8/3',
       occasionType: '8/3',
@@ -449,7 +449,7 @@ const WOMEN_TEMPLATES = [
     engineUrl: 'templates/women/glowing-flower-garden/index.html',
     previewGradient: 'linear-gradient(135deg, #07191e 0%, #0f5156 48%, #f472b6 100%)',
     previewEmoji: '🌷',
-    features: ['Thảm cỏ & Hoa 3D bung nở liên hoàn', 'Chạm gieo hoa sáng & Khung ảnh 3D', 'Tiếng chim xuân + Nhạc dạo Web Audio'],
+    features: ['Thảm cỏ & Hoa 3D bung nở liên hoàn', 'Chạm gieo hoa sáng & Khung ảnh 3D', 'Tiếng chim xuân + Nhạc dạo êm dịu'],
     preset: {
       occasion: 'Chúc mừng 8/3',
       occasionType: '8/3',
@@ -468,7 +468,7 @@ const WOMEN_TEMPLATES = [
     engineUrl: 'templates/women/flowing-silk-3d/index.html',
     previewGradient: 'linear-gradient(135deg, #24071c 0%, #9d174d 50%, #f9a8d4 100%)',
     previewEmoji: '🎀',
-    features: ['Vén lụa satin 3D tương tác', 'Bảng tên khắc vàng & Vòng cung ảnh 3D', 'Nhạc Chillout + Tiếng gió Web Audio'],
+    features: ['Vén lụa satin 3D tương tác', 'Bảng tên khắc vàng & Vòng ảnh 3D', 'Nhạc Chillout + Tiếng gió êm'],
     preset: {
       occasion: 'Chúc mừng 8/3',
       occasionType: '8/3',
@@ -546,7 +546,7 @@ const HOLIDAY_TEMPLATES = [
     engineUrl: 'templates/holiday/spring-blossom-3d/index.html',
     previewGradient: 'linear-gradient(135deg, #3b0722 0%, #991b1b 52%, #f59e0b 100%)',
     previewEmoji: '🌸',
-    features: ['Three.js 3D + Bokeh điện ảnh', 'Chạm Nụ Hoa Vàng mở Thư Pháp Đỏ', 'Chuyển đổi Bắc (Sáo) / Nam (Đàn tranh)'],
+    features: ['Three.js 3D + Bokeh điện ảnh', 'Chạm Nụ Hoa Vàng mở Thư Pháp Đỏ', 'Nhạc Sáo Bắc / Đàn Tranh Nam'],
     preset: {
       occasion: 'Chúc Mừng Năm Mới 2027',
       theme: 'gold'
@@ -582,7 +582,7 @@ const HOLIDAY_TEMPLATES = [
     engineUrl: 'templates/holiday/snow-globe-magic/index.html',
     previewGradient: 'linear-gradient(135deg, #1b0f0a 0%, #3b1c12 48%, #0f2942 100%)',
     previewEmoji: '🔮',
-    features: ['Quả cầu tuyết 3D + Nhà gỗ khói bay', 'Tuyết cuộn trào tụ chữ + Lắc điện thoại', 'Mở quà 3D xem thư & ảnh + Nhạc Lofi'],
+    features: ['Quả cầu tuyết 3D + Nhà gỗ khói bay', 'Tuyết cuộn tụ chữ + Lắc máy', 'Mở quà 3D xem thư & ảnh + Nhạc'],
     preset: {
       occasion: 'Merry Christmas',
       theme: 'warm_gold'

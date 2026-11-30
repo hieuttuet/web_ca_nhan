@@ -1816,7 +1816,7 @@
       }
     }
 
-    function compressUploadedImage(file, maxSize = 420, quality = 0.78) {
+    function compressUploadedImage(file, maxSize = 720, quality = 0.78) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
@@ -1829,7 +1829,7 @@
             c.width = w;
             c.height = h;
             c.getContext('2d').drawImage(img, 0, 0, w, h);
-            resolve(c.toDataURL('image/jpeg', quality));
+            resolve((typeof compressCanvasSmart === 'function' ? compressCanvasSmart(c, 0.78) : (function(w){ return w.indexOf('data:image/webp') === 0 ? w : c.toDataURL('image/jpeg', 0.78); })(c.toDataURL('image/webp', 0.78))));
           };
           img.src = ev.target.result;
         };

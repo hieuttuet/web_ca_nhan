@@ -17,6 +17,9 @@ export default function HieuAdminDashboardPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [copiedCode, setCopiedCode] = useState('');
+  const [cleanupDays, setCleanupDays] = useState(5);
+  const [cleaning, setCleaning] = useState(false);
+  const [cleanupMsg, setCleanupMsg] = useState('');
 
   async function loadOrders({
     nextPage = page,
@@ -98,6 +101,30 @@ export default function HieuAdminDashboardPage() {
     const p = Math.max(1, Math.min(totalPages, targetPage));
     setPage(p);
     loadOrders({ nextPage: p });
+  }
+
+  async function handleCleanupPending() {
+    if (!confirm(`Xóa toàn bộ đơn PENDING quá ${cleanupDays} ngày kèm ảnh trên Supabase Storage?`)) return;
+    setCleaning(true);
+    setCleanupMsg('');
+    try {
+      const res = await fetch('/api/cleanup-pending', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-key': adminKey
+        },
+        body: JSON.stringify({ days: cleanupDays })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Dọn đơn thất bại');
+      setCleanupMsg(`🧹 Đã xóa ${data.deletedOrders || 0} đơn PENDING quá ${data.days || cleanupDays} ngày và ${data.deletedFiles || 0} file ảnh.`);
+      loadOrders({ nextPage: 1 });
+    } catch (err) {
+      setCleanupMsg('⚠️ ' + err.message);
+    } finally {
+      setCleaning(false);
+    }
   }
 
   return (
@@ -286,7 +313,49 @@ export default function HieuAdminDashboardPage() {
           >
             🔍 Tìm / Làm mới
           </button>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
+            <select
+              value={cleanupDays}
+              onChange={(e) => setCleanupDays(Number(e.target.value))}
+              style={{
+                padding: '10px 10px',
+                borderRadius: 12,
+                border: '1px solid rgba(248,113,113,0.45)',
+                background: '#1a0c10',
+                color: '#fca5a5',
+                fontSize: '0.82rem'
+              }}
+            >
+              <option value={3}>PENDING &gt; 3 ngày</option>
+              <option value={5}>PENDING &gt; 5 ngày</option>
+              <option value={7}>PENDING &gt; 7 ngày</option>
+            </select>
+            <button
+              type="button"
+              disabled={cleaning}
+              onClick={handleCleanupPending}
+              style={{
+                padding: '10px 14px',
+                borderRadius: 12,
+                border: '1px solid rgba(248,113,113,0.6)',
+                background: 'rgba(239,68,68,0.18)',
+                color: '#fecaca',
+                fontWeight: 700,
+                cursor: cleaning ? 'wait' : 'pointer',
+                fontSize: '0.82rem'
+              }}
+            >
+              {cleaning ? '⏳ Đang dọn...' : '🧹 Dọn đơn rác'}
+            </button>
+          </div>
         </div>
+
+        {cleanupMsg && (
+          <div style={{ padding: 11, borderRadius: 12, background: 'rgba(16,185,129,0.12)', border: '1px solid rgba(16,185,129,0.35)', color: '#a7f3d0', marginBottom: 14, fontSize: '0.85rem' }}>
+            {cleanupMsg}
+          </div>
+        )}
 
         {/* Bảng danh sách đơn */}
         <div style={{ overflowX: 'auto', borderRadius: 16, border: '1px solid rgba(251,191,36,0.28)', background: 'rgba(20,9,12,0.85)' }}>

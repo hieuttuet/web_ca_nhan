@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import '../../../templates-catalog.js';
+import { cleanupExpiredPendingOrders } from '../../../lib/cleanup-pending';
 
 async function uploadDataUrlToStorage(dataUrl, filePath, supabaseUrl, supabaseKey) {
   if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
@@ -127,6 +128,12 @@ export async function POST(req) {
       const errText = await response.text();
       return NextResponse.json({ error: 'Lỗi lưu đơn hàng Supabase: ' + errText }, { status: 500 });
     }
+
+    // Dọn tự động tối đa 5 đơn PENDING quá 5 ngày (giới hạn 800ms để không làm chậm trả QR)
+    await Promise.race([
+      cleanupExpiredPendingOrders({ days: 5, limit: 5, supabaseUrl, supabaseKey }).catch(() => {}),
+      new Promise((resolve) => setTimeout(resolve, 800))
+    ]);
 
     const encodedAccName = encodeURIComponent(accountName);
     const qrUrl = `https://img.vietqr.io/image/${bankId}-${accountNo}-compact2.png?amount=${amount}&addInfo=${orderCode}&accountName=${encodedAccName}`;

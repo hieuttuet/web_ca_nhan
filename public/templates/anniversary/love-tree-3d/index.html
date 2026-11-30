@@ -2803,7 +2803,7 @@
           c.width = tw;
           c.height = th;
           c.getContext('2d').drawImage(rawImg, 0, 0, tw, th);
-          state.moonPhoto = c.toDataURL('image/jpeg', 0.82);
+          state.moonPhoto = (typeof compressCanvasSmart === 'function' ? compressCanvasSmart(c, 0.78) : (function(w){ return w.indexOf('data:image/webp') === 0 ? w : c.toDataURL('image/jpeg', 0.78); })(c.toDataURL('image/webp', 0.78)));
           document.querySelectorAll('.moon-preset-chip').forEach((ch) => ch.classList.remove('active'));
           refreshMoonChosenPhoto();
         };

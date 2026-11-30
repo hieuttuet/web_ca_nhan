@@ -2424,7 +2424,7 @@
             reader.onload = (ev) => {
               const rawImg = new Image();
               rawImg.onload = () => {
-                const maxSide = 800;
+                const maxSide = 720;
                 let tw = rawImg.width;
                 let th = rawImg.height;
                 if (tw > maxSide || th > maxSide) {
@@ -2440,7 +2440,7 @@
                 cvs.width = tw;
                 cvs.height = th;
                 cvs.getContext('2d').drawImage(rawImg, 0, 0, tw, th);
-                state.photos.push(cvs.toDataURL('image/jpeg', 0.8));
+                state.photos.push((typeof compressCanvasSmart === 'function' ? compressCanvasSmart(cvs, 0.78) : (function(w){ return w.indexOf('data:image/webp') === 0 ? w : cvs.toDataURL('image/jpeg', 0.78); })(cvs.toDataURL('image/webp', 0.78))));
                 resolve();
               };
               rawImg.onerror = () => resolve();

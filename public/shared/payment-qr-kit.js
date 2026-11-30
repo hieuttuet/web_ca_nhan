@@ -418,11 +418,26 @@
   }
 
   // ==================== 5. SHARED PHOTO UPLOAD & COMPRESSION ====================
+  function compressCanvasSmart(canvas, quality = 0.78) {
+    if (!canvas || typeof canvas.toDataURL !== 'function') return '';
+    try {
+      const webpUrl = canvas.toDataURL('image/webp', quality);
+      if (typeof webpUrl === 'string' && webpUrl.startsWith('data:image/webp')) {
+        return webpUrl;
+      }
+    } catch (_) {}
+    return canvas.toDataURL('image/jpeg', quality);
+  }
+
+  if (!global.compressCanvasSmart) {
+    global.compressCanvasSmart = compressCanvasSmart;
+  }
+
   function bindPhotoUploader(inputEl, opts = {}) {
     if (!inputEl) return;
     const maxCount = opts.maxCount || 6;
-    const maxSide = opts.maxSide || 900;
-    const quality = opts.quality || 0.8;
+    const maxSide = Math.min(720, opts.maxSide || 720);
+    const quality = typeof opts.quality === 'number' ? Math.min(0.8, opts.quality) : 0.78;
 
     inputEl.addEventListener('change', (e) => {
       const currentList = typeof opts.getList === 'function' ? opts.getList() : [];
@@ -437,7 +452,7 @@
             c.width = Math.round(img.width * ratio);
             c.height = Math.round(img.height * ratio);
             c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            const dataUrl = c.toDataURL('image/jpeg', quality);
+            const dataUrl = compressCanvasSmart(c, quality);
             if (typeof opts.onPhotoReady === 'function') opts.onPhotoReady(dataUrl);
           };
           img.src = ev.target.result;
@@ -458,6 +473,7 @@
     renderGiftQrCard,
     createOrderAndPay,
     restorePendingIfAny,
+    compressCanvasSmart,
     bindPhotoUploader
   };
 })(window);

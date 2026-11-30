@@ -10,11 +10,61 @@
  */
 
 (function (global) {
+  function compressCanvasSmart(canvas, quality = 0.78) {
+    if (!canvas || typeof canvas.toDataURL !== 'function') return '';
+    try {
+      const webpUrl = canvas.toDataURL('image/webp', quality);
+      if (typeof webpUrl === 'string' && webpUrl.startsWith('data:image/webp')) {
+        return webpUrl;
+      }
+    } catch (_) {}
+    return canvas.toDataURL('image/jpeg', quality);
+  }
+
+  function compressImageFile(file, maxSide = 720, quality = 0.78) {
+    return new Promise((resolve) => {
+      if (!file) return resolve('');
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          let tw = img.width;
+          let th = img.height;
+          const cap = Math.min(720, maxSide || 720);
+          if (tw > cap || th > cap) {
+            if (tw >= th) {
+              th = Math.round((th * cap) / tw);
+              tw = cap;
+            } else {
+              tw = Math.round((tw * cap) / th);
+              th = cap;
+            }
+          }
+          const cvs = document.createElement('canvas');
+          cvs.width = tw;
+          cvs.height = th;
+          cvs.getContext('2d').drawImage(img, 0, 0, tw, th);
+          resolve(compressCanvasSmart(cvs, quality));
+        };
+        img.onerror = () => resolve('');
+        img.src = ev.target.result;
+      };
+      reader.onerror = () => resolve('');
+      reader.readAsDataURL(file);
+    });
+  }
+
+  if (!global.compressCanvasSmart) {
+    global.compressCanvasSmart = compressCanvasSmart;
+  }
+
   const GiftSDK = {
     currentOrderCode: null,
     pollTimer: null,
     isRecipientMode: false,
     orderData: null,
+    compressCanvasSmart,
+    compressImageFile,
 
     /**
      * Khởi tạo SDK cho một Template

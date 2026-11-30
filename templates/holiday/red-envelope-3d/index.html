@@ -3285,7 +3285,7 @@
           reader.onload = (ev) => {
             const img = new Image();
             img.onload = () => {
-              const maxDim = 900;
+              const maxDim = 720;
               let w = img.width;
               let h = img.height;
               if (w > maxDim || h > maxDim) {
@@ -3298,7 +3298,7 @@
               cv.height = h;
               cv.getContext('2d').drawImage(img, 0, 0, w, h);
               appState.photos.push({
-                url: cv.toDataURL('image/jpeg', 0.82),
+                url: (typeof compressCanvasSmart === 'function' ? compressCanvasSmart(cv, 0.78) : (function(w){ return w.indexOf('data:image/webp') === 0 ? w : cv.toDataURL('image/jpeg', 0.78); })(cv.toDataURL('image/webp', 0.78))),
                 caption: 'Lộc Xuân 2027'
               });
               renderUploadThumbs();

@@ -105,3 +105,65 @@ export async function POST(req) {
     );
   }
 }
+
+export async function PATCH(req) {
+  if (!isAuthorized(req)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !supabaseKey) {
+    return NextResponse.json({ error: 'Thiếu cấu hình Supabase' }, { status: 500 });
+  }
+  try {
+    const { id, status } = await req.json();
+    if (!id || !['NEW', 'PLANNED', 'DONE'].includes(status)) {
+      return NextResponse.json({ error: 'Thiếu id hoặc status không hợp lệ' }, { status: 400 });
+    }
+    const res = await fetch(`${supabaseUrl}/rest/v1/feature_ideas?id=eq.${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`
+      },
+      body: JSON.stringify({ status })
+    });
+    if (!res.ok) {
+      return NextResponse.json({ error: 'Cập nhật trạng thái ý tưởng thất bại' }, { status: 500 });
+    }
+    return NextResponse.json({ success: true, id, status });
+  } catch (err) {
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
+}
+
+export async function DELETE(req) {
+  if (!isAuthorized(req)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !supabaseKey) {
+    return NextResponse.json({ error: 'Thiếu cấu hình Supabase' }, { status: 500 });
+  }
+  try {
+    const { searchParams } = new URL(req.url);
+    const id = searchParams.get('id');
+    if (!id) return NextResponse.json({ error: 'Thiếu id ý tưởng' }, { status: 400 });
+
+    const res = await fetch(`${supabaseUrl}/rest/v1/feature_ideas?id=eq.${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`
+      }
+    });
+    if (!res.ok) {
+      return NextResponse.json({ error: 'Xóa ý tưởng thất bại' }, { status: 500 });
+    }
+    return NextResponse.json({ success: true, id });
+  } catch (err) {
+    return NextResponse.json({ error: err.message }, { status: 500 });
+  }
+}

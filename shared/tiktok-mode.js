@@ -113,6 +113,14 @@
 
   if (document.getElementById('btn-tiktok-mode')) return;
 
+  if (!document.querySelector('link[rel~="icon"]')) {
+    const fav = document.createElement('link');
+    fav.rel = 'icon';
+    fav.type = 'image/svg+xml';
+    fav.href = '/favicon.svg';
+    document.head.appendChild(fav);
+  }
+
   const STYLE_ID = 'shared-tiktok-mode-style';
   if (!document.getElementById(STYLE_ID)) {
     const style = document.createElement('style');

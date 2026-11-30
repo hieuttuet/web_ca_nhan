@@ -229,6 +229,46 @@ const ANNIVERSARY_TEMPLATES = [
 // ============================================================================
 const BIRTHDAY_TEMPLATES = [
   {
+    id: 'birthday_shooting_star_wish_3d',
+    category: 'birthday',
+    isHot: true,
+    hotRank: 11,
+    salesCount: 'Mới ra mắt',
+    title: 'Bánh Hoa & Điều Ước Sao Băng 3D • Sinh Nhật Độc Bản',
+    subtitle: 'Trải nghiệm 7 chương lãng mạn: con lăn ngày sinh nhật phát sáng, bánh hoa hồng 2 tầng 3D thắp que diêm & thổi nến qua micro, chọn 1 trong 4 thẻ điều ước thắt nơ hồng, trái tim ghép ảnh mosaic & cánh hoa rơi, thư giấy rách + Polaroid và thả điều ước theo sao băng!',
+    badge: '🌠 Mẫu 3D Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/birthday/shooting-star-wish-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #2d141d 0%, #7d2542 54%, #f5c878 100%)',
+    previewEmoji: '🌠',
+    features: ['Con lăn ngày sinh & Bánh hoa 2 tầng 3D', '4 thẻ điều ước nơ hồng & Trái tim ghép ảnh', 'Lá thư giấy rách Polaroid & Thả sao băng'],
+    preset: {
+      occasion: 'Sinh Nhật • Điều Ước Sao Băng 3D',
+      theme: 'burgundy_gold'
+    }
+  },
+  {
+    id: 'birthday_memory_film_3d',
+    category: 'birthday',
+    isHot: true,
+    hotRank: 10,
+    salesCount: 'Mới ra mắt',
+    title: 'Cuộn Băng Tuổi Mới 3D • Thư & Bánh Sinh Nhật',
+    subtitle: 'Hành trình 9 chương đầy cảm xúc: tường ảnh kỷ niệm, bánh kem 3D thắp & thổi nến, cuộn băng Cassette phát nhạc, đếm số tuổi mới, lật bưu thiếp 3D, giữ tay ghép tim mở ảnh bí mật, viết điều ước gấp sao vào Hũ Sao Điều Ước & kết nối Chòm Sao!',
+    badge: '📼 Mẫu 3D Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/birthday/memory-film-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #2b1322 0%, #9d174d 52%, #f59e0b 100%)',
+    previewEmoji: '📼',
+    features: ['Bánh kem 3D, Cassette & Đếm tuổi mới', 'Bưu thiếp lật 3D & Ghép tim mở ảnh', 'Hũ Sao Điều Ước & Chòm Sao riêng'],
+    preset: {
+      occasion: 'Happy Birthday • Cuộn Băng Tuổi Mới 3D',
+      theme: 'warm_memory'
+    }
+  },
+  {
     id: 'birthday_surprise_gift_box',
     category: 'birthday',
     isHot: true,

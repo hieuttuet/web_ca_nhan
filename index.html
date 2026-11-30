@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Kho Mẫu Web Quà Tặng 3D Cá Nhân Hóa ✨ Tỏ Tình • Sinh Nhật • Kỷ Niệm</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -718,6 +720,10 @@
       margin-bottom: 8px;
     }
 
+    .reviews-section .section-title {
+      margin-bottom: 16px;
+    }
+
     .section-desc {
       font-size: 0.9rem;
       color: #94a3b8;
@@ -756,9 +762,15 @@
       scroll-snap-align: start;
       scroll-snap-stop: always;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
       align-items: stretch;
+    }
+
+    @media (max-width: 820px) {
+      .reviews-slide {
+        grid-template-columns: 1fr;
+      }
     }
 
     .reviews-nav-btn {
@@ -1752,7 +1764,6 @@
     <!-- 4. ĐÁNH GIÁ TỪ KHÁCH HÀNG & ĐÓNG GÓP Ý TƯỞNG -->
     <section class="reviews-section" id="reviews-section">
       <h2 class="section-title">Cảm Nhận Từ Người Nhận Quà 💬</h2>
-      <p class="section-desc">Những khoảnh khắc bất ngờ và hạnh phúc thật sự</p>
       <div class="reviews-summary-pill" id="reviews-summary-pill">★ 5.0 / 5.0 • 3 đánh giá nổi bật</div>
 
       <div class="reviews-carousel-wrap">
@@ -1768,7 +1779,6 @@
         <form class="community-card" id="form-user-review">
           <div class="community-card-head">
             <h3 class="community-card-title">⭐ Gửi Đánh Giá &amp; Cảm Nhận</h3>
-            <p class="community-card-sub">Chia sẻ cảm nhận của bạn sau khi trải nghiệm hoặc gửi tặng món quà 3D.</p>
           </div>
 
           <div class="star-rating-picker">
@@ -2912,10 +2922,12 @@
         summary.textContent = `★ ${avg} / 5.0 • ${allForSummary.length} cảm nhận từ người dùng`;
       }
 
-      // Slide 1: 3 cảm nhận mới nhất từ người dùng | Slide 2: 3 cảm nhận mặc định
-      const slides = latestUser.length > 0
-        ? [latestUser.slice(0, 3), SEED_REVIEWS.slice(0, 3)]
-        : [SEED_REVIEWS.slice(0, 3)];
+      // Slide 1: 3 cảm nhận mặc định | Các slide tiếp theo: tối đa 10 cảm nhận gần nhất từ người dùng (nếu có)
+      const recentUser = latestUser.slice(0, 10);
+      const slides = [SEED_REVIEWS.slice(0, 3)];
+      for (let i = 0; i < recentUser.length; i += 3) {
+        slides.push(recentUser.slice(i, i + 3));
+      }
 
       totalReviewsSlides = slides.length;
 
@@ -3106,6 +3118,9 @@
 
           loadedUserReviews = [newRev, ...loadedUserReviews];
           renderReviewsList(loadedUserReviews);
+          if (totalReviewsSlides > 1) {
+            goToReviewsSlide(1, true);
+          }
           revForm.reset();
           renderStarPicker(5);
           msgEl.className = 'community-feedback-msg success';

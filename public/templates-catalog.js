@@ -126,6 +126,26 @@ const CONFESS_TEMPLATES = [
 // ============================================================================
 const ANNIVERSARY_TEMPLATES = [
   {
+    id: 'anniversary_rose_heart_bloom_3d',
+    category: 'anniversary',
+    isHot: true,
+    hotRank: 12,
+    salesCount: 'Mới ra mắt',
+    title: 'Đóa Hồng Nở Hoa & Vũ Trụ Kỷ Niệm 3D',
+    subtitle: 'Trải nghiệm 5 chương lãng mạn: đóa hồng 3D hé nụ và bung nở, du hành vũ trụ câu chúc & ảnh Polaroid 3D, chạm giữ gom 2.600 hạt sáng thành Trái Tim pha lê rồi bùng nổ tới Trái Tim Hoa quay 6 kỷ niệm & 3 nhịp tim mở thư!',
+    badge: '🌹 Mẫu 3D Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/anniversary/rose-heart-bloom-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #5e3d52 0%, #9d4567 55%, #f5cfa0 100%)',
+    previewEmoji: '🌹',
+    features: ['Đóa hồng 3D bung nở cánh mượt mà', 'Vũ trụ chữ chúc 3D, Polaroid & Tim hạt sáng', 'Vòng quay 6 kỷ niệm & 3 nhịp tim mở thư'],
+    preset: {
+      occasion: 'Kỷ Niệm Yêu • Đóa Hồng Nở Hoa 3D',
+      theme: 'mauve_rose'
+    }
+  },
+  {
     id: 'anniversary_cosmic_photo_sphere',
     category: 'anniversary',
     salesCount: 'Mới ra mắt',

@@ -337,6 +337,8 @@
         roseOpenProgress: 0,
         roseOpenTarget: 0,
         isBloomingOut: false,
+        bloomElapsed: 0,
+        cosmosFadeIn: 0,
         gatherProgress: 0,
         isHoldingGather: false,
         burstProgress: 0,
@@ -563,13 +565,16 @@
       renderer.toneMappingExposure = 0.9;
 
       // Lights
-      scene.add(new THREE.AmbientLight(0xffe6ef, 0.72));
-      const roseKeyLight = new THREE.DirectionalLight(0xfff0ea, 0.62);
-      roseKeyLight.position.set(2.2, 4.0, 3.6);
+      scene.add(new THREE.AmbientLight(0xffdde8, 0.58));
+      const roseKeyLight = new THREE.DirectionalLight(0xfff0ea, 0.68);
+      roseKeyLight.position.set(2.2, 4.2, 3.8);
       scene.add(roseKeyLight);
-      const roseRimLight = new THREE.PointLight(0xffb4c8, 0.58, 12);
-      roseRimLight.position.set(-2.5, 2.2, 1.8);
+      const roseRimLight = new THREE.PointLight(0xffa4be, 0.62, 12);
+      roseRimLight.position.set(-2.4, 2.0, 2.0);
       scene.add(roseRimLight);
+      const roseTopFill = new THREE.PointLight(0xffe6d8, 0.45, 8);
+      roseTopFill.position.set(0.4, 2.4, 1.2);
+      scene.add(roseTopFill);
 
       function createRadialGlowTexture(c1, c2) {
         const c = document.createElement('canvas');
@@ -606,80 +611,104 @@
       roseHalo.scale.set(2.8, 2.8, 1);
       roseWorld.add(roseHalo);
 
-      // Curved Stem + Leaves + Sepals
+      // Curved Stem + Natural Sage Leaves + Curved Calyx Sepals
       const stemCurve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(0, -0.52, 0),
         new THREE.Vector3(0.025, 0.05, 0.02),
         new THREE.Vector3(-0.015, 0.55, 0.01),
-        new THREE.Vector3(0, 0.92, 0)
+        new THREE.Vector3(0, 0.90, 0)
       ]);
-      const stemMat = new THREE.MeshStandardMaterial({ color: 0x89a88b, roughness: 0.72 });
-      const stemMesh = new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 24, 0.026, 10, false), stemMat);
+      const stemMat = new THREE.MeshStandardMaterial({
+        color: 0x7a9a7d,
+        roughness: 0.78,
+        transparent: true,
+        opacity: 1
+      });
+      const stemMesh = new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 24, 0.024, 10, false), stemMat);
       roseWorld.add(stemMesh);
 
       const leafShape = new THREE.Shape();
       leafShape.moveTo(0, 0);
-      leafShape.quadraticCurveTo(0.16, 0.14, 0.06, 0.34);
-      leafShape.quadraticCurveTo(0, 0.38, -0.06, 0.34);
-      leafShape.quadraticCurveTo(-0.16, 0.14, 0, 0);
+      leafShape.quadraticCurveTo(0.14, 0.12, 0.04, 0.30);
+      leafShape.quadraticCurveTo(0, 0.34, -0.04, 0.30);
+      leafShape.quadraticCurveTo(-0.14, 0.12, 0, 0);
       const leafGeo = new THREE.ShapeGeometry(leafShape);
 
-      const leafA = new THREE.Mesh(leafGeo, new THREE.MeshStandardMaterial({ color: 0x9ab79c, side: THREE.DoubleSide, roughness: 0.68 }));
+      const leafMatA = new THREE.MeshStandardMaterial({ color: 0x82a386, side: THREE.DoubleSide, roughness: 0.72, transparent: true, opacity: 1 });
+      const leafMatB = new THREE.MeshStandardMaterial({ color: 0x76967a, side: THREE.DoubleSide, roughness: 0.72, transparent: true, opacity: 1 });
+      const leafA = new THREE.Mesh(leafGeo, leafMatA);
       leafA.position.set(0.02, 0.16, 0.02);
       leafA.rotation.set(0.3, 0.4, -0.95);
-      leafA.scale.setScalar(0.75);
-      const leafB = new THREE.Mesh(leafGeo, new THREE.MeshStandardMaterial({ color: 0x8ea990, side: THREE.DoubleSide, roughness: 0.68 }));
+      leafA.scale.setScalar(0.76);
+      const leafB = new THREE.Mesh(leafGeo, leafMatB);
       leafB.position.set(-0.01, 0.44, 0.01);
       leafB.rotation.set(-0.2, -0.3, 1.05);
       leafB.scale.setScalar(0.65);
       roseWorld.add(leafA, leafB);
 
-      // Green calyx / sepals beneath flower head
+      // Curved botanical sepals hugging underneath the rose cup
+      const sepalShape = new THREE.Shape();
+      sepalShape.moveTo(0, 0);
+      sepalShape.quadraticCurveTo(0.05, 0.09, 0, 0.23);
+      sepalShape.quadraticCurveTo(-0.05, 0.09, 0, 0);
+      const sepalGeo = new THREE.ShapeGeometry(sepalShape);
+      const sepalMat = new THREE.MeshStandardMaterial({ color: 0x759478, side: THREE.DoubleSide, roughness: 0.76, transparent: true, opacity: 1 });
+
       const calyxGroup = new THREE.Group();
-      calyxGroup.position.set(0, 0.9, 0);
+      calyxGroup.position.set(0, 0.90, 0);
       for (let i = 0; i < 5; i++) {
         const ang = (i / 5) * Math.PI * 2;
-        const sepal = new THREE.Mesh(
-          new THREE.ConeGeometry(0.055, 0.26, 5),
-          new THREE.MeshStandardMaterial({ color: 0x8ba88d, roughness: 0.68 })
-        );
-        sepal.position.set(Math.cos(ang) * 0.1, -0.05, Math.sin(ang) * 0.1);
-        sepal.rotation.z = Math.cos(ang) * 1.95;
-        sepal.rotation.x = -Math.sin(ang) * 1.95;
-        calyxGroup.add(sepal);
+        const yaw = new THREE.Group();
+        yaw.rotation.y = ang;
+        const sepal = new THREE.Mesh(sepalGeo, sepalMat);
+        sepal.position.set(0, 0.01, 0.06);
+        sepal.rotation.x = 1.92; // Arch gracefully downward along stem
+        yaw.add(sepal);
+        calyxGroup.add(yaw);
       }
       roseWorld.add(calyxGroup);
 
-      // Sculpted Tapered Rose Petals arranged in phyllotaxis spiral
+      // Sculpted Classic Rose Goblet Petals (cupped inward sides + soft flared rim curl)
       function createPetalTexture() {
         const c = document.createElement('canvas');
-        c.width = 128;
-        c.height = 128;
+        c.width = 256;
+        c.height = 256;
         const ctx = c.getContext('2d');
-        const grad = ctx.createLinearGradient(0, 128, 0, 0);
-        grad.addColorStop(0, '#ab5e6f');
-        grad.addColorStop(0.55, '#dfa0ac');
-        grad.addColorStop(1, '#fbe6ea');
+        const grad = ctx.createLinearGradient(0, 256, 0, 0);
+        grad.addColorStop(0, '#8d4356');
+        grad.addColorStop(0.35, '#be6b7e');
+        grad.addColorStop(0.75, '#e8a6b4');
+        grad.addColorStop(1, '#fcecee');
         ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 128, 128);
+        ctx.fillRect(0, 0, 256, 256);
         const tex = new THREE.CanvasTexture(c);
         tex.encoding = THREE.sRGBEncoding;
         return tex;
       }
 
       function createSculptedPetalGeo() {
-        const geo = new THREE.PlaneGeometry(0.42, 0.5, 12, 14);
+        const geo = new THREE.PlaneGeometry(0.42, 0.48, 22, 22);
         const pos = geo.attributes.position;
         for (let i = 0; i < pos.count; i++) {
           let x = pos.getX(i);
           const rawY = pos.getY(i);
-          const v = (rawY + 0.25) / 0.5; // 0 at base, 1 at top tip
+          const v = (rawY + 0.24) / 0.48; // 0 base -> 1 top rim
           const u = x / 0.21; // -1..1
-          const widthProfile = 0.24 + 0.88 * Math.sin(v * Math.PI * 0.78);
+
+          // Broad rounded rose-petal upper rim, narrower cup base
+          const widthProfile = 0.24 + 0.88 * Math.sin(Math.pow(v, 0.62) * Math.PI * 0.70);
           x *= widthProfile;
-          const cupZ = -0.1 * Math.sin(v * Math.PI) * (1 - u * u * 0.75);
-          const lipCurl = v > 0.74 ? Math.pow((v - 0.74) / 0.26, 2) * 0.085 : 0;
-          pos.setXYZ(i, x, v * 0.46, cupZ + lipCurl);
+
+          const topCurve = 0.72 + 0.28 * Math.sqrt(Math.max(0, 1 - u * u * 0.78));
+          const cleft = 1 - 0.03 * Math.exp(-u * u * 12);
+          const yPos = v * 0.46 * (1 - v * (1 - topCurve * cleft));
+
+          // Sides wrap snugly inward (-Z toward core), upper lip reflexes outward (+Z)
+          const wrapInward = -0.085 * (u * u) * (0.25 + 0.75 * Math.sin(v * Math.PI * 0.85));
+          const bellySwell = 0.038 * Math.sin(v * Math.PI);
+          const lipFlare = v > 0.65 ? Math.pow((v - 0.65) / 0.35, 2.0) * 0.068 : 0;
+
+          pos.setXYZ(i, x, yPos, wrapInward + bellySwell + lipFlare);
         }
         geo.computeVertexNormals();
         return geo;
@@ -687,35 +716,38 @@
 
       const petalMat = new THREE.MeshStandardMaterial({
         map: createPetalTexture(),
-        roughness: 0.48,
-        metalness: 0.04,
-        side: THREE.DoubleSide
+        roughness: 0.6,
+        metalness: 0.02,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 1
       });
 
       const flowerHead = new THREE.Group();
-      flowerHead.position.set(0, 0.92, 0);
+      flowerHead.position.set(0, 0.90, 0);
       roseWorld.add(flowerHead);
 
       const sculptedPetalGeo = createSculptedPetalGeo();
       const rosePetalPivots = [];
-      const PETAL_TOTAL = 20;
+      const PETAL_TOTAL = 24;
       for (let i = 0; i < PETAL_TOTAL; i++) {
-        const t = i / (PETAL_TOTAL - 1); // 0 inner -> 1 outer
-        const ang = i * 2.39996; // Golden angle spiral
+        const t = i / (PETAL_TOTAL - 1); // 0 inner spiral -> 1 outer chalice
+        const ang = i * 2.39996;
         const yawGroup = new THREE.Group();
         yawGroup.rotation.y = ang;
-        yawGroup.position.y = 0.04 - t * 0.04;
+        yawGroup.position.y = 0.045 - t * 0.045;
 
         const pitchPivot = new THREE.Group();
-        pitchPivot.position.z = -(0.025 + t * 0.085);
+        pitchPivot.position.z = 0.025 + t * 0.075; // Placed on +Z side so +rotX opens OUTWARD
 
         const mesh = new THREE.Mesh(sculptedPetalGeo, petalMat);
-        const sc = 0.58 + t * 0.62;
-        mesh.scale.set(sc, sc * 1.06, sc);
+        const sc = 0.48 + t * 0.66;
+        mesh.scale.set(sc, sc * 1.05, sc);
         pitchPivot.add(mesh);
 
-        const closedTilt = -(0.04 + t * 0.16);
-        const openTilt = -(0.48 + t * 1.05);
+        // Classic rose goblet silhouette: tight spiral inner core, gently flared upper cup on outer whorl
+        const closedTilt = 0.06 + t * 0.28;
+        const openTilt = 0.42 + t * 1.08;
         pitchPivot.userData = { closedTilt, openTilt };
         pitchPivot.rotation.x = closedTilt;
         yawGroup.add(pitchPivot);
@@ -723,11 +755,10 @@
         rosePetalPivots.push(pitchPivot);
       }
 
-      const roseCore = new THREE.Mesh(
-        new THREE.ConeGeometry(0.08, 0.28, 12),
-        new THREE.MeshStandardMaterial({ color: 0xb86477, roughness: 0.52 })
-      );
-      roseCore.position.y = 0.16;
+      const coreMat = new THREE.MeshStandardMaterial({ color: 0x9c455b, roughness: 0.64, transparent: true, opacity: 1 });
+      const roseCore = new THREE.Mesh(new THREE.SphereGeometry(0.072, 16, 16), coreMat);
+      roseCore.position.y = 0.14;
+      roseCore.scale.set(0.9, 1.3, 0.9);
       flowerHead.add(roseCore);
 
       // --- 4B. Cosmic 3D Love Lyrics, Red Hearts, Polaroids & Particle Heart ---
@@ -1066,6 +1097,17 @@
         appState.roseOpenProgress = appState.isPreview ? 0.95 : 0;
         appState.roseOpenTarget = appState.isPreview ? 0.95 : 0;
         appState.isBloomingOut = false;
+        appState.bloomElapsed = 0;
+        appState.cosmosFadeIn = 0;
+        petalMat.opacity = 1;
+        coreMat.opacity = 1;
+        stemMat.opacity = 1;
+        leafMatA.opacity = 1;
+        leafMatB.opacity = 1;
+        sepalMat.opacity = 1;
+        [petalMat, coreMat, stemMat, leafMatA, leafMatB, sepalMat].forEach((m) => { m.depthWrite = true; });
+        stemMesh.visible = leafA.visible = leafB.visible = calyxGroup.visible = true;
+        roseHalo.material.opacity = 0.55;
         appState.gatherProgress = 0;
         appState.isHoldingGather = false;
         appState.isBursting = false;
@@ -1077,19 +1119,18 @@
         setStage(1);
       }
 
-      // Tap anywhere on Stage 1 (Rose, screen, or button) -> Bloom wide open -> enter Cosmos (Chapter 2)
+      // Tap anywhere on Stage 1 (Rose, screen, or button) -> Smooth cinematic bloom & dive into Cosmos
       function triggerRoseBloom() {
         if (appState.stage !== 1 || appState.isBloomingOut) return;
         if (!appState.soundOn && !appState.isPreview) toggleSound(true);
         appState.isBloomingOut = true;
+        appState.bloomElapsed = 0;
+        appState.cosmosFadeIn = 0;
         appState.roseOpenTarget = 1;
+        rebuildLyricsCosmos();
+        rebuildPolaroidsCosmos();
         document.getElementById('rose-intro-text').classList.add('is-blooming');
         audioSys.playChime();
-        setTimeout(() => {
-          if (appState.stage === 1 && appState.isBloomingOut) {
-            enterStage2Cosmos();
-          }
-        }, 1950);
       }
 
       document.getElementById('btn-rose-open').addEventListener('click', (e) => {
@@ -1429,17 +1470,56 @@
         const dt = Math.min(clock.getDelta(), 0.05);
         elapsed += dt;
 
-        // Rose Animation
+        // Rose Animation + Continuous Seamless Dive Morph -> Cosmos (Stage 2)
         if (roseWorld.visible) {
-          appState.roseOpenProgress += (appState.roseOpenTarget - appState.roseOpenProgress) * Math.min(1, dt * 3.8);
+          appState.roseOpenProgress += (appState.roseOpenTarget - appState.roseOpenProgress) * Math.min(1, dt * 3.4);
           rosePetalPivots.forEach((p) => {
             p.rotation.x = p.userData.closedTilt + (p.userData.openTilt - p.userData.closedTilt) * appState.roseOpenProgress;
           });
-          roseWorld.rotation.y = Math.sin(elapsed * 0.5) * 0.22 + appState.roseOpenProgress * 0.55;
-          const baseRoseY = appState.isPreview ? -0.15 : (window.innerWidth < 600 ? 0.52 : 0.64);
-          roseWorld.position.y = baseRoseY + appState.roseOpenProgress * 0.16;
-          roseWorld.scale.setScalar((appState.isPreview ? 0.96 : 0.84) + appState.roseOpenProgress * 0.08);
-          roseHalo.scale.setScalar(2.6 + appState.roseOpenProgress * 1.4 + Math.sin(elapsed * 2) * 0.12);
+          roseWorld.rotation.y = Math.sin(elapsed * 0.5) * 0.22 + appState.roseOpenProgress * 0.65;
+          roseWorld.rotation.x = appState.roseOpenProgress * 0.34;
+          const baseRoseY = appState.isPreview ? -0.26 : (window.innerWidth < 600 ? 0.34 : 0.40);
+
+          if (appState.isBloomingOut && appState.stage === 1) {
+            appState.bloomElapsed += dt;
+            // After 0.95s of blooming, smoothly expand rose toward camera while dissolving into cosmic space
+            const diveT = Math.max(0, Math.min(1, (appState.bloomElapsed - 0.95) / 1.35));
+            const easeDive = diveT * diveT * (3 - 2 * diveT);
+
+            if (diveT > 0.01 && !cosmosWorld.visible) {
+              cosmosWorld.visible = true;
+              document.body.classList.add('theme-cosmos');
+            }
+            appState.cosmosFadeIn = easeDive;
+
+            const fadeOut = 1 - easeDive;
+            const stemAlpha = Math.max(0, 1 - easeDive * 2.4);
+            if (diveT > 0.01) {
+              [petalMat, coreMat, stemMat, leafMatA, leafMatB, sepalMat].forEach((m) => { m.depthWrite = false; });
+            }
+            petalMat.opacity = fadeOut;
+            coreMat.opacity = fadeOut;
+            stemMat.opacity = stemAlpha;
+            leafMatA.opacity = stemAlpha;
+            leafMatB.opacity = stemAlpha;
+            sepalMat.opacity = stemAlpha;
+            stemMesh.visible = leafA.visible = leafB.visible = calyxGroup.visible = stemAlpha > 0.02;
+            roseHalo.material.opacity = 0.55 + Math.sin(diveT * Math.PI) * 0.35 - easeDive * 0.55;
+
+            roseWorld.position.y = baseRoseY - appState.roseOpenProgress * 0.18 - easeDive * 0.45;
+            roseWorld.scale.setScalar((window.innerWidth < 600 ? 0.84 : 0.86) + appState.roseOpenProgress * 0.1 + easeDive * 2.1);
+            roseHalo.scale.setScalar(2.6 + appState.roseOpenProgress * 1.4 + easeDive * 3.0);
+
+            if (appState.bloomElapsed >= 2.35) {
+              appState.isBloomingOut = false;
+              appState.cosmosFadeIn = 1;
+              setStage(2);
+            }
+          } else {
+            roseWorld.position.y = baseRoseY - appState.roseOpenProgress * 0.18;
+            roseWorld.scale.setScalar((appState.isPreview ? 0.96 : 0.86) + appState.roseOpenProgress * 0.08);
+            roseHalo.scale.setScalar(2.6 + appState.roseOpenProgress * 1.4 + Math.sin(elapsed * 2) * 0.12);
+          }
         }
 
         // Cosmos 3D Drift, Touch-Hold Particle Heart & Burst
@@ -1447,6 +1527,9 @@
           camera.position.x += (dragOrbitX * 1.4 - camera.position.x) * Math.min(1, dt * 4);
           camera.position.y += (0.2 - dragOrbitY * 1.0 - camera.position.y) * Math.min(1, dt * 4);
           camera.lookAt(0, 0.15, -2);
+
+          const cFade = appState.stage === 1 ? appState.cosmosFadeIn : 1;
+          bgStars.material.opacity = 0.72 * cFade;
 
           if (!appState.isBursting) {
             if (appState.isHoldingGather) {
@@ -1457,7 +1540,7 @@
             updateCosmosRingUI(appState.gatherProgress);
 
             const speedBoost = 1 + (appState.isHoldingGather ? appState.gatherProgress * 1.2 : 0);
-            const gDim = 1 - appState.gatherProgress * 0.45;
+            const gDim = (1 - appState.gatherProgress * 0.45) * cFade;
             lyricMeshes.forEach((m) => {
               m.position.z += m.userData.speed * speedBoost * dt;
               m.material.opacity = 0.92 * gDim;
@@ -1466,11 +1549,12 @@
             redHeartMeshes.forEach((h) => {
               h.position.z += h.userData.speed * speedBoost * dt;
               h.rotation.y = Math.sin(elapsed * 1.4 + h.userData.phase) * 0.35;
+              h.visible = cFade > 0.12;
               if (h.position.z > 4.0) h.position.z = -14;
             });
             polaroidMeshes.forEach((c) => {
               c.position.z += c.userData.speed * speedBoost * dt;
-              c.visible = appState.gatherProgress < 0.4 || Math.abs(c.position.x) > 1.8 || c.position.z < -2.2;
+              c.visible = cFade > 0.18 && (appState.gatherProgress < 0.4 || Math.abs(c.position.x) > 1.8 || c.position.z < -2.2);
               if (c.position.z > 4.2) c.position.z = -12;
             });
 

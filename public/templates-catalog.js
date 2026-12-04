@@ -18,6 +18,7 @@ const EVENT_CATEGORIES = [
   { id: 'birthday', name: 'Sinh Nhật', icon: '🎂' },
   { id: 'valentine', name: 'Valentine', icon: '🌹' },
   { id: 'women', name: '8/3 & 20/10', icon: '🌸' },
+  { id: 'mensday', name: '19/11', icon: '👔' },
   { id: 'holiday', name: 'Lễ Tết & Noel', icon: '🧧' }
 ];
 
@@ -125,6 +126,26 @@ const CONFESS_TEMPLATES = [
 // 2. SỰ KIỆN KỶ NIỆM YÊU (ANNIVERSARY) -> Thư mục: templates/anniversary/
 // ============================================================================
 const ANNIVERSARY_TEMPLATES = [
+  {
+    id: 'anniversary_love_matrix_heart_3d',
+    category: 'anniversary',
+    isHot: true,
+    hotRank: 15,
+    salesCount: 'Mới ra mắt',
+    title: 'Ma Trận Tình Yêu & Trái Tim Kỷ Niệm 3D',
+    subtitle: 'Mưa chữ LOVE tím lấp lánh đếm ngược 3-2-1 morphing dot-matrix thành "KỶ NIỆM • 1 NĂM • YÊU NHAU", bung tỏa thành bức tranh Trái Tim Ảnh 9×9, thẻ Polaroid viết tay & tờ thư giấy kem dán băng keo kỷ niệm',
+    badge: '💜💌 Hot Kỷ Niệm Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/anniversary/love-matrix-heart-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #0d0514 0%, #5b1846 52%, #f472b6 100%)',
+    previewEmoji: '💜',
+    features: ['Mưa ma trận LOVE & Chữ dot-matrix 3D', 'Trái tim ghép ảnh 9×9 + Polaroid nổi', 'Thư giấy rách mép + Dấu sáp & Tải 6 ảnh'],
+    preset: {
+      occasion: 'Kỷ Niệm Yêu • Ma Trận Tình Yêu 3D',
+      theme: 'violet_wine'
+    }
+  },
   {
     id: 'anniversary_rose_heart_bloom_3d',
     category: 'anniversary',
@@ -370,6 +391,26 @@ const BIRTHDAY_TEMPLATES = [
 // ============================================================================
 const VALENTINE_TEMPLATES = [
   {
+    id: 'valentine_phone_love_universe_3d',
+    category: 'valentine',
+    isHot: true,
+    hotRank: 13,
+    salesCount: 'Mới ra mắt',
+    title: 'Mật Mã Tình Yêu 14/2 • Quả Cầu Ảnh & Thư Cupid 3D',
+    subtitle: 'Trải nghiệm 8 chương độc đáo: Màn khóa iPhone thông báo Messenger, 2 chú gấu ôm nhau khi nhập mật mã 4 số, tin nhắn Valentine bật hộp quà, Trái Tim Hạt Đếm Ngày Yêu, Quả Cầu Ảnh 3D bung hành lang ảnh phát sáng & Phong thư sáp ong mở Thiệp Cupid!',
+    badge: '📱 Hot Valentine 14/2',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/valentine/phone-love-universe-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #160711 0%, #8a1d4b 54%, #ff8cb6 100%)',
+    previewEmoji: '📱',
+    features: ['Màn khóa iPhone & Mật mã 2 chú gấu', 'Chat Messenger 14/2 & Đếm ngày yêu 3D', 'Quả cầu ảnh xoay, Phong thư & Thiệp Cupid'],
+    preset: {
+      occasion: 'Valentine 14/2 • Mật Mã Tình Yêu & Quả Cầu Ảnh',
+      theme: 'valentine_neon'
+    }
+  },
+  {
     id: 'valentine_crystal_puzzle_heart',
     category: 'valentine',
     isHot: true,
@@ -556,7 +597,33 @@ const WOMEN_TEMPLATES = [
 ];
 
 // ============================================================================
-// 6. SỰ KIỆN LỄ TẾT & GIÁNG SINH (HOLIDAY) -> Thư mục: templates/holiday/
+// 6. SỰ KIỆN 19/11 QUỐC TẾ NAM GIỚI (MENSDAY) -> Thư mục: templates/mensday/
+// ============================================================================
+const MENSDAY_TEMPLATES = [
+  {
+    id: 'mensday_secret_door_1911',
+    category: 'mensday',
+    isHot: true,
+    hotRank: 14,
+    salesCount: 'Mới ra mắt',
+    title: 'Cánh Cửa Bí Mật 19/11 • Không Gian Kỷ Niệm 360°',
+    subtitle: 'Cô gái nhỏ dẫn lối trước cổng vòm cổ tích, nhập mật khẩu ngày kỷ niệm mở tung cánh cửa bước vào vũ trụ đêm 360° ảnh Polaroid, mây lời chúc và phong thư gấu 19/11',
+    badge: '🚪👔 Quốc Tế Nam Giới 19/11',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/mensday/secret-door-1911/index.html',
+    previewGradient: 'linear-gradient(135deg, #1b1736 0%, #6d3a58 52%, #f4cbd6 100%)',
+    previewEmoji: '🚪',
+    features: ['Mở khóa cánh cửa bằng ngày kỷ niệm', 'Không gian 360° Polaroid & Mây lời chúc', 'Phong thư Gấu 19/11 + Tùy chỉnh & Nhạc'],
+    preset: {
+      occasion: 'Quốc Tế Nam Giới 19/11 • Cánh Cửa Kỷ Niệm',
+      theme: 'storybook_midnight'
+    }
+  }
+];
+
+// ============================================================================
+// 7. SỰ KIỆN LỄ TẾT & GIÁNG SINH (HOLIDAY) -> Thư mục: templates/holiday/
 // ============================================================================
 const HOLIDAY_TEMPLATES = [
   {
@@ -668,13 +735,14 @@ const HOLIDAY_TEMPLATES = [
   }
 ];
 
-// Gộp tất cả bộ Template từ 6 Sự kiện vào Danh mục Tổng (TEMPLATES_CATALOG)
+// Gộp tất cả bộ Template từ 7 Sự kiện vào Danh mục Tổng (TEMPLATES_CATALOG)
 const TEMPLATES_CATALOG = [
   ...CONFESS_TEMPLATES,
   ...ANNIVERSARY_TEMPLATES,
   ...BIRTHDAY_TEMPLATES,
   ...VALENTINE_TEMPLATES,
   ...WOMEN_TEMPLATES,
+  ...MENSDAY_TEMPLATES,
   ...HOLIDAY_TEMPLATES
 ];
 
@@ -684,6 +752,7 @@ const TEMPLATES_BY_CATEGORY = {
   birthday: BIRTHDAY_TEMPLATES,
   valentine: VALENTINE_TEMPLATES,
   women: WOMEN_TEMPLATES,
+  mensday: MENSDAY_TEMPLATES,
   holiday: HOLIDAY_TEMPLATES
 };
 

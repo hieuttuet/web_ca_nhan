@@ -270,6 +270,26 @@ const ANNIVERSARY_TEMPLATES = [
 // ============================================================================
 const BIRTHDAY_TEMPLATES = [
   {
+    id: 'birthday_scrapbook_cube_cake_3d',
+    category: 'birthday',
+    isHot: true,
+    hotRank: 16,
+    salesCount: 'Mới ra mắt',
+    title: 'Hộp Ảnh & Bánh Kem Cắt Lát 3D • Sinh Nhật Scrapbook',
+    subtitle: 'Không gian Scrapbook hồng pastel dễ thương: khối lập phương ảnh 3D bung mở lớp lõi, bánh kem ảnh 2 tầng thổi nến & vuốt 3 nhát cắt tách lát lộ cốt bánh bông lan, mở thiệp giấy rách viết tay và tung bão ảnh Polaroid!',
+    badge: '🎂🎀 Hot Sinh Nhật Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/birthday/scrapbook-cube-cake-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #ffe5ea 0%, #f598aa 52%, #9d2f36 100%)',
+    previewEmoji: '🎂',
+    features: ['Khối lập phương ảnh 3D bung mở', 'Bánh kem ảnh 2 tầng thổi nến & cắt 3 nhát', 'Thiệp giấy rách + Bão ảnh Polaroid'],
+    preset: {
+      occasion: 'Sinh Nhật • Hộp Ảnh & Bánh Kem Cắt Lát 3D',
+      theme: 'scrapbook_blush'
+    }
+  },
+  {
     id: 'birthday_shooting_star_wish_3d',
     category: 'birthday',
     isHot: true,

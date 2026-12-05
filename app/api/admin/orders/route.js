@@ -1,4 +1,10 @@
 import { NextResponse } from 'next/server';
+import {
+  ORDER_PLANS,
+  computeExpiresAtIso,
+  computePayloadWithPaidExpiry,
+  isMissingColumnSchemaError
+} from '../../../../lib/order-utils';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,46 +45,111 @@ export async function GET(req) {
       filterQuery += `&or=(order_code.ilike.*${encodeURIComponent(q)}*,receiver_name.ilike.*${encodeURIComponent(q)}*,sender_name.ilike.*${encodeURIComponent(q)}*)`;
     }
 
-    const listUrl = `${supabaseUrl}/rest/v1/orders?select=order_code,template_type,sender_name,receiver_name,occasion,amount,status,created_at,paid_at&order=created_at.desc&limit=${pageSize}&offset=${offset}${filterQuery}`;
+    const baseSelect = 'order_code,template_type,sender_name,receiver_name,occasion,amount,status,created_at,paid_at,payload';
+    const richSelect = `${baseSelect},plan_id,duration_days,base_amount,tip_amount,expires_at,storage_cleaned_at`;
 
-    const [listRes, paidStatsRes] = await Promise.all([
-      fetch(listUrl, {
-        headers: {
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
-          Prefer: 'count=exact'
-        },
-        cache: 'no-store'
-      }),
-      fetch(`${supabaseUrl}/rest/v1/orders?select=amount&status=eq.PAID`, {
-        headers: {
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`
-        },
+    const headersCount = {
+      apikey: supabaseKey,
+      Authorization: `Bearer ${supabaseKey}`,
+      Prefer: 'count=exact'
+    };
+    const headersPlain = {
+      apikey: supabaseKey,
+      Authorization: `Bearer ${supabaseKey}`
+    };
+
+    const listBaseUrl = `${supabaseUrl}/rest/v1/orders?order=created_at.desc&limit=${pageSize}&offset=${offset}${filterQuery}`;
+    let [listRes, paidStatsRes] = await Promise.all([
+      fetch(`${listBaseUrl}&select=${richSelect}`, { headers: headersCount, cache: 'no-store' }),
+      fetch(`${supabaseUrl}/rest/v1/orders?select=amount,plan_id,tip_amount,base_amount,payload&status=eq.PAID`, {
+        headers: headersPlain,
         cache: 'no-store'
       })
     ]);
 
-    const orders = await listRes.json();
+    if (!listRes.ok) {
+      const txt = await listRes.text().catch(() => '');
+      if (isMissingColumnSchemaError(listRes.status, txt)) {
+        [listRes, paidStatsRes] = await Promise.all([
+          fetch(`${listBaseUrl}&select=${baseSelect}`, { headers: headersCount, cache: 'no-store' }),
+          fetch(`${supabaseUrl}/rest/v1/orders?select=amount,payload&status=eq.PAID`, {
+            headers: headersPlain,
+            cache: 'no-store'
+          })
+        ]);
+      }
+    }
+
+    const orders = await listRes.json().catch(() => []);
     const contentRange = listRes.headers.get('content-range') || '';
     const totalMatch = contentRange.match(/\/(\d+)$/);
-    const totalCount = totalMatch ? parseInt(totalMatch[1], 10) : (Array.isArray(orders) ? orders.length : 0);
+    const totalCount = totalMatch ? parseInt(totalMatch[1], 10) : Array.isArray(orders) ? orders.length : 0;
     const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
 
     const paidRows = await paidStatsRes.json().catch(() => []);
-    const paidCount = Array.isArray(paidRows) ? paidRows.length : 0;
-    const totalRevenue = Array.isArray(paidRows)
-      ? paidRows.reduce((sum, r) => sum + Number(r.amount || 0), 0)
-      : 0;
+    const safePaidRows = Array.isArray(paidRows) ? paidRows : [];
+    const paidCount = safePaidRows.length;
+
+    let totalRevenue = 0;
+    let totalTipAmount = 0;
+    let tipOrderCount = 0;
+    const planStats = {
+      '1m': { id: '1m', name: ORDER_PLANS['1m'].name, count: 0, revenue: 0, tip: 0 },
+      '6m': { id: '6m', name: ORDER_PLANS['6m'].name, count: 0, revenue: 0, tip: 0 },
+      '1y': { id: '1y', name: ORDER_PLANS['1y'].name, count: 0, revenue: 0, tip: 0 },
+      lifetime: { id: 'lifetime', name: ORDER_PLANS.lifetime.name, count: 0, revenue: 0, tip: 0 }
+    };
+
+    for (const r of safePaidRows) {
+      const amt = Number(r?.amount || 0);
+      const meta = r?.payload?._meta || null;
+      const tip = Number(
+        typeof r?.tip_amount === 'number' ? r.tip_amount : meta?.tipAmount || 0
+      );
+      const rawPlanId = r?.plan_id || meta?.planId || 'lifetime';
+      const planKey = Object.prototype.hasOwnProperty.call(planStats, rawPlanId) ? rawPlanId : 'lifetime';
+
+      totalRevenue += amt;
+      totalTipAmount += tip;
+      if (tip > 0) tipOrderCount += 1;
+
+      planStats[planKey].count += 1;
+      planStats[planKey].revenue += amt;
+      planStats[planKey].tip += tip;
+    }
+
+    const packageRevenue = Math.max(0, totalRevenue - totalTipAmount);
+
+    const cleanOrders = Array.isArray(orders)
+      ? orders.map((row) => {
+          const meta = row?.payload?._meta || null;
+          const { payload: _omit, ...rest } = row;
+          const planId = row?.plan_id || meta?.planId || 'lifetime';
+          const planDef = ORDER_PLANS[planId];
+          return {
+            ...rest,
+            plan_id: planId,
+            plan_name: planDef?.name || meta?.planName || 'Gói Vĩnh viễn',
+            tip_amount: typeof row?.tip_amount === 'number' ? row.tip_amount : meta?.tipAmount || 0,
+            expires_at: row?.expires_at || meta?.expiresAt || null,
+            storage_cleaned_at: row?.storage_cleaned_at || null,
+            edits_remaining: typeof meta?.editsRemaining === 'number' ? meta.editsRemaining : null
+          };
+        })
+      : [];
 
     return NextResponse.json({
-      orders: Array.isArray(orders) ? orders : [],
+      orders: cleanOrders,
       page,
       pageSize,
       totalCount,
       totalPages,
       paidCount,
-      totalRevenue
+      totalRevenue,
+      totalTipAmount,
+      packageRevenue,
+      tipOrderCount,
+      planStats: Object.values(planStats)
     });
   } catch (err) {
     return NextResponse.json({ error: err.message }, { status: 500 });
@@ -97,21 +168,67 @@ export async function PATCH(req) {
     if (!orderCode) {
       return NextResponse.json({ error: 'Thiếu orderCode' }, { status: 400 });
     }
-    const res = await fetch(
-      `${supabaseUrl}/rest/v1/orders?order_code=eq.${encodeURIComponent(orderCode)}`,
+    const findRes = await fetch(
+      `${supabaseUrl}/rest/v1/orders?order_code=eq.${encodeURIComponent(orderCode)}&select=*`,
       {
-        method: 'PATCH',
         headers: {
-          'Content-Type': 'application/json',
           apikey: supabaseKey,
           Authorization: `Bearer ${supabaseKey}`
         },
+        cache: 'no-store'
+      }
+    );
+    const foundRows = await findRes.json().catch(() => []);
+    const existingOrder = Array.isArray(foundRows) && foundRows[0] ? foundRows[0] : null;
+    const paidAtIso = status === 'PAID' ? new Date().toISOString() : null;
+    const updatedPayload = status === 'PAID' && existingOrder
+      ? computePayloadWithPaidExpiry(existingOrder, paidAtIso)
+      : undefined;
+    const expiresAtIso =
+      status === 'PAID' && existingOrder
+        ? existingOrder.expires_at ||
+          updatedPayload?._meta?.expiresAt ||
+          computeExpiresAtIso(existingOrder.duration_days ?? existingOrder.payload?._meta?.durationDays, paidAtIso)
+        : null;
+
+    const basePatch = {
+      status,
+      paid_at: paidAtIso
+    };
+    if (updatedPayload) basePatch.payload = updatedPayload;
+
+    const patchHeaders = {
+      'Content-Type': 'application/json',
+      apikey: supabaseKey,
+      Authorization: `Bearer ${supabaseKey}`
+    };
+
+    let res = await fetch(
+      `${supabaseUrl}/rest/v1/orders?order_code=eq.${encodeURIComponent(orderCode)}`,
+      {
+        method: 'PATCH',
+        headers: patchHeaders,
         body: JSON.stringify({
-          status,
-          paid_at: status === 'PAID' ? new Date().toISOString() : null
+          ...basePatch,
+          ...(expiresAtIso ? { expires_at: expiresAtIso } : {})
         })
       }
     );
+
+    if (!res.ok) {
+      const errTxt = await res.text().catch(() => '');
+      if (isMissingColumnSchemaError(res.status, errTxt)) {
+        res = await fetch(
+          `${supabaseUrl}/rest/v1/orders?order_code=eq.${encodeURIComponent(orderCode)}`,
+          {
+            method: 'PATCH',
+            headers: patchHeaders,
+            body: JSON.stringify(basePatch)
+          }
+        );
+      }
+    }
+
     if (!res.ok) {
       return NextResponse.json({ error: 'Cập nhật thất bại' }, { status: 500 });
     }

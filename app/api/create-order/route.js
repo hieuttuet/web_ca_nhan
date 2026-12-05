@@ -1,36 +1,15 @@
 import { NextResponse } from 'next/server';
 import '../../../templates-catalog.js';
 import { cleanupExpiredPendingOrders } from '../../../lib/cleanup-pending';
-
-async function uploadDataUrlToStorage(dataUrl, filePath, supabaseUrl, supabaseKey) {
-  if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
-    return dataUrl;
-  }
-  try {
-    const matches = dataUrl.match(/^data:image\/([a-zA-Z0-9]+);base64,(.+)$/);
-    if (!matches) return dataUrl;
-    const ext = matches[1] === 'jpeg' ? 'jpg' : matches[1];
-    const buffer = Buffer.from(matches[2], 'base64');
-    const fullPath = `${filePath}.${ext}`;
-
-    const uploadRes = await fetch(`${supabaseUrl}/storage/v1/object/gift-photos/${fullPath}`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${supabaseKey}`,
-        'Content-Type': `image/${matches[1]}`,
-        'x-upsert': 'true'
-      },
-      body: buffer
-    });
-
-    if (uploadRes.ok) {
-      return `${supabaseUrl}/storage/v1/object/public/gift-photos/${fullPath}`;
-    }
-  } catch (err) {
-    console.error('Supabase Storage upload error:', err);
-  }
-  return dataUrl;
-}
+import {
+  DEFAULT_EDITS_LIMIT,
+  generateEditToken,
+  hashEditToken,
+  isMissingColumnSchemaError,
+  normalizeTipAmount,
+  resolvePlan,
+  uploadPayloadImages
+} from '../../../lib/order-utils';
 
 export async function POST(req) {
   try {
@@ -42,6 +21,8 @@ export async function POST(req) {
       receiverName = 'Em',
       occasion = 'Kỷ Niệm Đặc Biệt',
       message = '',
+      planId = '1m',
+      tipAmount = 0,
       payload = {}
     } = body || {};
 
@@ -51,9 +32,15 @@ export async function POST(req) {
 
     const catalog = globalThis.TEMPLATES_CATALOG || [];
     const matchedTemplate = catalog.find((t) => t.id === templateId);
-    const amount = matchedTemplate
-      ? matchedTemplate.price
+    const rawBasePrice = matchedTemplate
+      ? Number(matchedTemplate.price)
       : parseInt(process.env.PRICE_VND || '29000', 10);
+    // Đảm bảo giá gốc luôn chẵn nghìn (không lẻ 1đ)
+    const baseAmount = Math.max(1000, Math.round(rawBasePrice / 1000) * 1000);
+
+    const selectedPlan = resolvePlan(planId);
+    const cleanTip = normalizeTipAmount(tipAmount);
+    const amount = baseAmount + selectedPlan.addon + cleanTip;
 
     if (!accountNo) {
       return NextResponse.json(
@@ -76,57 +63,71 @@ export async function POST(req) {
       );
     }
 
-    const finalPayload = { ...payload, templateId };
+    const editToken = generateEditToken();
+    const uploadedPayload = await uploadPayloadImages(payload, orderCode, supabaseUrl, supabaseKey);
 
-    if (finalPayload.framePhoto && typeof finalPayload.framePhoto === 'string') {
-      finalPayload.framePhoto = await uploadDataUrlToStorage(
-        finalPayload.framePhoto,
-        `${orderCode}/frame_photo`,
-        supabaseUrl,
-        supabaseKey
-      );
-    }
+    const finalPayload = {
+      ...uploadedPayload,
+      templateId,
+      _meta: {
+        planId: selectedPlan.id,
+        planName: selectedPlan.name,
+        durationDays: selectedPlan.durationDays,
+        baseAmount,
+        addonAmount: selectedPlan.addon,
+        tipAmount: cleanTip,
+        expiresAt: null,
+        editTokenHash: hashEditToken(editToken),
+        editsRemaining: DEFAULT_EDITS_LIMIT
+      }
+    };
 
-    if (Array.isArray(finalPayload.photos)) {
-      finalPayload.photos = await Promise.all(
-        finalPayload.photos.map(async (photo, idx) => {
-          if (typeof photo === 'string') {
-            const url = await uploadDataUrlToStorage(photo, `${orderCode}/photo_${idx + 1}`, supabaseUrl, supabaseKey);
-            return { url };
-          }
-          if (photo && photo.url) {
-            const url = await uploadDataUrlToStorage(photo.url, `${orderCode}/photo_${idx + 1}`, supabaseUrl, supabaseKey);
-            return { ...photo, url };
-          }
-          return photo;
-        })
-      );
-    }
+    const baseOrderRow = {
+      order_code: orderCode,
+      template_type: templateId || templateType,
+      sender_name: String(senderName).slice(0, 50),
+      receiver_name: String(receiverName).slice(0, 50),
+      occasion: String(occasion).slice(0, 100),
+      message: String(message).slice(0, 2000),
+      payload: finalPayload,
+      amount,
+      status: 'PENDING'
+    };
 
-    const response = await fetch(`${supabaseUrl}/rest/v1/orders`, {
+    const insertHeaders = {
+      'Content-Type': 'application/json',
+      apikey: supabaseKey,
+      Authorization: `Bearer ${supabaseKey}`,
+      Prefer: 'return=representation'
+    };
+
+    let response = await fetch(`${supabaseUrl}/rest/v1/orders`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: supabaseKey,
-        Authorization: `Bearer ${supabaseKey}`,
-        Prefer: 'return=representation'
-      },
+      headers: insertHeaders,
       body: JSON.stringify({
-        order_code: orderCode,
-        template_type: templateId || templateType,
-        sender_name: String(senderName).slice(0, 50),
-        receiver_name: String(receiverName).slice(0, 50),
-        occasion: String(occasion).slice(0, 100),
-        message: String(message).slice(0, 2000),
-        payload: finalPayload,
-        amount,
-        status: 'PENDING'
+        ...baseOrderRow,
+        plan_id: selectedPlan.id,
+        duration_days: selectedPlan.durationDays,
+        base_amount: baseAmount,
+        tip_amount: cleanTip
       })
     });
 
     if (!response.ok) {
       const errText = await response.text();
-      return NextResponse.json({ error: 'Lỗi lưu đơn hàng Supabase: ' + errText }, { status: 500 });
+      if (isMissingColumnSchemaError(response.status, errText)) {
+        response = await fetch(`${supabaseUrl}/rest/v1/orders`, {
+          method: 'POST',
+          headers: insertHeaders,
+          body: JSON.stringify(baseOrderRow)
+        });
+        if (!response.ok) {
+          const fallbackErr = await response.text();
+          return NextResponse.json({ error: 'Lỗi lưu đơn hàng Supabase: ' + fallbackErr }, { status: 500 });
+        }
+      } else {
+        return NextResponse.json({ error: 'Lỗi lưu đơn hàng Supabase: ' + errText }, { status: 500 });
+      }
     }
 
     // Dọn tự động tối đa 5 đơn PENDING quá 5 ngày (giới hạn 800ms để không làm chậm trả QR)
@@ -137,11 +138,21 @@ export async function POST(req) {
 
     const encodedAccName = encodeURIComponent(accountName);
     const qrUrl = `https://img.vietqr.io/image/${bankId}-${accountNo}-compact2.png?amount=${amount}&addInfo=${orderCode}&accountName=${encodedAccName}`;
+    const enginePath = matchedTemplate?.engineUrl
+      ? '/' + String(matchedTemplate.engineUrl).replace(/^\/+/, '')
+      : '';
 
     return NextResponse.json({
       orderCode,
       templateId,
+      enginePath,
+      planId: selectedPlan.id,
+      baseAmount,
+      addonAmount: selectedPlan.addon,
+      tipAmount: cleanTip,
       amount,
+      editToken,
+      editsRemaining: DEFAULT_EDITS_LIMIT,
       bankId,
       accountNo,
       accountName,

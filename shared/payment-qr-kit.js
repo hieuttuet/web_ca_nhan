@@ -1,21 +1,158 @@
 /**
- * SHARED PAYMENT, QR CARD & PHOTO UPLOAD KIT (shared/payment-qr-kit.js)
- * Dùng chung cho tất cả template HTML/JS thuần trong Web Cá Nhân Hóa:
- *  1. Thanh toán VietQR tự động (/api/create-order + /api/check-order + lưu PendingOrder)
- *  2. Tải ảnh QR & Thiệp QR chuẩn PNG (/api/download-qr + rasterizeBlobToPng)
- *  3. Vẽ Thiệp QR 600x780 chuẩn Hoa Đào / Hoa Mai Rơi 3D
- *  4. Upload & nén ảnh kỷ niệm client-side (bindPhotoUploader)
+ * SHARED PAYMENT, PACKAGE SELECTOR, TRÀ ĐÁ TIP, QR CARD & POST-PURCHASE EDIT KIT
+ * (shared/payment-qr-kit.js)
+ * Dùng chung cho toàn bộ 38/38 template HTML/JS trong Web Cá Nhân Hóa:
+ *  1. Chọn gói thời hạn (1 tháng / 6 tháng / 1 năm / Vĩnh viễn) + Tip trà đá (5k / 10k / 15k / Khác)
+ *  2. Thanh toán VietQR tự động (/api/create-order + /api/check-order + lưu PendingOrder 45p)
+ *  3. Xuất Link quà (/q/LOVE... — không hiển thị gói hay hạn dùng lên link khách nhận) + Thiệp QR 600x780
+ *  4. Xuất Link tự chỉnh sửa sau mua (?id=LOVE...&edit_token=... tối đa 3 lần, không cần đăng nhập)
+ *  5. Upload & nén ảnh kỷ niệm client-side (bindPhotoUploader / compressImageFile)
  */
 (function (global) {
   'use strict';
 
   const ORDER_TTL_MS = 45 * 60 * 1000;
+  const MY_GIFTS_STORAGE_KEY = 'my_created_gifts_v1';
+
+  const CATALOG_BASE_PRICES = {
+    confess_polaroid_date_ticket_3d: 29000,
+    confess_melting_ice_heart: 29000,
+    confess_red_thread_destiny: 29000,
+    confess_love_letter_bottle: 29000,
+    confess_wish_meteor_shower: 29000,
+    fireworks_confess: 19000,
+    anniversary_love_matrix_heart_3d: 39000,
+    anniversary_rose_heart_bloom_3d: 39000,
+    anniversary_cosmic_photo_sphere: 39000,
+    anniversary_star_hourglass_3d: 39000,
+    anniversary_love_tree_3d: 39000,
+    anniversary_galaxy_flight: 39000,
+    galaxy_love_3d: 39000,
+    birthday_scrapbook_cube_cake_3d: 39000,
+    birthday_shooting_star_wish_3d: 39000,
+    birthday_memory_film_3d: 39000,
+    birthday_surprise_gift_box: 29000,
+    birthday_zodiac_galaxy: 39000,
+    birthday_summer_balloons_3d: 29000,
+    birthday_cake_interactive: 29000,
+    valentine_phone_love_universe_3d: 39000,
+    valentine_crystal_puzzle_heart: 39000,
+    valentine_love_book_3d: 39000,
+    valentine_rose_vortex: 39000,
+    valentine_cupid_arrow_3d: 39000,
+    valentine_heart_3d: 39000,
+    women_flower_bouquet_letter_3d: 39000,
+    women_crystal_rose_3d: 39000,
+    women_thousand_wishes: 39000,
+    women_glowing_flower_garden: 39000,
+    women_flowing_silk_3d: 39000,
+    mensday_secret_door_1911: 39000,
+    christmas_tree_3d: 39000,
+    holiday_fireworks: 25000,
+    reindeer_sleigh_magic: 35000,
+    spring_blossom_3d: 50000,
+    red_envelope_3d: 39000,
+    snow_globe_magic: 39000
+  };
+
+  const PLANS = [
+    {
+      id: '1m',
+      title: 'Gói 1 tháng',
+      addon: 0,
+      desc: 'Hiệu lực 30 ngày kể từ khi tạo',
+      popular: false
+    },
+    {
+      id: '6m',
+      title: 'Gói 6 tháng',
+      addon: 20000,
+      desc: 'Hiệu lực 180 ngày (+20.000đ)',
+      popular: true
+    },
+    {
+      id: '1y',
+      title: 'Gói 1 năm',
+      addon: 30000,
+      desc: 'Hiệu lực 365 ngày (+30.000đ)',
+      popular: false
+    },
+    {
+      id: 'lifetime',
+      title: '👑 Gói Vĩnh viễn',
+      addon: 50000,
+      desc: 'Lưu giữ lâu dài, không giới hạn ngày (+50.000đ)',
+      popular: false
+    }
+  ];
+
   let activeOrderCode = '';
+  let activeEditToken = '';
+  let activeEnginePath = '';
   let pollTimer = null;
   let activeConfig = null;
   let modalInjected = false;
 
-  // ==================== 1. PENDING ORDER STORAGE ====================
+  // Trạng thái chọn gói & tip
+  let selectedPlanId = '1m';
+  let selectedTipMode = 'none'; // 'none' | '5000' | '10000' | '15000' | 'custom'
+  let customTipValue = 0;
+  let currentBasePrice = 39000;
+  let pendingPlanResolver = null;
+
+  // Trạng thái sửa sau mua (?id=LOVE...&edit_token=...)
+  let editSession = {
+    active: false,
+    verified: false,
+    orderCode: '',
+    editToken: '',
+    editsRemaining: 0,
+    maxEdits: 3
+  };
+
+  function formatVnd(amount) {
+    const clean = Math.max(0, Math.round(Number(amount) || 0));
+    return clean.toLocaleString('vi-VN') + 'đ';
+  }
+
+  function resolveTemplateBasePrice(templateId, fallbackAmount) {
+    if (global.TEMPLATES_CATALOG && Array.isArray(global.TEMPLATES_CATALOG)) {
+      const found =
+        global.TEMPLATES_CATALOG.find((t) => t.id === templateId) ||
+        global.TEMPLATES_CATALOG.find(
+          (t) => t.engineUrl && window.location.pathname.endsWith('/' + String(t.engineUrl).replace(/^\/+/, ''))
+        );
+      if (found && Number(found.price) > 0) {
+        return Math.round(Number(found.price) / 1000) * 1000;
+      }
+    }
+    if (templateId && CATALOG_BASE_PRICES[templateId]) {
+      return CATALOG_BASE_PRICES[templateId];
+    }
+    if (Number(fallbackAmount) > 0) {
+      return Math.round(Number(fallbackAmount) / 1000) * 1000;
+    }
+    return 39000;
+  }
+
+  function getSelectedTipAmount() {
+    if (selectedTipMode === '5000') return 5000;
+    if (selectedTipMode === '10000') return 10000;
+    if (selectedTipMode === '15000') return 15000;
+    if (selectedTipMode === 'custom') {
+      const n = Math.round(Number(customTipValue) || 0);
+      if (n < 1000) return 0;
+      return Math.min(5000000, Math.round(n / 1000) * 1000);
+    }
+    return 0;
+  }
+
+  function getSelectedTotalAmount() {
+    const plan = PLANS.find((p) => p.id === selectedPlanId) || PLANS[0];
+    return currentBasePrice + plan.addon + getSelectedTipAmount();
+  }
+
+  // ==================== 1. PENDING ORDER & MY GIFTS HISTORY ====================
   function getPendingKey(templateId) {
     return 'pending_order_' + (templateId || 'default');
   }
@@ -31,7 +168,10 @@
 
   function loadPendingOrder(templateId) {
     const k = getPendingKey(templateId);
-    const raw = sessionStorage.getItem(k) || localStorage.getItem(k);
+    let raw = null;
+    try {
+      raw = sessionStorage.getItem(k) || localStorage.getItem(k);
+    } catch (_) {}
     if (!raw) return null;
     try {
       const p = JSON.parse(raw);
@@ -49,6 +189,30 @@
     const k = getPendingKey(templateId);
     try { sessionStorage.removeItem(k); } catch (_) {}
     try { localStorage.removeItem(k); } catch (_) {}
+  }
+
+  function buildEditUrl(orderCode, editToken, enginePath) {
+    if (!orderCode || !editToken) return '';
+    const pathPart = enginePath || window.location.pathname;
+    return `${window.location.origin}${pathPart}?id=${encodeURIComponent(orderCode)}&edit_token=${encodeURIComponent(editToken)}`;
+  }
+
+  function saveGiftToLocalHistory(entry) {
+    if (!entry || !entry.orderCode) return;
+    try {
+      const raw = localStorage.getItem(MY_GIFTS_STORAGE_KEY);
+      const list = raw ? JSON.parse(raw) : [];
+      const arr = Array.isArray(list) ? list : [];
+      const idx = arr.findIndex((x) => x && x.orderCode === entry.orderCode);
+      const merged = {
+        ...(idx >= 0 ? arr[idx] : {}),
+        ...entry,
+        updatedAt: Date.now()
+      };
+      if (idx >= 0) arr.splice(idx, 1);
+      arr.unshift(merged);
+      localStorage.setItem(MY_GIFTS_STORAGE_KEY, JSON.stringify(arr.slice(0, 30)));
+    } catch (_) {}
   }
 
   // ==================== 2. QR DOWNLOAD & RASTER PNG ====================
@@ -159,7 +323,7 @@
 
     g.fillStyle = '#fef2f2';
     let subSize = 18;
-    const subLine = `Từ: ${opts.sender || 'Người Bạn Thân'} • ${opts.occasion || ''}`.replace(/\s*•\s*$/, '');
+    const subLine = `Từ: ${opts.sender || 'Người Thương'} • ${opts.occasion || ''}`.replace(/\s*•\s*$/, '');
     do {
       g.font = `500 ${subSize}px "Plus Jakarta Sans", sans-serif`;
       if (g.measureText(subLine).width <= 510 || subSize <= 12) break;
@@ -169,10 +333,10 @@
 
     g.fillStyle = 'rgba(253, 224, 71, 0.78)';
     g.font = '600 15px "Plus Jakarta Sans", sans-serif';
-    g.fillText(opts.footerHint || 'Chạm để mở thiệp & album kỷ niệm 3D', 300, 705);
+    g.fillText(opts.footerHint || 'Chạm để mở thiệp & không gian kỷ niệm 3D', 300, 705);
   }
 
-  // ==================== 4. UNIFIED PAYMENT + QR MODAL ====================
+  // ==================== 4. UNIFIED MODAL (PLAN + TIP -> VIETQR -> SUCCESS / EDIT) ====================
   function ensureModalInjected() {
     if (modalInjected || document.getElementById('pqk-modal-payment')) {
       modalInjected = true;
@@ -181,50 +345,137 @@
     const style = document.createElement('style');
     style.textContent = `
       #pqk-modal-payment {
-        position: fixed; inset: 0; z-index: 9990;
-        background: rgba(10, 4, 6, 0.84); backdrop-filter: blur(10px);
+        position: fixed; inset: 0; z-index: 9995;
+        background: rgba(8, 4, 12, 0.86); backdrop-filter: blur(12px);
         display: flex; align-items: center; justify-content: center;
-        padding: 16px; transition: opacity 0.25s ease;
+        padding: 12px; transition: opacity 0.22s ease;
         font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #fffbeb;
       }
       #pqk-modal-payment.pqk-hidden { opacity: 0; pointer-events: none; display: none !important; }
       .pqk-card {
-        position: relative; width: 100%; max-width: 470px; max-height: 92vh; overflow-y: auto;
-        border-radius: 22px; padding: 24px 20px;
-        background: linear-gradient(165deg, rgba(42, 13, 14, 0.98), rgba(18, 6, 8, 0.99));
-        border: 1.5px solid rgba(251, 191, 36, 0.5);
-        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85); text-align: center;
+        position: relative; width: 100%; max-width: 465px; max-height: 94vh; overflow-y: auto;
+        border-radius: 22px; padding: 20px 18px;
+        background: linear-gradient(165deg, rgba(36, 14, 24, 0.98), rgba(16, 7, 14, 0.99));
+        border: 1.5px solid rgba(251, 191, 36, 0.45);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88); text-align: center;
       }
       .pqk-close {
-        position: absolute; top: 12px; right: 12px; width: 34px; height: 34px;
-        border-radius: 50%; border: 1px solid rgba(251, 191, 36, 0.4);
-        background: rgba(255, 255, 255, 0.08); color: #fef08a; font-size: 1rem; cursor: pointer;
+        position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
+        border-radius: 50%; border: 1px solid rgba(251, 191, 36, 0.35);
+        background: rgba(255, 255, 255, 0.08); color: #fef08a; font-size: 0.95rem; cursor: pointer;
       }
       .pqk-badge {
-        display: inline-block; padding: 5px 14px; border-radius: 999px;
+        display: inline-block; padding: 4px 13px; border-radius: 999px;
         background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.45);
-        color: #fde047; font-size: 0.76rem; font-weight: 700; margin-bottom: 8px;
+        color: #fde047; font-size: 0.74rem; font-weight: 700; margin-bottom: 6px;
       }
-      .pqk-title { font-family: 'Cinzel', serif; font-size: 1.15rem; color: #fef08a; margin-bottom: 6px; }
-      .pqk-sub { font-size: 0.82rem; color: #fde68a; opacity: 0.86; margin-bottom: 12px; line-height: 1.45; }
+      .pqk-title { font-size: 1.14rem; font-weight: 800; color: #fef08a; margin: 0 0 4px; }
+      .pqk-sub { font-size: 0.79rem; color: #fde68a; opacity: 0.88; margin: 0 0 12px; line-height: 1.42; }
+
+      /* Plan Selector */
+      .pqk-plan-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; text-align: left; }
+      .pqk-plan-item {
+        position: relative; display: flex; align-items: flex-start; gap: 10px;
+        padding: 10px 12px; border-radius: 14px; cursor: pointer;
+        background: rgba(255, 255, 255, 0.04); border: 1.5px solid rgba(255, 255, 255, 0.13);
+        transition: all 0.18s ease; user-select: none;
+      }
+      .pqk-plan-item:hover { border-color: rgba(251, 191, 36, 0.45); background: rgba(255, 255, 255, 0.07); }
+      .pqk-plan-item.active {
+        background: rgba(225, 29, 72, 0.16);
+        border-color: #fb7185;
+        box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.35), 0 8px 20px rgba(225, 29, 72, 0.18);
+      }
+      .pqk-radio {
+        width: 18px; height: 18px; border-radius: 50%; margin-top: 2px; flex-shrink: 0;
+        border: 2px solid rgba(255, 255, 255, 0.4); display: flex; align-items: center; justify-content: center;
+      }
+      .pqk-plan-item.active .pqk-radio { border-color: #fb7185; background: #e11d48; }
+      .pqk-plan-item.active .pqk-radio::after {
+        content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff;
+      }
+      .pqk-plan-main { flex: 1; min-width: 0; }
+      .pqk-plan-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+      .pqk-plan-name { font-size: 0.88rem; font-weight: 800; color: #fff; }
+      .pqk-plan-price { font-size: 0.9rem; font-weight: 800; color: #fde047; white-space: nowrap; }
+      .pqk-plan-desc { font-size: 0.74rem; color: #cbd5e1; margin-top: 2px; line-height: 1.35; }
+      .pqk-pop-tag {
+        position: absolute; top: -8px; right: 12px;
+        background: linear-gradient(135deg, #f97316, #ea580c); color: #fff;
+        font-size: 0.66rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+        box-shadow: 0 4px 10px rgba(234, 88, 12, 0.45); letter-spacing: 0.2px;
+      }
+
+      /* Tip Trà Đá 1 hàng ngang */
+      .pqk-tip-box {
+        border-radius: 14px; padding: 10px 11px; margin-bottom: 11px; text-align: left;
+        background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(251, 191, 36, 0.26);
+      }
+      .pqk-tip-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 6px;
+        font-size: 0.8rem; font-weight: 700; color: #fef08a; margin-bottom: 7px;
+      }
+      .pqk-tip-status { font-size: 0.72rem; font-weight: 600; color: #fda4af; }
+      .pqk-tip-row {
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+      }
+      .pqk-tip-chip {
+        height: 34px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.06); color: #fff; font-weight: 700; font-size: 0.78rem;
+        cursor: pointer; transition: all 0.16s ease; padding: 0 4px; white-space: nowrap;
+      }
+      .pqk-tip-chip:hover { border-color: rgba(251, 191, 36, 0.5); }
+      .pqk-tip-chip.active {
+        background: linear-gradient(135deg, #e11d48, #be123c);
+        border-color: #fda4af; color: #fff; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+      }
+      .pqk-tip-custom-wrap { margin-top: 7px; display: none; }
+      .pqk-tip-custom-wrap.show { display: block; }
+      .pqk-tip-input {
+        width: 100%; padding: 8px 11px; border-radius: 10px;
+        border: 1px solid rgba(251, 191, 36, 0.45); background: rgba(12, 6, 12, 0.85);
+        color: #fde047; font-size: 0.82rem; font-weight: 700; outline: none; box-sizing: border-box;
+      }
+
+      .pqk-note-box {
+        border-radius: 12px; padding: 8px 11px; margin-bottom: 12px; text-align: left;
+        background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(251, 113, 133, 0.25);
+        font-size: 0.74rem; color: #fecdd3; line-height: 1.42;
+      }
+      .pqk-plan-actions { display: flex; gap: 8px; }
+      .pqk-btn-cancel {
+        flex: 0 0 auto; padding: 11px 16px; border-radius: 999px; cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06);
+        color: #e2e8f0; font-weight: 700; font-size: 0.84rem;
+      }
+      .pqk-btn-pay-now {
+        flex: 1; padding: 11px 16px; border-radius: 999px; cursor: pointer;
+        border: 1px solid rgba(253, 224, 71, 0.75);
+        background: linear-gradient(135deg, #e11d48, #be123c 55%, #d97706);
+        color: #fff; font-weight: 800; font-size: 0.88rem;
+        box-shadow: 0 8px 22px rgba(225, 29, 72, 0.4);
+      }
+      .pqk-btn-pay-now:disabled { opacity: 0.65; cursor: wait; }
+
+      /* Waiting & Success */
       .pqk-qr-wrap {
         display: inline-block; padding: 10px; border-radius: 16px; background: #fff;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); margin: 4px auto 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); margin: 4px auto 10px;
       }
-      .pqk-qr-wrap img { width: 205px; height: 205px; display: block; object-fit: contain; }
+      .pqk-qr-wrap img { width: 198px; height: 198px; display: block; object-fit: contain; }
       .pqk-info-table {
-        border-radius: 14px; background: rgba(15, 6, 6, 0.68);
-        border: 1px solid rgba(251, 191, 36, 0.28); padding: 10px 14px;
-        margin-bottom: 12px; font-size: 0.82rem; text-align: left;
+        border-radius: 14px; background: rgba(15, 6, 10, 0.7);
+        border: 1px solid rgba(251, 191, 36, 0.28); padding: 9px 13px;
+        margin-bottom: 10px; font-size: 0.8rem; text-align: left;
       }
       .pqk-info-row {
-        display: flex; justify-content: space-between; padding: 5px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex; justify-content: space-between; padding: 4px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06); gap: 8px;
       }
       .pqk-info-row:last-child { border-bottom: none; }
       .pqk-btn-primary, .pqk-btn-secondary {
         display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-        padding: 11px 14px; border-radius: 999px; font-weight: 700; font-size: 0.84rem;
+        padding: 10px 12px; border-radius: 999px; font-weight: 700; font-size: 0.81rem;
         cursor: pointer; border: 1px solid rgba(251, 191, 36, 0.45); transition: all 0.2s ease;
       }
       .pqk-btn-primary {
@@ -235,15 +486,50 @@
       .pqk-btn-row { display: flex; gap: 8px; margin-bottom: 8px; }
       .pqk-btn-row > * { flex: 1; }
       .pqk-input {
-        width: 100%; padding: 10px 12px; border-radius: 12px;
-        border: 1px solid rgba(251, 191, 36, 0.35); background: rgba(15, 6, 6, 0.75);
-        color: #fffbeb; font-size: 0.82rem; text-align: center; margin-bottom: 10px;
+        width: 100%; padding: 9px 11px; border-radius: 11px; box-sizing: border-box;
+        border: 1px solid rgba(251, 191, 36, 0.35); background: rgba(15, 6, 10, 0.78);
+        color: #fffbeb; font-size: 0.79rem; text-align: center; margin-bottom: 8px;
       }
       .pqk-canvas-wrap {
-        margin: 0 auto 12px; max-width: 280px; border-radius: 16px; overflow: hidden;
-        border: 1.5px solid rgba(251, 191, 36, 0.5); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+        margin: 0 auto 10px; max-width: 245px; border-radius: 15px; overflow: hidden;
+        border: 1.5px solid rgba(251, 191, 36, 0.5); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
       }
       .pqk-canvas-wrap canvas { width: 100%; height: auto; display: block; }
+
+      /* Post-purchase Edit Box */
+      .pqk-edit-link-box {
+        margin-top: 10px; padding: 10px 12px; border-radius: 14px; text-align: left;
+        background: rgba(16, 185, 129, 0.1); border: 1px dashed rgba(52, 211, 153, 0.5);
+      }
+      .pqk-edit-link-title { font-size: 0.8rem; font-weight: 800; color: #6ee7b7; margin-bottom: 3px; }
+      .pqk-edit-link-desc { font-size: 0.72rem; color: #d1fae5; opacity: 0.9; margin-bottom: 7px; line-height: 1.38; }
+
+      /* Floating Edit Mode Banner */
+      #pqk-edit-banner {
+        position: fixed; top: max(48px, calc(env(safe-area-inset-top) + 42px)); left: 50%;
+        transform: translateX(-50%); z-index: 9980;
+        display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+        padding: 6px 13px; border-radius: 999px;
+        background: rgba(6, 78, 59, 0.92); border: 1px solid rgba(110, 231, 183, 0.65);
+        color: #ecfdf5; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 0.75rem; font-weight: 700; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px); max-width: calc(100vw - 16px);
+      }
+      #pqk-edit-banner button {
+        padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(253, 224, 71, 0.7);
+        background: linear-gradient(135deg, #d97706, #b45309); color: #fff;
+        font-size: 0.71rem; font-weight: 800; cursor: pointer;
+      }
+
+      @media (max-width: 480px) {
+        .pqk-card { padding: 16px 13px; border-radius: 18px; }
+        .pqk-plan-item { padding: 8px 10px; gap: 8px; }
+        .pqk-plan-name { font-size: 0.83rem; }
+        .pqk-plan-price { font-size: 0.84rem; }
+        .pqk-plan-desc { font-size: 0.7rem; }
+        .pqk-tip-chip { height: 32px; font-size: 0.74rem; }
+        #pqk-edit-banner { font-size: 0.69rem; padding: 5px 10px; gap: 6px; }
+      }
     `;
     document.head.appendChild(style);
 
@@ -253,12 +539,55 @@
     wrap.innerHTML = `
       <div class="pqk-card">
         <button type="button" class="pqk-close" id="pqk-btn-close" aria-label="Đóng">✕</button>
-        <div id="pqk-step-waiting">
+
+        <!-- BƯỚC 1: CHỌN GÓI THỜI HẠN & TIP TRÀ ĐÁ -->
+        <div id="pqk-step-plan" style="display:none;">
+          <div class="pqk-badge">🛒 Chọn gói sử dụng</div>
+          <h3 class="pqk-title" id="pqk-plan-modal-title">Món Quà 3D Cá Nhân Hóa</h3>
+          <p class="pqk-sub">Chọn thời hạn lưu giữ đường link & mã QR phù hợp với dịp tặng quà của bạn</p>
+
+          <div class="pqk-plan-list" id="pqk-plan-list"></div>
+
+          <div class="pqk-tip-box">
+            <div class="pqk-tip-header">
+              <span>🧊 Tip shop một cốc trà đá</span>
+              <span class="pqk-tip-status" id="pqk-tip-status">Chưa chọn (0đ)</span>
+            </div>
+            <div class="pqk-tip-row">
+              <button type="button" class="pqk-tip-chip" data-tip="5000">5k</button>
+              <button type="button" class="pqk-tip-chip" data-tip="10000">10k</button>
+              <button type="button" class="pqk-tip-chip" data-tip="15000">15k</button>
+              <button type="button" class="pqk-tip-chip" data-tip="custom">Khác</button>
+            </div>
+            <div class="pqk-tip-custom-wrap" id="pqk-tip-custom-wrap">
+              <input
+                type="number"
+                id="pqk-tip-custom-input"
+                class="pqk-tip-input"
+                min="0"
+                step="1000"
+                placeholder="Nhập số tiền chẵn nghìn (VD: 20000)"
+              />
+            </div>
+          </div>
+
+          <div class="pqk-note-box">
+            ✨ Tặng kèm <b>Link tự chỉnh sửa nội dung & ảnh miễn phí 3 lần</b> ngay sau khi thanh toán (không cần đăng nhập).
+          </div>
+
+          <div class="pqk-plan-actions">
+            <button type="button" class="pqk-btn-cancel" id="pqk-btn-cancel-plan">Huỷ</button>
+            <button type="button" class="pqk-btn-pay-now" id="pqk-btn-confirm-plan">Thanh toán 39.000đ</button>
+          </div>
+        </div>
+
+        <!-- BƯỚC 2: QUÉT VIETQR -->
+        <div id="pqk-step-waiting" style="display:none;">
           <div class="pqk-badge">📲 Thanh Toán Tự Động VietQR</div>
           <h3 class="pqk-title" id="pqk-wait-title">Quét Mã Mở Khóa Thiệp VIP 3D</h3>
-          <p class="pqk-sub">Quét mã VietQR bằng bất kỳ App Ngân Hàng nào. Hệ thống tự động mở khóa link sau 3 giây khi nhận chuyển khoản!</p>
+          <p class="pqk-sub">Quét mã VietQR bằng bất kỳ App Ngân Hàng nào. Hệ thống tự động mở khóa ngay sau 3 giây khi nhận chuyển khoản!</p>
           <div class="pqk-qr-wrap"><img id="pqk-vietqr-img" src="" alt="VietQR" /></div>
-          <button type="button" id="pqk-btn-download-vietqr" class="pqk-btn-secondary" style="width:100%; margin-bottom:12px;">📥 Tải Mã QR Chuyển Tiền</button>
+          <button type="button" id="pqk-btn-download-vietqr" class="pqk-btn-secondary" style="width:100%; margin-bottom:10px;">📥 Tải Mã QR Chuyển Tiền</button>
           <div class="pqk-info-table">
             <div class="pqk-info-row"><span style="color:#d6c7b2;">Ngân hàng:</span><strong id="pqk-bank-name">MB</strong></div>
             <div class="pqk-info-row"><span style="color:#d6c7b2;">Chủ tài khoản:</span><strong id="pqk-account-name">---</strong></div>
@@ -266,23 +595,38 @@
             <div class="pqk-info-row"><span style="color:#d6c7b2;">Số tiền:</span><strong id="pqk-amount-text" style="color:#fde047;">39.000đ</strong></div>
             <div class="pqk-info-row"><span style="color:#d6c7b2;">Nội dung CK (Bắt buộc):</span><strong id="pqk-memo-text" style="color:#fda4af;">---</strong></div>
           </div>
-          <div style="padding:10px; border-radius:12px; background:rgba(251,191,36,0.12); border:1px solid rgba(251,191,36,0.35); color:#fde047; font-size:0.82rem; font-weight:700;">
-            🔄 Đang chờ ngân hàng xác nhận tự động...
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button type="button" id="pqk-btn-change-plan" class="pqk-btn-secondary" style="padding:9px 12px; font-size:0.75rem;">← Đổi gói</button>
+            <div style="flex:1; padding:9px; border-radius:12px; background:rgba(251,191,36,0.12); border:1px solid rgba(251,191,36,0.35); color:#fde047; font-size:0.78rem; font-weight:700;">
+              🔄 Đang chờ xác nhận tự động...
+            </div>
           </div>
         </div>
+
+        <!-- BƯỚC 3: THÀNH CÔNG (LINK QUÀ + THIỆP QR + LINK SỬA 3 LẦN) -->
         <div id="pqk-step-success" style="display:none;">
-          <div style="font-size:2rem; margin-bottom:4px;" id="pqk-success-emoji">🎉</div>
+          <div style="font-size:1.85rem; margin-bottom:2px;" id="pqk-success-emoji">🎉</div>
           <h3 class="pqk-title" style="color:#6ee7b7;" id="pqk-success-title">Thiệp 3D Đã Sẵn Sàng!</h3>
-          <p class="pqk-sub">Tải tấm <b>Thiệp QR</b> bên dưới hoặc sao chép đường link gửi cho người nhận nhé!</p>
+          <p class="pqk-sub" id="pqk-success-sub">Tải tấm <b>Thiệp QR</b> bên dưới hoặc sao chép đường link gửi tặng người nhận nhé!</p>
           <div class="pqk-canvas-wrap"><canvas id="pqk-gift-card-canvas" width="600" height="780"></canvas></div>
           <input id="pqk-share-url" type="text" class="pqk-input" readonly />
           <div class="pqk-btn-row">
-            <button type="button" id="pqk-btn-copy" class="pqk-btn-primary">📋 Copy Link</button>
+            <button type="button" id="pqk-btn-copy" class="pqk-btn-primary">📋 Copy Link Quà</button>
             <button type="button" id="pqk-btn-download-card" class="pqk-btn-secondary">📥 Tải Thiệp QR</button>
           </div>
           <div class="pqk-btn-row">
             <button type="button" id="pqk-btn-download-qr" class="pqk-btn-secondary" style="color:#fde047;">📥 Tải Ảnh QR</button>
             <button type="button" id="pqk-btn-open-share" class="pqk-btn-primary">✨ Mở Xem Ngay</button>
+          </div>
+
+          <div class="pqk-edit-link-box" id="pqk-edit-link-box" style="display:none;">
+            <div class="pqk-edit-link-title" id="pqk-edit-link-title">✏️ Link tự chỉnh sửa sau mua (Còn 3/3 lần)</div>
+            <div class="pqk-edit-link-desc">Lưu riêng link này để tự sửa tên, lời chúc hoặc đổi ảnh khi cần (không gửi link này cho người nhận):</div>
+            <input id="pqk-edit-url" type="text" class="pqk-input" readonly style="margin-bottom:7px; border-color:rgba(52,211,153,0.45); color:#a7f3d0;" />
+            <div class="pqk-btn-row" style="margin-bottom:0;">
+              <button type="button" id="pqk-btn-copy-edit" class="pqk-btn-secondary" style="border-color:rgba(52,211,153,0.5); color:#6ee7b7;">📋 Copy Link Sửa</button>
+              <button type="button" id="pqk-btn-open-edit" class="pqk-btn-secondary" style="border-color:rgba(251,191,36,0.5);">✏️ Sửa Nội Dung</button>
+            </div>
           </div>
         </div>
       </div>
@@ -290,10 +634,80 @@
     document.body.appendChild(wrap);
     modalInjected = true;
 
-    document.getElementById('pqk-btn-close').addEventListener('click', () => {
+    const closeAll = () => {
+      if (pendingPlanResolver) {
+        const resolve = pendingPlanResolver;
+        pendingPlanResolver = null;
+        resolve(null);
+      }
       if (activeConfig) clearPendingOrder(activeConfig.templateId);
-      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
       wrap.classList.add('pqk-hidden');
+    };
+
+    document.getElementById('pqk-btn-close').addEventListener('click', closeAll);
+    document.getElementById('pqk-btn-cancel-plan').addEventListener('click', closeAll);
+
+    // Chuyển lại sang chọn gói nếu khách bấm "← Đổi gói" ở màn VietQR
+    document.getElementById('pqk-btn-change-plan').addEventListener('click', () => {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+      if (activeConfig) {
+        clearPendingOrder(activeConfig.templateId);
+        openPlanSelectorStep(activeConfig, null);
+      }
+    });
+
+    // Chọn mức Tip trà đá
+    wrap.querySelectorAll('.pqk-tip-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const mode = chip.getAttribute('data-tip');
+        if (selectedTipMode === mode && mode !== 'custom') {
+          selectedTipMode = 'none';
+        } else {
+          selectedTipMode = mode;
+        }
+        if (selectedTipMode === 'custom') {
+          const inp = document.getElementById('pqk-tip-custom-input');
+          if (!customTipValue) {
+            customTipValue = 20000;
+            inp.value = '20000';
+          }
+          setTimeout(() => inp.focus(), 40);
+        }
+        refreshPlanSelectorUI();
+      });
+    });
+
+    document.getElementById('pqk-tip-custom-input').addEventListener('input', (e) => {
+      const raw = Math.max(0, parseInt(e.target.value || '0', 10) || 0);
+      customTipValue = raw;
+      refreshPlanSelectorUI();
+    });
+
+    document.getElementById('pqk-btn-confirm-plan').addEventListener('click', async () => {
+      if (!activeConfig) return;
+      const btn = document.getElementById('pqk-btn-confirm-plan');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang tạo mã VietQR...';
+      try {
+        const snap = await submitOrderToServer(activeConfig, selectedPlanId, getSelectedTipAmount());
+        if (pendingPlanResolver) {
+          const resolve = pendingPlanResolver;
+          pendingPlanResolver = null;
+          resolve(snap);
+        }
+      } catch (err) {
+        alert(err.message || 'Không thể khởi tạo mã VietQR. Vui lòng thử lại!');
+      } finally {
+        btn.disabled = false;
+        refreshPlanSelectorUI();
+      }
     });
 
     document.getElementById('pqk-btn-download-vietqr').addEventListener('click', () => {
@@ -306,8 +720,22 @@
       try {
         await navigator.clipboard.writeText(document.getElementById('pqk-share-url').value);
         btn.textContent = 'Đã chép ✓';
-        setTimeout(() => { btn.textContent = '📋 Copy Link'; }, 2000);
+        setTimeout(() => { btn.textContent = '📋 Copy Link Quà'; }, 2000);
       } catch (_) {}
+    });
+
+    document.getElementById('pqk-btn-copy-edit').addEventListener('click', async () => {
+      const btn = document.getElementById('pqk-btn-copy-edit');
+      try {
+        await navigator.clipboard.writeText(document.getElementById('pqk-edit-url').value);
+        btn.textContent = 'Đã chép Link Sửa ✓';
+        setTimeout(() => { btn.textContent = '📋 Copy Link Sửa'; }, 2200);
+      } catch (_) {}
+    });
+
+    document.getElementById('pqk-btn-open-edit').addEventListener('click', () => {
+      const u = document.getElementById('pqk-edit-url').value;
+      if (u) window.location.href = u;
     });
 
     document.getElementById('pqk-btn-download-card').addEventListener('click', async () => {
@@ -323,64 +751,83 @@
 
     const recheck = () => {
       if (activeOrderCode && !wrap.classList.contains('pqk-hidden')) {
-        checkActiveOrderOnce();
+        const waitEl = document.getElementById('pqk-step-waiting');
+        if (waitEl && waitEl.style.display !== 'none') {
+          checkActiveOrderOnce();
+        }
       }
     };
     window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') recheck(); });
     window.addEventListener('focus', recheck);
   }
 
-  function showWaitingModal(orderData, cfg) {
-    ensureModalInjected();
-    activeConfig = cfg;
-    activeOrderCode = orderData.orderCode;
-    document.getElementById('pqk-wait-title').textContent = cfg.waitTitle || 'Quét Mã Mở Khóa Thiệp VIP 3D';
-    document.getElementById('pqk-step-waiting').style.display = 'block';
-    document.getElementById('pqk-step-success').style.display = 'none';
-    document.getElementById('pqk-vietqr-img').src = orderData.qrUrl || '';
-    document.getElementById('pqk-bank-name').textContent = orderData.bankId || 'MB';
-    document.getElementById('pqk-account-name').textContent = orderData.accountName || '---';
-    document.getElementById('pqk-account-no').textContent = orderData.accountNo || '---';
-    document.getElementById('pqk-amount-text').textContent = `${Number(orderData.amount || cfg.defaultAmount || 39000).toLocaleString('vi-VN')}đ`;
-    document.getElementById('pqk-memo-text').textContent = orderData.orderCode || '---';
-    document.getElementById('pqk-modal-payment').classList.remove('pqk-hidden');
-  }
-
-  function showSuccessStep(orderCode) {
-    const cfg = activeConfig || {};
-    clearPendingOrder(cfg.templateId);
-    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
-    document.getElementById('pqk-step-waiting').style.display = 'none';
-    document.getElementById('pqk-step-success').style.display = 'block';
-    document.getElementById('pqk-success-emoji').textContent = cfg.emoji || '🎉';
-    document.getElementById('pqk-success-title').textContent = cfg.successTitle || 'Thiệp 3D Đã Sẵn Sàng!';
-    const shareUrl = `${window.location.origin}/q/${encodeURIComponent(orderCode)}`;
-    document.getElementById('pqk-share-url').value = shareUrl;
-    document.getElementById('pqk-btn-open-share').onclick = () => { window.location.href = shareUrl; };
-    renderGiftQrCard(document.getElementById('pqk-gift-card-canvas'), {
-      shareUrl,
-      cardTitle: cfg.cardTitle,
-      receiver: cfg.receiverName,
-      sender: cfg.senderName,
-      occasion: cfg.occasion,
-      scanLabel: cfg.scanLabel,
-      footerHint: cfg.footerHint,
-      gradientStops: cfg.gradientStops
+  function showOnlyModalStep(stepId) {
+    ['pqk-step-plan', 'pqk-step-waiting', 'pqk-step-success'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = id === stepId ? 'block' : 'none';
     });
   }
 
-  async function checkActiveOrderOnce() {
-    if (!activeOrderCode) return;
-    try {
-      const res = await fetch(`/api/check-order?code=${encodeURIComponent(activeOrderCode)}`);
-      const data = await res.json();
-      if (res.ok && data && data.status === 'PAID') {
-        showSuccessStep(activeOrderCode);
-      }
-    } catch (_) {}
+  function refreshPlanSelectorUI() {
+    const listEl = document.getElementById('pqk-plan-list');
+    if (!listEl) return;
+
+    listEl.innerHTML = PLANS.map((p) => {
+      const price = currentBasePrice + p.addon;
+      const isAct = p.id === selectedPlanId;
+      return `
+        <div class="pqk-plan-item ${isAct ? 'active' : ''}" data-plan-id="${p.id}">
+          ${p.popular ? '<span class="pqk-pop-tag">Phổ biến</span>' : ''}
+          <div class="pqk-radio"></div>
+          <div class="pqk-plan-main">
+            <div class="pqk-plan-head">
+              <span class="pqk-plan-name">${p.title}</span>
+              <span class="pqk-plan-price">${formatVnd(price)}</span>
+            </div>
+            <div class="pqk-plan-desc">${p.desc}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.pqk-plan-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        selectedPlanId = item.getAttribute('data-plan-id') || '1m';
+        refreshPlanSelectorUI();
+      });
+    });
+
+    const modal = document.getElementById('pqk-modal-payment');
+    modal.querySelectorAll('.pqk-tip-chip').forEach((chip) => {
+      chip.classList.toggle('active', chip.getAttribute('data-tip') === selectedTipMode);
+    });
+
+    const customWrap = document.getElementById('pqk-tip-custom-wrap');
+    customWrap.classList.toggle('show', selectedTipMode === 'custom');
+
+    const tipAmt = getSelectedTipAmount();
+    const tipStatus = document.getElementById('pqk-tip-status');
+    tipStatus.textContent = tipAmt > 0 ? `+${formatVnd(tipAmt)} (Cảm ơn bạn ❤️)` : 'Không tip (0đ)';
+
+    const confirmBtn = document.getElementById('pqk-btn-confirm-plan');
+    if (confirmBtn && !confirmBtn.disabled) {
+      confirmBtn.textContent = `Thanh toán ${formatVnd(getSelectedTotalAmount())}`;
+    }
   }
 
-  async function createOrderAndPay(opts) {
+  function openPlanSelectorStep(cfg, resolver) {
+    ensureModalInjected();
+    activeConfig = cfg;
+    if (resolver) pendingPlanResolver = resolver;
+    currentBasePrice = resolveTemplateBasePrice(cfg.templateId, cfg.defaultAmount);
+    document.getElementById('pqk-plan-modal-title').textContent =
+      cfg.occasion || cfg.cardTitle || 'VIP - Món Quà Kỷ Niệm, Tình Yêu, Sinh Nhật';
+    showOnlyModalStep('pqk-step-plan');
+    refreshPlanSelectorUI();
+    document.getElementById('pqk-modal-payment').classList.remove('pqk-hidden');
+  }
+
+  async function submitOrderToServer(opts, planId, tipAmount) {
     const res = await fetch('/api/create-order', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -391,6 +838,8 @@
         receiverName: opts.receiverName,
         occasion: opts.occasion,
         message: opts.message,
+        planId,
+        tipAmount,
         payload: opts.payload || {}
       })
     });
@@ -398,26 +847,358 @@
     if (!res.ok || !data.orderCode || !data.qrUrl) {
       throw new Error(data.error || 'Tạo đơn thất bại');
     }
-    const orderSnap = { ...data, senderName: opts.senderName, receiverName: opts.receiverName, occasion: opts.occasion };
+
+    const enginePath = data.enginePath || window.location.pathname;
+    const orderSnap = {
+      ...data,
+      enginePath,
+      senderName: opts.senderName,
+      receiverName: opts.receiverName,
+      occasion: opts.occasion
+    };
+
     savePendingOrder(opts.templateId, orderSnap);
+    saveGiftToLocalHistory({
+      orderCode: data.orderCode,
+      templateId: opts.templateId,
+      enginePath,
+      receiverName: opts.receiverName || 'Người Thương',
+      senderName: opts.senderName || 'Bạn',
+      occasion: opts.occasion || 'Món Quà 3D',
+      editToken: data.editToken || '',
+      editsRemaining: typeof data.editsRemaining === 'number' ? data.editsRemaining : 3,
+      status: 'PENDING'
+    });
+
     showWaitingModal(orderSnap, opts);
     if (pollTimer) clearInterval(pollTimer);
-    pollTimer = setInterval(checkActiveOrderOnce, 3000);
+    pollTimer = setInterval(checkActiveOrderOnce, 2800);
     checkActiveOrderOnce();
     return orderSnap;
   }
 
-  function restorePendingIfAny(cfg) {
+  function showWaitingModal(orderData, cfg) {
+    ensureModalInjected();
+    activeConfig = cfg;
+    activeOrderCode = orderData.orderCode;
+    activeEditToken = orderData.editToken || activeEditToken || '';
+    activeEnginePath = orderData.enginePath || window.location.pathname;
+
+    document.getElementById('pqk-wait-title').textContent = cfg.waitTitle || 'Quét Mã Mở Khóa Thiệp VIP 3D';
+    showOnlyModalStep('pqk-step-waiting');
+    document.getElementById('pqk-vietqr-img').src = orderData.qrUrl || '';
+    document.getElementById('pqk-bank-name').textContent = orderData.bankId || 'MB';
+    document.getElementById('pqk-account-name').textContent = orderData.accountName || '---';
+    document.getElementById('pqk-account-no').textContent = orderData.accountNo || '---';
+    document.getElementById('pqk-amount-text').textContent = formatVnd(orderData.amount || cfg.defaultAmount || 39000);
+    document.getElementById('pqk-memo-text').textContent = orderData.orderCode || '---';
+    document.getElementById('pqk-modal-payment').classList.remove('pqk-hidden');
+  }
+
+  function showSuccessStep(orderCode, customOptions = {}) {
+    ensureModalInjected();
+    const cfg = activeConfig || {};
+    if (cfg.templateId) clearPendingOrder(cfg.templateId);
+    if (pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+    }
+
+    showOnlyModalStep('pqk-step-success');
+    document.getElementById('pqk-success-emoji').textContent = customOptions.emoji || cfg.emoji || '🎉';
+    document.getElementById('pqk-success-title').textContent =
+      customOptions.title || cfg.successTitle || 'Thiệp 3D Đã Sẵn Sàng!';
+    document.getElementById('pqk-success-sub').innerHTML =
+      customOptions.subtitleHtml ||
+      'Tải tấm <b>Thiệp QR</b> bên dưới hoặc sao chép đường link gửi tặng người nhận nhé!';
+
+    // Link gửi khách nhận: giữ nguyên sạch sẽ (/q/LOVE...), KHÔNG hiển thị gói hay hạn dùng
+    const shareUrl = `${window.location.origin}/q/${encodeURIComponent(orderCode)}`;
+    document.getElementById('pqk-share-url').value = shareUrl;
+    document.getElementById('pqk-btn-open-share').onclick = () => {
+      window.location.href = shareUrl;
+    };
+
+    renderGiftQrCard(document.getElementById('pqk-gift-card-canvas'), {
+      shareUrl,
+      cardTitle: cfg.cardTitle,
+      receiver: cfg.receiverName,
+      sender: cfg.senderName,
+      occasion: cfg.occasion,
+      scanLabel: cfg.scanLabel,
+      footerHint: cfg.footerHint,
+      gradientStops: cfg.gradientStops
+    });
+
+    const editTokenToUse = customOptions.editToken || activeEditToken || '';
+    const editsLeft =
+      typeof customOptions.editsRemaining === 'number' ? customOptions.editsRemaining : 3;
+    const editBox = document.getElementById('pqk-edit-link-box');
+
+    if (editTokenToUse) {
+      const editUrl = buildEditUrl(orderCode, editTokenToUse, activeEnginePath || window.location.pathname);
+      document.getElementById('pqk-edit-link-title').textContent =
+        `✏️ Link tự chỉnh sửa sau mua (Còn ${editsLeft}/3 lần)`;
+      document.getElementById('pqk-edit-url').value = editUrl;
+      editBox.style.display = 'block';
+
+      saveGiftToLocalHistory({
+        orderCode,
+        editToken: editTokenToUse,
+        editsRemaining: editsLeft,
+        enginePath: activeEnginePath || window.location.pathname,
+        status: 'PAID'
+      });
+    } else {
+      editBox.style.display = 'none';
+    }
+
+    document.getElementById('pqk-modal-payment').classList.remove('pqk-hidden');
+  }
+
+  async function checkActiveOrderOnce() {
+    if (!activeOrderCode) return;
+    try {
+      const res = await fetch(`/api/check-order?code=${encodeURIComponent(activeOrderCode)}`);
+      const data = await res.json();
+      if (res.ok && data && data.status === 'PAID') {
+        showSuccessStep(activeOrderCode, { editToken: activeEditToken, editsRemaining: 3 });
+      }
+    } catch (_) {}
+  }
+
+  // ==================== 5. POST-PURCHASE EDIT SESSION (?id=LOVE...&edit_token=...) ====================
+  function findCustomizeTriggerButton() {
+    const selectors = [
+      '#btn-open-customize',
+      '#btn-customize',
+      '#btn-open-creator',
+      '#btn-open-creator-modal',
+      '#btn-open-settings',
+      '#btn-edit',
+      '[data-action="customize"]',
+      '.dock-btn:not(.primary):not([id*="pay"]):not([id*="wish"]):not([id*="letter"])'
+    ];
+    for (const sel of selectors) {
+      const el = document.querySelector(sel);
+      if (el && /tùy chỉnh|sửa|tạo|ảnh|thông tin/i.test(el.textContent || '')) return el;
+    }
+    const allBtns = Array.from(document.querySelectorAll('button'));
+    return allBtns.find((b) => /tùy chỉnh|chỉnh sửa/i.test(b.textContent || '')) || null;
+  }
+
+  function restoreCreatorControlsForEdit() {
+    if (!editSession.active || !editSession.verified) return;
+    document.documentElement.classList.remove('viewer-mode');
+    if (document.body) document.body.classList.remove('viewer-mode');
+
+    document.querySelectorAll('.creator-only, [data-creator-only]').forEach((el) => {
+      const id = el.id || '';
+      const cls = el.className || '';
+      const isModal =
+        /modal/i.test(id) ||
+        (typeof cls === 'string' && /modal-backdrop|modal-overlay|creator-modal/.test(cls));
+      if (!isModal) {
+        if (el.style.display === 'none') el.style.removeProperty('display');
+        el.classList.remove('hidden');
+      }
+    });
+
+    // Cập nhật chữ trên nút thanh toán chính thành "Lưu Chỉnh Sửa"
+    const paySelectors = [
+      '#btn-open-payment',
+      '#btn-create-gift',
+      '#btn-pay',
+      '#btn-proceed-payment',
+      '#btn-proceed-pay',
+      '#btn-create-order',
+      '#btn-submit-creator',
+      '#btn-submit-modal',
+      '#btn-submit-order',
+      '.cta-create',
+      '.primary-cta'
+    ];
+    paySelectors.forEach((sel) => {
+      document.querySelectorAll(sel).forEach((btn) => {
+        if (btn.closest('#pqk-modal-payment')) return;
+        const isInsideCreatorModal = Boolean(btn.closest('.modal-backdrop, .modal-overlay, [id*="modal"]'));
+        btn.innerHTML = isInsideCreatorModal
+          ? `💾 Lưu Chỉnh Sửa (${editSession.editsRemaining}/${editSession.maxEdits})`
+          : `💾 Lưu Sửa (${editSession.editsRemaining}/${editSession.maxEdits})`;
+      });
+    });
+
+    mountOrUpdateEditBanner();
+  }
+
+  function mountOrUpdateEditBanner() {
+    if (!editSession.active || !editSession.verified || !document.body) return;
+    let banner = document.getElementById('pqk-edit-banner');
+    if (!banner) {
+      ensureModalInjected();
+      banner = document.createElement('div');
+      banner.id = 'pqk-edit-banner';
+      document.body.appendChild(banner);
+    }
+
+    const left = editSession.editsRemaining;
+    const max = editSession.maxEdits;
+    banner.innerHTML = `
+      <span>✏️ Sửa đơn <b>${editSession.orderCode}</b> • Còn <b>${left}/${max}</b> lần</span>
+      ${left > 0 ? '<button type="button" id="pqk-banner-open-form">🎨 Sửa ngay</button>' : ''}
+    `;
+
+    const openBtn = document.getElementById('pqk-banner-open-form');
+    if (openBtn) {
+      openBtn.onclick = () => {
+        const trigger =
+          findCustomizeTriggerButton() ||
+          document.querySelector('#btn-open-creator, #btn-open-creator-modal, #btn-open-customize, #btn-customize, #btn-open-settings');
+        if (trigger) trigger.click();
+      };
+    }
+  }
+
+  function showExpiredOverlay() {
+    if (document.getElementById('pqk-expired-overlay')) return;
+    const div = document.createElement('div');
+    div.id = 'pqk-expired-overlay';
+    div.style.cssText =
+      'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#3b0d16 0%,#140508 65%,#070204 100%);color:#fffbeb;font-family:"Plus Jakarta Sans",sans-serif;';
+    div.innerHTML = `
+      <div style="font-size:3.2rem;margin-bottom:12px;">⏳</div>
+      <h2 style="font-size:1.45rem;color:#fef08a;margin:0 0 10px;">Đường link món quà đã hết thời hạn lưu trữ</h2>
+      <p style="font-size:0.92rem;color:#fde68a;opacity:0.88;max-width:420px;margin:0 0 22px;line-height:1.55;">
+        Món quà 3D này đã kết thúc chu kỳ lưu giữ trực tuyến. Bạn có thể quay về trang chủ để tạo món quà mới nhé!
+      </p>
+      <a href="/" style="padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#b91c1c,#dc2626 55%,#d97706);border:1.5px solid #fde047;color:#fffbeb;text-decoration:none;font-weight:700;font-size:0.9rem;">✨ Về Kho Mẫu Quà Tặng 3D</a>
+    `;
+    (document.body || document.documentElement).appendChild(div);
+  }
+
+  async function bootstrapUrlOrderAndEditCheck() {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('preview') === '1') return;
+
+    const orderCode = (params.get('id') || '').trim().toUpperCase();
+    const editToken = (params.get('edit_token') || '').trim();
+    if (!orderCode) return;
+
+    try {
+      const qs = editToken
+        ? `?code=${encodeURIComponent(orderCode)}&edit_token=${encodeURIComponent(editToken)}`
+        : `?code=${encodeURIComponent(orderCode)}`;
+      const res = await fetch(`/api/check-order${qs}`);
+      const data = await res.json();
+
+      if (data && data.status === 'EXPIRED') {
+        if (document.body) showExpiredOverlay();
+        else window.addEventListener('DOMContentLoaded', showExpiredOverlay);
+        return;
+      }
+
+      if (editToken) {
+        if (res.ok && data && data.canEdit) {
+          editSession = {
+            active: true,
+            verified: true,
+            orderCode,
+            editToken,
+            editsRemaining: typeof data.editsRemaining === 'number' ? data.editsRemaining : 3,
+            maxEdits: data.maxEdits || 3
+          };
+          activeOrderCode = orderCode;
+          activeEditToken = editToken;
+          activeEnginePath = window.location.pathname;
+
+          const runRestore = () => {
+            restoreCreatorControlsForEdit();
+            setTimeout(restoreCreatorControlsForEdit, 400);
+            setTimeout(restoreCreatorControlsForEdit, 1100);
+            setTimeout(restoreCreatorControlsForEdit, 2400);
+          };
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', runRestore);
+          } else {
+            runRestore();
+          }
+        } else {
+          // Token sai -> khóa về chế độ người nhận
+          applyRecipientUI();
+        }
+      }
+    } catch (_) {}
+  }
+
+  async function saveOrderEditAndShowResult(opts) {
+    if (editSession.editsRemaining <= 0) {
+      alert(`Đơn ${editSession.orderCode} đã dùng hết ${editSession.maxEdits}/${editSession.maxEdits} lượt chỉnh sửa miễn phí.`);
+      return null;
+    }
+
+    const res = await fetch('/api/update-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        orderCode: editSession.orderCode,
+        editToken: editSession.editToken,
+        senderName: opts.senderName,
+        receiverName: opts.receiverName,
+        occasion: opts.occasion,
+        message: opts.message,
+        payload: opts.payload || {}
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || 'Không thể lưu chỉnh sửa.');
+    }
+
+    editSession.editsRemaining =
+      typeof data.editsRemaining === 'number' ? data.editsRemaining : Math.max(0, editSession.editsRemaining - 1);
+    activeConfig = opts;
+    restoreCreatorControlsForEdit();
+    setTimeout(restoreCreatorControlsForEdit, 80);
+
+    showSuccessStep(editSession.orderCode, {
+      emoji: '✅',
+      title: 'Đã Lưu Chỉnh Sửa Thành Công!',
+      subtitleHtml: `Link & Mã QR gửi người nhận <b>giữ nguyên không đổi</b> và đã cập nhật nội dung mới! (Còn <b>${editSession.editsRemaining}/${editSession.maxEdits}</b> lần sửa)`,
+      editToken: editSession.editToken,
+      editsRemaining: editSession.editsRemaining
+    });
+
+    return data;
+  }
+
+  // ==================== 6. PUBLIC ENTRY POINTS ====================
+  async function createOrderAndPay(opts = {}) {
+    if (editSession.active && editSession.verified) {
+      return await saveOrderEditAndShowResult(opts);
+    }
+
+    return await new Promise((resolve) => {
+      openPlanSelectorStep(opts, resolve);
+    });
+  }
+
+  function restorePendingIfAny(cfg = {}) {
+    if (editSession.active) return false;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('id') || params.get('preview') === '1') return false;
+
     const snap = loadPendingOrder(cfg.templateId);
     if (!snap || !snap.orderCode) return false;
     showWaitingModal(snap, { ...cfg, ...snap });
     if (pollTimer) clearInterval(pollTimer);
-    pollTimer = setInterval(checkActiveOrderOnce, 3000);
+    pollTimer = setInterval(checkActiveOrderOnce, 2800);
     checkActiveOrderOnce();
     return true;
   }
 
-  // ==================== 5. SHARED PHOTO UPLOAD & COMPRESSION ====================
+  // ==================== 7. SHARED PHOTO UPLOAD, COMPRESSION & INIT ====================
   function compressCanvasSmart(canvas, quality = 0.78) {
     if (!canvas || typeof canvas.toDataURL !== 'function') return '';
     try {
@@ -431,36 +1212,6 @@
 
   if (!global.compressCanvasSmart) {
     global.compressCanvasSmart = compressCanvasSmart;
-  }
-
-  function bindPhotoUploader(inputEl, opts = {}) {
-    if (!inputEl) return;
-    const maxCount = opts.maxCount || 6;
-    const maxSide = Math.min(720, opts.maxSide || 720);
-    const quality = typeof opts.quality === 'number' ? Math.min(0.8, opts.quality) : 0.78;
-
-    inputEl.addEventListener('change', (e) => {
-      const currentList = typeof opts.getList === 'function' ? opts.getList() : [];
-      const files = Array.from(e.target.files || []).slice(0, Math.max(0, maxCount - currentList.length));
-      files.forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
-            const c = document.createElement('canvas');
-            c.width = Math.round(img.width * ratio);
-            c.height = Math.round(img.height * ratio);
-            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            const dataUrl = compressCanvasSmart(c, quality);
-            if (typeof opts.onPhotoReady === 'function') opts.onPhotoReady(dataUrl);
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-      e.target.value = '';
-    });
   }
 
   function compressImageFile(file, maxSide = 720, quality = 0.78) {
@@ -496,7 +1247,39 @@
     });
   }
 
+  function bindPhotoUploader(inputEl, opts = {}) {
+    if (!inputEl) return;
+    const maxCount = opts.maxCount || 6;
+    const maxSide = Math.min(720, opts.maxSide || 720);
+    const quality = typeof opts.quality === 'number' ? Math.min(0.8, opts.quality) : 0.78;
+
+    inputEl.addEventListener('change', (e) => {
+      const currentList = typeof opts.getList === 'function' ? opts.getList() : [];
+      const files = Array.from(e.target.files || []).slice(0, Math.max(0, maxCount - currentList.length));
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * ratio);
+            c.height = Math.round(img.height * ratio);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            const dataUrl = compressCanvasSmart(c, quality);
+            if (typeof opts.onPhotoReady === 'function') opts.onPhotoReady(dataUrl);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    });
+  }
+
   function applyRecipientUI() {
+    const hasEditToken = /[?&]edit_token=([^&]+)/.test(window.location.search);
+    if (hasEditToken && editSession.verified) return;
     if (document.documentElement) document.documentElement.classList.add('viewer-mode');
     if (document.body) document.body.classList.add('viewer-mode');
     document.querySelectorAll('.creator-only, [data-creator-only]').forEach((el) => {
@@ -508,15 +1291,42 @@
     const params = new URLSearchParams(window.location.search);
     const tplId = params.get('tpl') || options.templateId || 'custom_template';
     const orderId = params.get('id');
+    const editToken = (params.get('edit_token') || '').trim();
 
     if (orderId) {
       try {
-        const res = await fetch(`/api/check-order?code=${encodeURIComponent(orderId)}`);
+        const qs = editToken
+          ? `?code=${encodeURIComponent(orderId)}&edit_token=${encodeURIComponent(editToken)}`
+          : `?code=${encodeURIComponent(orderId)}`;
+        const res = await fetch(`/api/check-order${qs}`);
         const data = await res.json();
+        if (data && data.status === 'EXPIRED') {
+          showExpiredOverlay();
+          return { mode: 'expired' };
+        }
         if (res.ok && data.status === 'PAID' && data.order) {
+          if (editToken && data.canEdit) {
+            editSession = {
+              active: true,
+              verified: true,
+              orderCode: orderId.toUpperCase(),
+              editToken,
+              editsRemaining: typeof data.editsRemaining === 'number' ? data.editsRemaining : 3,
+              maxEdits: data.maxEdits || 3
+            };
+            activeOrderCode = orderId.toUpperCase();
+            activeEditToken = editToken;
+            activeEnginePath = window.location.pathname;
+            if (typeof options.onGiftLoaded === 'function') {
+              await options.onGiftLoaded(data.order);
+            }
+            restoreCreatorControlsForEdit();
+            return { mode: 'edit', order: data.order, editsRemaining: editSession.editsRemaining };
+          }
+
           applyRecipientUI();
           if (typeof options.onGiftLoaded === 'function') {
-            options.onGiftLoaded(data.order);
+            await options.onGiftLoaded(data.order);
           }
           return { mode: 'recipient', order: data.order };
         }
@@ -548,7 +1358,11 @@
     return { mode: 'default' };
   }
 
+  // Tự động kiểm tra chế độ hết hạn & chế độ ?edit_token=... ngay cả với các mẫu tự fetch /api/check-order
+  bootstrapUrlOrderAndEditCheck();
+
   global.PaymentQrKit = {
+    PLANS,
     init,
     applyRecipientUI,
     savePendingOrder,

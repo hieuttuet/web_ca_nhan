@@ -1,4 +1,9 @@
 import { NextResponse } from 'next/server';
+import {
+  computeExpiresAtIso,
+  computePayloadWithPaidExpiry,
+  isMissingColumnSchemaError
+} from '../../../lib/order-utils';
 
 export async function POST(req) {
   try {
@@ -61,22 +66,51 @@ export async function POST(req) {
       });
     }
 
-    await fetch(
+    const paidAtIso = order.paid_at || new Date().toISOString();
+    const updatedPayload = computePayloadWithPaidExpiry(order, paidAtIso);
+    const expiresAtIso =
+      order.expires_at ||
+      updatedPayload?._meta?.expiresAt ||
+      computeExpiresAtIso(order.duration_days ?? order.payload?._meta?.durationDays, paidAtIso);
+
+    const patchHeaders = {
+      'Content-Type': 'application/json',
+      apikey: supabaseKey,
+      Authorization: `Bearer ${supabaseKey}`
+    };
+
+    const basePatch = {
+      status: 'PAID',
+      transaction_id: transactionId,
+      paid_at: paidAtIso,
+      payload: updatedPayload
+    };
+
+    const patchRes = await fetch(
       `${supabaseUrl}/rest/v1/orders?order_code=eq.${encodeURIComponent(orderCode)}`,
       {
         method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`
-        },
+        headers: patchHeaders,
         body: JSON.stringify({
-          status: 'PAID',
-          transaction_id: transactionId,
-          paid_at: new Date().toISOString()
+          ...basePatch,
+          ...(expiresAtIso ? { expires_at: expiresAtIso } : {})
         })
       }
     );
+
+    if (!patchRes.ok) {
+      const errTxt = await patchRes.text().catch(() => '');
+      if (isMissingColumnSchemaError(patchRes.status, errTxt)) {
+        await fetch(
+          `${supabaseUrl}/rest/v1/orders?order_code=eq.${encodeURIComponent(orderCode)}`,
+          {
+            method: 'PATCH',
+            headers: patchHeaders,
+            body: JSON.stringify(basePatch)
+          }
+        );
+      }
+    }
 
     return NextResponse.json({ success: true, orderCode, status: 'PAID' });
   } catch (err) {

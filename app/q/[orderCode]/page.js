@@ -1,4 +1,5 @@
 import '../../../templates-catalog.js';
+import { isOrderExpired } from '../../../lib/order-utils';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,6 +42,12 @@ export async function generateMetadata({ params }) {
   const order = await fetchOrderByCode(code);
   const tpl = resolveTemplate(order);
 
+  if (order && order.status === 'PAID' && isOrderExpired(order)) {
+    return {
+      title: '⏳ Đường link món quà đã hết thời hạn lưu trữ'
+    };
+  }
+
   const receiver = order?.receiver_name || 'Bạn Yêu Thương';
   const sender = order?.sender_name || 'Người Thương';
   const occasion = order?.occasion || tpl?.preset?.occasion || 'Món Quà 3D Đặc Biệt';
@@ -73,6 +80,50 @@ export default async function GiftShortLinkPage({ params }) {
   const code = String(params.orderCode || '').toUpperCase().trim();
   const order = await fetchOrderByCode(code);
   const tpl = resolveTemplate(order);
+
+  if (order && order.status === 'PAID' && isOrderExpired(order)) {
+    return (
+      <main
+        style={{
+          minHeight: '100dvh',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '24px',
+          textAlign: 'center',
+          background: 'radial-gradient(circle at 50% 40%, #3b0d16 0%, #140508 65%, #070204 100%)',
+          color: '#fffbeb'
+        }}
+      >
+        <div style={{ fontSize: '3.2rem', marginBottom: '12px' }}>⏳</div>
+        <h1 style={{ fontSize: '1.5rem', color: '#fef08a', margin: '0 0 10px' }}>
+          Đường link món quà đã hết thời hạn lưu trữ
+        </h1>
+        <p style={{ fontSize: '0.94rem', color: '#fde68a', opacity: 0.88, maxWidth: 440, margin: '0 0 22px', lineHeight: 1.55 }}>
+          Món quà 3D này đã kết thúc chu kỳ lưu giữ trực tuyến. Bạn có thể quay về trang chủ để khám phá hoặc tạo món quà mới nhé!
+        </p>
+        <a
+          href="/"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '12px 24px',
+            borderRadius: '999px',
+            background: 'linear-gradient(135deg, #b91c1c, #dc2626 55%, #d97706)',
+            border: '1.5px solid #fde047',
+            color: '#fffbeb',
+            textDecoration: 'none',
+            fontWeight: 700,
+            fontSize: '0.92rem'
+          }}
+        >
+          ✨ Về Kho Mẫu Quà Tặng 3D
+        </a>
+      </main>
+    );
+  }
 
   const enginePath = tpl?.engineUrl
     ? '/' + String(tpl.engineUrl).replace(/^\/+/, '')

@@ -41,6 +41,10 @@ export default function HieuAdminDashboardPage() {
   const [totalPages, setTotalPages] = useState(1);
   const [paidCount, setPaidCount] = useState(0);
   const [totalRevenue, setTotalRevenue] = useState(0);
+  const [totalTipAmount, setTotalTipAmount] = useState(0);
+  const [packageRevenue, setPackageRevenue] = useState(0);
+  const [tipOrderCount, setTipOrderCount] = useState(0);
+  const [planStats, setPlanStats] = useState([]);
   const [loading, setLoading] = useState(false);
   const [copiedCode, setCopiedCode] = useState('');
   const [cleanupDays, setCleanupDays] = useState(5);
@@ -88,6 +92,10 @@ export default function HieuAdminDashboardPage() {
       setTotalPages(data.totalPages || 1);
       setPaidCount(data.paidCount || 0);
       setTotalRevenue(data.totalRevenue || 0);
+      setTotalTipAmount(data.totalTipAmount || 0);
+      setPackageRevenue(data.packageRevenue || 0);
+      setTipOrderCount(data.tipOrderCount || 0);
+      setPlanStats(Array.isArray(data.planStats) ? data.planStats : []);
     } catch (err) {
       setOrders([]);
       setError(err.message);
@@ -264,18 +272,29 @@ export default function HieuAdminDashboardPage() {
   }
 
   async function handleCleanupPending() {
-    if (!confirm(`Xóa toàn bộ đơn PENDING quá ${cleanupDays} ngày kèm ảnh trên Supabase Storage?`)) return;
+    if (
+      !confirm(
+        `Dọn toàn bộ đơn PENDING quá ${cleanupDays} ngày VÀ xóa ảnh Storage của đơn PAID đã hết hạn quá 7 ngày (giữ nguyên doanh thu)?`
+      )
+    ) {
+      return;
+    }
     setCleaning(true);
     setCleanupMsg('');
     try {
       const res = await fetch('/api/cleanup-pending', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
-        body: JSON.stringify({ days: cleanupDays })
+        body: JSON.stringify({ days: cleanupDays, graceDays: 7, includePaid: true })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Dọn đơn thất bại');
-      setCleanupMsg(`🧹 Đã xóa ${data.deletedOrders || 0} đơn PENDING quá ${data.days || cleanupDays} ngày và ${data.deletedFiles || 0} file ảnh.`);
+      const paidNote = data.paidCleanupSkipped
+        ? ' • (Chưa thêm cột expires_at nên bỏ qua dọn đơn PAID hết hạn)'
+        : ` • Đã dọn ảnh ${data.cleanedPaidOrders || 0} đơn PAID hết hạn (${data.deletedPaidFiles || 0} ảnh)`;
+      setCleanupMsg(
+        `🧹 Đã xóa ${data.deletedOrders || 0} đơn PENDING quá ${data.days || cleanupDays} ngày (${data.deletedPendingFiles ?? data.deletedFiles ?? 0} ảnh)${paidNote}.`
+      );
       loadOrders({ nextPage: 1 });
     } catch (err) {
       setCleanupMsg('⚠️ ' + err.message);
@@ -434,22 +453,66 @@ export default function HieuAdminDashboardPage() {
         {/* ==================== TAB 1: ĐƠN HÀNG ==================== */}
         {activeTab === 'orders' && (
           <>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginBottom: 18 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginBottom: 14 }}>
               <div style={{ padding: 16, borderRadius: 16, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(251,191,36,0.25)' }}>
                 <div style={{ fontSize: '0.78rem', color: '#fde68a' }}>Tổng số đơn (khớp lọc)</div>
-                <div style={{ fontSize: '1.6rem', fontWeight: 800 }}>{totalCount}</div>
+                <div style={{ fontSize: '1.55rem', fontWeight: 800 }}>{totalCount}</div>
               </div>
               <div style={{ padding: 16, borderRadius: 16, background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.35)' }}>
                 <div style={{ fontSize: '0.78rem', color: '#6ee7b7' }}>Tổng đơn PAID toàn hệ thống</div>
-                <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#6ee7b7' }}>{paidCount}</div>
+                <div style={{ fontSize: '1.55rem', fontWeight: 800, color: '#6ee7b7' }}>{paidCount}</div>
               </div>
               <div style={{ padding: 16, borderRadius: 16, background: 'rgba(251,191,36,0.1)', border: '1px solid rgba(251,191,36,0.38)' }}>
                 <div style={{ fontSize: '0.78rem', color: '#fde047' }}>Tổng doanh thu (PAID)</div>
-                <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#fde047' }}>
+                <div style={{ fontSize: '1.55rem', fontWeight: 800, color: '#fde047' }}>
                   {totalRevenue.toLocaleString('vi-VN')}đ
+                </div>
+                <div style={{ fontSize: '0.72rem', color: '#fde68a', opacity: 0.85, marginTop: 2 }}>
+                  Tiền gói: {packageRevenue.toLocaleString('vi-VN')}đ
+                </div>
+              </div>
+              <div style={{ padding: 16, borderRadius: 16, background: 'rgba(244,63,94,0.12)', border: '1px solid rgba(251,113,133,0.4)' }}>
+                <div style={{ fontSize: '0.78rem', color: '#fda4af' }}>🧊 Tổng tiền Tip trà đá (PAID)</div>
+                <div style={{ fontSize: '1.55rem', fontWeight: 800, color: '#fda4af' }}>
+                  {totalTipAmount.toLocaleString('vi-VN')}đ
+                </div>
+                <div style={{ fontSize: '0.72rem', color: '#fecdd3', opacity: 0.88, marginTop: 2 }}>
+                  {tipOrderCount} đơn có tip
                 </div>
               </div>
             </div>
+
+            {planStats.length > 0 && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 10, marginBottom: 16 }}>
+                {planStats.map((ps) => {
+                  const pct = paidCount > 0 ? Math.round((ps.count / paidCount) * 100) : 0;
+                  return (
+                    <div
+                      key={ps.id}
+                      style={{
+                        padding: '11px 13px',
+                        borderRadius: 14,
+                        background: 'rgba(255,255,255,0.035)',
+                        border: '1px solid rgba(251,191,36,0.2)'
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                        <strong style={{ fontSize: '0.82rem', color: '#fef08a' }}>{ps.name}</strong>
+                        <span style={{ fontSize: '0.73rem', color: '#6ee7b7', fontWeight: 700 }}>
+                          {ps.count} đơn ({pct}%)
+                        </span>
+                      </div>
+                      <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#fde047' }}>
+                        {Number(ps.revenue || 0).toLocaleString('vi-VN')}đ
+                      </div>
+                      <div style={{ fontSize: '0.72rem', color: '#fda4af', marginTop: 1 }}>
+                        Tip: {Number(ps.tip || 0).toLocaleString('vi-VN')}đ
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 16 }}>
               <input
@@ -571,8 +634,8 @@ export default function HieuAdminDashboardPage() {
                     <th style={{ padding: '12px 14px' }}>Mã đơn</th>
                     <th style={{ padding: '12px 14px' }}>Template</th>
                     <th style={{ padding: '12px 14px' }}>Người gửi ➔ Nhận</th>
-                    <th style={{ padding: '12px 14px' }}>Số tiền</th>
-                    <th style={{ padding: '12px 14px' }}>Trạng thái</th>
+                    <th style={{ padding: '12px 14px' }}>Số tiền &amp; Gói</th>
+                    <th style={{ padding: '12px 14px' }}>Trạng thái &amp; Hạn</th>
                     <th style={{ padding: '12px 14px' }}>Thao tác</th>
                   </tr>
                 </thead>
@@ -605,6 +668,10 @@ export default function HieuAdminDashboardPage() {
                         </td>
                         <td style={{ padding: '11px 14px', color: '#fde047', fontWeight: 700 }}>
                           {Number(ord.amount || 0).toLocaleString('vi-VN')}đ
+                          <div style={{ fontSize: '0.73rem', color: '#fda4af', fontWeight: 600 }}>
+                            {ord.plan_name || 'Gói Vĩnh viễn'}
+                            {Number(ord.tip_amount) > 0 ? ` • Tip +${Number(ord.tip_amount).toLocaleString('vi-VN')}đ` : ''}
+                          </div>
                         </td>
                         <td style={{ padding: '11px 14px' }}>
                           <span
@@ -619,6 +686,15 @@ export default function HieuAdminDashboardPage() {
                           >
                             {ord.status}
                           </span>
+                          <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginTop: 4 }}>
+                            {ord.expires_at
+                              ? `Hạn: ${new Date(ord.expires_at).toLocaleDateString('vi-VN')}`
+                              : ord.plan_id === 'lifetime'
+                              ? 'Vĩnh viễn'
+                              : ''}
+                            {typeof ord.edits_remaining === 'number' ? ` • Sửa: ${ord.edits_remaining}/3` : ''}
+                            {ord.storage_cleaned_at ? ' • 🧹 Đã dọn ảnh' : ''}
+                          </div>
                         </td>
                         <td style={{ padding: '11px 14px', display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                           <button

@@ -7,7 +7,8 @@
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
   const IS_PREVIEW = /[?&]preview=1(?:&|$)/.test(window.location.search);
-  const IS_VIEWER = /[?&]id=([^&]+)/.test(window.location.search);
+  const HAS_EDIT_TOKEN = /[?&]edit_token=([^&]+)/.test(window.location.search);
+  const IS_VIEWER = /[?&]id=([^&]+)/.test(window.location.search) && !HAS_EDIT_TOKEN;
 
   if (IS_VIEWER) {
     document.documentElement.classList.add('viewer-mode');

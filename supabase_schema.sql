@@ -12,25 +12,52 @@ create table if not exists public.orders (
   occasion text default '',                 -- Dịp kỷ niệm
   message text default '',                  -- Lời chúc / Tâm thư
   payload jsonb default '{}'::jsonb,        -- Lưu mảng ảnh kỷ niệm, màu sắc, nhạc, ngày yêu...
-  amount integer not null default 29000,    -- Số tiền cần thanh toán (VNĐ)
+  amount integer not null default 29000,    -- Số tiền tổng thanh toán = base_amount + gói + tip_amount (VNĐ)
+  plan_id text not null default 'lifetime', -- '1m' | '6m' | '1y' | 'lifetime'
+  duration_days integer,                    -- 30 | 180 | 365 | NULL (vĩnh viễn)
+  base_amount integer,                      -- Giá gốc của mẫu (VNĐ)
+  tip_amount integer not null default 0,    -- Tiền Tip trà đá (VNĐ)
   status text not null default 'PENDING',   -- 'PENDING' (Chờ TT) hoặc 'PAID' (Đã thanh toán)
   transaction_id text,                      -- Mã giao dịch ngân hàng từ SePay
   paid_at timestamptz,                      -- Thời điểm thanh toán thành công
+  expires_at timestamptz,                   -- Hạn dùng (tính từ paid_at + duration_days; NULL nếu vĩnh viễn)
+  storage_cleaned_at timestamptz,           -- Thời điểm đã dọn ảnh Storage khi quá hạn grace period
   created_at timestamptz default now()
 );
 
--- Tạo index giúp tra cứu mã đơn hàng cực nhanh
+-- Nâng cấp an toàn cho bảng orders đang chạy sẵn (không làm mất dữ liệu cũ)
+alter table public.orders
+  add column if not exists plan_id text not null default 'lifetime',
+  add column if not exists duration_days integer,
+  add column if not exists base_amount integer,
+  add column if not exists tip_amount integer not null default 0,
+  add column if not exists expires_at timestamptz,
+  add column if not exists storage_cleaned_at timestamptz;
+
+-- Tạo index tra cứu đơn hàng, dọn ảnh hết hạn và thống kê doanh thu cực nhanh
 create index if not exists idx_orders_order_code on public.orders (order_code);
+create index if not exists idx_orders_paid_expired_uncleaned
+  on public.orders (expires_at)
+  where status = 'PAID' and expires_at is not null and storage_cleaned_at is null;
+create index if not exists idx_orders_paid_at
+  on public.orders (paid_at desc)
+  where status = 'PAID';
+
+-- Đồng bộ dữ liệu từ payload._meta (nếu có đơn tạo trước khi thêm cột) sang các cột riêng
+update public.orders
+set
+  plan_id = coalesce(payload->'_meta'->>'planId', plan_id, 'lifetime'),
+  duration_days = coalesce((payload->'_meta'->>'durationDays')::integer, duration_days),
+  base_amount = coalesce((payload->'_meta'->>'baseAmount')::integer, base_amount, amount),
+  tip_amount = coalesce((payload->'_meta'->>'tipAmount')::integer, tip_amount, 0),
+  expires_at = coalesce((payload->'_meta'->>'expiresAt')::timestamptz, expires_at)
+where payload ? '_meta';
 
 -- Bật Row Level Security (RLS) để bảo mật tuyệt đối:
--- Không ai từ bên ngoài có thể tự sửa trạng thái đơn hàng sang PAID nếu không có SUPABASE_SERVICE_ROLE_KEY trên Vercel
+-- Toàn bộ đọc/ghi bảng orders đều thực hiện qua Next.js Server API (SUPABASE_SERVICE_ROLE_KEY),
+-- không mở public select trực tiếp trên PostgREST để bảo vệ payload._meta (editTokenHash, gói, hạn dùng).
 alter table public.orders enable row level security;
-
--- Chỉ cho phép đọc thông tin đơn hàng qua API Server (Service Role)
-create policy "Allow public read paid orders"
-  on public.orders
-  for select
-  using (true);
+drop policy if exists "Allow public read paid orders" on public.orders;
 
 -- ============================================================================
 -- SUPABASE STORAGE: BUCKET "gift-photos" (LƯU ẢNH KỶ NIỆM TỰ ĐỘNG)

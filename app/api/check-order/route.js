@@ -1,4 +1,10 @@
 import { NextResponse } from 'next/server';
+import {
+  DEFAULT_EDITS_LIMIT,
+  isOrderExpired,
+  stripPrivateOrderMeta,
+  verifyEditToken
+} from '../../../lib/order-utils';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,6 +19,7 @@ export async function GET(req) {
   try {
     const { searchParams } = new URL(req.url);
     const code = String(searchParams.get('code') || '').toUpperCase().trim();
+    const editToken = String(searchParams.get('edit_token') || '').trim();
     if (!code) {
       return NextResponse.json({ error: 'Thiếu mã đơn hàng (code)' }, { status: 400 });
     }
@@ -34,16 +41,46 @@ export async function GET(req) {
     }
 
     const order = rows[0];
-    return NextResponse.json({
+    if (order.status === 'PAID' && isOrderExpired(order)) {
+      return NextResponse.json({
+        status: 'EXPIRED',
+        expired: true,
+        order: {
+          order_code: order.order_code,
+          status: 'EXPIRED'
+        }
+      });
+    }
+
+    const meta = order.payload?._meta || null;
+    const isValidEditor =
+      order.status === 'PAID' &&
+      Boolean(editToken) &&
+      Boolean(meta?.editTokenHash) &&
+      verifyEditToken(editToken, meta.editTokenHash);
+
+    const responseBody = {
       status: order.status,
-      order: order.status === 'PAID'
-        ? order
-        : {
-            order_code: order.order_code,
-            amount: order.amount,
-            status: order.status
-          }
-    });
+      order:
+        order.status === 'PAID'
+          ? stripPrivateOrderMeta(order)
+          : {
+              order_code: order.order_code,
+              amount: order.amount,
+              status: order.status
+            }
+    };
+
+    if (editToken) {
+      responseBody.canEdit = isValidEditor;
+      if (isValidEditor) {
+        responseBody.editsRemaining =
+          typeof meta.editsRemaining === 'number' ? meta.editsRemaining : DEFAULT_EDITS_LIMIT;
+        responseBody.maxEdits = DEFAULT_EDITS_LIMIT;
+      }
+    }
+
+    return NextResponse.json(responseBody);
   } catch (err) {
     return NextResponse.json({ error: err.message }, { status: 500 });
   }

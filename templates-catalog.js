@@ -27,6 +27,26 @@ const EVENT_CATEGORIES = [
 // ============================================================================
 const CONFESS_TEMPLATES = [
   {
+    id: 'confess_polaroid_date_ticket_3d',
+    category: 'confess',
+    isHot: true,
+    hotRank: 18,
+    salesCount: 'Mới ra mắt',
+    title: 'Chụp Ảnh Polaroid & Vé Hẹn Hò Tỏ Tình 3D',
+    subtitle: 'Máy ảnh Polaroid hồng kem chụp ra tấm ảnh trống "còn thiếu em", thiệp mời đi hẹn hò kèm nút từ chối chạy trốn siêu lầy, mưa tim 3D "Yeay!", chọn lịch rảnh, 10 ý tưởng đi chơi và xuất Vé Hẹn Hò gửi lại!',
+    badge: '📷💌 Hot Tỏ Tình Mới',
+    price: 29000,
+    oldPrice: 59000,
+    engineUrl: 'templates/confess/polaroid-date-ticket-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #f7eedb 0%, #e59d98 52%, #985e2f 100%)',
+    previewEmoji: '📷',
+    features: ['Máy ảnh Polaroid & Thiệp nút chạy trốn', 'Mưa tim 3D & Lên lịch 10 hoạt động hẹn hò', 'Xuất ảnh Vé Hẹn Hò + Link gửi lại'],
+    preset: {
+      occasion: 'Tỏ Tình • Vé Hẹn Hò Polaroid 3D',
+      theme: 'cream_polaroid'
+    }
+  },
+  {
     id: 'confess_melting_ice_heart',
     category: 'confess',
     isHot: true,
@@ -538,6 +558,27 @@ const VALENTINE_TEMPLATES = [
 // 5. SỰ KIỆN NGÀY PHỤ NỮ 8/3 & 20/10 (WOMEN) -> Thư mục: templates/women/
 // ============================================================================
 const WOMEN_TEMPLATES = [
+  {
+    id: 'women_flower_bouquet_letter_3d',
+    category: 'women',
+    isHot: true,
+    hotRank: 17,
+    salesCount: 'Mới ra mắt',
+    title: 'Bó Hoa Kỷ Niệm & Thư Tay 3D • Quà 8/3 & 20/10',
+    subtitle: 'Rừng hoa nở rộ quanh ảnh kỷ niệm, gói từng bông hoa chứa ảnh vào bó hoa giấy kraft nơ đỏ tag viết tay kèm thẻ lời chúc Polaroid, phong thư đóng dấu bưu điện và lá thư giấy kem cổ điển dán băng keo hồng!',
+    badge: '💐💌 Hot 8/3 & 20/10 Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/women/flower-bouquet-letter-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #391b26 0%, #c84b66 48%, #fdeede 100%)',
+    previewEmoji: '💐',
+    features: ['Rừng hoa nở & Đoá hoa ảnh tâm điểm', 'Bó hoa ảnh kỷ niệm + Thẻ Polaroid lời chúc', 'Phong thư đóng mộc & Thư cổ điển 8/3 – 20/10'],
+    preset: {
+      occasion: 'Chúc Mừng 8/3 & 20/10 • Bó Hoa Kỷ Niệm',
+      occasionType: '20/10',
+      theme: 'peach_floral'
+    }
+  },
   {
     id: 'women_crystal_rose_3d',
     category: 'women',

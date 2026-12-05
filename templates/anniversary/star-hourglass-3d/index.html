@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../templates-catalog.js"></script>
-  <script src="/shared/gift-sdk.js"></script>
+  <script src="/shared/payment-qr-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -2395,7 +2395,7 @@
 
     /**
      * ============================================================================
-     * 14. 4 PRESETS, MODAL TÙY CHỈNH (NÉN ẢNH 720PX JPEG 0.8) & GIFTSDK
+     * 14. 4 PRESETS, MODAL TÙY CHỈNH (NÉN ẢNH 720PX JPEG 0.8) & PAYMENTQRKIT
      * ============================================================================
      */
     function applyPreset(presetKey) {
@@ -2545,8 +2545,8 @@
     });
 
     function openPaymentFlow() {
-      if (typeof GiftSDK !== 'undefined' && GiftSDK.openPayment) {
-        GiftSDK.openPayment({
+      if (typeof PaymentQrKit !== 'undefined' && PaymentQrKit.createOrderAndPay) {
+        PaymentQrKit.createOrderAndPay({
           templateId: state.templateId,
           templateType: 'anniversary',
           senderName: state.sender,
@@ -2561,7 +2561,7 @@
             artPreset: state.artPreset,
             photoDataUrl: state.photoDataUrl
           }
-        });
+        }).catch((err) => alert((err && err.message) || 'Hãy triển khai lên Vercel để sử dụng thanh toán tự động VietQR.'));
       } else {
         alert('Đang trong môi trường demo local.');
       }
@@ -2885,12 +2885,12 @@
 
     /**
      * ============================================================================
-     * 16. KHỞI TẠO GIFTSDK TỰ ĐỘNG KHI NGƯỜI NHẬN MỞ LINK QUÀ (?id=...)
+     * 16. KHỞI TẠO PAYMENTQRKIT TỰ ĐỘNG KHI NGƯỜI NHẬN MỞ LINK QUÀ (?id=...)
      * ============================================================================
      */
     window.addEventListener('DOMContentLoaded', async () => {
-      if (typeof GiftSDK !== 'undefined' && GiftSDK.init) {
-        await GiftSDK.init({
+      if (typeof PaymentQrKit !== 'undefined' && PaymentQrKit.init) {
+        await PaymentQrKit.init({
           templateId: state.templateId,
           onGiftLoaded: (order) => {
             if (order.sender_name) state.sender = order.sender_name;

@@ -1418,78 +1418,34 @@
       btn.disabled = true;
 
       try {
-        const res = await fetch('/api/create-order', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
+        await PaymentQrKit.createOrderAndPay({
+          templateId: 'christmas_tree_3d',
+          templateType: 'holiday',
+          senderName: appState.sender,
+          receiverName: appState.receiver,
+          occasion: appState.occasion,
+          message: appState.message,
+          payload: {
             templateId: 'christmas_tree_3d',
-            templateType: 'holiday',
-            senderName: appState.sender,
-            receiverName: appState.receiver,
             occasion: appState.occasion,
             message: appState.message,
-            payload: {
-              templateId: 'christmas_tree_3d',
-              occasion: appState.occasion,
-              message: appState.message,
-              photos: appState.photos.slice(0, 8)
-            }
-          })
+            photos: appState.photos.slice(0, 8)
+          },
+          emoji: '🎄',
+          waitTitle: '📲 Quét QR Mở Khóa Cây Thông 3D',
+          successTitle: '🎄 Cây Thông 3D Đã Sẵn Sàng!',
+          cardTitle: '🎄 MERRY CHRISTMAS 3D 🎄',
+          scanLabel: 'Quét QR để mở Cây Thông Noel 3D',
+          footerHint: 'Chạm mở hộp quà & tâm thư Noel 3D',
+          gradientStops: ['#052e16', '#991b1b', '#020617']
         });
-
-        const data = await res.json();
-        btn.textContent = origText;
-        btn.disabled = false;
-
-        if (!res.ok) {
-          alert(data.error || 'Chưa cấu hình Supabase trên Vercel.');
-          return;
-        }
-
-        activeOrderCode = data.orderCode;
         closeModal('modal-creator');
-
-        document.getElementById('pay-vietqr-img').src = data.qrUrl;
-        document.getElementById('pay-bank-name').textContent = data.bankId;
-        document.getElementById('pay-account-name').textContent = data.accountName;
-        document.getElementById('pay-account-no').textContent = data.accountNo;
-        document.getElementById('pay-amount-text').textContent = Number(data.amount).toLocaleString('vi-VN') + 'đ';
-        document.getElementById('pay-memo-text').textContent = data.orderCode;
-
-        document.getElementById('pay-step-waiting').style.display = 'block';
-        document.getElementById('pay-step-success').style.display = 'none';
-        document.getElementById('modal-payment').classList.remove('hidden');
-
-        startPollingOrderStatus(activeOrderCode);
       } catch (err) {
+        alert(err.message || 'Hãy triển khai lên Vercel để sử dụng chức năng thanh toán tự động.');
+      } finally {
         btn.textContent = origText;
         btn.disabled = false;
-        alert('Hãy triển khai lên Vercel để sử dụng chức năng thanh toán tự động.');
       }
-    }
-
-    function startPollingOrderStatus(orderCode) {
-      if (pollTimer) clearInterval(pollTimer);
-      pollTimer = setInterval(async () => {
-        try {
-          const res = await fetch(`/api/check-order?code=${encodeURIComponent(orderCode)}`);
-          const data = await res.json();
-          if (res.ok && data.status === 'PAID') {
-            clearInterval(pollTimer);
-            unlockAndShowShareSuccess(orderCode);
-          }
-        } catch (e) {}
-      }, 2500);
-    }
-
-    function unlockAndShowShareSuccess(orderCode) {
-      const shareUrl = `${window.location.origin}/q/${encodeURIComponent(orderCode)}`;
-      document.getElementById('share-url-input').value = shareUrl;
-      renderChristmasGiftCard(shareUrl);
-
-      document.getElementById('pay-step-waiting').style.display = 'none';
-      document.getElementById('pay-step-success').style.display = 'block';
-      showToast('🎉 Thanh toán thành công! Đã tạo Cây Thông 3D & Thiệp QR!');
     }
 
     function applyCreatorFormChanges() {
@@ -1640,39 +1596,16 @@
       });
 
       document.getElementById('btn-proceed-pay').addEventListener('click', openVietQRPayment);
-
-      // Payment actions
-      document.getElementById('btn-download-vietqr').addEventListener('click', async () => {
-        const img = document.getElementById('pay-vietqr-img');
-        if (!img.src) return;
-        showToast('⏳ Đang tải mã VietQR thanh toán...');
-        await downloadBlobImage(img.src, `VietQR-Noel-${activeOrderCode || 'BIDV'}.png`);
-        showToast('✅ Đã lưu mã VietQR! Mở App Ngân Hàng quét từ ảnh nhé');
-      });
-
-      document.getElementById('btn-copy-url').addEventListener('click', () => {
-        const inp = document.getElementById('share-url-input');
-        inp.select();
-        navigator.clipboard.writeText(inp.value).then(() => showToast('📋 Đã sao chép link Cây Thông 3D!'));
-      });
-
-      document.getElementById('btn-download-card-img').addEventListener('click', () => {
-        const canvas = document.getElementById('gift-card-canvas');
-        const a = document.createElement('a');
-        a.download = `Thiep-Giang-Sinh-3D-${appState.receiver}.png`;
-        a.href = canvas.toDataURL('image/png');
-        a.click();
-        showToast('📥 Đã tải Ảnh Thiệp QR về máy!');
-      });
-
-      document.getElementById('btn-download-qr-only').addEventListener('click', async () => {
-        const url = document.getElementById('share-url-input').value;
-        if (!url) return;
-        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&color=0f2334&data=${encodeURIComponent(url)}`;
-        showToast('⏳ Đang lưu mã QR quà tặng...');
-        await downloadBlobImage(qrSrc, `Ma-QR-Noel-${appState.receiver}.png`);
-        showToast('✅ Đã lưu mã QR Quà Tặng vào máy!');
-      });
+      if (!new URLSearchParams(window.location.search).get('id') && !new URLSearchParams(window.location.search).get('preview')) {
+        PaymentQrKit.restorePendingIfAny({
+          templateId: 'christmas_tree_3d',
+          emoji: '🎄',
+          cardTitle: '🎄 MERRY CHRISTMAS 3D 🎄',
+          scanLabel: 'Quét QR để mở Cây Thông Noel 3D',
+          footerHint: 'Chạm mở hộp quà & tâm thư Noel 3D',
+          gradientStops: ['#052e16', '#991b1b', '#020617']
+        });
+      }
     });
   </script>
   <script src="../../../shared/tiktok-mode.js"></script>

@@ -463,7 +463,94 @@
     });
   }
 
+  function compressImageFile(file, maxSide = 720, quality = 0.78) {
+    return new Promise((resolve) => {
+      if (!file) return resolve('');
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          let tw = img.width;
+          let th = img.height;
+          const cap = Math.min(720, maxSide || 720);
+          if (tw > cap || th > cap) {
+            if (tw >= th) {
+              th = Math.round((th * cap) / tw);
+              tw = cap;
+            } else {
+              tw = Math.round((tw * cap) / th);
+              th = cap;
+            }
+          }
+          const cvs = document.createElement('canvas');
+          cvs.width = tw;
+          cvs.height = th;
+          cvs.getContext('2d').drawImage(img, 0, 0, tw, th);
+          resolve(compressCanvasSmart(cvs, quality));
+        };
+        img.onerror = () => resolve('');
+        img.src = ev.target.result;
+      };
+      reader.onerror = () => resolve('');
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function applyRecipientUI() {
+    if (document.documentElement) document.documentElement.classList.add('viewer-mode');
+    if (document.body) document.body.classList.add('viewer-mode');
+    document.querySelectorAll('.creator-only, [data-creator-only]').forEach((el) => {
+      el.style.display = 'none';
+    });
+  }
+
+  async function init(options = {}) {
+    const params = new URLSearchParams(window.location.search);
+    const tplId = params.get('tpl') || options.templateId || 'custom_template';
+    const orderId = params.get('id');
+
+    if (orderId) {
+      try {
+        const res = await fetch(`/api/check-order?code=${encodeURIComponent(orderId)}`);
+        const data = await res.json();
+        if (res.ok && data.status === 'PAID' && data.order) {
+          applyRecipientUI();
+          if (typeof options.onGiftLoaded === 'function') {
+            options.onGiftLoaded(data.order);
+          }
+          return { mode: 'recipient', order: data.order };
+        }
+      } catch (err) {
+        console.warn('PaymentQrKit load order error:', err);
+      }
+    }
+
+    if (params.get('demo') === '1' && typeof options.onDemoMode === 'function') {
+      options.onDemoMode();
+      return { mode: 'demo' };
+    }
+
+    if (params.get('create') === '1' && typeof options.onCreateMode === 'function') {
+      options.onCreateMode();
+      return { mode: 'create' };
+    }
+
+    const isPreview = /[?&]preview=1(?:&|$)/.test(window.location.search);
+    if (!isPreview && options.restorePending !== false && tplId) {
+      restorePendingIfAny({
+        templateId: tplId,
+        emoji: options.emoji,
+        cardTitle: options.cardTitle,
+        gradientStops: options.gradientStops
+      });
+    }
+
+    return { mode: 'default' };
+  }
+
   global.PaymentQrKit = {
+    init,
+    applyRecipientUI,
     savePendingOrder,
     loadPendingOrder,
     clearPendingOrder,
@@ -474,6 +561,7 @@
     createOrderAndPay,
     restorePendingIfAny,
     compressCanvasSmart,
+    compressImageFile,
     bindPhotoUploader
   };
 })(window);

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="../../../templates-catalog.js"></script>
-  <script src="/shared/gift-sdk.js"></script>
+  <script src="/shared/payment-qr-kit.js"></script>
 
   <link rel="stylesheet" href="./style.css" />
 </head>
@@ -1453,7 +1453,7 @@
       triggerConfessionFirework(currentReceiverName);
     });
 
-    // Gửi tạo mã QR VietQR qua GiftSDK
+    // Gửi tạo mã QR VietQR qua PaymentQrKit
     document.getElementById('creator-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
       applyCustomStagesFromModal();
@@ -1463,8 +1463,8 @@
       const receiver = currentReceiverName;
       const stage5 = STAGE_CONFIGS[4].customPrefix || 'Làm người yêu anh nhé';
 
-      if (window.GiftSDK) {
-        window.GiftSDK.openPayment({
+      if (window.PaymentQrKit) {
+        window.PaymentQrKit.createOrderAndPay({
           templateId: 'fireworks_confess',
           templateType: 'fireworks_confess',
           senderName: sender,
@@ -1481,7 +1481,7 @@
             ],
             themeIndex: currentThemeIndex
           }
-        });
+        }).catch((err) => alert((err && err.message) || 'Hãy triển khai lên Vercel để sử dụng thanh toán tự động VietQR.'));
       }
     });
 
@@ -1496,8 +1496,8 @@
         currentReceiverName = TextPixelScanner.formatProperName(prefilledName);
       }
 
-      if (window.GiftSDK) {
-        await window.GiftSDK.init({
+      if (window.PaymentQrKit) {
+        await window.PaymentQrKit.init({
           templateId: 'fireworks_confess',
           onGiftLoaded(order) {
             const receiver = TextPixelScanner.formatProperName(order.receiver_name || 'Thúy Quỳnh');

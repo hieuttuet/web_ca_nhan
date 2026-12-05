@@ -3447,44 +3447,33 @@
         btn.textContent = '⏳ Đang tạo mã VietQR...';
 
         try {
-          const res = await fetch('/api/create-order', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              templateId: appState.templateId,
-              templateType: 'red_envelope',
-              senderName: sender,
-              receiverName: receiver,
-              occasion,
-              message: wish,
-              payload: {
-                skin: appState.skin,
-                moneyType: appState.moneyType,
-                cardMode: appState.cardMode,
-                bankName: appState.bankName,
-                bankStk: appState.bankStk,
-                prizes: appState.prizes,
-                shufflePrizes: appState.shufflePrizes,
-                voucher: appState.prizes[0],
-                photos: appState.photos
-              }
-            })
+          await PaymentQrKit.createOrderAndPay({
+            templateId: appState.templateId,
+            templateType: 'red_envelope',
+            senderName: sender,
+            receiverName: receiver,
+            occasion,
+            message: wish,
+            payload: {
+              skin: appState.skin,
+              moneyType: appState.moneyType,
+              cardMode: appState.cardMode,
+              bankName: appState.bankName,
+              bankStk: appState.bankStk,
+              prizes: appState.prizes,
+              shufflePrizes: appState.shufflePrizes,
+              voucher: appState.prizes[0],
+              photos: appState.photos
+            },
+            emoji: '🧧',
+            waitTitle: '📲 Thanh Toán VietQR Lì Xì Đỏ 3D',
+            successTitle: '🧧 Tạo Lì Xì Đỏ 3D Thành Công!',
+            cardTitle: '🧧 LÌ XÌ ĐỎ 3D HOÀNG GIA 🧧',
+            scanLabel: 'Quét QR để Vuốt Mở Lì Xì 3D',
+            footerHint: 'Vuốt mở phong bao & Xóc Quẻ Đầu Năm 3D',
+            gradientStops: ['#450a0a', '#991b1b', '#2d0606']
           });
-          const data = await res.json();
-          if (!res.ok || !data.orderCode || !data.qrUrl) {
-            throw new Error(data.error || 'Tạo đơn thất bại');
-          }
-          const snap = {
-            orderCode: data.orderCode,
-            qrUrl: data.qrUrl,
-            bankId: data.bankId,
-            accountName: data.accountName,
-            accountNo: data.accountNo,
-            amount: data.amount
-          };
-          savePendingOrder(snap);
           closeModal('modal-creator');
-          openPaymentModal(snap);
         } catch (err) {
           alert('Có lỗi khi tạo đơn: ' + err.message);
         } finally {
@@ -3547,11 +3536,15 @@
               }
             }
           } catch (_) {}
-        } else {
-          const pending = loadPendingOrder();
-          if (pending && pending.orderCode && pending.qrUrl) {
-            openPaymentModal(pending);
-          }
+        } else if (!params.get('preview')) {
+          PaymentQrKit.restorePendingIfAny({
+            templateId: appState.templateId,
+            emoji: '🧧',
+            cardTitle: '🧧 LÌ XÌ ĐỎ 3D HOÀNG GIA 🧧',
+            scanLabel: 'Quét QR để Vuốt Mở Lì Xì 3D',
+            footerHint: 'Vuốt mở phong bao & Xóc Quẻ Đầu Năm 3D',
+            gradientStops: ['#450a0a', '#991b1b', '#2d0606']
+          });
         }
 
         // Start audio automatically if browser permits (README requirement)

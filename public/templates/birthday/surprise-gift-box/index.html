@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../templates-catalog.js"></script>
-  <script src="../../../shared/gift-sdk.js"></script>
+  <script src="../../../shared/payment-qr-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -2340,7 +2340,7 @@
 
       /**
        * ============================================================================
-       * 7. GIAO DIỆN PRESETS, MODAL TÙY CHỈNH, UPLOAD 6 ẢNH & GIFTSDK
+       * 7. GIAO DIỆN PRESETS, MODAL TÙY CHỈNH, UPLOAD 6 ẢNH & PAYMENTQRKIT
        * ============================================================================
        */
       function showToast(msg) {
@@ -2579,8 +2579,8 @@
       });
 
       function openPaymentFlow() {
-        if (typeof GiftSDK !== 'undefined' && GiftSDK.openPayment) {
-          GiftSDK.openPayment({
+        if (typeof PaymentQrKit !== 'undefined' && PaymentQrKit.createOrderAndPay) {
+          PaymentQrKit.createOrderAndPay({
             templateId: state.templateId,
             templateType: 'birthday',
             senderName: state.sender,
@@ -2598,7 +2598,7 @@
               photos: state.photos,
               memories: state.memories
             }
-          });
+          }).catch((err) => alert((err && err.message) || 'Hãy triển khai lên Vercel để sử dụng thanh toán tự động VietQR.'));
         } else {
           showToast('💡 Đang ở chế độ xem thử local.');
         }
@@ -2955,7 +2955,7 @@
 
       /**
        * ============================================================================
-       * 9. KHỞI TẠO & GIFTSDK
+       * 9. KHỞI TẠO & PAYMENTQRKIT
        * ============================================================================
        */
       resizeAllCanvases();
@@ -2974,8 +2974,8 @@
       });
 
       window.addEventListener('DOMContentLoaded', async () => {
-        if (typeof GiftSDK !== 'undefined' && GiftSDK.init) {
-          await GiftSDK.init({
+        if (typeof PaymentQrKit !== 'undefined' && PaymentQrKit.init) {
+          await PaymentQrKit.init({
             templateId: state.templateId,
             onGiftLoaded: (order) => {
               if (order.receiver_name) state.receiver = order.receiver_name;

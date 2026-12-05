@@ -1056,81 +1056,36 @@ async function openVietQRModal() {
   btn.disabled = true;
 
   try {
-    const res = await fetch('/api/create-order', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        templateId: appState.templateId || 'galaxy_love_3d',
-        templateType: 'galaxy',
-        senderName: appState.sender,
-        receiverName: appState.receiver,
-        occasion: appState.occasion,
-        message: appState.message,
-        payload: {
-          templateId: appState.templateId,
-          theme: appState.theme,
-          defaultShape: appState.defaultShape,
-          anniversaryDate: appState.anniversaryDate,
-          melody: appState.melody,
-          photos: appState.photos.slice(0, 8)
-        }
-      })
+    await PaymentQrKit.createOrderAndPay({
+      templateId: appState.templateId || 'galaxy_love_3d',
+      templateType: 'galaxy',
+      senderName: appState.sender,
+      receiverName: appState.receiver,
+      occasion: appState.occasion,
+      message: appState.message,
+      payload: {
+        templateId: appState.templateId,
+        theme: appState.theme,
+        defaultShape: appState.defaultShape,
+        anniversaryDate: appState.anniversaryDate,
+        melody: appState.melody,
+        photos: appState.photos.slice(0, 8)
+      },
+      emoji: '🪐',
+      waitTitle: '📲 Quét QR Mở Khóa Vũ Trụ 3D',
+      successTitle: '🎉 Vũ Trụ 3D Đã Sẵn Sàng!',
+      cardTitle: '✨ MÓN QUÀ VŨ TRỤ KỶ NIỆM 3D ✨',
+      scanLabel: 'Quét mã QR để bước vào Ngân Hà 3D',
+      footerHint: 'Xoay 360° & chạm ảnh kỷ niệm 3D',
+      gradientStops: ['#1e1b4b', '#831843', '#090d16']
     });
-
-    const data = await res.json();
-    btn.textContent = origText;
-    btn.disabled = false;
-
-    if (!res.ok) {
-      alert(data.error || 'Chưa cấu hình Biến môi trường Supabase / Ngân hàng trên Vercel.');
-      return;
-    }
-
-    currentOrderCode = data.orderCode;
-    document.getElementById('modal-creator').classList.add('hidden');
-    document.getElementById('vietqr-img').src = data.qrUrl;
-    document.getElementById('pay-bank-name').textContent = data.bankId;
-    document.getElementById('pay-account-name').textContent = data.accountName;
-    document.getElementById('pay-account-no').textContent = data.accountNo;
-    document.getElementById('pay-amount-text').textContent = Number(data.amount).toLocaleString('vi-VN') + 'đ';
-    document.getElementById('pay-memo-text').textContent = data.orderCode;
-
-    document.getElementById('payment-step-qr').style.display = 'block';
-    document.getElementById('payment-step-success').style.display = 'none';
-    document.getElementById('modal-payment').classList.remove('hidden');
-
-    startPollingGalaxyOrder(currentOrderCode);
+    document.getElementById('modal-creator')?.classList.add('hidden');
   } catch (err) {
+    alert(err.message || 'Hãy triển khai lên Vercel và cài đặt Biến môi trường để sử dụng thanh toán tự động.');
+  } finally {
     btn.textContent = origText;
     btn.disabled = false;
-    alert('Hãy triển khai lên Vercel và cài đặt Biến môi trường để sử dụng thanh toán tự động.');
   }
-}
-
-function startPollingGalaxyOrder(orderCode) {
-  if (orderPollInterval) clearInterval(orderPollInterval);
-  orderPollInterval = setInterval(async () => {
-    try {
-      const res = await fetch(`/api/check-order?code=${encodeURIComponent(orderCode)}`);
-      const data = await res.json();
-      if (res.ok && data.status === 'PAID') {
-        clearInterval(orderPollInterval);
-        unlockAndShowShareResult(orderCode);
-      }
-    } catch (e) {}
-  }, 2500);
-}
-
-function unlockAndShowShareResult(orderCode) {
-  const shareUrl = `${window.location.origin}${window.location.pathname}?id=${orderCode}`;
-  document.getElementById('share-url-input').value = shareUrl;
-  renderGiftCardCanvas(shareUrl);
-
-  document.getElementById('payment-step-qr').style.display = 'none';
-  document.getElementById('payment-step-success').style.display = 'block';
-  spawnFireworkBurst();
-  setTimeout(spawnFireworkBurst, 400);
-  showToast('🎉 Thanh toán thành công! Đã tạo Link Vũ Trụ 3D & Thiệp QR!');
 }
 
 // ==================== 5. INITIALIZATION & EVENT BINDINGS ====================
@@ -1144,6 +1099,15 @@ window.addEventListener('DOMContentLoaded', async () => {
   if (urlParams.get('create') === '1') {
     document.getElementById('intro-overlay').classList.add('hidden');
     document.getElementById('modal-creator').classList.remove('hidden');
+  } else if (!urlParams.get('id') && !urlParams.get('preview') && window.PaymentQrKit) {
+    PaymentQrKit.restorePendingIfAny({
+      templateId: appState.templateId || 'galaxy_love_3d',
+      emoji: '🪐',
+      cardTitle: '✨ MÓN QUÀ VŨ TRỤ KỶ NIỆM 3D ✨',
+      scanLabel: 'Quét mã QR để bước vào Ngân Hà 3D',
+      footerHint: 'Xoay 360° & chạm ảnh kỷ niệm 3D',
+      gradientStops: ['#1e1b4b', '#831843', '#090d16']
+    });
   }
 
   document.getElementById('btn-enter-galaxy').addEventListener('click', () => {
@@ -1234,71 +1198,10 @@ window.addEventListener('DOMContentLoaded', async () => {
 
   document.getElementById('btn-proceed-payment').addEventListener('click', openVietQRModal);
 
-  document.getElementById('btn-copy-share-url').addEventListener('click', () => {
-    const input = document.getElementById('share-url-input');
-    input.select();
-    navigator.clipboard.writeText(input.value).then(() => {
-      showToast('📋 Đã sao chép đường link Vũ Trụ 3D!');
-    });
-  });
-
-  document.getElementById('btn-download-card').addEventListener('click', () => {
-    const canvas = document.getElementById('gift-card-canvas');
-    const link = document.createElement('a');
-    link.download = `Thiep-Vu-Tru-3D-${appState.receiver}.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-    showToast('📥 Đã tải Ảnh Thiệp QR về máy!');
-  });
-
-  // Tải trực tiếp mã VietQR để người dùng mở app ngân hàng quét từ thư viện ảnh
-  document.getElementById('btn-download-vietqr').addEventListener('click', async () => {
-    const img = document.getElementById('vietqr-img');
-    if (!img.src) return;
-    showToast('⏳ Đang tải mã VietQR thanh toán...');
-    await downloadBlobImage(img.src, `VietQR-ThanhToan-${currentOrderCode || 'BIDV'}.png`);
-    showToast('✅ Đã lưu mã VietQR! Mở App Ngân hàng quét từ ảnh nhé');
-  });
-
-  // Lưu riêng mã QR Quà tặng
-  document.getElementById('btn-download-gift-qr-only').addEventListener('click', async () => {
-    const input = document.getElementById('share-url-input');
-    const shareUrl = input.value;
-    if (!shareUrl) return;
-    const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&color=831843&data=${encodeURIComponent(shareUrl)}`;
-    showToast('⏳ Đang lưu mã QR quà tặng...');
-    await downloadBlobImage(qrSrc, `Ma-QR-Vu-Tru-${appState.receiver}.png`);
-    showToast('✅ Đã lưu mã QR Quà Tặng vào máy!');
-  });
-
-  async function downloadBlobImage(url, filename) {
-    try {
-      const res = await fetch(url);
-      const blob = await res.blob();
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = blobUrl;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
-    } catch (e) {
-      const a = document.createElement('a');
-      a.href = url;
-      a.target = '_blank';
-      a.download = filename;
-      a.click();
-    }
-  }
-
   document.querySelectorAll('.modal-close').forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-close');
-      if (targetId === 'modal-payment' && orderPollInterval) {
-        clearInterval(orderPollInterval);
-      }
-      if (targetId) document.getElementById(targetId).classList.add('hidden');
+      if (targetId) document.getElementById(targetId)?.classList.add('hidden');
     });
   });
 });

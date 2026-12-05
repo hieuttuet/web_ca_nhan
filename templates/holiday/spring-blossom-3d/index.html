@@ -1918,38 +1918,28 @@
       btn.textContent = '⏳ Đang tạo mã VietQR...';
       btn.disabled = true;
 
+      const isNorth = appState.region === 'north';
       try {
-        const res = await fetch('/api/create-order', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            templateId: appState.templateId,
-            templateType: 'spring_blossom',
-            senderName: appState.sender,
-            receiverName: appState.receiver,
-            occasion: appState.occasion,
-            message: appState.message,
-            payload: {
-              region: appState.region,
-              photos: appState.photos
-            }
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Không tạo được đơn hàng');
-
-        closeModal('modal-creator');
-        const orderData = {
-          ...data,
-          sender: appState.sender,
-          receiver: appState.receiver,
+        await PaymentQrKit.createOrderAndPay({
+          templateId: appState.templateId,
+          templateType: 'spring_blossom',
+          senderName: appState.sender,
+          receiverName: appState.receiver,
           occasion: appState.occasion,
           message: appState.message,
-          region: appState.region
-        };
-        savePendingOrder(orderData);
-        populatePaymentWaitingModal(orderData);
-        startOrderPolling(data.orderCode);
+          payload: {
+            region: appState.region,
+            photos: appState.photos
+          },
+          emoji: isNorth ? '🌸' : '🌼',
+          waitTitle: '📲 Quét QR Mở Khóa Thiệp Lộc Xuân 3D',
+          successTitle: '🌸 Thiệp Lộc Xuân 3D Đã Sẵn Sàng!',
+          cardTitle: isNorth ? '🌸 LỘC XUÂN HOA ĐÀO 🌸' : '🌼 LỘC XUÂN HOA MAI 🌼',
+          scanLabel: 'Quét QR để Hái Lộc Đầu Xuân 3D',
+          footerHint: 'Chạm Nụ Hoa Vàng để mở Cuốn Thư Pháp Đỏ',
+          gradientStops: isNorth ? ['#3b0722', '#7f1d1d', '#1e0717'] : ['#7c2d12', '#991b1b', '#2b0904']
+        });
+        closeModal('modal-creator');
       } catch (err) {
         showToast('❌ ' + err.message);
       } finally {
@@ -2043,18 +2033,17 @@
             if (regionBadge) regionBadge.style.display = 'inline-flex';
           }
         } catch (e) {}
-      } else {
-        const pending = readPendingOrder();
-        if (pending) {
-          appState.sender = pending.sender || appState.sender;
-          appState.receiver = pending.receiver || appState.receiver;
-          appState.occasion = pending.occasion || appState.occasion;
-          appState.message = pending.message || appState.message;
-          appState.region = pending.region || appState.region;
-          folkAudio.mute(true);
-          populatePaymentWaitingModal(pending);
-          startOrderPolling(pending.orderCode);
-        }
+      } else if (!params.get('preview')) {
+        const isNorth = appState.region === 'north';
+        const restored = PaymentQrKit.restorePendingIfAny({
+          templateId: appState.templateId,
+          emoji: isNorth ? '🌸' : '🌼',
+          cardTitle: isNorth ? '🌸 LỘC XUÂN HOA ĐÀO 🌸' : '🌼 LỘC XUÂN HOA MAI 🌼',
+          scanLabel: 'Quét QR để Hái Lộc Đầu Xuân 3D',
+          footerHint: 'Chạm Nụ Hoa Vàng để mở Cuốn Thư Pháp Đỏ',
+          gradientStops: isNorth ? ['#3b0722', '#7f1d1d', '#1e0717'] : ['#7c2d12', '#991b1b', '#2b0904']
+        });
+        if (restored) folkAudio.mute(true);
       }
 
       init3DScene();

@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../templates-catalog.js"></script>
-  <script src="../../../shared/gift-sdk.js"></script>
+  <script src="../../../shared/payment-qr-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body data-theme="rose-galaxy" data-phase="INTRO_HOLD">
@@ -2323,7 +2323,7 @@
       });
     }
 
-    // ==================== 13. DOM EVENT WIRING & GIFTSDK ====================
+    // ==================== 13. DOM EVENT WIRING & PAYMENTQRKIT ====================
     document.getElementById('sound-unlock-pill').addEventListener('click', () => {
       audio.setMuted(false);
       audio.unlockNow();
@@ -2390,7 +2390,7 @@
           showToast('⚠️ Ảnh quá lớn (>25MB), vui lòng chọn ảnh nhẹ hơn.');
           continue;
         }
-        const compressed = await GiftSDK.compressImageFile(file, 720, 0.78);
+        const compressed = await PaymentQrKit.compressImageFile(file, 720, 0.78);
         if (!compressed || !compressed.startsWith('data:image/')) {
           showToast('⚠️ Không đọc được ảnh này, vui lòng thử ảnh JPG/PNG/WebP.');
           continue;
@@ -2419,13 +2419,13 @@
     });
 
     function openPaymentFlow() {
-      if (typeof GiftSDK === 'undefined' || !GiftSDK.openPayment) {
+      if (typeof PaymentQrKit === 'undefined' || !PaymentQrKit.createOrderAndPay) {
         showToast('💡 Đang ở chế độ xem thử local.');
         return;
       }
       const cleanPhotos = (state.photos || []).filter((u) => typeof u === 'string' && u.length > 0).slice(0, 8);
       const featured = (typeof state.framePhoto === 'string' && state.framePhoto) ? state.framePhoto : (cleanPhotos[0] || '');
-      GiftSDK.openPayment({
+      PaymentQrKit.createOrderAndPay({
         templateId: 'anniversary_cosmic_photo_sphere',
         templateType: 'anniversary',
         senderName: state.senderName,
@@ -2447,7 +2447,7 @@
           framePhoto: featured
         },
         sharePath: window.location.pathname
-      });
+      }).catch((err) => alert((err && err.message) || 'Hãy triển khai lên Vercel để sử dụng thanh toán tự động VietQR.'));
     }
 
     document.getElementById('btn-create-gift').addEventListener('click', openPaymentFlow);
@@ -2457,9 +2457,9 @@
       openPaymentFlow();
     });
 
-    async function bootGiftSDK() {
-      if (typeof GiftSDK === 'undefined' || !GiftSDK.init) return;
-      await GiftSDK.init({
+    async function bootPaymentQrKit() {
+      if (typeof PaymentQrKit === 'undefined' || !PaymentQrKit.init) return;
+      await PaymentQrKit.init({
         templateId: 'anniversary_cosmic_photo_sphere',
         onGiftLoaded: async (order) => {
           const p = (order && order.payload) || {};
@@ -2823,9 +2823,9 @@
     audio.tryAutoStart();
 
     if (document.readyState === 'loading') {
-      window.addEventListener('DOMContentLoaded', bootGiftSDK);
+      window.addEventListener('DOMContentLoaded', bootPaymentQrKit);
     } else {
-      bootGiftSDK();
+      bootPaymentQrKit();
     }
 
     animate();

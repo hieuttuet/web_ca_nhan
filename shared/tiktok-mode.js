@@ -7,6 +7,33 @@
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
   const IS_PREVIEW = /[?&]preview=1(?:&|$)/.test(window.location.search);
+  const IS_VIEWER = /[?&]id=([^&]+)/.test(window.location.search);
+
+  if (IS_VIEWER) {
+    document.documentElement.classList.add('viewer-mode');
+    if (document.body) document.body.classList.add('viewer-mode');
+    if (!document.getElementById('shared-viewer-mode-style')) {
+      const vStyle = document.createElement('style');
+      vStyle.id = 'shared-viewer-mode-style';
+      vStyle.textContent = `
+        html.viewer-mode .creator-only,
+        body.viewer-mode .creator-only,
+        html.viewer-mode [data-creator-only],
+        body.viewer-mode [data-creator-only] {
+          display: none !important;
+          opacity: 0 !important;
+          visibility: hidden !important;
+          pointer-events: none !important;
+        }
+      `;
+      document.head.appendChild(vStyle);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        if (document.body) document.body.classList.add('viewer-mode');
+      });
+    }
+  }
 
   // ==================== CHẾ ĐỘ ?preview=1 (LIVE CARD TRÊN TRANG CHỦ) ====================
   if (IS_PREVIEW) {

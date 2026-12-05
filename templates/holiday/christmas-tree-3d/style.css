@@ -245,15 +245,23 @@ html, body {
 /* ==================== 3. BOTTOM DOCK ACTION BAR ==================== */
 .bottom-dock {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   gap: 8px;
-  width: 100%;
-  pointer-events: none;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  margin: 0 auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+.bottom-dock::-webkit-scrollbar {
+  display: none;
 }
 
 .dock-pill-btn {
   pointer-events: auto;
+  flex-shrink: 0;
   padding: 10px 17px;
   border-radius: 999px;
   background: var(--glass-bg);
@@ -699,11 +707,15 @@ html, body {
     gap: 8px;
   }
   .bottom-dock {
-    gap: 6px;
+    justify-content: flex-start;
+    gap: 5px;
+    padding: 2px 4px;
+    max-width: calc(100vw - 16px);
   }
   .dock-pill-btn {
-    padding: 8px 11px;
-    font-size: 0.74rem;
+    padding: 7px 10px;
+    font-size: 0.71rem;
+    gap: 4px;
   }
   .hud-hint-bottom {
     font-size: 0.7rem;

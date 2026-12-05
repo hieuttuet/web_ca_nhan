@@ -183,14 +183,20 @@ html, body {
   transform: translateX(-50%);
   z-index: 30;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
   gap: 8px;
-  width: 95%;
-  max-width: 720px;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.bottom-dock::-webkit-scrollbar {
+  display: none;
 }
 
 .dock-pill-btn {
+  flex-shrink: 0;
   padding: 10px 17px;
   border-radius: 999px;
   background: var(--glass-bg);
@@ -571,11 +577,15 @@ html, body {
   }
   .bottom-dock {
     bottom: 12px;
-    gap: 6px;
+    justify-content: flex-start;
+    gap: 5px;
+    padding: 2px 4px;
+    max-width: calc(100vw - 16px);
   }
   .dock-pill-btn {
-    padding: 8px 12px;
-    font-size: 0.74rem;
+    padding: 7px 10px;
+    font-size: 0.71rem;
+    gap: 4px;
   }
   .hud-hint-bottom {
     bottom: 105px;

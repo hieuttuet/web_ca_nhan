@@ -37,15 +37,15 @@
 
   <!-- Top Floating HUD -->
   <header class="top-hud-bar">
-    <a href="../../../index.html" class="nav-btn creator-only" title="Về Kho Mẫu Quà Tặng">
-      <span>🏠</span><span>Kho Mẫu</span>
+    <a href="../../../index.html" class="nav-btn creator-only" title="Về Trang Chủ">
+      <span>←</span><span>Trang chủ</span>
     </a>
     <div class="top-right-group">
       <button type="button" id="btn-toggle-camera" class="nav-btn" title="Bật/Tắt Cử chỉ tay AI">
         <span>📷</span><span>Cử Chỉ Tay</span>
       </button>
-      <button type="button" id="btn-toggle-music" class="nav-btn" title="Bật/Tắt Nhạc Noel">
-        <span>🎵</span><span>Nhạc</span>
+      <button type="button" id="btn-toggle-music" class="nav-btn" title="Bật/Tắt Âm Thanh">
+        <span id="music-icon">🔇</span><span>Âm Thanh</span>
       </button>
       <button type="button" id="btn-toggle-snow" class="nav-btn active" title="Bật/Tắt Tuyết rơi">
         <span>❄️</span><span>Tuyết</span>
@@ -352,7 +352,10 @@
         this.init();
         if (!this.ctx) return;
         this.isPlaying = true;
-        document.getElementById('btn-toggle-music').classList.add('active');
+        const btnMusic = document.getElementById('btn-toggle-music');
+        const iconMusic = document.getElementById('music-icon');
+        if (btnMusic) btnMusic.classList.add('active');
+        if (iconMusic) iconMusic.textContent = '🔊';
 
         // Giai điệu Jingle Bells / We Wish You A Merry Christmas âm sắc hộp nhạc pha lê
         const melody = [
@@ -377,7 +380,10 @@
       stop() {
         this.isPlaying = false;
         if (this.noteTimer) clearTimeout(this.noteTimer);
-        document.getElementById('btn-toggle-music').classList.remove('active');
+        const btnMusic = document.getElementById('btn-toggle-music');
+        const iconMusic = document.getElementById('music-icon');
+        if (btnMusic) btnMusic.classList.remove('active');
+        if (iconMusic) iconMusic.textContent = '🔇';
       }
       toggle() {
         if (this.isPlaying) this.stop();

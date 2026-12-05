@@ -139,8 +139,6 @@
     return;
   }
 
-  if (document.getElementById('btn-tiktok-mode')) return;
-
   if (!document.querySelector('link[rel~="icon"]')) {
     const fav = document.createElement('link');
     fav.rel = 'icon';
@@ -187,16 +185,81 @@
       }
       @media (max-width: 520px) {
         #btn-tiktok-mode.shared-tiktok-btn {
-          min-width: 29px;
-          height: 29px;
-          padding: 0 6px;
-          font-size: 0.8rem;
+          width: 34px !important;
+          min-width: 34px !important;
+          max-width: 34px !important;
+          height: 34px !important;
+          padding: 0 !important;
+          font-size: 0.95rem !important;
+        }
+        .top-hud,
+        .top-hud-bar,
+        .top-bar {
+          top: max(8px, env(safe-area-inset-top)) !important;
+          left: 8px !important;
+          right: 8px !important;
+          align-items: flex-start !important;
+          justify-content: space-between !important;
+        }
+        .top-hud > .top-hud-group:last-child:not(:first-child),
+        .top-hud > .hud-group:last-child:not(:first-child),
+        .top-hud > .top-right-group,
+        .top-hud-bar > .top-right-group,
+        .top-hud > .hud-top-right,
+        .hud-top-right {
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: flex-end !important;
+          gap: 6px !important;
+        }
+        .top-hud a.hud-btn,
+        .top-hud a.hud-pill,
+        .top-hud a.nav-btn,
+        .top-hud a.pill-btn,
+        .top-hud a.icon-btn,
+        .top-hud-bar a.nav-btn,
+        .top-hud > button:not(.hud-region-btn),
+        .top-hud-group > button:not(.hud-region-btn),
+        .top-hud-group > a,
+        .hud-group > button:not(.hud-region-btn),
+        .hud-group > a,
+        .top-left-group > a,
+        .top-right-group > button:not(.hud-region-btn),
+        .hud-top-right > button,
+        .hud-top-right > a {
+          width: 34px !important;
+          min-width: 34px !important;
+          max-width: 34px !important;
+          height: 34px !important;
+          padding: 0 !important;
+          border-radius: 999px !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: 0 !important;
+          font-size: 0.95rem !important;
+          line-height: 1 !important;
+          letter-spacing: 0 !important;
+          white-space: nowrap !important;
+          overflow: hidden !important;
+          flex-shrink: 0 !important;
+        }
+        .top-hud a span:nth-child(n+2),
+        .top-hud button:not(.hud-region-btn) span:nth-child(n+2),
+        .top-hud-bar a span:nth-child(n+2),
+        .top-hud-bar button:not(.hud-region-btn) span:nth-child(n+2),
+        .top-hud .hud-btn-label,
+        .top-hud .btn-label,
+        .top-hud-bar .hud-btn-label,
+        .top-hud-bar .btn-label {
+          display: none !important;
         }
       }
 
       /* Ẩn toàn bộ HUD/nút bấm khi bật Chế độ Quay TikTok */
-      body.tiktok-clean-mode .top-hud > :not(.top-hud-group):not(#btn-tiktok-mode),
+      body.tiktok-clean-mode .top-hud > :not(.top-hud-group):not(.hud-group):not(.top-right-group):not(.hud-top-right):not(#btn-tiktok-mode),
       body.tiktok-clean-mode .top-hud-group > :not(#btn-tiktok-mode),
+      body.tiktok-clean-mode .hud-group > :not(#btn-tiktok-mode),
+      body.tiktok-clean-mode .top-left-group,
       body.tiktok-clean-mode .top-right-group > :not(#btn-tiktok-mode),
       body.tiktok-clean-mode .top-bar > :not(#btn-tiktok-mode),
       body.tiktok-clean-mode .hud-top-right > :not(#btn-tiktok-mode),
@@ -285,6 +348,7 @@
   }
 
   function mountButton() {
+    initUnifiedMobileTopHud();
     if (document.getElementById('btn-tiktok-mode')) return;
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -298,12 +362,13 @@
       toggleTikTokMode();
     });
 
-    const hudGroups = document.querySelectorAll('.top-hud-group');
+    const hudGroups = document.querySelectorAll('.top-hud-group, .hud-group');
     const container =
       (hudGroups.length ? hudGroups[hudGroups.length - 1] : null) ||
       document.querySelector('.top-right-group') ||
       document.querySelector('.hud-top-right') ||
       document.querySelector('.top-hud') ||
+      document.querySelector('.top-hud-bar') ||
       document.querySelector('.top-bar');
 
     if (container) {
@@ -311,6 +376,62 @@
     } else {
       btn.classList.add('floating-fallback');
       document.body.appendChild(btn);
+    }
+    initUnifiedMobileTopHud();
+  }
+
+  let hudSyncing = false;
+  let hudObserverStarted = false;
+
+  function extractLeadingIcon(raw) {
+    const trimmed = String(raw || '').trim();
+    if (!trimmed) return '';
+    return trimmed.split(/\s+/)[0] || '';
+  }
+
+  function syncTopHudCompactLabels() {
+    if (hudSyncing) return;
+    hudSyncing = true;
+    try {
+      const isMobileCompact = window.innerWidth <= 520;
+      const buttons = document.querySelectorAll(
+        '.top-hud a, .top-hud button:not(.hud-region-btn), .top-hud-bar a, .top-hud-bar button:not(.hud-region-btn), .hud-top-right a, .hud-top-right button'
+      );
+      buttons.forEach((btn) => {
+        if (btn.id === 'btn-tiktok-mode') return;
+        Array.from(btn.childNodes).forEach((node) => {
+          if (node.nodeType !== 3) return;
+          const val = node.nodeValue || '';
+          const trimmed = val.trim();
+          if (!trimmed) return;
+          if (isMobileCompact) {
+            const icon = extractLeadingIcon(trimmed);
+            if (icon && icon !== trimmed) {
+              if (!node._hudOrigText) node._hudOrigText = val;
+              if (!btn.title) btn.title = trimmed;
+              node.nodeValue = icon;
+            }
+          } else if (node._hudOrigText && val === extractLeadingIcon(node._hudOrigText)) {
+            node.nodeValue = node._hudOrigText;
+          }
+        });
+      });
+    } finally {
+      hudSyncing = false;
+    }
+  }
+
+  function initUnifiedMobileTopHud() {
+    syncTopHudCompactLabels();
+    if (hudObserverStarted) return;
+    hudObserverStarted = true;
+    window.addEventListener('resize', syncTopHudCompactLabels);
+    const hudRoots = document.querySelectorAll('.top-hud, .top-hud-bar, .hud-top-right, .top-bar');
+    if (hudRoots.length && typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver(() => syncTopHudCompactLabels());
+      hudRoots.forEach((root) => {
+        obs.observe(root, { childList: true, characterData: true, subtree: true });
+      });
     }
   }
 
@@ -320,6 +441,9 @@
     }
   });
 
+  if (document.querySelector('.top-hud, .top-hud-bar, .hud-top-right, .top-bar')) {
+    mountButton();
+  }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mountButton);
   } else {

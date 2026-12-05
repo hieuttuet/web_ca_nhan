@@ -13,10 +13,14 @@ Tài liệu này quy định chuẩn kỹ thuật đồ họa 2D/3D, ánh sáng,
 ---
 
 ## 1. Kiến Trúc & Ngăn Xếp Công Nghệ
-- **100% Vanilla HTML/CSS/JS**: Không sử dụng bundler (Vite/Webpack) hay framework SPA. Mỗi template nằm trong thư mục riêng, **tách CSS ra file `./style.css`** (`<link rel="stylesheet" href="./style.css" />`) để `index.html` gọn nhẹ, dễ bảo trì và chạy trực tiếp được cả trên `file://` lẫn Next.js server (qua `scripts/sync-public.js`).
+- **100% Vanilla HTML/CSS/JS**: Không sử dụng bundler (Vite/Webpack) hay framework SPA. Mỗi template nằm trong thư mục riêng (`templates/<category>/<slug>/`), **tách CSS ra file `./style.css`** (`<link rel="stylesheet" href="./style.css" />`) để `index.html` gọn nhẹ, dễ bảo trì và chạy trực tiếp được cả trên `file://` lẫn Next.js App Router (qua `scripts/sync-public.js` khi chạy `npm run dev` / `npm run build`).
+- **2 Script Dùng Chung Bắt Buộc** ở mỗi template:
+  - `<script src="../../../shared/payment-qr-kit.js"></script>` (**`PaymentQrKit`**): Bộ SDK duy nhất phụ trách chọn gói + tip trà đá, tạo đơn VietQR, thiệp QR, upload/nén ảnh, tải đơn `?id=`, và chỉnh sửa sau mua `?edit_token=`. **Cấm** dùng `gift-sdk.js` / `GiftSDK` cũ hoặc tự viết modal `/api/create-order` riêng trong template.
+  - `<script src="../../../shared/tiktok-mode.js"></script>`: Tự gắn nút `📹` quay TikTok (`#btn-tiktok-mode`), tự khóa âm thanh + ẩn HUD khi chạy Live Card `?preview=1`, và tự ẩn toàn bộ `.creator-only` ở chế độ Người Nhận (`?id=` không kèm `edit_token`).
 - **3D Engine**: Sử dụng **Three.js (`r128`)** qua CDN (`https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js`).
 - **2D / Hiệu ứng ánh sáng cao tốc**: Sử dụng **Dual-Canvas Stage** (`trails-canvas` + `main-canvas`) cho các hiệu ứng hạt/tia sáng có đuôi chuyển động mượt.
 - **AI / Cảm biến (tùy chọn)**: `@mediapipe/hands` cho điều khiển cử chỉ tay hoặc `DeviceMotionEvent` / `DeviceOrientationEvent` cho lắc và nghiêng điện thoại.
+- **Đăng ký Catalog**: Mọi template mới bắt buộc khai báo vào `templates-catalog.js` (id duy nhất, `price` chẵn nghìn, `engineUrl`, `preset`) và chạy `npm run build` để đồng bộ sang `public/`.
 
 ---
 
@@ -77,7 +81,7 @@ Tài liệu này quy định chuẩn kỹ thuật đồ họa 2D/3D, ánh sáng,
 ## 5. Chuẩn Texture & Vật Liệu Thủ Công
 - **Ưu tiên Procedural Texture**: Tạo sprite ánh sáng, vân gỗ, đồng xu, con dấu, tem thư, bảng đồng... trực tiếp bằng **Offscreen `<canvas>`** hoặc **SVG DataURL** (`svgToTexture`) để tải tức thì, sắc nét ở mọi độ phân giải và không lỗi CORS.
 - **Ảnh người dùng upload**:
-  - Luôn nén/resize client-side trước khi lưu (`maxSide = 720–900px`, JPEG `0.8`), hỗ trợ gắn trực tiếp lên khung ảnh 3D (`PlaneGeometry` + `CanvasTexture` crop tỷ lệ `cover`) và xem trong Album kỷ niệm.
+  - Luôn nén/resize client-side trước khi lưu (`maxSide = 720px`, WebP/JPEG `0.78`) bằng `PaymentQrKit.compressImageFile(...)` hoặc `PaymentQrKit.bindPhotoUploader(...)`, hỗ trợ gắn trực tiếp lên khung ảnh 3D (`PlaneGeometry` + `CanvasTexture` crop tỷ lệ `cover`) và xem trong Album kỷ niệm.
 
 ---
 
@@ -90,14 +94,49 @@ Tài liệu này quy định chuẩn kỹ thuật đồ họa 2D/3D, ánh sáng,
 
 ---
 
-## 7. Chuẩn Giao Diện HUD & Thanh Toán / QR
+## 7. Chuẩn Giao Diện HUD, Thanh Toán (`PaymentQrKit`), Gói + Tip & Sửa Sau Mua
 - **HUD Tối Giản & Chống Trùng Lặp (Glassmorphism)**:
-  - Trên cùng: `← Trang chủ` (trái — **bắt buộc gắn class `creator-only`** để tự ẩn khi người nhận mở link quà `?id=`), các nút phụ như `🔄 Xem Lại`, `🔊 Âm Thanh`, và **nút `📹` Chế độ Quay TikTok (`#btn-tiktok-mode` qua `<script src="../../../shared/tiktok-mode.js"></script>`)** (phải) để ẩn toàn bộ HUD khi quay video TikTok. **Không** thêm pill/banner lặp lại `"Dành tặng [Tên]"` ở phía trên nếu Tên người nhận & Danh hiệu đã khắc nổi trong không gian 3D.
-  - Dưới cùng: `.bottom-dock` giữ các nút chính trên **1 hàng ngang** (`flex-wrap: nowrap`) ngay cả trên điện thoại nhỏ (`<= 520px`), gồm: `💌 Tâm Thư` (mở modal đọc trọn vẹn lời chúc), `🎨 Tùy Chỉnh` và **duy nhất 1 nút `✨ Tạo Link & QR`** (không đặt thêm thanh `#cro-hook-bar` hay nút `Tạo Link & QR` thứ hai).
+  - **Trên cùng (`.top-hud`)**:
+    - **Bên trái**: Chung button **`← Trang chủ`** (`href="../../../index.html"`, **bắt buộc gắn class `creator-only`** để ẩn khi mở link người nhận `?id=`).
+    - **Bên phải**: Các nút thao tác phụ (ví dụ `⏭️`, `🔄 Xem Lại`), nút âm thanh (**bắt buộc dùng chung icon chiếc loa `🔊` / `🔇`**, tuyệt đối không dùng `🎵`/`🎶`), và nút **`📹` Chế độ Quay TikTok (`#btn-tiktok-mode` qua `<script src="../../../shared/tiktok-mode.js"></script>`)**.
+    - **Chuẩn hiển thị Mobile (`<= 520px`, chuẩn `390px`)**: Button **`←`** nằm sát góc trên-trái; toàn bộ các nút bên phải xếp thành **1 cột dọc sát mép bên phải** (`flex-direction: column; align-items: flex-end; gap: 6px;`); **chỉ hiển thị icon (`34×34px`), KHÔNG hiển thị text** (bỏ chữ *Trang chủ, Âm thanh, Xem lại, Tắt tiếng, ...*). Trên Desktop (`> 520px`) vẫn hiển thị đầy đủ nhãn chữ theo 1 hàng ngang.
+    - **Không** thêm pill/banner lặp lại `"Dành tặng [Tên]"` ở phía trên nếu Tên người nhận & Danh hiệu đã khắc nổi trong không gian 3D.
+  - Dưới cùng (`.bottom-dock`): Bắt buộc nằm trên **1 hàng ngang duy nhất** (`flex-wrap: nowrap`) ở cả Desktop lẫn Mobile (nếu nhiều nút, dùng `max-width: calc(100vw - 16px); overflow-x: auto; scrollbar-width: none;`), gồm `💌 Tâm Thư`, `🎨 Tùy Chỉnh` (`.creator-only` nếu ẩn với người nhận) và **duy nhất 1 nút CTA `✨ Tạo Link & QR`** (gắn class `creator-only`, không đặt thêm thanh `#cro-hook-bar` hay nút `Tạo Link & QR` thứ hai).
+  - Toàn bộ nút/link/modal chỉ dành cho người mua (`← Trang chủ`, `#btn-pay` / `#btn-open-payment` / `#btn-create-order`, `#modal-creator` / `#modal-customize`) **bắt buộc gắn class `creator-only`** để ẩn sạch 100% khi mở chế độ người nhận (`?id=`).
   - **Không** đặt hộp văn bản Tâm thư (`#wish-banner`) dài nhiều dòng đè lên vật thể/bảng tên 3D; toàn bộ nội dung tâm thư hiển thị sạch sẽ trong Modal khi bấm nút `💌 Tâm Thư`.
   - Khi mở kết quả 3D (ví dụ: thẻ quẻ, vật phẩm quay), không dùng nền tối che mất 3D; tách 2 bên trên desktop (3D trái – thẻ thông tin phải) hoặc trên/dưới trên mobile.
-- **Luồng Tạo Link & Thiệp QR chuẩn**:
-  - Gửi đơn qua `/api/create-order`, kiểm tra qua `/api/check-order`, lưu đơn chờ vào `localStorage`/`sessionStorage`, tải ảnh QR qua `/api/download-qr` + raster PNG, và xuất **Thiệp QR Canvas (`600x780`)** sau khi thanh toán thành công.
+
+- **Luồng Khởi Tạo, Thanh Toán 4 Gói + Tip Trà Đá & Thiệp QR chuẩn (`PaymentQrKit`)**:
+  - Khởi tạo mẫu chuẩn bằng `PaymentQrKit.init({ templateId, onGiftLoaded, onDemoMode, onCreateMode })` để tự nhận diện `?id=`, `?edit_token=`, `?demo=1`, `?create=1`, khôi phục đơn `PENDING` (45 phút) và hiển thị màn hết hạn nếu đơn quá hạn.
+  - Khi bấm tạo link, chỉ gọi duy nhất:
+    ```js
+    await PaymentQrKit.createOrderAndPay({
+      templateId,
+      templateType,
+      senderName,
+      receiverName,
+      occasion,
+      message,
+      payload,
+      emoji,
+      cardTitle,
+      scanLabel,
+      footerHint,
+      gradientStops
+    });
+    ```
+  - Hệ thống `PaymentQrKit` + `/api/create-order` tự xử lý:
+    1. **Chọn 4 gói thời hạn** (giá chẵn nghìn dựa trên giá gốc trong `templates-catalog.js`): `1m` (1 tháng / 30 ngày, `+0đ`), `6m` (6 tháng / 180 ngày - *Phổ biến*, `+20.000đ`), `1y` (1 năm / 365 ngày, `+30.000đ`), `lifetime` (Vĩnh viễn, `+50.000đ`).
+    2. **Tip trà đá 1 hàng ngang**: `5k · 10k · 15k · Khác`.
+    3. **VietQR tự động + Mở khóa qua SePay Webhook + Thiệp QR Canvas (`600×780`)**.
+    4. **Link gửi người nhận (`/q/<orderCode>` → `?id=LOVE...`)** luôn giữ nguyên sạch sẽ, **tuyệt đối không hiển thị gói hay ngày hết hạn** lên giao diện người nhận (`stripPrivateOrderMeta` tự lọc `_meta`).
+
+- **Chuẩn Hỗ Trợ Chỉnh Sửa Sau Mua (`?id=LOVE...&edit_token=...` — tối đa 3 lần)**:
+  - Template **bắt buộc** đồng bộ ngược dữ liệu từ `state` / `appState` lên lại toàn bộ ô nhập liệu & lưới ảnh trong Form Tùy Chỉnh mỗi lần mở form (`syncModalInputsFromState()`), giúp khách vào bằng Link Chỉnh Sửa thấy sẵn tên, lời chúc và ảnh cũ để sửa tiếp.
+  - Đặt ID nút mở form & nút lưu theo chuẩn (`#btn-customize` / `#btn-open-customize` / `#btn-open-creator` và `#btn-pay` / `#btn-open-payment` / `#btn-create-order` / `#btn-submit-creator`) để khi có `?edit_token=` hợp lệ, `PaymentQrKit` tự động giữ nút `.creator-only`, hiện banner đếm lượt sửa (`Còn X/3 lần`), đổi nhãn nút sang `💾 Lưu Sửa (X/3)` và chuyển `createOrderAndPay(...)` sang gọi `POST /api/update-order` mà template không cần code thêm nhánh riêng.
+
+- **Chuẩn Live Card (`?preview=1`)**:
+  - `shared/tiktok-mode.js` tự động tắt âm thanh và ẩn toàn bộ HUD/modal khi có `?preview=1`. Template cần hỗ trợ nút bỏ qua màn chờ chuẩn (`#btn-enter-galaxy`, `#btn-enter-gift`, `#btn-skip-climax`, `#btn-skip-finale`) hoặc tự vào thẳng khung cảnh 3D đẹp nhất khi phát hiện `?preview=1`.
 
 ---
 
@@ -169,8 +208,10 @@ Mỗi template không được dừng ở mức "cảnh 3D tĩnh/lặp lại nh�
    - Các mô hình ghép khối 3D (Rubik, tinh thể ghép mảnh) cần mật độ lưới mịn đẹp (`~100–130` mảnh thay vì khối thô thưa) và ưu tiên tỷ lệ chủ thể lớn nổi bật làm trung tâm.
    - **Bảng Khắc Tên 3D** phải giữ kích thước gọn nhẹ tinh tế (`scale` hợp lý, tách thoáng trên `#phase-pill`), không phóng to lấn át Trái Tim/Chủ thể chính; khung ảnh quay quanh cần quỹ đạo đủ rộng để không che chắn tâm chủ thể.
 
-6. **Kiểm Tra Ảnh Chụp Thực Tế**:
-   - Trước khi báo hoàn thành chỉnh sửa/template mới, phải kiểm tra trực tiếp ảnh chụp render trên cả Desktop (`1280×800`+) và Mobile (`375–390px`) để đảm bảo độ nét chữ hạt, tỷ lệ chủ thể/bảng tên và bố cục HUD không tràn mép.
+6. **Kiểm Tra Ảnh Chụp & Checklist Phát Hành Bắt Buộc**:
+   - Trước khi báo hoàn thành chỉnh sửa/template mới, phải kiểm tra trực tiếp ảnh chụp render trên cả Desktop (`1280×800`+) và Mobile (`390×844`): độ nét chữ hạt, tỷ lệ chủ thể/bảng tên, `.top-hud` trên mobile đúng chuẩn trái `←` + phải **1 cột dọc icon-only sát mép phải** (không hiện chữ, icon âm thanh là `🔊`/`🔇`), `.bottom-dock` giữ đúng 1 hàng ngang.
+   - Kiểm tra đủ 4 chế độ URL: bình thường, `?id=QA_VIEWER_TEST` (ẩn 100% `.creator-only`), `?id=...&edit_token=...` (form hiện sẵn dữ liệu cũ và nút lưu đổi sang chế độ cập nhật), và `?preview=1` (ẩn sạch HUD, không phát tiếng).
+   - Xác nhận không còn tham chiếu `gift-sdk.js` / `GiftSDK`, không gọi trực tiếp `/api/create-order` ngoài `PaymentQrKit`, và chạy `npm run build` đồng bộ `public/` sạch lỗi trước khi bàn giao.
 
 7. **Kiểm Soát Mật Độ & Độ Tan Vệt `#trails-canvas` (Tránh Nhòe Chủ Thể 3D)**:
    - Không spawn tia sáng `#trails-canvas` đồng loạt trên hàng trăm mảnh cùng lúc khiến `globalCompositeOperation = 'lighter'` cộng dồn thành vệt xám/trắng nhòe chằng chịt đè lên vật thể 3D.

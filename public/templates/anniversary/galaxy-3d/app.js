@@ -247,7 +247,11 @@ class RomanticMusicBox {
     this.init();
     if (this.isPlaying) return;
     this.isPlaying = true;
-    document.getElementById('btn-music').classList.add('active');
+    const musicBtn = document.getElementById('btn-music');
+    if (musicBtn) {
+      musicBtn.classList.add('active');
+      musicBtn.textContent = '🔊';
+    }
 
     const step = () => {
       if (!this.isPlaying) return;
@@ -262,7 +266,11 @@ class RomanticMusicBox {
 
   stop() {
     this.isPlaying = false;
-    document.getElementById('btn-music').classList.remove('active');
+    const musicBtn = document.getElementById('btn-music');
+    if (musicBtn) {
+      musicBtn.classList.remove('active');
+      musicBtn.textContent = '🔇';
+    }
     if (this.timer) clearTimeout(this.timer);
   }
 

@@ -8,11 +8,7 @@ globs: "templates/**/*.html, templates/**/*.js"
 Tài liệu này quy định chuẩn kỹ thuật đồ họa 2D/3D, ánh sáng, chuyển động, âm thanh và trải nghiệm người dùng cho toàn bộ các template trong dự án **Web Cá Nhân Hóa**, được đúc kết từ các mẫu chuẩn:
 - **Chuẩn Three.js 3D & Tương tác**: `templates/holiday/christmas-tree-3d/index.html` (*Cây Thông Noel 3D Hoàng Gia & Cử Chỉ Tay*)
 - **Chuẩn Cảnh Đêm Tự Nhiên, Cây Hoa, Mặt Nước & Trăng Tròn 3D**: `templates/anniversary/love-tree-3d/index.html` (*Cây Tình Yêu 3D & Ánh Trăng*)
-- **Chuẩn Canvas Hiệu Ứng Ánh Sáng & Vật Lý**: `templates/holiday/tet-fireworks/index.html` (*Pháo Hoa Giao Thừa & Countdown Tết 2027*)
-
----
-
-## 1. Kiến Trúc & Ngăn Xếp Công Nghệ
+- **Chuẩn Canvas Hiệu Ứng Ánh Sáng & Vật Lý**: `templates/holiday/tet-fireworks/index.html` (*Pháo Hoa Đêm Giao Thừa*)
 - **100% Vanilla HTML/CSS/JS**: Không sử dụng bundler (Vite/Webpack) hay framework SPA. Mỗi template nằm trong thư mục riêng (`templates/<category>/<slug>/`), **tách CSS ra file `./style.css`** (`<link rel="stylesheet" href="./style.css" />`) để `index.html` gọn nhẹ, dễ bảo trì và chạy trực tiếp được cả trên `file://` lẫn Next.js App Router (qua `scripts/sync-public.js` khi chạy `npm run dev` / `npm run build`).
 - **2 Script Dùng Chung Bắt Buộc** ở mỗi template:
   - `<script src="../../../shared/payment-qr-kit.js"></script>` (**`PaymentQrKit`**): Bộ SDK duy nhất phụ trách chọn gói + tip trà đá, tạo đơn VietQR, thiệp QR, upload/nén ảnh, tải đơn `?id=`, và chỉnh sửa sau mua `?edit_token=`. **Cấm** dùng `gift-sdk.js` / `GiftSDK` cũ hoặc tự viết modal `/api/create-order` riêng trong template.
@@ -21,6 +17,17 @@ Tài liệu này quy định chuẩn kỹ thuật đồ họa 2D/3D, ánh sáng,
 - **2D / Hiệu ứng ánh sáng cao tốc**: Sử dụng **Dual-Canvas Stage** (`trails-canvas` + `main-canvas`) cho các hiệu ứng hạt/tia sáng có đuôi chuyển động mượt.
 - **AI / Cảm biến (tùy chọn)**: `@mediapipe/hands` cho điều khiển cử chỉ tay hoặc `DeviceMotionEvent` / `DeviceOrientationEvent` cho lắc và nghiêng điện thoại.
 - **Đăng ký Catalog**: Mọi template mới bắt buộc khai báo vào `templates-catalog.js` (id duy nhất, `price` chẵn nghìn, `engineUrl`, `preset`) và chạy `npm run build` để đồng bộ sang `public/`.
+- **Bảo Mật Source Tự Động Lúc Build (`scripts/sync-public.js`)**:
+  - **Không bao giờ sửa/obfuscate file source gốc** trong `templates/`, `shared/`, `index.html`, `templates-catalog.js`. Khi chạy `npm run dev` (`predev`), `scripts/sync-public.js` chỉ copy nguyên bản để code/debug dễ đọc.
+  - Khi chạy `npm run build` (`prebuild`) hoặc `node scripts/sync-public.js --protect`, script tự động bảo vệ **duy nhất thư mục `public/`** (và `/` ở production phục vụ `public/home.html`):
+    1. **Tách JS inline**: Trích xuất toàn bộ `<script>` inline (classic JS) ra `./_s<N>.min.js` (hoặc `/_home_s<N>.min.js`) theo đúng thứ tự DOM.
+    2. **Xóa comment & Minify HTML/CSS**: Xóa toàn bộ comment HTML (`<!-- ... -->`) và CSS (`/* ... */`), nén an toàn CSS (giữ nguyên chuỗi, `url(...)`, `calc(...)`) và HTML.
+    3. **Minify + Obfuscate JS (`terser` + `javascript-obfuscator`)**: Giữ nguyên tên global top-level (`mangle.toplevel: false`, `renameGlobals: false`, `identifiersPrefix` riêng theo file) để không làm gãy `onclick="..."` hoặc `PaymentQrKit` / `TEMPLATES_CATALOG`; tắt `controlFlowFlattening` & không dùng vòng lặp `debugger` để giữ 60fps WebGL trên mobile.
+    4. **Domain Lock & Anti-Inspect nhẹ**: Nhúng Domain Lock (mặc định cho phép `localhost`, `127.0.0.1`, `[::1]`, `*.vercel.app` trừ khi bật `STRICT_DOMAIN_LOCK=1`, cộng thêm danh sách trong `ALLOWED_DOMAINS` / `.env`) và chặn `F12`, `Ctrl/Cmd+Shift+I/J/C`, `Ctrl/Cmd+U`, `Ctrl/Cmd+S`, chuột phải ngoài ô nhập liệu (`INPUT`/`TEXTAREA`).
+  - **Lưu ý khi viết template mới để tương thích Pipeline Build**:
+    - Các hàm gọi từ `onclick="..."` trong HTML phải khai báo ở top-level hoặc gắn lên `window.*`.
+    - Không viết `</script>` thô hoặc `<!--` thô trong template HTML ngoài comment hợp lệ; không dùng `<script type="module">` ở inline script trừ khi có xử lý riêng.
+    - Cấu hình biến môi trường `ALLOWED_DOMAINS=tenmien.vn,www.tenmien.vn` (và `STRICT_DOMAIN_LOCK=1` nếu muốn khóa `*.vercel.app`) trước `npm run build` khi deploy domain riêng.
 
 ---
 
@@ -211,7 +218,7 @@ Mỗi template không được dừng ở mức "cảnh 3D tĩnh/lặp lại nh�
 6. **Kiểm Tra Ảnh Chụp & Checklist Phát Hành Bắt Buộc**:
    - Trước khi báo hoàn thành chỉnh sửa/template mới, phải kiểm tra trực tiếp ảnh chụp render trên cả Desktop (`1280×800`+) và Mobile (`390×844`): độ nét chữ hạt, tỷ lệ chủ thể/bảng tên, `.top-hud` trên mobile đúng chuẩn trái `←` + phải **1 cột dọc icon-only sát mép phải** (không hiện chữ, icon âm thanh là `🔊`/`🔇`), `.bottom-dock` giữ đúng 1 hàng ngang.
    - Kiểm tra đủ 4 chế độ URL: bình thường, `?id=QA_VIEWER_TEST` (ẩn 100% `.creator-only`), `?id=...&edit_token=...` (form hiện sẵn dữ liệu cũ và nút lưu đổi sang chế độ cập nhật), và `?preview=1` (ẩn sạch HUD, không phát tiếng).
-   - Xác nhận không còn tham chiếu `gift-sdk.js` / `GiftSDK`, không gọi trực tiếp `/api/create-order` ngoài `PaymentQrKit`, và chạy `npm run build` đồng bộ `public/` sạch lỗi trước khi bàn giao.
+   - Xác nhận không còn tham chiếu `gift-sdk.js` / `GiftSDK`, không gọi trực tiếp `/api/create-order` ngoài `PaymentQrKit`, chạy `npm run build` đồng bộ + bảo vệ `public/` thành công (HTML đã tách `./_s0.min.js`, không còn comment gốc, JS được obfuscate/domain-lock mà source `templates/` vẫn sạch), và test mở mượt toàn bộ template trước khi bàn giao.
 
 7. **Kiểm Soát Mật Độ & Độ Tan Vệt `#trails-canvas` (Tránh Nhòe Chủ Thể 3D)**:
    - Không spawn tia sáng `#trails-canvas` đồng loạt trên hàng trăm mảnh cùng lúc khiến `globalCompositeOperation = 'lighter'` cộng dồn thành vệt xám/trắng nhòe chằng chịt đè lên vật thể 3D.

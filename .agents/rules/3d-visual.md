@@ -228,3 +228,7 @@ Mỗi template không được dừng ở mức "cảnh 3D tĩnh/lặp lại nh�
    - Khi thiết kế chủ thể ghép mảnh nhiều ô (Rubik/Pha Lê), ưu tiên gắn ảnh trực tiếp lên **6 ô mặt trước** phân bố đều (kèm dấu ấn phát sáng nhẹ gợi ý chạm) để người dùng chạm lật mở 180° ngay trên khối thay vì để ảnh bay lơ lửng xung quanh.
    - Mặt ảnh ẩn phía sau mảnh phải đặt `rotation.y = Math.PI` với `side: THREE.FrontSide` (và nhô nhẹ `+Z` khi xoay) để khi lật 180° ảnh không va mảnh kề và chữ/ảnh hiển thị thuận chiều, không bị lật gương; đồng bộ trạng thái lật với điều hướng Trước/Tiếp trong Spotlight.
 
+9. **Ô Nhập Tâm Thư & Text Dài Trong Modal Tùy Chỉnh (4–5 Dòng Thoáng Rộng)**:
+   - Mọi `<textarea>` nhập lời tâm thư, tin nhắn, hoặc đoạn text dài trong form tùy chỉnh phải đặt `rows="4"` (khi có từ 2 ô dài xếp chồng) đến `rows="5"` (khi chỉ có 1 ô tâm thư) và CSS riêng: `min-height: 110px–118px; line-height: 1.5; resize: vertical; flex-shrink: 0;` — **cấm** đặt `height` cố định nhỏ (`72px–86px`) hoặc để bị co ép trong flex container gây mất chữ khi cuộn.
+
+

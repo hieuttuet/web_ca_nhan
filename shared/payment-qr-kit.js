@@ -427,16 +427,10 @@
         background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(251, 113, 133, 0.25);
         font-size: 0.74rem; color: #fecdd3; line-height: 1.42;
       }
-      .pqk-sample-warn {
-        display: none; border-radius: 12px; padding: 9px 11px; margin-bottom: 10px; text-align: left;
-        background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.5);
-        color: #fef3c7; font-size: 0.75rem; line-height: 1.42;
-      }
-      .pqk-sample-warn.show { display: flex; flex-direction: column; gap: 7px; }
-      .pqk-sample-warn-btn {
-        align-self: flex-start; border: 1px solid rgba(253, 224, 71, 0.55); border-radius: 999px;
-        background: linear-gradient(135deg, rgba(245, 158, 11, 0.32), rgba(217, 119, 6, 0.28));
-        color: #fef08a; font-weight: 800; font-size: 0.74rem; padding: 5px 12px; cursor: pointer;
+      .pqk-sample-warn-card {
+        border-radius: 14px; padding: 12px 13px; margin: 10px 0 4px; text-align: left;
+        background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.45);
+        color: #fef3c7; font-size: 0.8rem; line-height: 1.5;
       }
       .pqk-plan-actions { display: flex; gap: 8px; }
       .pqk-btn-cancel {
@@ -536,6 +530,22 @@
       <div class="pqk-card">
         <button type="button" class="pqk-close" id="pqk-btn-close" aria-label="Đóng">✕</button>
 
+        <!-- BƯỚC 0 (TÙY CHỌN): CẢNH BÁO DÙNG ẢNH MẪU TRƯỚC KHI CHỌN GÓI THANH TOÁN -->
+        <div id="pqk-step-sample-warn" style="display:none;">
+          <div class="pqk-badge">🖼️ Nhắc Nhở Ảnh Kỷ Niệm</div>
+          <h3 class="pqk-title">Bạn chưa tải ảnh riêng</h3>
+          <p class="pqk-sub" id="pqk-sample-warn-text">
+            Hệ thống đang hiển thị ảnh mẫu minh họa. Hãy tải ảnh kỷ niệm của hai bạn để món quà ý nghĩa hơn nhé!
+          </p>
+          <div class="pqk-sample-warn-card">
+            💡 Nếu tiếp tục, thiệp của bạn sẽ hiển thị bằng <b>ảnh mẫu mặc định</b> (bạn vẫn có thể đổi ảnh sau mua tối đa 3 lần).
+          </div>
+          <div class="pqk-plan-actions" style="margin-top: 14px;">
+            <button type="button" class="pqk-btn-cancel" id="pqk-btn-continue-sample">Tiếp tục →</button>
+            <button type="button" class="pqk-btn-pay-now" id="pqk-btn-upload-own-photos">📸 Tải Ảnh Riêng Ngay</button>
+          </div>
+        </div>
+
         <!-- BƯỚC 1: CHỌN GÓI THỜI HẠN & TIP TRÀ ĐÁ -->
         <div id="pqk-step-plan" style="display:none;">
           <div class="pqk-badge">🛒 Chọn gói sử dụng</div>
@@ -555,11 +565,6 @@
               <button type="button" class="pqk-tip-chip" data-tip="20000">20k</button>
               <button type="button" class="pqk-tip-chip" data-tip="50000">50k</button>
             </div>
-          </div>
-
-          <div class="pqk-sample-warn" id="pqk-sample-warn">
-            <div id="pqk-sample-warn-text">⚠️ Bạn đang dùng <b>ảnh mẫu minh họa</b> — nên tải ảnh kỷ niệm riêng của hai bạn để món quà ý nghĩa hơn nhé!</div>
-            <button type="button" class="pqk-sample-warn-btn" id="pqk-btn-upload-own-photos">📸 Tải Ảnh Riêng Ngay</button>
           </div>
 
           <div class="pqk-note-box">
@@ -645,6 +650,10 @@
       const cb = activeConfig && typeof activeConfig.onUploadPhotos === 'function' ? activeConfig.onUploadPhotos : null;
       closeAll();
       if (cb) cb();
+    });
+    document.getElementById('pqk-btn-continue-sample').addEventListener('click', () => {
+      showOnlyModalStep('pqk-step-plan');
+      refreshPlanSelectorUI();
     });
 
     // Chuyển lại sang chọn gói nếu khách bấm "← Đổi gói" ở màn VietQR
@@ -740,7 +749,7 @@
   }
 
   function showOnlyModalStep(stepId) {
-    ['pqk-step-plan', 'pqk-step-waiting', 'pqk-step-success'].forEach((id) => {
+    ['pqk-step-sample-warn', 'pqk-step-plan', 'pqk-step-waiting', 'pqk-step-success'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.style.display = id === stepId ? 'block' : 'none';
     });
@@ -798,24 +807,23 @@
     document.getElementById('pqk-plan-modal-title').textContent =
       cfg.occasion || cfg.cardTitle || 'VIP - Món Quà Kỷ Niệm, Tình Yêu, Sinh Nhật';
 
-    const warnBox = document.getElementById('pqk-sample-warn');
     const warnText = document.getElementById('pqk-sample-warn-text');
     const warnBtn = document.getElementById('pqk-btn-upload-own-photos');
     const showSampleWarn = Boolean(cfg.usesSamplePhotos && !cfg.hasCustomPhotos && !editSession.active);
-    if (warnBox) {
-      warnBox.classList.toggle('show', showSampleWarn);
-      if (showSampleWarn && warnText) {
+    if (showSampleWarn) {
+      if (warnText) {
         warnText.innerHTML =
           cfg.samplePhotoNotice ||
-          '⚠️ Bạn đang dùng <b>ảnh mẫu minh họa</b> — nên tải ảnh kỷ niệm riêng của hai bạn để món quà ý nghĩa hơn nhé!';
+          'Hệ thống đang dùng <b>ảnh mẫu minh họa</b>. Tải ảnh kỷ niệm của hai bạn sẽ giúp món quà ý nghĩa hơn rất nhiều!';
       }
       if (warnBtn) {
         warnBtn.style.display = typeof cfg.onUploadPhotos === 'function' ? 'inline-flex' : 'none';
       }
+      showOnlyModalStep('pqk-step-sample-warn');
+    } else {
+      showOnlyModalStep('pqk-step-plan');
+      refreshPlanSelectorUI();
     }
-
-    showOnlyModalStep('pqk-step-plan');
-    refreshPlanSelectorUI();
     document.getElementById('pqk-modal-payment').classList.remove('pqk-hidden');
   }
 

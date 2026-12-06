@@ -236,23 +236,28 @@ Mỗi template không được dừng ở mức "cảnh 3D tĩnh/lặp lại nh�
 ## 11. Bộ Quy Chuẩn Form Tùy Chỉnh & Tạo QR Dùng Chung (38/38 Templates)
 
 1. **Chuẩn Hành Động Ở `.bottom-dock` & Modal Tùy Chỉnh**:
-   - Ngoài `.bottom-dock`, luôn hiển thị đủ nút **Xem Tâm Thư**, **🎨 Tùy Chỉnh**, và nút CTA **`✨ Tạo Link & QR`** (kèm giá) để khách bấm tạo đơn trực tiếp không cần qua bước ẩn.
+   - Ngoài `.bottom-dock`, luôn hiển thị đủ nút **Xem Tâm Thư**, **🎨 Tùy Chỉnh**, và nút CTA **`✨ Tạo Link & QR`** (kèm giá).
+   - Dùng cờ **`hasCustomized`** (bật `true` khi khách đã từng bấm `👁️ Áp Dụng & Xem Thử` hoặc submit form):
+     - Khi chưa tùy chỉnh (`!hasCustomized` và không ở chế độ `?edit_token=`): bấm **`✨ Tạo Link & QR`** ở `.bottom-dock` sẽ **mở Modal Tùy Chỉnh (`#modal-customize`)** để khách rà/nhập nội dung & tải ảnh trước khi thanh toán.
+     - Khi khách đã bấm **`👁️ Áp Dụng & Xem Thử`** để xem trước trên 3D (`hasCustomized === true`): bấm **`✨ Tạo Link & QR`** ở `.bottom-dock` đi thẳng sang luồng thanh toán (`PaymentQrKit`), không bắt mở lại form.
    - Ở chân Modal Tùy Chỉnh (`#modal-customize`), luôn đặt đúng 2 nút: **`👁️ Áp Dụng & Xem Thử`** (áp dụng nội dung lên 3D ngay để xem trước) và **`✨ Tạo Link & QR`** (lưu dữ liệu form vào state rồi gọi `PaymentQrKit.createOrderAndPay`).
 
-2. **Thứ Tự Các Trường Chuẩn Trong Form Tùy Chỉnh**:
+2. **Thứ Tự Các Trường Chuẩn Trong Form Tùy Chỉnh & Quy Tắc Ô Ảnh Trống Khi Khách Đã Tải Ảnh**:
    - **Hàng 1:** Chip Preset nội dung gợi ý theo dịp (3–4 lựa chọn).
    - **Hàng 2:** `Tên người nhận` | `Tên người gửi` (chia 2 cột đối xứng).
    - **Hàng 3:** Trường đặc thù của mẫu (Ngày kỷ niệm / Số ngày / Danh hiệu / Tuổi...).
    - **Hàng 4:** Ô Tâm thư / Text dài (`<textarea rows="4..5">`, `min-height: 110px–118px`, `line-height: 1.5`).
    - **Hàng 5 (nếu mẫu có ảnh):** Khối upload ảnh hiển thị rõ `X/N ảnh riêng`, lưới thumbnail preview (nếu đang dùng ảnh mẫu phải gắn nhãn `Mẫu #1...` rõ ràng), nút `📸 Tải Ảnh Lên` và `🔄 Khôi Phục Ảnh Mẫu`.
+   - **Cấm trộn ảnh mẫu người lạ & không lặp 1 ảnh cho tất cả ô:** Chỉ hiển thị ảnh mẫu khi khách chưa tải ảnh nào (`photos.length === 0`). Ngay khi khách tải ít nhất 1 ảnh riêng (`1 <= photos.length < N`), các khung còn lại trong form phải giữ dạng **ô trống sạch (`#2`, `#3`...)**, và trên 3D các ô chưa có ảnh rơi về tranh/đồ họa nghệ thuật vẽ sẵn (`buildDefaultCrystalArt`) — **không lặp 1 ảnh ra 6 ô giống hệt nhau** và tuyệt đối không ghép xen ảnh người mẫu vào cùng sản phẩm của khách.
    - **Hàng 6:** Chọn sắc màu / Chủ đề (`theme-chips-row`).
 
-3. **Chuẩn Tạo QR, Chọn Gói, Tip & Cảnh Báo Ảnh Mẫu Qua `PaymentQrKit`**:
+3. **Chuẩn Tạo QR, Chọn Gói, Tip & Popup Cảnh Báo Ảnh Mẫu Trước Khi Thanh Toán**:
    - **100% template** bắt buộc dùng `PaymentQrKit.createOrderAndPay(opts)` (dùng chung 4 gói `1m/6m/1y/lifetime`, Tip `5k/10k/20k/50k`, VietQR, Thiệp QR, Link `/q/...` và `?edit_token=` 3 lượt sửa).
    - Với các template có gắn ảnh mẫu mặc định (như bộ `shared/sample-photos/couple/*.webp`), khi gọi `PaymentQrKit.createOrderAndPay` bắt buộc truyền:
      - `usesSamplePhotos: true`
      - `hasCustomPhotos: state.photos.length > 0`
      - `onUploadPhotos: () => { /* mở lại modal tùy chỉnh & cuộn tới ô chọn ảnh */ }`
-   - Nếu khách quên tải ảnh riêng (`hasCustomPhotos === false`), `PaymentQrKit` sẽ tự động hiển thị hộp nhắc khéo ngay trong bước chọn gói kèm nút **`📸 Tải Ảnh Riêng Ngay`** để tránh gửi nhầm ảnh mẫu cho người nhận.
+   - Khi khách bấm thanh toán trong Modal Tùy Chỉnh mà vẫn chưa tải ảnh riêng (`hasCustomPhotos === false`), `PaymentQrKit` sẽ bật **1 popup cảnh báo riêng (`#pqk-step-sample-warn`) TRƯỚC KHI mở popup chọn gói** (với 2 lựa chọn: **`📸 Tải Ảnh Riêng Ngay`** hoặc **`Tiếp tục →`**).
+   - **Popup chọn gói thanh toán (`#pqk-step-plan`) chỉ hiển thị chọn gói & mức tip, tuyệt đối không nhồi cảnh báo ảnh mẫu vào bên trong.**
 
 

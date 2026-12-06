@@ -2,7 +2,7 @@
  * SHARED PAYMENT, PACKAGE SELECTOR, TRÀ ĐÁ TIP, QR CARD & POST-PURCHASE EDIT KIT
  * (shared/payment-qr-kit.js)
  * Dùng chung cho toàn bộ 38/38 template HTML/JS trong Web Cá Nhân Hóa:
- *  1. Chọn gói thời hạn (1 tháng / 6 tháng / 1 năm / Vĩnh viễn) + Tip trà đá (5k / 10k / 15k / Khác)
+ *  1. Chọn gói thời hạn (1 tháng / 6 tháng / 1 năm / Vĩnh viễn) + Tip trà đá (5k / 10k / 20k / 50k)
  *  2. Thanh toán VietQR tự động (/api/create-order + /api/check-order + lưu PendingOrder 45p)
  *  3. Xuất Link quà (/q/LOVE... — không hiển thị gói hay hạn dùng lên link khách nhận) + Thiệp QR 600x780
  *  4. Xuất Link tự chỉnh sửa sau mua (?id=LOVE...&edit_token=... tối đa 3 lần, không cần đăng nhập)
@@ -67,21 +67,21 @@
       id: '6m',
       title: 'Gói 6 tháng',
       addon: 20000,
-      desc: 'Hiệu lực 180 ngày (+20.000đ)',
+      desc: 'Hiệu lực 180 ngày',
       popular: true
     },
     {
       id: '1y',
       title: 'Gói 1 năm',
       addon: 30000,
-      desc: 'Hiệu lực 365 ngày (+30.000đ)',
+      desc: 'Hiệu lực 365 ngày',
       popular: false
     },
     {
       id: 'lifetime',
       title: '👑 Gói Vĩnh viễn',
       addon: 50000,
-      desc: 'Lưu giữ lâu dài, không giới hạn ngày (+50.000đ)',
+      desc: 'Lưu giữ lâu dài, không giới hạn ngày',
       popular: false
     }
   ];
@@ -95,8 +95,7 @@
 
   // Trạng thái chọn gói & tip
   let selectedPlanId = '1m';
-  let selectedTipMode = 'none'; // 'none' | '5000' | '10000' | '15000' | 'custom'
-  let customTipValue = 0;
+  let selectedTipMode = 'none'; // 'none' | '5000' | '10000' | '20000' | '50000'
   let currentBasePrice = 39000;
   let pendingPlanResolver = null;
 
@@ -136,15 +135,8 @@
   }
 
   function getSelectedTipAmount() {
-    if (selectedTipMode === '5000') return 5000;
-    if (selectedTipMode === '10000') return 10000;
-    if (selectedTipMode === '15000') return 15000;
-    if (selectedTipMode === 'custom') {
-      const n = Math.round(Number(customTipValue) || 0);
-      if (n < 1000) return 0;
-      return Math.min(5000000, Math.round(n / 1000) * 1000);
-    }
-    return 0;
+    const amt = Number(selectedTipMode);
+    return amt === 5000 || amt === 10000 || amt === 20000 || amt === 50000 ? amt : 0;
   }
 
   function getSelectedTotalAmount() {
@@ -429,13 +421,6 @@
         background: linear-gradient(135deg, #e11d48, #be123c);
         border-color: #fda4af; color: #fff; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
       }
-      .pqk-tip-custom-wrap { margin-top: 7px; display: none; }
-      .pqk-tip-custom-wrap.show { display: block; }
-      .pqk-tip-input {
-        width: 100%; padding: 8px 11px; border-radius: 10px;
-        border: 1px solid rgba(251, 191, 36, 0.45); background: rgba(12, 6, 12, 0.85);
-        color: #fde047; font-size: 0.82rem; font-weight: 700; outline: none; box-sizing: border-box;
-      }
 
       .pqk-note-box {
         border-radius: 12px; padding: 8px 11px; margin-bottom: 12px; text-align: left;
@@ -556,18 +541,8 @@
             <div class="pqk-tip-row">
               <button type="button" class="pqk-tip-chip" data-tip="5000">5k</button>
               <button type="button" class="pqk-tip-chip" data-tip="10000">10k</button>
-              <button type="button" class="pqk-tip-chip" data-tip="15000">15k</button>
-              <button type="button" class="pqk-tip-chip" data-tip="custom">Khác</button>
-            </div>
-            <div class="pqk-tip-custom-wrap" id="pqk-tip-custom-wrap">
-              <input
-                type="number"
-                id="pqk-tip-custom-input"
-                class="pqk-tip-input"
-                min="0"
-                step="1000"
-                placeholder="Nhập số tiền chẵn nghìn (VD: 20000)"
-              />
+              <button type="button" class="pqk-tip-chip" data-tip="20000">20k</button>
+              <button type="button" class="pqk-tip-chip" data-tip="50000">50k</button>
             </div>
           </div>
 
@@ -667,27 +642,9 @@
     wrap.querySelectorAll('.pqk-tip-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
         const mode = chip.getAttribute('data-tip');
-        if (selectedTipMode === mode && mode !== 'custom') {
-          selectedTipMode = 'none';
-        } else {
-          selectedTipMode = mode;
-        }
-        if (selectedTipMode === 'custom') {
-          const inp = document.getElementById('pqk-tip-custom-input');
-          if (!customTipValue) {
-            customTipValue = 20000;
-            inp.value = '20000';
-          }
-          setTimeout(() => inp.focus(), 40);
-        }
+        selectedTipMode = selectedTipMode === mode ? 'none' : mode;
         refreshPlanSelectorUI();
       });
-    });
-
-    document.getElementById('pqk-tip-custom-input').addEventListener('input', (e) => {
-      const raw = Math.max(0, parseInt(e.target.value || '0', 10) || 0);
-      customTipValue = raw;
-      refreshPlanSelectorUI();
     });
 
     document.getElementById('pqk-btn-confirm-plan').addEventListener('click', async () => {
@@ -801,9 +758,6 @@
     modal.querySelectorAll('.pqk-tip-chip').forEach((chip) => {
       chip.classList.toggle('active', chip.getAttribute('data-tip') === selectedTipMode);
     });
-
-    const customWrap = document.getElementById('pqk-tip-custom-wrap');
-    customWrap.classList.toggle('show', selectedTipMode === 'custom');
 
     const tipAmt = getSelectedTipAmount();
     const tipStatus = document.getElementById('pqk-tip-status');

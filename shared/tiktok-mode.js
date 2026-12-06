@@ -449,4 +449,126 @@
   } else {
     mountButton();
   }
+
+  // ==================== QUY CHUẨN LUỒNG TÙY CHỈNH → THANH TOÁN (38/38 TEMPLATES) ====================
+  if (!IS_PREVIEW && !IS_VIEWER) {
+    if (typeof window.__creatorHasCustomized === 'undefined') {
+      window.__creatorHasCustomized = false;
+    }
+    if (typeof window.__userUploadedPhoto === 'undefined') {
+      window.__userUploadedPhoto = false;
+    }
+
+    document.addEventListener(
+      'change',
+      (e) => {
+        const inp = e.target;
+        if (inp && inp.tagName === 'INPUT' && inp.type === 'file' && inp.files && inp.files.length > 0) {
+          window.__userUploadedPhoto = true;
+        }
+      },
+      true
+    );
+
+    const PREVIEW_AND_MODAL_PAY_SELECTOR = [
+      '#btn-preview-creator',
+      '#btn-apply-custom',
+      '#btn-preview-3d',
+      '#btn-preview-tet',
+      '#btn-preview-ride',
+      '#btn-preview-scene',
+      '#btn-submit-creator',
+      '#btn-modal-pay',
+      '#btn-proceed-pay',
+      '#btn-proceed-payment',
+      '#btn-create-order'
+    ].join(', ');
+
+    const DOCK_PAYMENT_TRIGGER_SELECTOR = '#btn-open-payment, #btn-pay, #btn-create-gift';
+
+    const CUSTOMIZE_MODAL_TRIGGERS = [
+      'btn-open-customize',
+      'btn-customize',
+      'btn-open-creator',
+      'btn-open-creator-modal'
+    ];
+
+    function findCustomizeTrigger() {
+      for (const id of CUSTOMIZE_MODAL_TRIGGERS) {
+        const el = document.getElementById(id);
+        if (el) return el;
+      }
+      return null;
+    }
+
+    function isAnyCustomizeModalOpen() {
+      const m =
+        document.getElementById('modal-customize') ||
+        document.getElementById('modal-creator') ||
+        document.getElementById('modal-create-gift');
+      if (!m) return false;
+      const cs = getComputedStyle(m);
+      return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0';
+    }
+
+    // 1. Đánh dấu đã tùy chỉnh / xem thử khi bấm các nút bên trong Modal
+    document.addEventListener(
+      'click',
+      (e) => {
+        const target = e.target && e.target.closest ? e.target.closest(PREVIEW_AND_MODAL_PAY_SELECTOR) : null;
+        if (!target) return;
+        window.__creatorHasCustomized = true;
+
+        // Nút ✨ Tạo Link & QR chuẩn ở chân Modal (cho 16 mẫu Họ 2): áp dụng form rồi kích hoạt thanh toán
+        if (target.id === 'btn-modal-pay') {
+          e.preventDefault();
+          const applyBtn = document.getElementById('btn-apply-custom');
+          if (applyBtn) applyBtn.click();
+          setTimeout(() => {
+            const payBtn =
+              document.getElementById('btn-pay') ||
+              document.getElementById('btn-open-payment') ||
+              document.getElementById('btn-create-gift');
+            if (payBtn) payBtn.click();
+          }, 30);
+        }
+      },
+      true
+    );
+
+    document.addEventListener(
+      'submit',
+      (e) => {
+        const form = e.target;
+        if (form && (form.id === 'customize-form' || form.id === 'creator-form')) {
+          window.__creatorHasCustomized = true;
+        }
+      },
+      true
+    );
+
+    // 2. Bấm nút ✨ Tạo Link & QR ở .bottom-dock khi chưa tùy chỉnh -> mở Modal Tùy Chỉnh trước
+    document.addEventListener(
+      'click',
+      (e) => {
+        const payTrigger =
+          e.target && e.target.closest ? e.target.closest(DOCK_PAYMENT_TRIGGER_SELECTOR) : null;
+        if (!payTrigger) return;
+        const isEditMode =
+          window.PaymentQrKit &&
+          typeof window.PaymentQrKit.isEditMode === 'function' &&
+          window.PaymentQrKit.isEditMode();
+        if (isEditMode || window.__creatorHasCustomized || isAnyCustomizeModalOpen()) {
+          return;
+        }
+        const custBtn = findCustomizeTrigger();
+        if (custBtn && custBtn !== payTrigger) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          custBtn.click();
+        }
+      },
+      true
+    );
+  }
 })();

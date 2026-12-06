@@ -249,15 +249,16 @@ Mỗi template không được dừng ở mức "cảnh 3D tĩnh/lặp lại nh�
    - **Hàng 4:** Ô Tâm thư / Text dài (`<textarea rows="4..5">`, `min-height: 110px–118px`, `line-height: 1.5`).
    - **Hàng 5 (nếu mẫu có ảnh):** Khối upload ảnh hiển thị rõ `X/N ảnh riêng`, lưới thumbnail preview (nếu đang dùng ảnh mẫu phải gắn nhãn `Mẫu #1...` rõ ràng), nút `📸 Tải Ảnh Lên` và `🔄 Khôi Phục Ảnh Mẫu`.
    - **Cấm trộn ảnh mẫu người lạ & không lặp 1 ảnh cho tất cả ô:** Chỉ hiển thị ảnh mẫu khi khách chưa tải ảnh nào (`photos.length === 0`). Ngay khi khách tải ít nhất 1 ảnh riêng (`1 <= photos.length < N`), các khung còn lại trong form phải giữ dạng **ô trống sạch (`#2`, `#3`...)**, và trên 3D các ô chưa có ảnh rơi về tranh/đồ họa nghệ thuật vẽ sẵn (`buildDefaultCrystalArt`) — **không lặp 1 ảnh ra 6 ô giống hệt nhau** và tuyệt đối không ghép xen ảnh người mẫu vào cùng sản phẩm của khách.
+   - **Lời nhắn riêng cho từng ảnh (đối với mẫu nhiều ảnh có chú thích):** Khi khách tải `K` ảnh lên, tự động hiển thị đúng `K` dòng nhập lời nhắn ngắn gọn (thumbnail nhỏ + `<input>` lời nhắn) ngay dưới lưới ảnh, kèm nút mở rộng để sửa thêm chú thích các khung còn lại nếu muốn; lời nhắn đồng bộ vào `payload.memories`/`caption` và hiển thị ở màn Spotlight phóng to.
    - **Hàng 6:** Chọn sắc màu / Chủ đề (`theme-chips-row`).
 
 3. **Chuẩn Tạo QR, Chọn Gói, Tip & Popup Cảnh Báo Ảnh Mẫu Trước Khi Thanh Toán**:
    - **100% template** bắt buộc dùng `PaymentQrKit.createOrderAndPay(opts)` (dùng chung 4 gói `1m/6m/1y/lifetime`, Tip `5k/10k/20k/50k`, VietQR, Thiệp QR, Link `/q/...` và `?edit_token=` 3 lượt sửa).
-   - Với các template có gắn ảnh mẫu mặc định (như bộ `shared/sample-photos/couple/*.webp`), khi gọi `PaymentQrKit.createOrderAndPay` bắt buộc truyền:
-     - `usesSamplePhotos: true`
+   - Với các template có gắn ảnh mẫu mặc định hoặc hỗ trợ tải ảnh kỷ niệm, khi gọi `PaymentQrKit.createOrderAndPay` truyền:
+     - `usesSamplePhotos: true` (nếu mẫu đang dùng ảnh mẫu minh họa khi khách chưa up ảnh)
      - `hasCustomPhotos: state.photos.length > 0`
      - `onUploadPhotos: () => { /* mở lại modal tùy chỉnh & cuộn tới ô chọn ảnh */ }`
-   - Khi khách bấm thanh toán trong Modal Tùy Chỉnh mà vẫn chưa tải ảnh riêng (`hasCustomPhotos === false`), `PaymentQrKit` sẽ bật **1 popup cảnh báo riêng (`#pqk-step-sample-warn`) TRƯỚC KHI mở popup chọn gói** (với 2 lựa chọn: **`📸 Tải Ảnh Riêng Ngay`** hoặc **`Tiếp tục →`**).
+   - Khi khách bấm thanh toán trong Modal Tùy Chỉnh mà vẫn chưa tải ảnh riêng (`hasCustomPhotos === false`), `PaymentQrKit` sẽ bật **1 popup cảnh báo riêng (`#pqk-step-sample-warn`) TRƯỚC KHI mở popup chọn gói** (tiêu đề *"Bạn chưa tải ảnh riêng"*, mô tả rõ không lặp câu, với 2 lựa chọn: **`Tiếp tục →`** hoặc **`📸 Tải Ảnh Riêng Ngay`**).
    - **Popup chọn gói thanh toán (`#pqk-step-plan`) chỉ hiển thị chọn gói & mức tip, tuyệt đối không nhồi cảnh báo ảnh mẫu vào bên trong.**
 
 

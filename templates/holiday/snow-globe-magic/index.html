@@ -104,10 +104,13 @@
   <div class="bottom-dock">
     <div class="dock-btn-row">
       <button type="button" id="btn-shake-globe" class="btn-secondary-dock">
-        🔮 Lắc Quả Cầu
+        🔮 Lắc Cầu
+      </button>
+      <button type="button" id="btn-open-customize" class="btn-secondary-dock creator-only">
+        🎨 Tùy Chỉnh
       </button>
       <button type="button" id="btn-open-creator" class="btn-primary-dock creator-only">
-        ✨ Tạo Quả Cầu (39k)
+        ✨ Tạo Link &amp; QR
       </button>
     </div>
   </div>
@@ -193,9 +196,14 @@
         <div id="photo-preview-grid" class="photo-preview-grid"></div>
       </div>
 
-      <button type="button" id="btn-create-order" class="btn-primary-dock" style="width:100%; margin-top:6px;">
-        💳 Tạo Link Quả Cầu Tuyết Ngay (39.000đ)
-      </button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+        <button type="button" id="btn-preview-creator" class="btn-secondary-dock" style="flex:1;min-width:135px;padding:11px 14px;">
+          👁️ Áp Dụng &amp; Xem Thử
+        </button>
+        <button type="button" id="btn-create-order" class="btn-primary-dock" style="flex:1;min-width:135px;">
+          ✨ Tạo Link &amp; QR (39.000đ)
+        </button>
+      </div>
     </div>
   </div>
 
@@ -2201,13 +2209,21 @@
       document.getElementById('btn-close-gift').addEventListener('click', () => closeModal('modal-gift'));
       document.getElementById('btn-back-to-globe').addEventListener('click', () => closeModal('modal-gift'));
 
-      // Creator Modal Controls
-      document.getElementById('btn-open-creator').addEventListener('click', () => {
+      function openCreatorModalSynced() {
         document.getElementById('input-sender').value = appState.sender;
         document.getElementById('input-receiver').value = appState.receiver;
         document.getElementById('input-globe-text').value = appState.globeText;
         document.getElementById('input-wish').value = appState.wish;
         document.getElementById('modal-creator').classList.remove('hidden');
+      }
+
+      document.getElementById('btn-open-customize')?.addEventListener('click', openCreatorModalSynced);
+      document.getElementById('btn-open-creator').addEventListener('click', () => {
+        if (window.__creatorHasCustomized) {
+          document.getElementById('btn-create-order')?.click();
+          return;
+        }
+        openCreatorModalSynced();
       });
       document.getElementById('btn-close-creator').addEventListener('click', () => closeModal('modal-creator'));
 
@@ -2293,7 +2309,7 @@
         };
       }
 
-      document.getElementById('btn-create-order').addEventListener('click', async () => {
+      function syncCreatorInputsToState() {
         const sender = document.getElementById('input-sender').value.trim() || 'Minh Khang';
         const receiver = document.getElementById('input-receiver').value.trim() || 'Minh Khuê';
         const globeText = document.getElementById('input-globe-text').value.trim() || `Merry Christmas ${receiver}`;
@@ -2306,6 +2322,15 @@
         buildTextTargets(globeText);
         plaqueMat.map = createBrassPlaqueTexture(receiver);
         plaqueMat.needsUpdate = true;
+      }
+
+      document.getElementById('btn-preview-creator')?.addEventListener('click', () => {
+        syncCreatorInputsToState();
+        closeModal('modal-creator');
+      });
+
+      document.getElementById('btn-create-order').addEventListener('click', async () => {
+        syncCreatorInputsToState();
 
         const btn = document.getElementById('btn-create-order');
         btn.disabled = true;

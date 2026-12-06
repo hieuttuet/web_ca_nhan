@@ -50,10 +50,13 @@
     </div>
     <div class="dock-btn-row">
       <button type="button" id="btn-shake-fortune" class="btn-secondary-dock">
-        🎋 Xóc Quẻ Đầu Năm
+        🎋 Xóc Quẻ
+      </button>
+      <button type="button" id="btn-open-customize" class="btn-secondary-dock creator-only">
+        🎨 Tùy Chỉnh
       </button>
       <button type="button" id="btn-open-creator" class="btn-primary-dock creator-only">
-        ✨ Tạo Lì Xì (39k)
+        ✨ Tạo Link &amp; QR
       </button>
     </div>
   </div>
@@ -259,9 +262,14 @@
         <div id="upload-preview-wrap" class="upload-preview-wrap hidden"></div>
       </div>
 
-      <button type="button" id="btn-create-order" class="btn-submit-order">
-        💳 Tạo Link Lì Xì 3D Ngay (39.000đ)
-      </button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" id="btn-preview-creator" class="btn-submit-order" style="flex:1;min-width:135px;margin-top:0;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.28);color:#fff;">
+          👁️ Áp Dụng &amp; Xem Thử
+        </button>
+        <button type="button" id="btn-create-order" class="btn-submit-order" style="flex:1;min-width:135px;margin-top:0;">
+          ✨ Tạo Link &amp; QR (39.000đ)
+        </button>
+      </div>
     </div>
   </div>
 
@@ -3195,8 +3203,7 @@
         } catch (_) {}
       });
 
-      // Open Creator Studio (README: auto mute sound on open)
-      document.getElementById('btn-open-creator').addEventListener('click', () => {
+      function openCreatorModalSynced() {
         audio.setEnabled(false);
         document.getElementById('input-sender').value = appState.sender;
         document.getElementById('input-receiver').value = appState.receiver;
@@ -3211,6 +3218,15 @@
         applyMoneyType(appState.moneyType);
         applyCardMode(appState.cardMode);
         document.getElementById('modal-creator').classList.remove('hidden');
+      }
+
+      document.getElementById('btn-open-customize')?.addEventListener('click', openCreatorModalSynced);
+      document.getElementById('btn-open-creator').addEventListener('click', () => {
+        if (window.__creatorHasCustomized) {
+          document.getElementById('btn-create-order')?.click();
+          return;
+        }
+        openCreatorModalSynced();
       });
 
       // Card Mode Selector
@@ -3418,8 +3434,7 @@
         } catch (_) {}
       });
 
-      // Create Order Submit
-      document.getElementById('btn-create-order').addEventListener('click', async () => {
+      function syncCreatorInputsToState() {
         const sender = document.getElementById('input-sender').value.trim() || 'Người Bạn Thân';
         const receiver = document.getElementById('input-receiver').value.trim() || 'Bạn Yêu Thương';
         const occasion = document.getElementById('input-occasion').value.trim() || 'Chúc Mừng Năm Mới • Tài Lộc Bình An';
@@ -3441,6 +3456,18 @@
         computeShuffledPrizes();
         appState.voucher = appState.shuffledPrizes[0];
         appState.wish = wish;
+        return { sender, receiver, occasion, wish };
+      }
+
+      document.getElementById('btn-preview-creator')?.addEventListener('click', () => {
+        syncCreatorInputsToState();
+        document.getElementById('modal-creator').classList.add('hidden');
+        if (typeof showToast === 'function') showToast('✨ Đã áp dụng nội dung lên Lì Xì 3D!');
+      });
+
+      // Create Order Submit
+      document.getElementById('btn-create-order').addEventListener('click', async () => {
+        const { sender, receiver, occasion, wish } = syncCreatorInputsToState();
 
         const btn = document.getElementById('btn-create-order');
         btn.disabled = true;

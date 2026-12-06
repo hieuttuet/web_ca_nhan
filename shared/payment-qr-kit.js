@@ -91,6 +91,7 @@
   let activeEnginePath = '';
   let pollTimer = null;
   let activeConfig = null;
+  let activeSampleUploadCb = null;
   let modalInjected = false;
 
   // Trạng thái chọn gói & tip
@@ -647,7 +648,12 @@
     document.getElementById('pqk-btn-close').addEventListener('click', closeAll);
     document.getElementById('pqk-btn-cancel-plan').addEventListener('click', closeAll);
     document.getElementById('pqk-btn-upload-own-photos').addEventListener('click', () => {
-      const cb = activeConfig && typeof activeConfig.onUploadPhotos === 'function' ? activeConfig.onUploadPhotos : null;
+      const cb =
+        typeof activeSampleUploadCb === 'function'
+          ? activeSampleUploadCb
+          : activeConfig && typeof activeConfig.onUploadPhotos === 'function'
+            ? activeConfig.onUploadPhotos
+            : null;
       closeAll();
       if (cb) cb();
     });
@@ -799,6 +805,78 @@
     }
   }
 
+  function resolveSamplePhotoGate(cfg) {
+    if (typeof cfg.usesSamplePhotos === 'boolean') {
+      return {
+        shouldWarn: Boolean(cfg.usesSamplePhotos && !cfg.hasCustomPhotos && !editSession.active),
+        notice: cfg.samplePhotoNotice || null,
+        onUpload: typeof cfg.onUploadPhotos === 'function' ? cfg.onUploadPhotos : null
+      };
+    }
+
+    if (editSession.active) {
+      return { shouldWarn: false, notice: null, onUpload: null };
+    }
+
+    const fileInput = document.querySelector(
+      '#modal-customize input[type="file"], #modal-creator input[type="file"], #modal-create-gift input[type="file"], form input[type="file"]'
+    );
+    if (!fileInput) {
+      return { shouldWarn: false, notice: null, onUpload: null };
+    }
+
+    const payload = (cfg && cfg.payload) || {};
+    const userDidUpload = Boolean(typeof window !== 'undefined' && window.__userUploadedPhoto);
+    const isUploadedUrl = (val) => {
+      if (typeof val !== 'string') return false;
+      const s = val.trim();
+      if (!s || s.includes('sample-photos')) return false;
+      if (/\/storage\/v1\/object\//i.test(s) || /supabase\.co\/storage\//i.test(s)) return true;
+      return userDidUpload && (/^data:image\//i.test(s) || /^blob:/i.test(s));
+    };
+    const isPlainPhotoObj = (item) =>
+      item && typeof item === 'object' && isUploadedUrl(item.url || item.dataUrl || item.src);
+
+    let hasOwn = false;
+    if (Array.isArray(payload.photos)) {
+      hasOwn = payload.photos.some((p) => isUploadedUrl(p) || isPlainPhotoObj(p));
+    }
+    if (!hasOwn) {
+      for (const k of ['photo', 'moonPhoto', 'framePhoto', 'photoDataUrl', 'image', 'coverPhoto']) {
+        if (isUploadedUrl(payload[k])) {
+          hasOwn = true;
+          break;
+        }
+      }
+    }
+
+    const defaultOnUpload = () => {
+      const custBtn =
+        document.getElementById('btn-open-customize') ||
+        document.getElementById('btn-customize') ||
+        document.getElementById('btn-open-creator') ||
+        document.getElementById('btn-open-creator-modal');
+      if (custBtn) custBtn.click();
+      setTimeout(() => {
+        const targetEl =
+          (fileInput.id && document.querySelector(`label[for="${fileInput.id}"]`)) ||
+          fileInput.closest('.form-group, .form-field, .photo-multi-box') ||
+          fileInput;
+        if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 90);
+    };
+
+    return {
+      shouldWarn: !hasOwn,
+      notice:
+        cfg.samplePhotoNotice ||
+        'Hệ thống đang dùng ảnh/họa tiết minh họa mặc định. Hãy tải ảnh kỷ niệm riêng của bạn để món quà ý nghĩa hơn nhé!',
+      onUpload: typeof cfg.onUploadPhotos === 'function' ? cfg.onUploadPhotos : defaultOnUpload
+    };
+  }
+
   function openPlanSelectorStep(cfg, resolver) {
     ensureModalInjected();
     activeConfig = cfg;
@@ -807,17 +885,19 @@
     document.getElementById('pqk-plan-modal-title').textContent =
       cfg.occasion || cfg.cardTitle || 'VIP - Món Quà Kỷ Niệm, Tình Yêu, Sinh Nhật';
 
+    const gate = resolveSamplePhotoGate(cfg);
+    activeSampleUploadCb = gate.onUpload;
+
     const warnText = document.getElementById('pqk-sample-warn-text');
     const warnBtn = document.getElementById('pqk-btn-upload-own-photos');
-    const showSampleWarn = Boolean(cfg.usesSamplePhotos && !cfg.hasCustomPhotos && !editSession.active);
-    if (showSampleWarn) {
+    if (gate.shouldWarn) {
       if (warnText) {
         warnText.innerHTML =
-          cfg.samplePhotoNotice ||
-          'Hệ thống đang dùng <b>ảnh mẫu minh họa</b>. Tải ảnh kỷ niệm của hai bạn sẽ giúp món quà ý nghĩa hơn rất nhiều!';
+          gate.notice ||
+          'Hệ thống đang hiển thị ảnh mẫu minh họa. Hãy tải ảnh kỷ niệm của hai bạn để món quà ý nghĩa hơn nhé!';
       }
       if (warnBtn) {
-        warnBtn.style.display = typeof cfg.onUploadPhotos === 'function' ? 'inline-flex' : 'none';
+        warnBtn.style.display = typeof gate.onUpload === 'function' ? 'inline-flex' : 'none';
       }
       showOnlyModalStep('pqk-step-sample-warn');
     } else {

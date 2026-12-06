@@ -161,6 +161,10 @@
               <button type="button" class="photo-clear-btn" id="btn-clear-photos">🗑️ Khôi Phục 6 Tranh Mặc Định</button>
             </div>
             <div class="photo-grid" id="photo-preview-grid"></div>
+            <div class="photo-captions-wrap" id="photo-captions-wrap">
+              <button type="button" class="photo-captions-toggle" id="btn-toggle-photo-captions">✏️ Sửa lời nhắn cho từng ảnh</button>
+              <div class="photo-captions-list" id="photo-captions-list"></div>
+            </div>
           </div>
         </div>
 
@@ -2352,6 +2356,58 @@
         showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
       }
 
+      let showAllPhotoCaptions = false;
+      function renderPhotoCaptionsList() {
+        const listEl = document.getElementById('photo-captions-list');
+        const toggleBtn = document.getElementById('btn-toggle-photo-captions');
+        if (!listEl) return;
+        const hasOwn = Array.isArray(state.photos) && state.photos.length > 0;
+        const gridImgs = Array.from(document.querySelectorAll('#photo-preview-grid img'));
+        if (toggleBtn) {
+          if (hasOwn && state.photos.length >= 6) {
+            toggleBtn.style.display = 'none';
+          } else {
+            toggleBtn.style.display = 'inline-flex';
+            toggleBtn.textContent = showAllPhotoCaptions
+              ? '🔽 Thu gọn lời nhắn ảnh'
+              : hasOwn
+                ? '✏️ Sửa thêm lời nhắn khung khác'
+                : '✏️ Sửa lời nhắn cho 6 khung ảnh (tùy chọn)';
+          }
+        }
+        listEl.innerHTML = '';
+        const countToShow = showAllPhotoCaptions ? 6 : hasOwn ? state.photos.length : 0;
+        for (let i = 0; i < countToShow; i++) {
+          const row = document.createElement('div');
+          row.className = 'photo-caption-row';
+          const thumb = document.createElement('img');
+          thumb.className = 'photo-caption-thumb';
+          thumb.src = state.photos[i] || (gridImgs[i] && gridImgs[i].src) || '';
+          thumb.alt = `Ảnh ${i + 1}`;
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'modal-input photo-caption-input';
+          inp.dataset.idx = String(i);
+          inp.maxLength = 140;
+          inp.placeholder = `Lời nhắn cho ảnh #${i + 1}...`;
+          const mem = Array.isArray(state.memories) ? state.memories[i] : null;
+          const rawVal = (mem && mem['caption']) || '';
+          inp.value = rawVal.replace(/^"+|"+$/g, '');
+          inp.addEventListener('input', (e) => {
+            if (!Array.isArray(state.memories)) state.memories = [];
+            if (!state.memories[i]) state.memories[i] = { title: `Kỷ Niệm #${i + 1}`, 'caption': '' };
+            state.memories[i]['caption'] = e.target.value;
+          });
+          row.appendChild(thumb);
+          row.appendChild(inp);
+          listEl.appendChild(row);
+        }
+      }
+      document.getElementById('btn-toggle-photo-captions')?.addEventListener('click', () => {
+        showAllPhotoCaptions = !showAllPhotoCaptions;
+        renderPhotoCaptionsList();
+      });
+
       function renderPhotoPreviewGrid() {
         const grid = document.getElementById('photo-preview-grid');
         const label = document.getElementById('photo-count-label');
@@ -2389,6 +2445,8 @@
           }
           grid.appendChild(slot);
         }
+
+        renderPhotoCaptionsList();
       }
 
       function syncStateToModalInputs() {
@@ -2554,6 +2612,14 @@
       });
 
       function syncModalInputsToState() {
+        document.querySelectorAll('.photo-caption-input').forEach((inp) => {
+          const idx = Number(inp.dataset.idx);
+          if (!Number.isNaN(idx) && idx >= 0 && idx < 6 && Array.isArray(state.memories)) {
+            if (!state.memories[idx]) state.memories[idx] = { title: `Kỷ Niệm #${idx + 1}`, 'caption': '' };
+            const txt = inp.value.trim();
+            if (txt) state.memories[idx]['caption'] = txt;
+          }
+        });
         state.chapter1 = document.getElementById('in-line1').value.trim() || 'BẤT NGỜ CHƯA!';
         state.chapter2 = document.getElementById('in-line2').value.trim() || 'HAPPY BIRTHDAY';
         state.chapter3 = document.getElementById('in-line3').value.trim() || `TUỔI ${state.age} BÙNG NỔ!`;

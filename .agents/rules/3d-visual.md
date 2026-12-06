@@ -231,4 +231,28 @@ Mỗi template không được dừng ở mức "cảnh 3D tĩnh/lặp lại nh�
 9. **Ô Nhập Tâm Thư & Text Dài Trong Modal Tùy Chỉnh (4–5 Dòng Thoáng Rộng)**:
    - Mọi `<textarea>` nhập lời tâm thư, tin nhắn, hoặc đoạn text dài trong form tùy chỉnh phải đặt `rows="4"` (khi có từ 2 ô dài xếp chồng) đến `rows="5"` (khi chỉ có 1 ô tâm thư) và CSS riêng: `min-height: 110px–118px; line-height: 1.5; resize: vertical; flex-shrink: 0;` — **cấm** đặt `height` cố định nhỏ (`72px–86px`) hoặc để bị co ép trong flex container gây mất chữ khi cuộn.
 
+---
+
+## 11. Bộ Quy Chuẩn Form Tùy Chỉnh & Tạo QR Dùng Chung (38/38 Templates)
+
+1. **Chuẩn Hành Động Ở `.bottom-dock` & Modal Tùy Chỉnh**:
+   - Ngoài `.bottom-dock`, luôn hiển thị đủ nút **Xem Tâm Thư**, **🎨 Tùy Chỉnh**, và nút CTA **`✨ Tạo Link & QR`** (kèm giá) để khách bấm tạo đơn trực tiếp không cần qua bước ẩn.
+   - Ở chân Modal Tùy Chỉnh (`#modal-customize`), luôn đặt đúng 2 nút: **`👁️ Áp Dụng & Xem Thử`** (áp dụng nội dung lên 3D ngay để xem trước) và **`✨ Tạo Link & QR`** (lưu dữ liệu form vào state rồi gọi `PaymentQrKit.createOrderAndPay`).
+
+2. **Thứ Tự Các Trường Chuẩn Trong Form Tùy Chỉnh**:
+   - **Hàng 1:** Chip Preset nội dung gợi ý theo dịp (3–4 lựa chọn).
+   - **Hàng 2:** `Tên người nhận` | `Tên người gửi` (chia 2 cột đối xứng).
+   - **Hàng 3:** Trường đặc thù của mẫu (Ngày kỷ niệm / Số ngày / Danh hiệu / Tuổi...).
+   - **Hàng 4:** Ô Tâm thư / Text dài (`<textarea rows="4..5">`, `min-height: 110px–118px`, `line-height: 1.5`).
+   - **Hàng 5 (nếu mẫu có ảnh):** Khối upload ảnh hiển thị rõ `X/N ảnh riêng`, lưới thumbnail preview (nếu đang dùng ảnh mẫu phải gắn nhãn `Mẫu #1...` rõ ràng), nút `📸 Tải Ảnh Lên` và `🔄 Khôi Phục Ảnh Mẫu`.
+   - **Hàng 6:** Chọn sắc màu / Chủ đề (`theme-chips-row`).
+
+3. **Chuẩn Tạo QR, Chọn Gói, Tip & Cảnh Báo Ảnh Mẫu Qua `PaymentQrKit`**:
+   - **100% template** bắt buộc dùng `PaymentQrKit.createOrderAndPay(opts)` (dùng chung 4 gói `1m/6m/1y/lifetime`, Tip `5k/10k/20k/50k`, VietQR, Thiệp QR, Link `/q/...` và `?edit_token=` 3 lượt sửa).
+   - Với các template có gắn ảnh mẫu mặc định (như bộ `shared/sample-photos/couple/*.webp`), khi gọi `PaymentQrKit.createOrderAndPay` bắt buộc truyền:
+     - `usesSamplePhotos: true`
+     - `hasCustomPhotos: state.photos.length > 0`
+     - `onUploadPhotos: () => { /* mở lại modal tùy chỉnh & cuộn tới ô chọn ảnh */ }`
+   - Nếu khách quên tải ảnh riêng (`hasCustomPhotos === false`), `PaymentQrKit` sẽ tự động hiển thị hộp nhắc khéo ngay trong bước chọn gói kèm nút **`📸 Tải Ảnh Riêng Ngay`** để tránh gửi nhầm ảnh mẫu cho người nhận.
+
 

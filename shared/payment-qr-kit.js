@@ -427,6 +427,17 @@
         background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(251, 113, 133, 0.25);
         font-size: 0.74rem; color: #fecdd3; line-height: 1.42;
       }
+      .pqk-sample-warn {
+        display: none; border-radius: 12px; padding: 9px 11px; margin-bottom: 10px; text-align: left;
+        background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.5);
+        color: #fef3c7; font-size: 0.75rem; line-height: 1.42;
+      }
+      .pqk-sample-warn.show { display: flex; flex-direction: column; gap: 7px; }
+      .pqk-sample-warn-btn {
+        align-self: flex-start; border: 1px solid rgba(253, 224, 71, 0.55); border-radius: 999px;
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.32), rgba(217, 119, 6, 0.28));
+        color: #fef08a; font-weight: 800; font-size: 0.74rem; padding: 5px 12px; cursor: pointer;
+      }
       .pqk-plan-actions { display: flex; gap: 8px; }
       .pqk-btn-cancel {
         flex: 0 0 auto; padding: 11px 16px; border-radius: 999px; cursor: pointer;
@@ -546,6 +557,11 @@
             </div>
           </div>
 
+          <div class="pqk-sample-warn" id="pqk-sample-warn">
+            <div id="pqk-sample-warn-text">⚠️ Bạn đang dùng <b>ảnh mẫu minh họa</b> — nên tải ảnh kỷ niệm riêng của hai bạn để món quà ý nghĩa hơn nhé!</div>
+            <button type="button" class="pqk-sample-warn-btn" id="pqk-btn-upload-own-photos">📸 Tải Ảnh Riêng Ngay</button>
+          </div>
+
           <div class="pqk-note-box">
             ✨ Tặng kèm <b>Link tự chỉnh sửa nội dung & ảnh miễn phí 3 lần</b> ngay sau khi thanh toán (không cần đăng nhập).
           </div>
@@ -625,6 +641,11 @@
 
     document.getElementById('pqk-btn-close').addEventListener('click', closeAll);
     document.getElementById('pqk-btn-cancel-plan').addEventListener('click', closeAll);
+    document.getElementById('pqk-btn-upload-own-photos').addEventListener('click', () => {
+      const cb = activeConfig && typeof activeConfig.onUploadPhotos === 'function' ? activeConfig.onUploadPhotos : null;
+      closeAll();
+      if (cb) cb();
+    });
 
     // Chuyển lại sang chọn gói nếu khách bấm "← Đổi gói" ở màn VietQR
     document.getElementById('pqk-btn-change-plan').addEventListener('click', () => {
@@ -776,6 +797,23 @@
     currentBasePrice = resolveTemplateBasePrice(cfg.templateId, cfg.defaultAmount);
     document.getElementById('pqk-plan-modal-title').textContent =
       cfg.occasion || cfg.cardTitle || 'VIP - Món Quà Kỷ Niệm, Tình Yêu, Sinh Nhật';
+
+    const warnBox = document.getElementById('pqk-sample-warn');
+    const warnText = document.getElementById('pqk-sample-warn-text');
+    const warnBtn = document.getElementById('pqk-btn-upload-own-photos');
+    const showSampleWarn = Boolean(cfg.usesSamplePhotos && !cfg.hasCustomPhotos && !editSession.active);
+    if (warnBox) {
+      warnBox.classList.toggle('show', showSampleWarn);
+      if (showSampleWarn && warnText) {
+        warnText.innerHTML =
+          cfg.samplePhotoNotice ||
+          '⚠️ Bạn đang dùng <b>ảnh mẫu minh họa</b> — nên tải ảnh kỷ niệm riêng của hai bạn để món quà ý nghĩa hơn nhé!';
+      }
+      if (warnBtn) {
+        warnBtn.style.display = typeof cfg.onUploadPhotos === 'function' ? 'inline-flex' : 'none';
+      }
+    }
+
     showOnlyModalStep('pqk-step-plan');
     refreshPlanSelectorUI();
     document.getElementById('pqk-modal-payment').classList.remove('pqk-hidden');

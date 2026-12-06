@@ -147,12 +147,12 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" id="photo-count-label">🖼️ Ảnh Kỷ Niệm Pha Lê 3D (0/6 ảnh đã tải • Mặc định 6 tranh pha lê):</label>
+          <label class="form-label" id="photo-count-label">🖼️ Ảnh Kỷ Niệm Pha Lê 3D (0/6 ảnh riêng • Đang dùng 6 ảnh mẫu Couple):</label>
           <div class="photo-multi-box">
             <div class="photo-actions-row">
               <label class="photo-upload-btn" for="in-photos">📸 Tải Ảnh Lên (Tối đa 6)</label>
               <input type="file" id="in-photos" accept="image/*" multiple style="display:none;" />
-              <button type="button" class="photo-clear-btn" id="btn-clear-photos">🗑️ Khôi Phục 6 Tranh Mặc Định</button>
+              <button type="button" class="photo-clear-btn" id="btn-clear-photos">🔄 Khôi Phục 6 Ảnh Mẫu</button>
             </div>
             <div class="photo-grid" id="photo-preview-grid"></div>
           </div>
@@ -817,9 +817,18 @@
         return cvs;
       }
 
+      const DEFAULT_COUPLE_SAMPLES = [
+        '../../../shared/sample-photos/couple/couple-01.webp',
+        '../../../shared/sample-photos/couple/couple-02.webp',
+        '../../../shared/sample-photos/couple/couple-03.webp',
+        '../../../shared/sample-photos/couple/couple-04.webp',
+        '../../../shared/sample-photos/couple/couple-05.webp',
+        '../../../shared/sample-photos/couple/couple-06.webp'
+      ];
+
       function buildPhotoCanvas(idx) {
         const s = 768;
-        const dataUrl = state.photos[idx] || null;
+        const dataUrl = state.photos[idx] || DEFAULT_COUPLE_SAMPLES[idx] || null;
         if (!dataUrl) {
           return Promise.resolve(buildDefaultCrystalArt(idx));
         }
@@ -2044,7 +2053,7 @@
         const label = document.getElementById('photo-count-label');
         if (!grid) return;
         if (label) {
-          label.textContent = `🖼️ Ảnh Kỷ Niệm Pha Lê 3D (${state.photos.length}/6 ảnh đã tải • Mặc định 6 tranh pha lê):`;
+          label.textContent = `🖼️ Ảnh Kỷ Niệm Pha Lê 3D (${state.photos.length}/6 ảnh riêng • ${6 - state.photos.length} ảnh mẫu Couple):`;
         }
         grid.innerHTML = '';
         for (let i = 0; i < 6; i++) {
@@ -2068,10 +2077,17 @@
             slot.appendChild(rm);
             grid.appendChild(slot);
           } else {
-            const empty = document.createElement('div');
-            empty.className = 'photo-slot-empty';
-            empty.textContent = `#${i + 1}`;
-            grid.appendChild(empty);
+            const slot = document.createElement('div');
+            slot.className = 'photo-slot is-sample';
+            const img = document.createElement('img');
+            img.src = DEFAULT_COUPLE_SAMPLES[i] || '';
+            img.alt = `Ảnh mẫu ${i + 1}`;
+            const tag = document.createElement('span');
+            tag.className = 'photo-slot-sample-tag';
+            tag.textContent = `Mẫu #${i + 1}`;
+            slot.appendChild(img);
+            slot.appendChild(tag);
+            grid.appendChild(slot);
           }
         }
       }
@@ -2236,6 +2252,18 @@
             receiverName: state.receiver,
             occasion: `Valentine 14/2 • ${state.honorific}`,
             message: state.wish,
+            usesSamplePhotos: true,
+            hasCustomPhotos: Array.isArray(state.photos) && state.photos.length > 0,
+            samplePhotoNotice:
+              '⚠️ Bạn chưa tải ảnh riêng — hệ thống đang dùng <b>6 ảnh mẫu Couple</b>. Nên tải ảnh của hai bạn trước khi tạo link nhé!',
+            onUploadPhotos: () => {
+              const modal = document.getElementById('modal-customize');
+              if (modal) modal.classList.add('active');
+              const photoLabel = document.getElementById('photo-count-label');
+              if (photoLabel) {
+                setTimeout(() => photoLabel.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+              }
+            },
             payload: {
               presetKey: state.presetKey,
               honorific: state.honorific,

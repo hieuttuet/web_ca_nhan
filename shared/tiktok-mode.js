@@ -463,12 +463,52 @@
       'change',
       (e) => {
         const inp = e.target;
-        if (inp && inp.tagName === 'INPUT' && inp.type === 'file' && inp.files && inp.files.length > 0) {
-          window.__userUploadedPhoto = true;
+        if (inp && inp.tagName === 'INPUT' && inp.type === 'file') {
+          if (inp.files && inp.files.length > 0) {
+            window.__userUploadedPhoto = true;
+          }
+          if (inp.id) {
+            const st = document.querySelector(`.vn-file-status[data-for="${inp.id}"]`);
+            if (st) {
+              st.textContent =
+                inp.files && inp.files.length > 0
+                  ? `Đã chọn ${inp.files.length} ảnh ✓`
+                  : 'Chưa chọn ảnh nào';
+            }
+          }
         }
       },
       true
     );
+
+    if (!document.getElementById('shared-vn-file-picker-style')) {
+      const fStyle = document.createElement('style');
+      fStyle.id = 'shared-vn-file-picker-style';
+      fStyle.textContent = `
+        .vn-file-picker {
+          display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+          width: 100%; padding: 8px 11px; border-radius: 10px;
+          border: 1px dashed rgba(225, 29, 72, 0.45);
+          background: rgba(244, 63, 94, 0.08);
+          cursor: pointer; box-sizing: border-box;
+          transition: border-color 0.18s ease, background 0.18s ease;
+        }
+        .vn-file-picker:hover {
+          border-color: rgba(244, 63, 94, 0.8);
+          background: rgba(244, 63, 94, 0.14);
+        }
+        .vn-file-btn-pill {
+          display: inline-flex; align-items: center; gap: 6px;
+          padding: 6px 12px; border-radius: 8px;
+          background: linear-gradient(135deg, #e11d48, #be123c);
+          color: #ffffff; font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+        }
+        .vn-file-status {
+          font-size: 0.78rem; font-weight: 600; opacity: 0.88;
+        }
+      `;
+      document.head.appendChild(fStyle);
+    }
 
     const PREVIEW_AND_MODAL_PAY_SELECTOR = [
       '#btn-preview-creator',

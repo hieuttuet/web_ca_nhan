@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import '../templates-catalog';
 import { LEGAL_INFO } from '../lib/legal-config';
+import LegalPageLayout from './LegalPageLayout';
 
 const inputStyle = {
   width: '100%',
@@ -247,47 +248,43 @@ export default function SupportCenterClient() {
     }
   }
 
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-      {/* Thanh chọn chức năng hỗ trợ */}
-      <div
+  const supportTopNav = [
+    { id: 'lookup', label: '⚡ Tra Cứu & Tự Mở Khóa' },
+    { id: 'form', label: '📝 Gửi Phiếu Khiếu Nại' },
+    { id: 'direct', label: '💬 Kênh Hỗ Trợ Trực Tiếp' }
+  ].map((t) => {
+    const active = activeTab === t.id;
+    return (
+      <button
+        key={t.id}
+        type="button"
+        onClick={() => setActiveTab(t.id)}
         style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
-          gap: '10px',
-          padding: '6px',
-          borderRadius: '14px',
-          background: 'rgba(255, 255, 255, 0.04)',
-          border: '1px solid rgba(255, 255, 255, 0.08)'
+          padding: '8px 14px',
+          borderRadius: '999px',
+          fontSize: '0.82rem',
+          fontWeight: 600,
+          cursor: 'pointer',
+          border: active ? '1px solid rgba(255, 92, 168, 0.65)' : '1px solid rgba(255, 255, 255, 0.12)',
+          background: active
+            ? 'linear-gradient(135deg, rgba(225, 29, 72, 0.28), rgba(147, 51, 234, 0.28))'
+            : 'rgba(255, 255, 255, 0.04)',
+          color: active ? '#ffffff' : '#cbd5e1'
         }}
       >
-        {[
-          { id: 'lookup', label: '⚡ Tra Cứu & Tự Mở Khóa' },
-          { id: 'form', label: '📝 Gửi Phiếu Khiếu Nại' },
-          { id: 'direct', label: '💬 Kênh Hỗ Trợ Trực Tiếp' }
-        ].map((t) => {
-          const active = activeTab === t.id;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setActiveTab(t.id)}
-              style={{
-                padding: '10px 14px',
-                borderRadius: '10px',
-                border: active ? '1px solid rgba(56, 189, 248, 0.5)' : '1px solid transparent',
-                background: active ? 'rgba(56, 189, 248, 0.16)' : 'transparent',
-                color: active ? '#e0f2fe' : '#cbd5e1',
-                fontWeight: 700,
-                fontSize: '0.86rem',
-                cursor: 'pointer'
-              }}
-            >
-              {t.label}
-            </button>
-          );
-        })}
-      </div>
+        {t.label}
+      </button>
+    );
+  });
+
+  return (
+    <LegalPageLayout
+      title="Trung tâm Hỗ trợ & Tra cứu đơn hàng"
+      subtitle="Cam kết bảo vệ quyền lợi khách hàng 100% • Tiếp nhận đối soát và phản hồi trong 5 – 15 phút."
+      activePath="/ho-tro"
+      topNav={supportTopNav}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
 
       {/* TAB 1: TRA CỨU & QUẢN LÝ/XÓA BẰNG MÃ */}
       {activeTab === 'lookup' && (
@@ -619,7 +616,7 @@ export default function SupportCenterClient() {
                 </div>
                 <p style={{ margin: '8px 0 14px' }}>
                   Bộ phận CSKH đã ghi nhận yêu cầu và đang kiểm tra đối soát. Chúng tôi sẽ phản hồi qua Zalo/SĐT của
-                  bạn trong <b>5 – 15 phút</b> (khung giờ {LEGAL_INFO.supportHours}).
+                  bạn trong <b>5 – 15 phút</b>.
                 </p>
               </div>
               <button
@@ -814,6 +811,7 @@ export default function SupportCenterClient() {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </LegalPageLayout>
   );
 }

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { LEGAL_INFO, POLICY_LINKS } from '../lib/legal-config';
 
-export default function LegalPageLayout({ title, subtitle, activePath, children }) {
+export default function LegalPageLayout({ title, subtitle, activePath, topNav, children }) {
   return (
     <div
       style={{
@@ -83,7 +83,7 @@ export default function LegalPageLayout({ title, subtitle, activePath, children 
 
       <main style={{ maxWidth: '960px', margin: '0 auto', padding: '32px 20px 64px' }}>
         <nav
-          aria-label="Danh mục chính sách"
+          aria-label={topNav ? 'Chức năng hỗ trợ' : 'Danh mục chính sách'}
           style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -91,31 +91,32 @@ export default function LegalPageLayout({ title, subtitle, activePath, children 
             marginBottom: '24px'
           }}
         >
-          {POLICY_LINKS.map((item) => {
-            const isActive = item.href === activePath;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                style={{
-                  padding: '8px 14px',
-                  borderRadius: '999px',
-                  fontSize: '0.82rem',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                  border: isActive
-                    ? '1px solid rgba(255, 92, 168, 0.65)'
-                    : '1px solid rgba(255, 255, 255, 0.12)',
-                  background: isActive
-                    ? 'linear-gradient(135deg, rgba(225, 29, 72, 0.28), rgba(147, 51, 234, 0.28))'
-                    : 'rgba(255, 255, 255, 0.04)',
-                  color: isActive ? '#ffffff' : '#cbd5e1'
-                }}
-              >
-                {item.shortLabel}
-              </Link>
-            );
-          })}
+          {topNav ||
+            POLICY_LINKS.map((item) => {
+              const isActive = item.href === activePath;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  style={{
+                    padding: '8px 14px',
+                    borderRadius: '999px',
+                    fontSize: '0.82rem',
+                    fontWeight: 600,
+                    textDecoration: 'none',
+                    border: isActive
+                      ? '1px solid rgba(255, 92, 168, 0.65)'
+                      : '1px solid rgba(255, 255, 255, 0.12)',
+                    background: isActive
+                      ? 'linear-gradient(135deg, rgba(225, 29, 72, 0.28), rgba(147, 51, 234, 0.28))'
+                      : 'rgba(255, 255, 255, 0.04)',
+                    color: isActive ? '#ffffff' : '#cbd5e1'
+                  }}
+                >
+                  {item.shortLabel}
+                </Link>
+              );
+            })}
         </nav>
 
         <article
@@ -170,7 +171,7 @@ export default function LegalPageLayout({ title, subtitle, activePath, children 
             © 2026 Bản quyền thuộc về {LEGAL_INFO.hkdShortName} ({LEGAL_INFO.domain}).
           </div>
           <div>
-            Hỗ trợ ({LEGAL_INFO.supportHours}): {LEGAL_INFO.hotline} • {LEGAL_INFO.email}
+            {LEGAL_INFO.hotline} • {LEGAL_INFO.email}
           </div>
         </footer>
       </main>

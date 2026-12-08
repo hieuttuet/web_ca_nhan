@@ -1,4 +1,3 @@
-import LegalPageLayout from '../../components/LegalPageLayout';
 import SupportCenterClient from '../../components/SupportCenterClient';
 
 export const metadata = {
@@ -8,13 +7,5 @@ export const metadata = {
 };
 
 export default function SupportPage() {
-  return (
-    <LegalPageLayout
-      title="Trung tâm Hỗ trợ & Tra cứu đơn hàng"
-      subtitle="Cam kết bảo vệ quyền lợi khách hàng 100% • Tiếp nhận đối soát và phản hồi trong 5 – 15 phút (8h00 – 24h00)."
-      activePath="/ho-tro"
-    >
-      <SupportCenterClient />
-    </LegalPageLayout>
-  );
+  return <SupportCenterClient />;
 }

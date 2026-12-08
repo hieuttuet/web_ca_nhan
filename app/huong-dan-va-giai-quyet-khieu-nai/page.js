@@ -4,7 +4,7 @@ import { LEGAL_INFO } from '../../lib/legal-config';
 export const metadata = {
   title: 'Hướng dẫn mua hàng & Giải quyết khiếu nại | Món Quà 3D',
   description:
-    'Hướng dẫn 4 bước tạo quà tặng 3D, quy trình tiếp nhận giải quyết khiếu nại và công cụ tự quản lý/xóa dữ liệu bằng Mã bảo mật PIN.'
+    'Hướng dẫn 4 bước tạo quà tặng 3D và quy trình tiếp nhận giải quyết khiếu nại khách hàng tại Món Quà 3D.'
 };
 
 export default function GuideAndComplaintsPage() {
@@ -64,25 +64,6 @@ export default function GuideAndComplaintsPage() {
             <b>Bước 3 – Giải quyết dứt điểm:</b> Thực hiện mở khóa link thủ công, sửa lỗi kỹ thuật hoặc hoàn tiền 100%
             theo đúng Chính sách đổi trả và hoàn tiền. Mọi tranh chấp phát sinh (nếu có) sẽ được ưu tiên giải quyết trên
             tinh thần thương lượng, hòa giải và bảo vệ quyền lợi hợp pháp của người tiêu dùng.
-          </li>
-        </ul>
-      </LegalSection>
-
-      <LegalSection heading="Mục 5: Phương tiện và công cụ để người dùng tiếp cận, chỉnh sửa và xóa dữ liệu">
-        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <li>
-            Website không yêu cầu đăng ký tài khoản. Ngay sau khi thanh toán thành công, hệ thống cấp cho người mua{' '}
-            <b>Mã đơn hàng</b> (<code>LOVE...</code>) kèm <b>Mã bảo mật quản lý (PIN)</b> riêng biệt.
-          </li>
-          <li>
-            Khách hàng có thể chủ động truy cập mục <b>&ldquo;Tra Cứu &amp; Tự Mở Khóa&rdquo;</b> ngay trên website,
-            nhập đồng thời Mã đơn hàng và Mã bảo mật để kiểm tra hoặc thực hiện xóa vĩnh viễn toàn bộ hình ảnh, lời chúc
-            khỏi cơ sở dữ liệu ngay lập tức mà không cần chờ duyệt.
-          </li>
-          <li>
-            Trường hợp làm mất mã bảo mật, khách hàng có thể gửi yêu cầu kèm ảnh chụp biên lai giao dịch qua mục Phiếu
-            Khiếu Nại hoặc Zalo <b>{LEGAL_INFO.hotline}</b> để được kỹ thuật viên hỗ trợ xác minh và xóa dữ liệu trong
-            vòng 24 giờ.
           </li>
         </ul>
       </LegalSection>

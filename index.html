@@ -1952,12 +1952,12 @@
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
             </a>
-            <button type="button" class="footer-social-btn" onclick="openComplaintModal('form')" title="Gửi yêu cầu hỗ trợ">
+            <a href="/ho-tro?tab=form" class="footer-social-btn" title="Gửi yêu cầu hỗ trợ">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="4" width="20" height="16" rx="2" />
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
-            </button>
+            </a>
           </div>
         </div>
 
@@ -1976,8 +1976,8 @@
         <div>
           <h4 class="footer-col-title">Hỗ trợ khách hàng</h4>
           <ul class="footer-link-list">
-            <li><button type="button" class="footer-link-btn" onclick="openComplaintModal('lookup')">Tra cứu đơn &amp; Quản lý/Xóa thiệp</button></li>
-            <li><button type="button" class="footer-link-btn" onclick="openComplaintModal('form')">Gửi phiếu khiếu nại trực tuyến</button></li>
+            <li><a href="/ho-tro?tab=lookup" class="footer-link-btn">Tra cứu đơn &amp; Quản lý/Xóa thiệp</a></li>
+            <li><a href="/ho-tro?tab=form" class="footer-link-btn">Gửi phiếu khiếu nại trực tuyến</a></li>
             <li style="font-size:0.8rem; color:#94a3b8; line-height:1.5;">Hotline / Zalo CSKH: <strong style="color:#e2e8f0;">[Số điện thoại của bạn]</strong></li>
             <li style="font-size:0.8rem; color:#94a3b8; line-height:1.5;">Email: <strong style="color:#e2e8f0;">[Email của bạn]</strong></li>
           </ul>
@@ -3572,12 +3572,7 @@
         if (manageBtn) {
           manageBtn.addEventListener('click', () => {
             modal.style.display = 'none';
-            if (typeof switchComplaintTab === 'function') switchComplaintTab('lookup');
-            const target = document.getElementById('manage-order-code');
-            if (target) {
-              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              setTimeout(() => target.focus(), 350);
-            }
+            window.location.href = '/ho-tro?tab=lookup#manage-section';
           });
         }
         modal.style.display = 'flex';

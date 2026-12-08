@@ -190,6 +190,32 @@ export default function HieuAdminDashboardPage() {
     } catch (_) {}
   }
 
+  async function deleteOrderContent(orderCode) {
+    if (
+      !confirm(
+        `Xóa vĩnh viễn toàn bộ ẢNH trên Storage và THÔNG TIN CÁ NHÂN (tên, lời chúc) của đơn ${orderCode}?\n\nDoanh thu thống kê vẫn được giữ nguyên. Hành động này không thể hoàn tác.`
+      )
+    ) {
+      return;
+    }
+    try {
+      const res = await fetch(`/api/admin/orders?orderCode=${encodeURIComponent(orderCode)}`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
+        body: JSON.stringify({ orderCode })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        alert(`Đã xóa sạch nội dung & ${data.deletedFiles || 0} file ảnh của đơn ${orderCode}.`);
+        loadOrders({ nextPage: page });
+      } else {
+        alert(data.error || 'Không thể xóa dữ liệu đơn hàng.');
+      }
+    } catch (_) {
+      alert('Lỗi kết nối khi xóa dữ liệu đơn hàng.');
+    }
+  }
+
   async function toggleComplaintStatus(item) {
     const nextStatus = item.status === 'RESOLVED' ? 'PENDING' : 'RESOLVED';
     const res = await fetch('/api/admin/complaints', {
@@ -735,6 +761,35 @@ export default function HieuAdminDashboardPage() {
                               }}
                             >
                               ✅ Duyệt PAID
+                            </button>
+                          )}
+                          {ord.payload?._meta?.deletedAt ? (
+                            <span
+                              style={{
+                                ...btnBase,
+                                cursor: 'default',
+                                border: '1px solid rgba(148,163,184,0.35)',
+                                background: 'rgba(148,163,184,0.12)',
+                                color: '#94a3b8'
+                              }}
+                              title={`Đã xóa lúc ${new Date(ord.payload._meta.deletedAt).toLocaleString('vi-VN')}`}
+                            >
+                              🧹 Đã xóa nội dung
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => deleteOrderContent(ord.order_code)}
+                              style={{
+                                ...btnBase,
+                                border: '1px solid rgba(239,68,68,0.55)',
+                                background: 'rgba(239,68,68,0.16)',
+                                color: '#fca5a5',
+                                fontWeight: 700
+                              }}
+                              title="Xóa sạch ảnh trên Supabase Storage và xóa tên/lời chúc của đơn này"
+                            >
+                              🗑️ Xóa nội dung & Ảnh
                             </button>
                           )}
                         </td>

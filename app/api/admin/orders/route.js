@@ -5,6 +5,7 @@ import {
   computePayloadWithPaidExpiry,
   isMissingColumnSchemaError
 } from '../../../../lib/order-utils';
+import { purgeOrderContentAndPhotos } from '../../../../lib/cleanup-pending';
 
 export const dynamic = 'force-dynamic';
 
@@ -235,5 +236,55 @@ export async function PATCH(req) {
     return NextResponse.json({ success: true, orderCode, status });
   } catch (err) {
     return NextResponse.json({ error: err.message }, { status: 500 });
+  }
+}
+
+export async function DELETE(req) {
+  if (!isAuthorized(req)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !supabaseKey) {
+    return NextResponse.json({ error: 'Chưa cấu hình SUPABASE' }, { status: 500 });
+  }
+
+  try {
+    const { searchParams } = new URL(req.url);
+    const body = await req.json().catch(() => ({}));
+    const orderCode = String(body.orderCode || searchParams.get('orderCode') || '').trim().toUpperCase();
+    if (!orderCode) {
+      return NextResponse.json({ error: 'Thiếu orderCode' }, { status: 400 });
+    }
+
+    const fetchRes = await fetch(
+      `${supabaseUrl}/rest/v1/orders?order_code=eq.${encodeURIComponent(orderCode)}&select=*`,
+      {
+        headers: {
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`
+        },
+        cache: 'no-store'
+      }
+    );
+    const rows = await fetchRes.json();
+    if (!Array.isArray(rows) || rows.length === 0) {
+      return NextResponse.json({ error: 'Không tìm thấy đơn hàng' }, { status: 404 });
+    }
+
+    const result = await purgeOrderContentAndPhotos(rows[0], {
+      supabaseUrl,
+      supabaseKey,
+      deletedBy: 'admin'
+    });
+
+    return NextResponse.json({
+      success: true,
+      orderCode: result.orderCode,
+      deletedFiles: result.deletedFiles,
+      deletedAt: result.deletedAt
+    });
+  } catch (err) {
+    return NextResponse.json({ error: err?.message || 'Xóa dữ liệu đơn thất bại' }, { status: 500 });
   }
 }

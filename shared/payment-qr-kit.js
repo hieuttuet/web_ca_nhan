@@ -617,8 +617,15 @@
           </div>
 
           <div class="pqk-edit-link-box" id="pqk-edit-link-box" style="display:none;">
-            <div class="pqk-edit-link-title" id="pqk-edit-link-title">✏️ Link tự chỉnh sửa sau mua (Còn 3/3 lần)</div>
-            <div class="pqk-edit-link-desc">Lưu riêng link này để tự sửa tên, lời chúc hoặc đổi ảnh khi cần (không gửi link này cho người nhận):</div>
+            <div class="pqk-edit-link-title" id="pqk-edit-link-title">✏️ Link tự chỉnh sửa & Mã bảo mật (Còn 3/3 lần)</div>
+            <div class="pqk-edit-link-desc">Lưu riêng link hoặc mã bảo mật này để tự sửa tên, lời chúc, đổi ảnh hoặc xóa thiệp khi cần (không gửi cho người nhận):</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(15,23,42,0.75);border:1px solid rgba(251,191,36,0.45);border-radius:10px;padding:8px 10px;margin-bottom:8px;">
+              <div style="text-align:left;min-width:0;">
+                <div style="font-size:0.7rem;color:#cbd5e1;">🔐 Mã bảo mật quản lý / xóa thiệp:</div>
+                <strong id="pqk-manage-pin" style="font-size:0.96rem;letter-spacing:0.12em;color:#fde047;font-family:monospace;"></strong>
+              </div>
+              <button type="button" id="pqk-btn-copy-pin" class="pqk-btn-secondary" style="width:auto;padding:6px 12px;font-size:0.74rem;border-color:rgba(251,191,36,0.55);color:#fef08a;flex-shrink:0;">📋 Copy Mã</button>
+            </div>
             <input id="pqk-edit-url" type="text" class="pqk-input" readonly style="margin-bottom:7px; border-color:rgba(52,211,153,0.45); color:#a7f3d0;" />
             <div class="pqk-btn-row" style="margin-bottom:0;">
               <button type="button" id="pqk-btn-copy-edit" class="pqk-btn-secondary" style="border-color:rgba(52,211,153,0.5); color:#6ee7b7;">📋 Copy Link Sửa</button>
@@ -714,6 +721,17 @@
         await navigator.clipboard.writeText(document.getElementById('pqk-share-url').value);
         btn.textContent = 'Đã chép ✓';
         setTimeout(() => { btn.textContent = '📋 Copy Link Quà'; }, 2000);
+      } catch (_) {}
+    });
+
+    document.getElementById('pqk-btn-copy-pin').addEventListener('click', async () => {
+      const btn = document.getElementById('pqk-btn-copy-pin');
+      const pin = (document.getElementById('pqk-manage-pin').textContent || '').trim();
+      if (!pin) return;
+      try {
+        await navigator.clipboard.writeText(pin);
+        btn.textContent = 'Đã chép ✓';
+        setTimeout(() => { btn.textContent = '📋 Copy Mã'; }, 2000);
       } catch (_) {}
     });
 
@@ -1018,7 +1036,8 @@
     if (editTokenToUse) {
       const editUrl = buildEditUrl(orderCode, editTokenToUse, activeEnginePath || window.location.pathname);
       document.getElementById('pqk-edit-link-title').textContent =
-        `✏️ Link tự chỉnh sửa sau mua (Còn ${editsLeft}/3 lần)`;
+        `✏️ Link tự chỉnh sửa & Mã bảo mật (Còn ${editsLeft}/3 lần)`;
+      document.getElementById('pqk-manage-pin').textContent = editTokenToUse;
       document.getElementById('pqk-edit-url').value = editUrl;
       editBox.style.display = 'block';
 
@@ -1027,6 +1046,8 @@
         editToken: editTokenToUse,
         editsRemaining: editsLeft,
         enginePath: activeEnginePath || window.location.pathname,
+        receiverName: cfg.receiverName || '',
+        occasion: cfg.occasion || '',
         status: 'PAID'
       });
     } else {

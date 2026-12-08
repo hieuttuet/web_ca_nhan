@@ -1,5 +1,5 @@
 import '../../../templates-catalog.js';
-import { isOrderExpired } from '../../../lib/order-utils';
+import { isOrderDeleted, isOrderExpired } from '../../../lib/order-utils';
 
 export const dynamic = 'force-dynamic';
 
@@ -42,6 +42,12 @@ export async function generateMetadata({ params }) {
   const order = await fetchOrderByCode(code);
   const tpl = resolveTemplate(order);
 
+  if (order && isOrderDeleted(order)) {
+    return {
+      title: '🧹 Nội dung thiệp này đã được chủ sở hữu xóa'
+    };
+  }
+
   if (order && order.status === 'PAID' && isOrderExpired(order)) {
     return {
       title: '⏳ Đường link món quà đã hết thời hạn lưu trữ'
@@ -80,6 +86,46 @@ export default async function GiftShortLinkPage({ params }) {
   const code = String(params.orderCode || '').toUpperCase().trim();
   const order = await fetchOrderByCode(code);
   const tpl = resolveTemplate(order);
+
+  if (order && isOrderDeleted(order)) {
+    return (
+      <main
+        style={{
+          minHeight: '100dvh',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '24px',
+          textAlign: 'center',
+          background: 'radial-gradient(circle at 50% 40%, #1e1b4b 0%, #090d16 70%, #030712 100%)',
+          color: '#f8fafc'
+        }}
+      >
+        <div style={{ fontSize: '3.2rem', marginBottom: '12px' }}>🧹</div>
+        <h1 style={{ fontSize: '1.45rem', color: '#fda4af', margin: '0 0 10px' }}>
+          Thiệp này đã được xóa vĩnh viễn
+        </h1>
+        <p style={{ maxWidth: '460px', fontSize: '0.92rem', color: '#cbd5e1', lineHeight: 1.6, margin: '0 0 20px' }}>
+          Chủ sở hữu đơn hàng <b>{code}</b> đã yêu cầu xóa toàn bộ hình ảnh và thông tin cá nhân khỏi hệ thống.
+        </p>
+        <a
+          href="/"
+          style={{
+            padding: '10px 22px',
+            borderRadius: '999px',
+            background: 'linear-gradient(135deg, #e11d48, #9333ea)',
+            color: '#fff',
+            textDecoration: 'none',
+            fontWeight: 700,
+            fontSize: '0.9rem'
+          }}
+        >
+          ✨ Tạo Món Quà 3D Mới
+        </a>
+      </main>
+    );
+  }
 
   if (order && order.status === 'PAID' && isOrderExpired(order)) {
     return (

@@ -1,1 +1,1507 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /><title>Mật Mã Tình Yêu 14/2 • Quả Cầu Ảnh &amp; Thư Cupid 3D</title><link rel="icon" href="../../../favicon.svg" type="image/svg+xml" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" /> <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script> <script src="../../../shared/payment-qr-kit.js"></script> <link rel="stylesheet" href="./style.css" /></head><body> <canvas id="webgl-canvas"></canvas> <header class="top-hud"> <div class="hud-group"> <a href="../../../index.html" class="hud-pill creator-only" id="btn-home">← Trang chủ</a> </div> <div class="hud-group"> <button type="button" class="hud-pill" id="btn-replay">🔄 Xem lại</button> <button type="button" class="hud-pill" id="btn-sound">🔇 Âm thanh</button> </div> </header> <section class="stage-layer stage-phone is-active" id="stage-phone"> <div class="phone-frame" id="phone-frame"> <div class="phone-screen"> <div class="dynamic-island"><span class="island-lens"></span></div> <div class="phone-wallpaper" id="phone-wallpaper"></div> <div class="phone-hearts-overlay" id="phone-hearts-overlay"></div> <div class="phone-subscreen lock-screen is-active" id="sub-lock"> <div class="lock-clock-box"> <div class="lock-time" id="lock-time">22:11</div> <div class="lock-date" id="lock-date">Thứ Năm, 3 tháng 12</div> </div> <div class="lock-bottom-stack"> <button type="button" class="lock-notif-card" id="btn-lock-notif"> <div class="notif-app-icon">💬</div> <div class="notif-body"> <div class="notif-sender"> <span id="notif-sender-name">Anh iu ♥</span> <span class="notif-time">bây giờ</span> </div> <div class="notif-preview" id="notif-preview-text">hello bé iu</div> </div> </button> <div class="lock-shortcuts"> <div class="lock-icon-btn">🔦</div> <div class="lock-icon-btn">📷</div> </div> </div> </div> <div class="phone-subscreen passcode-screen" id="sub-passcode"> <div class="bears-stage" id="bears-stage"> <svg class="bear-sprite bear-left" viewBox="0 0 100 110"> <circle cx="28" cy="24" r="12" fill="#b9835b"/><circle cx="28" cy="24" r="6" fill="#dfb392"/> <circle cx="72" cy="24" r="12" fill="#b9835b"/><circle cx="72" cy="24" r="6" fill="#dfb392"/> <ellipse cx="50" cy="76" rx="22" ry="26" fill="#c79168"/> <ellipse cx="50" cy="78" rx="13" ry="17" fill="#e5bf9f"/> <circle cx="50" cy="40" r="24" fill="#c79168"/> <ellipse cx="50" cy="46" rx="11" ry="8" fill="#ebd0b8"/> <circle cx="50" cy="43" r="3.2" fill="#3a2119"/> <circle cx="40" cy="37" r="2.8" fill="#2b1710"/><circle cx="60" cy="37" r="2.8" fill="#2b1710"/> <ellipse cx="34" cy="43" rx="4.5" ry="2.5" fill="#f398ab" opacity="0.75"/> <ellipse cx="66" cy="43" rx="4.5" ry="2.5" fill="#f398ab" opacity="0.75"/> <path d="M22 14 L32 19 L25 25 Z" fill="#ff7ca3"/><path d="M36 12 L32 19 L40 20 Z" fill="#ff7ca3"/> <circle cx="32" cy="18" r="3" fill="#ff5488"/> <ellipse cx="33" cy="96" rx="8" ry="6" fill="#b9835b"/><ellipse cx="67" cy="96" rx="8" ry="6" fill="#b9835b"/> </svg> <svg class="bear-sprite bear-right" viewBox="0 0 100 110"> <circle cx="28" cy="24" r="12" fill="#b9835b"/><circle cx="28" cy="24" r="6" fill="#dfb392"/> <circle cx="72" cy="24" r="12" fill="#b9835b"/><circle cx="72" cy="24" r="6" fill="#dfb392"/> <ellipse cx="50" cy="76" rx="22" ry="26" fill="#c79168"/> <ellipse cx="50" cy="78" rx="13" ry="17" fill="#e5bf9f"/> <circle cx="50" cy="40" r="24" fill="#c79168"/> <ellipse cx="50" cy="46" rx="11" ry="8" fill="#ebd0b8"/> <circle cx="50" cy="43" r="3.2" fill="#3a2119"/> <circle cx="40" cy="37" r="2.8" fill="#2b1710"/><circle cx="60" cy="37" r="2.8" fill="#2b1710"/> <ellipse cx="34" cy="43" rx="4.5" ry="2.5" fill="#f398ab" opacity="0.75"/> <ellipse cx="66" cy="43" rx="4.5" ry="2.5" fill="#f398ab" opacity="0.75"/> <circle cx="34" cy="67" r="7" fill="#e63b5a"/><circle cx="44" cy="64" r="6.5" fill="#f45471"/><circle cx="39" cy="73" r="6.5" fill="#d82b4b"/> <ellipse cx="33" cy="96" rx="8" ry="6" fill="#b9835b"/><ellipse cx="67" cy="96" rx="8" ry="6" fill="#b9835b"/> </svg> </div> <div class="passcode-header"> <div class="passcode-title">Nhập mật mã tình yêu</div> <div class="passcode-hint" id="passcode-hint">mật khẩu là: 0000</div> <div class="passcode-dots" id="passcode-dots"> <span class="pass-dot"></span> <span class="pass-dot"></span> <span class="pass-dot"></span> <span class="pass-dot"></span> </div> </div> <div class="keypad-grid" id="keypad-grid"> <button type="button" class="key-btn" data-key="1">1</button> <button type="button" class="key-btn" data-key="2">2</button> <button type="button" class="key-btn" data-key="3">3</button> <button type="button" class="key-btn" data-key="4">4</button> <button type="button" class="key-btn" data-key="5">5</button> <button type="button" class="key-btn" data-key="6">6</button> <button type="button" class="key-btn" data-key="7">7</button> <button type="button" class="key-btn" data-key="8">8</button> <button type="button" class="key-btn" data-key="9">9</button> <button type="button" class="key-btn key-zero" data-key="0">0</button> </div> <button type="button" class="pass-cancel-btn" id="btn-pass-cancel">Hủy</button> </div> <div class="phone-subscreen chat-screen" id="sub-chat"> <div class="chat-topbar"> <div class="chat-user-info"> <span style="font-size: 16px; color: #ff2c74;">‹</span> <div class="chat-avatar-wrap"> <img id="chat-avatar-img" src="" alt="Avatar" /> <span class="online-dot"></span> </div> <div> <div class="chat-user-name" id="chat-sender-name">Anh iu ♥</div> <div class="chat-user-status">Đang hoạt động</div> </div> </div> <div class="chat-actions"> <span>📞</span> <span>📹</span> </div> </div> <div class="chat-messages" id="chat-messages"></div> <div class="chat-gift-zone" id="chat-gift-zone"> <button type="button" class="btn-chat-gift" id="btn-chat-gift" title="Chạm mở quà bất ngờ"> <svg width="56" height="56" viewBox="0 0 64 64" fill="none"> <rect x="12" y="26" width="40" height="30" rx="4" fill="#ffeaf0" stroke="#992952" stroke-width="2.4"/> <rect x="27" y="26" width="10" height="30" fill="#e64272"/> <rect x="9" y="19" width="46" height="9" rx="3" fill="#ffccd9" stroke="#992952" stroke-width="2.4"/> <rect x="27" y="19" width="10" height="9" fill="#e64272"/> <path d="M32 19 C22 6, 12 14, 22 19 Z" fill="#e64272" stroke="#992952" stroke-width="2"/> <path d="M32 19 C42 6, 52 14, 42 19 Z" fill="#e64272" stroke="#992952" stroke-width="2"/> </svg> <span class="chat-gift-hint">Mở quà 14/2 ✨</span> </button> </div> <div class="chat-input-bar"> <span>＋</span><span>📷</span><span>🖼️</span><span>🎙️</span> <div class="chat-fake-input">Nhắn tin...</div> <span>😊</span><span>💕</span> </div> </div> </div> </div> </section> <section class="stage-layer stage-heart-days" id="stage-heart-days"> <div class="couple-heart-row"> <div class="avatar-node"> <div class="avatar-ring"><img id="avatar-left-img" src="" alt="Left Avatar" /></div> <div class="avatar-name" id="avatar-left-name">Sin</div> </div> <div class="days-center-text" id="days-center-text">1286 ngày</div> <div class="avatar-node"> <div class="avatar-ring"><img id="avatar-right-img" src="" alt="Right Avatar" /></div> <div class="avatar-name" id="avatar-right-name">Yi</div> </div> </div> </section> <section class="stage-layer" id="stage-cosmos-3d" style="pointer-events: none;"></section> <section class="stage-layer stage-envelope" id="stage-envelope"> <button type="button" class="btn-space-envelope" id="btn-space-envelope" title="Mở thư Valentine"> <svg width="78" height="56" viewBox="0 0 84 60" fill="none"> <rect x="2" y="2" width="80" height="56" rx="5" fill="#fff2db" stroke="#d8b98b" stroke-width="2"/> <path d="M3 4 L42 35 L81 4" stroke="#d1aa76" stroke-width="2" fill="#f9e6c6"/> <path d="M3 56 L30 30 M81 56 L54 30" stroke="#dfc197" stroke-width="1.6"/> <path d="M42 29 C40 25, 34 25, 34 30 C34 35, 42 39, 42 39 C42 39, 50 35, 50 30 C50 25, 44 25, 42 29 Z" fill="#c92a42"/> </svg> </button> <div class="envelope-tap-hint">Chạm vào phong thư để mở lời nhắn ♥</div> </section> <section class="stage-layer stage-final-letter" id="stage-final-letter"> <article class="cupid-letter-card" id="cupid-letter-card"> <img class="cupid-angel cupid-boy" src="./assets/cupid-boy.png" alt="Thiên thần Cupid nam" /> <img class="cupid-angel cupid-girl" src="./assets/cupid-girl.png" alt="Thiên thần Cupid nữ" /> <div class="cupid-letter-body" id="cupid-letter-body"></div> <div class="cupid-letter-sign" id="cupid-letter-sign">mãi iu em</div> </article> </section> <nav class="bottom-dock"> <button type="button" class="dock-btn" id="btn-letter">💌 Tâm Thư</button> <button type="button" class="dock-btn creator-only" id="btn-customize">🎨 Tùy Chỉnh</button> <button type="button" class="dock-btn dock-btn-primary creator-only" id="btn-pay">✨ Tạo Link &amp; QR</button> </nav> <div class="modal-backdrop" id="modal-letter"> <div class="modal-panel"> <div class="modal-header"> <h3 class="modal-title">💌 Tâm Thư Valentine 14/2</h3> <button type="button" class="modal-close" data-close="modal-letter">✕</button> </div> <div id="modal-letter-content" style="white-space: pre-wrap; line-height: 1.7; font-family: var(--font-script); font-size: 22px; color: #ffdbe8;"></div> <div id="modal-letter-sign" style="margin-top: 12px; text-align: right; font-family: var(--font-script); font-size: 21px; color: #ff8cb6;"></div> </div> </div> <div class="modal-backdrop" id="modal-customize"> <div class="modal-panel"> <div class="modal-header"> <h3 class="modal-title">🎨 Tùy Chỉnh Món Quà 14/2</h3> <button type="button" class="modal-close" data-close="modal-customize">✕</button> </div> <div class="preset-row" id="preset-row"> <button type="button" class="preset-chip is-active" data-preset="valentine">💘 Valentine Ngọt Ngào</button> <button type="button" class="preset-chip" data-preset="longdist">✈️ Yêu Xa 14/2</button> <button type="button" class="preset-chip" data-preset="married">💍 Vợ Chồng Son</button> <button type="button" class="preset-chip" data-preset="crush">🌹 Tỏ Tình Crush</button> </div> <div class="form-grid"> <div class="form-field"> <label for="inp-sender-name">Tên hiển thị Messenger (VD: Anh iu ♥)</label> <input type="text" id="inp-sender-name" maxlength="28" /> </div> <div class="form-field"> <label for="inp-notif">Tin nhắn trên màn khóa</label> <input type="text" id="inp-notif" maxlength="44" /> </div> </div> <div class="form-grid"> <div class="form-field"> <label for="inp-left-name">Tên Avatar trái (VD: Sin)</label> <input type="text" id="inp-left-name" maxlength="18" /> </div> <div class="form-field"> <label for="inp-right-name">Tên Avatar phải (VD: Yi)</label> <input type="text" id="inp-right-name" maxlength="18" /> </div> </div> <div class="form-grid"> <div class="form-field"> <label for="inp-days">Số ngày bên nhau</label> <input type="number" id="inp-days" min="1" max="99999" /> </div> <div class="form-field"> <label for="inp-passcode">Mật khẩu 4 số mở khóa</label> <input type="text" id="inp-passcode" maxlength="4" pattern="\d{4}" /> </div> </div> <div class="form-field"> <label for="inp-chats">Tin nhắn Messenger (mỗi dòng 1 tin)</label> <textarea id="inp-chats" rows="4" maxlength="360"></textarea> </div> <div class="form-field"> <label for="inp-letter">Nội dung tâm thư Cupid 14/2</label> <textarea id="inp-letter" rows="4" maxlength="550"></textarea> </div> <div class="form-field"> <label for="inp-sign">Chữ ký cuối thư (VD: mãi iu em)</label> <input type="text" id="inp-sign" maxlength="32" /> </div> <div class="form-field"> <label for="inp-photos">Ảnh hình nền, Avatar &amp; Quả Cầu Kỷ Niệm (tối đa 6 ảnh)</label> <input type="file" id="inp-photos" accept="image/*" multiple / style="display:none;" /> <label for="inp-photos" class="vn-file-picker"> <span class="vn-file-btn-pill">📸 Chọn Ảnh Từ Máy</span> <span class="vn-file-status" data-for="inp-photos">Chưa chọn ảnh nào</span> </label> <div class="photo-preview-row" id="photo-preview-row"></div> <button type="button" id="btn-clear-photos" style="background:none;border:none;color:rgba(255,212,226,0.72);font-size:12px;text-decoration:underline;cursor:pointer;align-self:flex-start;margin-top:4px;padding:0;">Khôi phục ảnh minh họa mặc định</button> </div> <div class="modal-footer" style="flex-wrap:wrap;gap:8px;"> <button type="button" class="hud-pill" data-close="modal-customize">Đóng</button> <button type="button" class="hud-pill" id="btn-apply-custom">👁️ Áp Dụng &amp; Xem Thử</button> <button type="button" class="dock-btn dock-btn-primary" id="btn-modal-pay">✨ Tạo Link &amp; QR</button> </div> </div> </div> <div class="spotlight-backdrop" id="photo-spotlight"> <div class="spotlight-frame"> <img id="spotlight-img" src="" alt="Kỷ niệm 14/2" /> <div class="spotlight-caption" id="spotlight-caption">Khoảnh khắc #1</div> </div> <div class="spotlight-nav"> <button type="button" class="hud-pill" id="spot-prev">← Trước</button> <button type="button" class="hud-pill" id="spot-close">Đóng</button> <button type="button" class="hud-pill" id="spot-next">Tiếp →</button> </div> </div> <script src="./_s0.min.js"></script> <script src="../../../shared/tiktok-mode.js" defer></script> </body></html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mật Mã Tình Yêu 14/2 • Quả Cầu Ảnh &amp; Thư Cupid 3D</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="../../../shared/payment-qr-kit.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Top HUD -->
+  <header class="top-hud">
+    <div class="hud-group">
+      <a href="../../../index.html" class="hud-pill creator-only" id="btn-home">← Trang chủ</a>
+    </div>
+    <div class="hud-group">
+      <button type="button" class="hud-pill" id="btn-replay">🔄 Xem lại</button>
+      <button type="button" class="hud-pill" id="btn-sound">🔇 Âm thanh</button>
+    </div>
+  </header>
+
+  <!-- Chapters 1, 2, 3: Smartphone Lock Screen -> Teddy Bear Passcode -> Messenger Chat + Gift -->
+  <section class="stage-layer stage-phone is-active" id="stage-phone">
+    <div class="phone-frame" id="phone-frame">
+      <div class="phone-screen">
+        <div class="dynamic-island"><span class="island-lens"></span></div>
+        <div class="phone-wallpaper" id="phone-wallpaper"></div>
+        <div class="phone-hearts-overlay" id="phone-hearts-overlay"></div>
+
+        <!-- Subscreen 1: Lock Screen -->
+        <div class="phone-subscreen lock-screen is-active" id="sub-lock">
+          <div class="lock-clock-box">
+            <div class="lock-time" id="lock-time">22:11</div>
+            <div class="lock-date" id="lock-date">Thứ Năm, 3 tháng 12</div>
+          </div>
+
+          <div class="lock-bottom-stack">
+            <button type="button" class="lock-notif-card" id="btn-lock-notif">
+              <div class="notif-app-icon">💬</div>
+              <div class="notif-body">
+                <div class="notif-sender">
+                  <span id="notif-sender-name">Anh iu ♥</span>
+                  <span class="notif-time">bây giờ</span>
+                </div>
+                <div class="notif-preview" id="notif-preview-text">hello bé iu</div>
+              </div>
+            </button>
+            <div class="lock-shortcuts">
+              <div class="lock-icon-btn">🔦</div>
+              <div class="lock-icon-btn">📷</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subscreen 2: Love Passcode with Two Cute Teddy Bears -->
+        <div class="phone-subscreen passcode-screen" id="sub-passcode">
+          <div class="bears-stage" id="bears-stage">
+            <!-- Left Bear (pink bow) -->
+            <svg class="bear-sprite bear-left" viewBox="0 0 100 110">
+              <circle cx="28" cy="24" r="12" fill="#b9835b"/><circle cx="28" cy="24" r="6" fill="#dfb392"/>
+              <circle cx="72" cy="24" r="12" fill="#b9835b"/><circle cx="72" cy="24" r="6" fill="#dfb392"/>
+              <ellipse cx="50" cy="76" rx="22" ry="26" fill="#c79168"/>
+              <ellipse cx="50" cy="78" rx="13" ry="17" fill="#e5bf9f"/>
+              <circle cx="50" cy="40" r="24" fill="#c79168"/>
+              <ellipse cx="50" cy="46" rx="11" ry="8" fill="#ebd0b8"/>
+              <circle cx="50" cy="43" r="3.2" fill="#3a2119"/>
+              <circle cx="40" cy="37" r="2.8" fill="#2b1710"/><circle cx="60" cy="37" r="2.8" fill="#2b1710"/>
+              <ellipse cx="34" cy="43" rx="4.5" ry="2.5" fill="#f398ab" opacity="0.75"/>
+              <ellipse cx="66" cy="43" rx="4.5" ry="2.5" fill="#f398ab" opacity="0.75"/>
+              <!-- Pink bow on ear -->
+              <path d="M22 14 L32 19 L25 25 Z" fill="#ff7ca3"/><path d="M36 12 L32 19 L40 20 Z" fill="#ff7ca3"/>
+              <circle cx="32" cy="18" r="3" fill="#ff5488"/>
+              <ellipse cx="33" cy="96" rx="8" ry="6" fill="#b9835b"/><ellipse cx="67" cy="96" rx="8" ry="6" fill="#b9835b"/>
+            </svg>
+
+            <!-- Right Bear (holding roses) -->
+            <svg class="bear-sprite bear-right" viewBox="0 0 100 110">
+              <circle cx="28" cy="24" r="12" fill="#b9835b"/><circle cx="28" cy="24" r="6" fill="#dfb392"/>
+              <circle cx="72" cy="24" r="12" fill="#b9835b"/><circle cx="72" cy="24" r="6" fill="#dfb392"/>
+              <ellipse cx="50" cy="76" rx="22" ry="26" fill="#c79168"/>
+              <ellipse cx="50" cy="78" rx="13" ry="17" fill="#e5bf9f"/>
+              <circle cx="50" cy="40" r="24" fill="#c79168"/>
+              <ellipse cx="50" cy="46" rx="11" ry="8" fill="#ebd0b8"/>
+              <circle cx="50" cy="43" r="3.2" fill="#3a2119"/>
+              <circle cx="40" cy="37" r="2.8" fill="#2b1710"/><circle cx="60" cy="37" r="2.8" fill="#2b1710"/>
+              <ellipse cx="34" cy="43" rx="4.5" ry="2.5" fill="#f398ab" opacity="0.75"/>
+              <ellipse cx="66" cy="43" rx="4.5" ry="2.5" fill="#f398ab" opacity="0.75"/>
+              <!-- Mini red roses bouquet -->
+              <circle cx="34" cy="67" r="7" fill="#e63b5a"/><circle cx="44" cy="64" r="6.5" fill="#f45471"/><circle cx="39" cy="73" r="6.5" fill="#d82b4b"/>
+              <ellipse cx="33" cy="96" rx="8" ry="6" fill="#b9835b"/><ellipse cx="67" cy="96" rx="8" ry="6" fill="#b9835b"/>
+            </svg>
+          </div>
+
+          <div class="passcode-header">
+            <div class="passcode-title">Nhập mật mã tình yêu</div>
+            <div class="passcode-hint" id="passcode-hint">mật khẩu là: 0000</div>
+            <div class="passcode-dots" id="passcode-dots">
+              <span class="pass-dot"></span>
+              <span class="pass-dot"></span>
+              <span class="pass-dot"></span>
+              <span class="pass-dot"></span>
+            </div>
+          </div>
+
+          <div class="keypad-grid" id="keypad-grid">
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-zero" data-key="0">0</button>
+          </div>
+
+          <button type="button" class="pass-cancel-btn" id="btn-pass-cancel">Hủy</button>
+        </div>
+
+        <!-- Subscreen 3: Pink Glitter Messenger Chat -->
+        <div class="phone-subscreen chat-screen" id="sub-chat">
+          <div class="chat-topbar">
+            <div class="chat-user-info">
+              <span style="font-size: 16px; color: #ff2c74;">‹</span>
+              <div class="chat-avatar-wrap">
+                <img id="chat-avatar-img" src="" alt="Avatar" />
+                <span class="online-dot"></span>
+              </div>
+              <div>
+                <div class="chat-user-name" id="chat-sender-name">Anh iu ♥</div>
+                <div class="chat-user-status">Đang hoạt động</div>
+              </div>
+            </div>
+            <div class="chat-actions">
+              <span>📞</span>
+              <span>📹</span>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chat-messages"></div>
+
+          <div class="chat-gift-zone" id="chat-gift-zone">
+            <button type="button" class="btn-chat-gift" id="btn-chat-gift" title="Chạm mở quà bất ngờ">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <rect x="12" y="26" width="40" height="30" rx="4" fill="#ffeaf0" stroke="#992952" stroke-width="2.4"/>
+                <rect x="27" y="26" width="10" height="30" fill="#e64272"/>
+                <rect x="9" y="19" width="46" height="9" rx="3" fill="#ffccd9" stroke="#992952" stroke-width="2.4"/>
+                <rect x="27" y="19" width="10" height="9" fill="#e64272"/>
+                <path d="M32 19 C22 6, 12 14, 22 19 Z" fill="#e64272" stroke="#992952" stroke-width="2"/>
+                <path d="M32 19 C42 6, 52 14, 42 19 Z" fill="#e64272" stroke="#992952" stroke-width="2"/>
+              </svg>
+              <span class="chat-gift-hint">Mở quà 14/2 ✨</span>
+            </button>
+          </div>
+
+          <div class="chat-input-bar">
+            <span>＋</span><span>📷</span><span>🖼️</span><span>🎙️</span>
+            <div class="chat-fake-input">Nhắn tin...</div>
+            <span>😊</span><span>💕</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 4: Dual Avatars + Spinning Particle Heart + Days Together -->
+  <section class="stage-layer stage-heart-days" id="stage-heart-days">
+    <div class="couple-heart-row">
+      <div class="avatar-node">
+        <div class="avatar-ring"><img id="avatar-left-img" src="" alt="Left Avatar" /></div>
+        <div class="avatar-name" id="avatar-left-name">Sin</div>
+      </div>
+
+      <div class="days-center-text" id="days-center-text">1286 ngày</div>
+
+      <div class="avatar-node">
+        <div class="avatar-ring"><img id="avatar-right-img" src="" alt="Right Avatar" /></div>
+        <div class="avatar-name" id="avatar-right-name">Yi</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapters 5 & 6: 3D Photo Sphere -> Swirling Tunnel -> Photo Gallery Lanes (driven in Three.js) -->
+  <section class="stage-layer" id="stage-cosmos-3d" style="pointer-events: none;"></section>
+
+  <!-- Chapter 7: Floating Wax-Sealed Envelope -->
+  <section class="stage-layer stage-envelope" id="stage-envelope">
+    <button type="button" class="btn-space-envelope" id="btn-space-envelope" title="Mở thư Valentine">
+      <svg width="78" height="56" viewBox="0 0 84 60" fill="none">
+        <rect x="2" y="2" width="80" height="56" rx="5" fill="#fff2db" stroke="#d8b98b" stroke-width="2"/>
+        <path d="M3 4 L42 35 L81 4" stroke="#d1aa76" stroke-width="2" fill="#f9e6c6"/>
+        <path d="M3 56 L30 30 M81 56 L54 30" stroke="#dfc197" stroke-width="1.6"/>
+        <path d="M42 29 C40 25, 34 25, 34 30 C34 35, 42 39, 42 39 C42 39, 50 35, 50 30 C50 25, 44 25, 42 29 Z" fill="#c92a42"/>
+      </svg>
+    </button>
+    <div class="envelope-tap-hint">Chạm vào phong thư để mở lời nhắn ♥</div>
+  </section>
+
+  <!-- Chapter 8: Pastel Pink Letter Card Flanked by Two Cupids -->
+  <section class="stage-layer stage-final-letter" id="stage-final-letter">
+    <article class="cupid-letter-card" id="cupid-letter-card">
+      <!-- Boy Cupid Angel (left) -->
+      <img class="cupid-angel cupid-boy" src="./assets/cupid-boy.png" alt="Thiên thần Cupid nam" />
+
+      <!-- Girl Cupid Angel (right) -->
+      <img class="cupid-angel cupid-girl" src="./assets/cupid-girl.png" alt="Thiên thần Cupid nữ" />
+
+      <div class="cupid-letter-body" id="cupid-letter-body"></div>
+      <div class="cupid-letter-sign" id="cupid-letter-sign">mãi iu em</div>
+    </article>
+  </section>
+
+  <!-- Bottom 1-Row Dock -->
+  <nav class="bottom-dock">
+    <button type="button" class="dock-btn" id="btn-letter">💌 Tâm Thư</button>
+    <button type="button" class="dock-btn creator-only" id="btn-customize">🎨 Tùy Chỉnh</button>
+    <button type="button" class="dock-btn dock-btn-primary creator-only" id="btn-pay">✨ Tạo Link &amp; QR</button>
+  </nav>
+
+  <!-- Modal: Quick Letter Preview -->
+  <div class="modal-backdrop" id="modal-letter">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 class="modal-title">💌 Tâm Thư Valentine 14/2</h3>
+        <button type="button" class="modal-close" data-close="modal-letter">✕</button>
+      </div>
+      <div id="modal-letter-content" style="white-space: pre-wrap; line-height: 1.7; font-family: var(--font-script); font-size: 22px; color: #ffdbe8;"></div>
+      <div id="modal-letter-sign" style="margin-top: 12px; text-align: right; font-family: var(--font-script); font-size: 21px; color: #ff8cb6;"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Customize -->
+  <div class="modal-backdrop" id="modal-customize">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 class="modal-title">🎨 Tùy Chỉnh Món Quà 14/2</h3>
+        <button type="button" class="modal-close" data-close="modal-customize">✕</button>
+      </div>
+
+      <div class="preset-row" id="preset-row">
+        <button type="button" class="preset-chip is-active" data-preset="valentine">💘 Valentine Ngọt Ngào</button>
+        <button type="button" class="preset-chip" data-preset="longdist">✈️ Yêu Xa 14/2</button>
+        <button type="button" class="preset-chip" data-preset="married">💍 Vợ Chồng Son</button>
+        <button type="button" class="preset-chip" data-preset="crush">🌹 Tỏ Tình Crush</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="inp-sender-name">Tên hiển thị Messenger (VD: Anh iu ♥)</label>
+          <input type="text" id="inp-sender-name" maxlength="28" />
+        </div>
+        <div class="form-field">
+          <label for="inp-notif">Tin nhắn trên màn khóa</label>
+          <input type="text" id="inp-notif" maxlength="44" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="inp-left-name">Tên Avatar trái (VD: Sin)</label>
+          <input type="text" id="inp-left-name" maxlength="18" />
+        </div>
+        <div class="form-field">
+          <label for="inp-right-name">Tên Avatar phải (VD: Yi)</label>
+          <input type="text" id="inp-right-name" maxlength="18" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="inp-days">Số ngày bên nhau</label>
+          <input type="number" id="inp-days" min="1" max="99999" />
+        </div>
+        <div class="form-field">
+          <label for="inp-passcode">Mật khẩu 4 số mở khóa</label>
+          <input type="text" id="inp-passcode" maxlength="4" pattern="\d{4}" />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="inp-chats">Tin nhắn Messenger (mỗi dòng 1 tin)</label>
+        <textarea id="inp-chats" rows="4" maxlength="360"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="inp-letter">Nội dung tâm thư Cupid 14/2</label>
+        <textarea id="inp-letter" rows="4" maxlength="550"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="inp-sign">Chữ ký cuối thư (VD: mãi iu em)</label>
+        <input type="text" id="inp-sign" maxlength="32" />
+      </div>
+
+      <div class="form-field">
+        <label for="inp-photos">Ảnh hình nền, Avatar &amp; Quả Cầu Kỷ Niệm (tối đa 6 ảnh)</label>
+        <input type="file" id="inp-photos" accept="image/*" multiple / style="display:none;" />
+        <label for="inp-photos" class="vn-file-picker">
+          <span class="vn-file-btn-pill">📸 Chọn Ảnh Từ Máy</span>
+          <span class="vn-file-status" data-for="inp-photos">Chưa chọn ảnh nào</span>
+        </label>
+        <div class="photo-preview-row" id="photo-preview-row"></div>
+        <button type="button" id="btn-clear-photos" style="background:none;border:none;color:rgba(255,212,226,0.72);font-size:12px;text-decoration:underline;cursor:pointer;align-self:flex-start;margin-top:4px;padding:0;">Khôi phục ảnh minh họa mặc định</button>
+      </div>
+
+      <div class="modal-footer" style="flex-wrap:wrap;gap:8px;">
+        <button type="button" class="hud-pill" data-close="modal-customize">Đóng</button>
+        <button type="button" class="hud-pill" id="btn-apply-custom">👁️ Áp Dụng &amp; Xem Thử</button>
+        <button type="button" class="dock-btn dock-btn-primary" id="btn-modal-pay">✨ Tạo Link &amp; QR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Spotlight -->
+  <div class="spotlight-backdrop" id="photo-spotlight">
+    <div class="spotlight-frame">
+      <img id="spotlight-img" src="" alt="Kỷ niệm 14/2" />
+      <div class="spotlight-caption" id="spotlight-caption">Khoảnh khắc #1</div>
+    </div>
+    <div class="spotlight-nav">
+      <button type="button" class="hud-pill" id="spot-prev">← Trước</button>
+      <button type="button" class="hud-pill" id="spot-close">Đóng</button>
+      <button type="button" class="hud-pill" id="spot-next">Tiếp →</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ---------- 1. Illustrated Memory Fallbacks & Presets ----------
+      function makeFallbackPhoto(colors, emoji, title) {
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${colors[0]}"/>
+                <stop offset="100%" stop-color="${colors[1]}"/>
+              </linearGradient>
+            </defs>
+            <rect width="360" height="360" fill="url(#g)"/>
+            <circle cx="285" cy="75" r="76" fill="rgba(255,255,255,0.14)"/>
+            <circle cx="76" cy="285" r="88" fill="rgba(255,148,186,0.18)"/>
+            <text x="180" y="160" font-size="92" text-anchor="middle" dominant-baseline="middle">${emoji}</text>
+            <text x="180" y="232" font-family="Arial, sans-serif" font-weight="600" font-size="20" fill="#fff5f8" text-anchor="middle" opacity="0.9">${title}</text>
+          </svg>`.trim();
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      const DEFAULT_PHOTOS = [
+        makeFallbackPhoto(['#592942', '#260e1c'], '👩', 'Bé Iu Của Anh'),
+        makeFallbackPhoto(['#4a284c', '#1e0e24'], '🧑', 'Anh Iu Của Em'),
+        makeFallbackPhoto(['#702c48', '#331020'], '💑', 'Kỷ Niệm Đôi Ta'),
+        makeFallbackPhoto(['#853456', '#3d1326'], '💐', 'Valentine 14/2'),
+        makeFallbackPhoto(['#5f294a', '#290d1f'], '📸', 'Từng Khoảnh Khắc'),
+        makeFallbackPhoto(['#7c394e', '#381520'], '💞', 'Mãi Bên Nhau')
+      ];
+
+      const PRESETS = {
+        valentine: {
+          senderName: 'Anh iu ♥',
+          notifText: 'hello bé iu',
+          leftName: 'Sin',
+          rightName: 'Yi',
+          days: 1286,
+          passcode: '0000',
+          chats: [
+            'hello bé iu',
+            'hôm nay là valentine ấy',
+            'anh xin lỗi vì valentine năm nay a không bên cạnh em được',
+            'em đừng buồn nhé',
+            'anh có một chút bất ngờ dành cho em nè ♥'
+          ],
+          letter: 'Chúc mừng ngày valentine\nanh có đôi điều nhắn nhủ tới em\nHy vọng nhiều năm sau nữa, anh và em vẫn cùng nhau nắm tay đi qua tất cả thăng trầm của cuộc sống.\nCảm ơn vì chúng ta đã gặp được nhau.\nVì yêu mà đến, vì thương mà ở lại, vì hiểu nhau mà nhường nhịn nhau đến hiện tại.\nChúc anh và em sẽ luôn vui vẻ và hạnh phúc, mãi bên nhau như vậy nhé',
+          sign: 'mãi iu em'
+        },
+        longdist: {
+          senderName: 'Người Nhớ Em ♥',
+          notifText: 'Valentine xa nhau nhưng tim gần nhau',
+          leftName: 'Anh',
+          rightName: 'Em',
+          days: 730,
+          passcode: '1402',
+          chats: [
+            'bé iu ngủ chưa đó',
+            '14/2 năm nay tụi mình cách xa mấy trăm cây số',
+            'nhưng anh vẫn đếm từng ngày gặp lại em',
+            'mở món quà nhỏ này giúp anh nhé ♥'
+          ],
+          letter: 'Chúc mừng ngày Valentine từ phương xa!\nKhoảng cách địa lý chẳng thể ngăn được nỗi nhớ anh dành cho em mỗi ngày.\nMong mùa 14/2 năm sau tụi mình được tay trong tay không còn phải qua màn hình nữa.',
+          sign: 'nhớ em rất nhiều'
+        },
+        married: {
+          senderName: 'Ông Xã ♥',
+          notifText: 'chúc mừng 14/2 vợ yêu',
+          leftName: 'Chồng',
+          rightName: 'Vợ',
+          days: 1825,
+          passcode: '0000',
+          chats: [
+            'vợ ơi, xong việc chưa nè',
+            'cảm ơn vợ đã chăm lo cho tổ ấm nhỏ của mình',
+            'tặng vợ một bất ngờ nhỏ nhân ngày 14/2 nha ♥'
+          ],
+          letter: 'Gửi người bạn đời của anh,\nCảm ơn em đã biến những ngày bận rộn nhất thành bình yên chỉ bằng một nụ cười.\nMong chúng mình mãi nắm tay nhau thêm thật nhiều mùa Valentine nữa nhé.',
+          sign: 'chồng yêu vợ'
+        },
+        crush: {
+          senderName: 'Người Thầm Thương 💌',
+          notifText: 'cậu có tin nhắn bí mật 14/2 nè',
+          leftName: 'Tớ',
+          rightName: 'Cậu',
+          days: 142,
+          passcode: '1402',
+          chats: [
+            'hello cậu',
+            'hôm nay 14/2 rồi đó',
+            'tớ có điều muốn giữ kín lâu nay...',
+            'nhưng hôm nay nhất định phải gửi cho cậu xem ♥'
+          ],
+          letter: 'Chúc mừng ngày Valentine!\nTừ lần đầu gặp gỡ đến giờ, nụ cười của cậu luôn là điều khiến tớ mong ngóng nhất mỗi ngày.\nHy vọng mùa Valentine này tụi mình sẽ bước sang một trang mới thật ngọt ngào.',
+          sign: 'thương cậu'
+        }
+      };
+
+      const appState = {
+        senderName: PRESETS.valentine.senderName,
+        notifText: PRESETS.valentine.notifText,
+        leftName: PRESETS.valentine.leftName,
+        rightName: PRESETS.valentine.rightName,
+        days: PRESETS.valentine.days,
+        passcode: PRESETS.valentine.passcode,
+        chats: [...PRESETS.valentine.chats],
+        letter: PRESETS.valentine.letter,
+        sign: PRESETS.valentine.sign,
+        photos: [],
+        stage: 1, // 1..3: phone, 4: particle heart + days, 5: photo globe, 6: photo corridor, 7: envelope, 8: cupid letter
+        soundOn: false,
+        isViewerMode: false,
+        isPreview: false,
+        enteredCode: '',
+        sphereEnterT: 1,
+        sphereExpanding: false,
+        sphereExpandT: 0,
+        corridorBuilt: false,
+        corridorFade: 0,
+        corridorExiting: false,
+        baseCamZ: 6.0,
+        spotlightIndex: 0
+      };
+
+      let chatTimer = null;
+      let stageAutoTimer = null;
+      let typeTimer = null;
+
+      // ---------- 2. Live Clock & Floating Tiny Phone Hearts ----------
+      function updatePhoneClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const daysVi = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+        document.getElementById('lock-time').textContent = `${hh}:${mm}`;
+        document.getElementById('lock-date').textContent = `${daysVi[now.getDay()]}, ${now.getDate()} tháng ${now.getMonth() + 1}`;
+      }
+      updatePhoneClock();
+      setInterval(updatePhoneClock, 15000);
+
+      (function populateTinyPhoneHearts() {
+        const box = document.getElementById('phone-hearts-overlay');
+        for (let i = 0; i < 12; i++) {
+          const span = document.createElement('span');
+          span.className = 'float-tiny-heart';
+          span.textContent = i % 2 === 0 ? '♥' : '♡';
+          span.style.left = `${10 + Math.random() * 80}%`;
+          span.style.bottom = `${10 + Math.random() * 65}%`;
+          span.style.animationDelay = `${(Math.random() * 4).toFixed(2)}s`;
+          box.appendChild(span);
+        }
+      })();
+
+      // ---------- 3. Web Audio Synthesizer ----------
+      const audioSys = {
+        ctx: null,
+        timer: null,
+        idx: 0,
+        ensureCtx() {
+          if (appState.isPreview) return null;
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            this.ctx = new AC();
+          }
+          if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          return this.ctx;
+        },
+        playTone(freq, dur = 0.5, gainPeak = 0.05, type = 'sine') {
+          if (!appState.soundOn || appState.isPreview) return;
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur + 0.04);
+        },
+        playChime() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            setTimeout(() => this.playTone(f, 0.55, 0.05, 'triangle'), i * 75);
+          });
+        },
+        startMusic() {
+          this.stopMusic();
+          if (!appState.soundOn || appState.isPreview) return;
+          const notes = [
+            329.63, 392.0, 523.25, 392.0,
+            293.66, 392.0, 493.88, 392.0,
+            261.63, 329.63, 440.0, 329.63,
+            349.23, 440.0, 523.25, 440.0
+          ];
+          const step = () => {
+            if (!appState.soundOn || appState.isPreview) return;
+            this.playTone(notes[this.idx % notes.length], 0.85, 0.04, 'sine');
+            this.idx++;
+            this.timer = setTimeout(step, 460);
+          };
+          step();
+        },
+        stopMusic() {
+          if (this.timer) {
+            clearTimeout(this.timer);
+            this.timer = null;
+          }
+        }
+      };
+
+      function toggleSound(force) {
+        if (appState.isPreview) return;
+        appState.soundOn = typeof force === 'boolean' ? force : !appState.soundOn;
+        document.getElementById('btn-sound').textContent = appState.soundOn ? '🔊 Đang phát' : '🔇 Âm thanh';
+        if (appState.soundOn) {
+          audioSys.ensureCtx();
+          audioSys.startMusic();
+        } else {
+          audioSys.stopMusic();
+        }
+      }
+      document.getElementById('btn-sound').addEventListener('click', () => toggleSound());
+
+      // ---------- 4. Three.js 3D Space (Pink Stardust + Particle Heart + 3D Photo Globe + Photo Corridor) ----------
+      const canvasEl = document.getElementById('webgl-canvas');
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 140);
+      camera.position.set(0, 0, 6.2);
+
+      const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+
+      scene.add(new THREE.AmbientLight(0xffd6e6, 0.95));
+
+      function createGlowSpriteTex(inner, mid) {
+        const c = document.createElement('canvas');
+        c.width = 128;
+        c.height = 128;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 62);
+        g.addColorStop(0, inner);
+        g.addColorStop(0.45, mid);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 128, 128);
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      const pinkGlowTex = createGlowSpriteTex('rgba(255,232,242,1)', 'rgba(255,107,157,0.42)');
+
+      // Ambient Starfield Pink Dust
+      const STAR_COUNT = 1600;
+      const starPos = new Float32Array(STAR_COUNT * 3);
+      for (let i = 0; i < STAR_COUNT; i++) {
+        starPos[i * 3] = (Math.random() - 0.5) * 28;
+        starPos[i * 3 + 1] = (Math.random() - 0.5) * 18;
+        starPos[i * 3 + 2] = -22 + Math.random() * 27;
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+      const starPoints = new THREE.Points(starGeo, new THREE.PointsMaterial({
+        size: 0.065,
+        map: pinkGlowTex,
+        color: 0xff8ab8,
+        transparent: true,
+        opacity: 0.72,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        toneMapped: false
+      }));
+      scene.add(starPoints);
+
+      // Chapter 4: Sparkling 3D Neon-Pink Heart Particle Ring (2,600 dots)
+      const HEART_COUNT = 2600;
+      const heartRingPos = new Float32Array(HEART_COUNT * 3);
+      const heartBurstVel = new Float32Array(HEART_COUNT * 3);
+      const heartBasePos = new Float32Array(HEART_COUNT * 3);
+
+      for (let i = 0; i < HEART_COUNT; i++) {
+        const t = Math.random() * Math.PI * 2;
+        const spread = (Math.random() - 0.5) * 2.2;
+        const hx = 16 * Math.pow(Math.sin(t), 3) * (0.105 + spread * 0.008);
+        const hy = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * (0.105 + spread * 0.008);
+        const hz = (Math.random() - 0.5) * 0.55;
+        heartRingPos[i * 3] = hx;
+        heartRingPos[i * 3 + 1] = hy + 0.12;
+        heartRingPos[i * 3 + 2] = hz;
+        heartBasePos[i * 3] = hx;
+        heartBasePos[i * 3 + 1] = hy + 0.12;
+        heartBasePos[i * 3 + 2] = hz;
+        heartBurstVel[i * 3] = (Math.random() - 0.5) * 5.2;
+        heartBurstVel[i * 3 + 1] = (Math.random() - 0.5) * 4.6;
+        heartBurstVel[i * 3 + 2] = (Math.random() - 0.5) * 5.2;
+      }
+
+      const particleHeartGeo = new THREE.BufferGeometry();
+      particleHeartGeo.setAttribute('position', new THREE.BufferAttribute(heartRingPos, 3));
+      const particleHeartMat = new THREE.PointsMaterial({
+        size: 0.068,
+        map: pinkGlowTex,
+        color: 0xff8ab8,
+        transparent: true,
+        opacity: 0.95,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        toneMapped: false
+      });
+      const particleHeartGroup = new THREE.Group();
+      particleHeartGroup.visible = false;
+      particleHeartGroup.add(new THREE.Points(particleHeartGeo, particleHeartMat));
+      scene.add(particleHeartGroup);
+
+      // Helper for active photo URIs
+      function getActivePhotos() {
+        return appState.photos.length > 0 ? appState.photos : DEFAULT_PHOTOS;
+      }
+
+      function createRoundedPhotoTexture(photoSrc, glowBorder = false) {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#331222';
+        ctx.fillRect(0, 0, 256, 256);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+
+        const img = new Image();
+        img.onload = () => {
+          ctx.clearRect(0, 0, 256, 256);
+          if (glowBorder) {
+            ctx.save();
+            ctx.beginPath();
+            const r = 24;
+            ctx.moveTo(r, 0);
+            ctx.arcTo(256, 0, 256, 256, r);
+            ctx.arcTo(256, 256, 0, 256, r);
+            ctx.arcTo(0, 256, 0, 0, r);
+            ctx.arcTo(0, 0, 256, 0, r);
+            ctx.closePath();
+            ctx.clip();
+          }
+          const scale = Math.max(256 / img.width, 256 / img.height);
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          ctx.drawImage(img, (256 - dw) / 2, (256 - dh) / 2, dw, dh);
+          if (glowBorder) ctx.restore();
+          tex.needsUpdate = true;
+        };
+        img.src = photoSrc;
+        return tex;
+      }
+
+      // Chapter 5: 3D Photo Mosaic Sphere (32 curved photo tiles wrapping sphere) -> Expanding Mosaic Explosion
+      const sphereGroup = new THREE.Group();
+      sphereGroup.visible = false;
+      scene.add(sphereGroup);
+      const sphereTileMeshes = [];
+
+      function rebuildPhotoSphere() {
+        while (sphereGroup.children.length) sphereGroup.remove(sphereGroup.children[0]);
+        sphereTileMeshes.length = 0;
+
+        const photos = getActivePhotos();
+        const textures = photos.map((src) => createRoundedPhotoTexture(src, false));
+
+        // 5 seamless latitude rings forming a tight glossy 3D photo sphere
+        const bands = [
+          { lat: 1.02, cols: 6, hAng: 0.48 },
+          { lat: 0.52, cols: 9, hAng: 0.49 },
+          { lat: 0.0,  cols: 10, hAng: 0.50 },
+          { lat: -0.52, cols: 9, hAng: 0.49 },
+          { lat: -1.02, cols: 6, hAng: 0.48 }
+        ];
+        const R = 2.05;
+        let idx = 0;
+
+        bands.forEach((b) => {
+          const wAng = (Math.PI * 2) / b.cols * 0.985;
+          const tileGeo = new THREE.SphereGeometry(
+            R,
+            10,
+            10,
+            -wAng * 0.5,
+            wAng,
+            Math.PI * 0.5 - b.lat - b.hAng * 0.5,
+            b.hAng
+          );
+          for (let c = 0; c < b.cols; c++) {
+            const yaw = (c / b.cols) * Math.PI * 2;
+            const mat = new THREE.MeshBasicMaterial({
+              map: textures[idx % textures.length],
+              transparent: true,
+              opacity: 1,
+              side: THREE.FrontSide,
+              toneMapped: false
+            });
+            const tile = new THREE.Mesh(tileGeo, mat);
+            tile.rotation.y = yaw;
+            tile.userData = {
+              photoIdx: idx % photos.length,
+              dirX: Math.sin(yaw) * Math.cos(b.lat),
+              dirY: Math.sin(b.lat),
+              dirZ: Math.cos(yaw) * Math.cos(b.lat)
+            };
+            sphereGroup.add(tile);
+            sphereTileMeshes.push(tile);
+            idx++;
+          }
+        });
+      }
+
+      // Chapter 6: Glowing Floating Photo Corridor Lanes (24 rounded photo cards with pink halo)
+      const corridorGroup = new THREE.Group();
+      corridorGroup.visible = false;
+      scene.add(corridorGroup);
+      const corridorCards = [];
+
+      function rebuildPhotoCorridor() {
+        while (corridorGroup.children.length) corridorGroup.remove(corridorGroup.children[0]);
+        corridorCards.length = 0;
+
+        const photos = getActivePhotos();
+        const textures = photos.map((src) => createRoundedPhotoTexture(src, true));
+
+        for (let i = 0; i < 24; i++) {
+          const cardHolder = new THREE.Group();
+          const planeMat = new THREE.MeshBasicMaterial({
+            map: textures[i % textures.length],
+            transparent: true,
+            opacity: 0,
+            side: THREE.DoubleSide,
+            toneMapped: false
+          });
+          const cardMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 1.05), planeMat);
+          cardMesh.userData = { photoIdx: i % photos.length };
+
+          const aura = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: pinkGlowTex,
+            color: 0xff70a6,
+            transparent: true,
+            opacity: 0,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            toneMapped: false
+          }));
+          aura.position.z = -0.04;
+          aura.scale.set(1.75, 1.75, 1);
+
+          cardHolder.add(aura, cardMesh);
+
+          const side = i % 2 === 0 ? -1 : 1;
+          cardHolder.position.set(
+            side * (1.2 + Math.random() * 2.5),
+            (Math.random() - 0.5) * 4.2,
+            -23 + i * 1.02
+          );
+          cardHolder.userData = {
+            speed: 2.0 + Math.random() * 0.9,
+            wobble: Math.random() * 6,
+            mesh: cardMesh,
+            aura
+          };
+
+          corridorGroup.add(cardHolder);
+          corridorCards.push(cardHolder);
+        }
+        appState.corridorBuilt = true;
+      }
+
+      // Interactive Raycast & Drag Orbit on Canvas
+      const raycaster = new THREE.Raycaster();
+      const pointerNDC = new THREE.Vector2();
+      let isDragging = false;
+      let dragStart = { x: 0, y: 0 };
+      let sphereSpinX = 0;
+      let sphereSpinY = 0;
+
+      canvasEl.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        dragStart = { x: e.clientX, y: e.clientY };
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = (e.clientX - dragStart.x) / window.innerWidth;
+        const dy = (e.clientY - dragStart.y) / window.innerHeight;
+        sphereSpinY = dx * 2.6;
+        sphereSpinX = dy * 1.4;
+      });
+      window.addEventListener('pointerup', (e) => {
+        const moved = Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y);
+        isDragging = false;
+        if (moved < 8 && !appState.isPreview) {
+          pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
+          pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
+          raycaster.setFromCamera(pointerNDC, camera);
+
+          if (appState.stage === 6) {
+            const meshes = corridorCards.map((c) => c.userData.mesh);
+            const hits = raycaster.intersectObjects(meshes);
+            if (hits.length > 0) {
+              openSpotlight(hits[0].object.userData.photoIdx || 0);
+              return;
+            }
+            enterStage7Envelope();
+          } else if (appState.stage === 5 && !appState.sphereExpanding) {
+            triggerSphereExpandToCorridor();
+          }
+        }
+      });
+
+      function updateResponsiveCamera() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        camera.aspect = w / h;
+        camera.fov = w < 600 ? 54 : 48;
+        appState.baseCamZ = w < 600 ? 7.2 : 6.0;
+        camera.position.set(0, 0, appState.baseCamZ);
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+      window.addEventListener('resize', updateResponsiveCamera);
+
+      // ---------- 5. Story Chapters Flow (1 -> 8) ----------
+      function clearTimers() {
+        clearTimeout(chatTimer);
+        clearTimeout(stageAutoTimer);
+        clearTimeout(typeTimer);
+        clearInterval(typeTimer);
+      }
+
+      function setActiveStage(stageNum) {
+        appState.stage = stageNum;
+        document.querySelectorAll('.stage-layer').forEach((s) => s.classList.remove('is-active'));
+        document.body.classList.toggle('theme-void', stageNum >= 4);
+
+        particleHeartGroup.visible = stageNum === 4;
+        if (stageNum < 5 && !appState.isPreview) {
+          sphereGroup.visible = false;
+          corridorGroup.visible = false;
+          appState.corridorFade = 0;
+          appState.corridorExiting = false;
+          camera.position.z = appState.baseCamZ;
+        } else if (stageNum === 5 || appState.isPreview) {
+          sphereGroup.visible = true;
+        }
+
+        if (stageNum <= 3) document.getElementById('stage-phone').classList.add('is-active');
+        if (stageNum === 4) document.getElementById('stage-heart-days').classList.add('is-active');
+        if (stageNum === 5 || stageNum === 6) document.getElementById('stage-cosmos-3d').classList.add('is-active');
+        if (stageNum === 7) document.getElementById('stage-envelope').classList.add('is-active');
+        if (stageNum === 8) {
+          corridorGroup.visible = false;
+          sphereGroup.visible = false;
+          document.getElementById('stage-final-letter').classList.add('is-active');
+        }
+      }
+
+      function setPhoneSubscreen(subId) {
+        document.querySelectorAll('.phone-subscreen').forEach((s) => s.classList.remove('is-active'));
+        document.getElementById(subId).classList.add('is-active');
+        document.getElementById('phone-wallpaper').classList.toggle('is-blurred', subId === 'sub-passcode');
+      }
+
+      function resetPasscodeUI() {
+        appState.enteredCode = '';
+        document.querySelectorAll('.pass-dot').forEach((d) => d.classList.remove('is-filled'));
+        const bears = document.getElementById('bears-stage');
+        bears.className = 'bears-stage';
+      }
+
+      // Chapter 1: Lock Screen
+      function enterStage1Phone() {
+        clearTimers();
+        document.getElementById('stage-phone').classList.remove('is-leaving');
+        resetPasscodeUI();
+        setActiveStage(1);
+        setPhoneSubscreen('sub-lock');
+      }
+
+      function unlockPhoneLockScreen() {
+        if (appState.stage !== 1) return;
+        if (!appState.soundOn && !appState.isPreview) toggleSound(true);
+        audioSys.playTone(660, 0.14, 0.04, 'sine');
+        setActiveStage(2);
+        setPhoneSubscreen('sub-passcode');
+      }
+
+      document.getElementById('stage-phone').addEventListener('click', () => {
+        if (appState.stage === 1) unlockPhoneLockScreen();
+      });
+
+      // Chapter 2: Love Passcode with Teddy Bears Moving Closer
+      document.getElementById('btn-pass-cancel').addEventListener('click', (e) => {
+        e.stopPropagation();
+        resetPasscodeUI();
+        setActiveStage(1);
+        setPhoneSubscreen('sub-lock');
+      });
+
+      document.getElementById('keypad-grid').addEventListener('click', (e) => {
+        const keyBtn = e.target.closest('[data-key]');
+        if (!keyBtn || appState.enteredCode.length >= 4) return;
+        audioSys.playTone(540 + parseInt(keyBtn.dataset.key, 10) * 28, 0.1, 0.04, 'triangle');
+
+        appState.enteredCode += keyBtn.dataset.key;
+        const dots = document.querySelectorAll('.pass-dot');
+        dots.forEach((d, idx) => d.classList.toggle('is-filled', idx < appState.enteredCode.length));
+
+        const bears = document.getElementById('bears-stage');
+        bears.className = `bears-stage step-${Math.min(3, appState.enteredCode.length)}`;
+
+        if (appState.enteredCode.length === 4) {
+          if (appState.enteredCode === appState.passcode) {
+            bears.classList.add('is-kissing');
+            audioSys.playChime();
+            setTimeout(() => enterStage3Chat(), 620);
+          } else {
+            const dotsWrap = document.getElementById('passcode-dots');
+            dotsWrap.classList.add('is-error');
+            setTimeout(() => {
+              dotsWrap.classList.remove('is-error');
+              resetPasscodeUI();
+            }, 420);
+          }
+        }
+      });
+
+      // Chapter 3: Pink Glitter Messenger Chat -> Gift Box
+      function enterStage3Chat() {
+        clearTimeout(chatTimer);
+        setActiveStage(3);
+        setPhoneSubscreen('sub-chat');
+        const msgBox = document.getElementById('chat-messages');
+        const giftZone = document.getElementById('chat-gift-zone');
+        msgBox.innerHTML = '';
+        giftZone.classList.remove('is-visible');
+
+        const lines = [...appState.chats];
+        let idx = 0;
+
+        function pushNextMessage() {
+          if (idx >= lines.length || appState.stage !== 3) {
+            if (appState.stage === 3) {
+              giftZone.classList.add('is-visible');
+              audioSys.playChime();
+            }
+            return;
+          }
+          // Typing bubble indicator first
+          const typing = document.createElement('div');
+          typing.className = 'typing-bubble';
+          typing.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+          msgBox.appendChild(typing);
+          msgBox.scrollTop = msgBox.scrollHeight;
+
+          chatTimer = setTimeout(() => {
+            typing.remove();
+            const bubble = document.createElement('div');
+            bubble.className = 'chat-bubble';
+            bubble.textContent = lines[idx++];
+            msgBox.appendChild(bubble);
+            msgBox.scrollTop = msgBox.scrollHeight;
+            audioSys.playTone(720, 0.12, 0.035, 'sine');
+            chatTimer = setTimeout(pushNextMessage, 320);
+          }, 520);
+        }
+        pushNextMessage();
+      }
+
+      document.getElementById('btn-chat-gift').addEventListener('click', () => {
+        document.getElementById('stage-phone').classList.add('is-leaving');
+        audioSys.playChime();
+        setTimeout(() => enterStage4HeartDays(), 650);
+      });
+
+      // Chapter 4: Dual Avatars + Neon Particle Heart + Days Counter
+      let heartDispersing = false;
+      let heartDisperseT = 0;
+
+      function resetParticleHeart() {
+        heartDispersing = false;
+        heartDisperseT = 0;
+        particleHeartMat.opacity = 0.95;
+        const pos = particleHeartGeo.getAttribute('position');
+        for (let i = 0; i < HEART_COUNT * 3; i++) {
+          heartRingPos[i] = heartBasePos[i];
+        }
+        pos.needsUpdate = true;
+      }
+
+      function enterStage4HeartDays() {
+        clearTimers();
+        resetParticleHeart();
+        setActiveStage(4);
+
+        stageAutoTimer = setTimeout(() => {
+          if (appState.stage === 4 && !heartDispersing) {
+            triggerHeartDisperseToSphere();
+          }
+        }, 2800);
+      }
+
+      function triggerHeartDisperseToSphere() {
+        if (heartDispersing) return;
+        heartDispersing = true;
+        clearTimeout(stageAutoTimer);
+        stageAutoTimer = setTimeout(() => {
+          if (appState.stage === 4) enterStage5PhotoSphere();
+        }, 1250);
+      }
+
+      document.getElementById('stage-heart-days').addEventListener('click', () => {
+        if (appState.stage === 4) triggerHeartDisperseToSphere();
+      });
+
+      // Chapter 5: 3D Photo Globe Sphere -> Smooth Mosaic Burst into Corridor
+      function enterStage5PhotoSphere() {
+        clearTimers();
+        appState.sphereExpanding = false;
+        appState.sphereExpandT = 0;
+        appState.sphereEnterT = appState.isPreview ? 1 : 0;
+        appState.corridorFade = 0;
+        appState.corridorExiting = false;
+        corridorGroup.visible = false;
+        rebuildPhotoSphere();
+        if (!appState.isPreview) rebuildPhotoCorridor();
+        sphereGroup.scale.setScalar(appState.isPreview ? 1 : 0.35);
+        sphereGroup.rotation.set(0.15, 0, 0);
+        setActiveStage(5);
+
+        if (!appState.isPreview) {
+          stageAutoTimer = setTimeout(() => {
+            if (appState.stage === 5 && !appState.sphereExpanding) {
+              triggerSphereExpandToCorridor();
+            }
+          }, 3000);
+        }
+      }
+
+      function triggerSphereExpandToCorridor() {
+        if (appState.sphereExpanding) return;
+        appState.sphereExpanding = true;
+        appState.sphereExpandT = 0;
+        appState.corridorExiting = false;
+        if (!appState.corridorBuilt) rebuildPhotoCorridor();
+        corridorGroup.visible = true;
+        clearTimeout(stageAutoTimer);
+        stageAutoTimer = setTimeout(() => {
+          if (appState.stage === 5) enterStage6Corridor();
+        }, 1550);
+      }
+
+      // Chapter 6: Glowing Photo Gallery Corridor -> Wax-Sealed Envelope
+      function enterStage6Corridor() {
+        clearTimers();
+        if (!appState.corridorBuilt) rebuildPhotoCorridor();
+        corridorGroup.visible = true;
+        appState.corridorExiting = false;
+        setActiveStage(6);
+
+        stageAutoTimer = setTimeout(() => {
+          if (appState.stage === 6) enterStage7Envelope();
+        }, 4200);
+      }
+
+      // Chapter 7: Floating Envelope
+      function enterStage7Envelope() {
+        clearTimers();
+        appState.corridorExiting = true;
+        setActiveStage(7);
+      }
+
+      document.getElementById('stage-envelope').addEventListener('click', () => {
+        if (appState.stage === 7) enterStage8CupidLetter();
+      });
+
+      // Chapter 8: Pastel Pink Cupid Letter Card (Gentle sentimental typewriter)
+      function enterStage8CupidLetter() {
+        clearTimers();
+        setActiveStage(8);
+        audioSys.playChime();
+
+        const bodyEl = document.getElementById('cupid-letter-body');
+        const signEl = document.getElementById('cupid-letter-sign');
+        const fullText = appState.letter;
+        bodyEl.textContent = '';
+        signEl.textContent = appState.sign;
+        signEl.classList.remove('is-visible');
+
+        let cursor = 0;
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(typeTimer);
+          bodyEl.textContent = fullText;
+          signEl.classList.add('is-visible');
+        };
+
+        const typeStep = () => {
+          if (finished || appState.stage !== 8) return;
+          cursor += 1;
+          if (cursor >= fullText.length) {
+            finish();
+            return;
+          }
+          bodyEl.textContent = fullText.slice(0, cursor);
+          const ch = fullText[cursor - 1];
+          let delay = 68;
+          if (ch === '\n') delay = 260;
+          else if (ch === '.' || ch === '!' || ch === '?') delay = 200;
+          else if (ch === ',') delay = 130;
+          typeTimer = setTimeout(typeStep, delay);
+        };
+
+        typeTimer = setTimeout(typeStep, 320);
+
+        document.getElementById('stage-final-letter').onclick = finish;
+      }
+
+      document.getElementById('btn-replay').addEventListener('click', enterStage1Phone);
+
+      // ---------- 6. Spotlight & Customize Modal ----------
+      function openSpotlight(index) {
+        const photos = getActivePhotos();
+        appState.spotlightIndex = ((index % photos.length) + photos.length) % photos.length;
+        document.getElementById('spotlight-img').src = photos[appState.spotlightIndex];
+        document.getElementById('spotlight-caption').textContent = `Khoảnh khắc #${appState.spotlightIndex + 1} / ${photos.length}`;
+        document.getElementById('photo-spotlight').classList.add('is-open');
+      }
+
+      document.getElementById('spot-prev').addEventListener('click', () => openSpotlight(appState.spotlightIndex - 1));
+      document.getElementById('spot-next').addEventListener('click', () => openSpotlight(appState.spotlightIndex + 1));
+      document.getElementById('spot-close').addEventListener('click', () => {
+        document.getElementById('photo-spotlight').classList.remove('is-open');
+      });
+
+      function syncAllContent() {
+        appState.corridorBuilt = false;
+        const photos = getActivePhotos();
+        document.getElementById('phone-wallpaper').style.backgroundImage = `url("${photos[0]}")`;
+        document.getElementById('chat-avatar-img').src = photos[1 % photos.length];
+        document.getElementById('avatar-left-img').src = photos[1 % photos.length];
+        document.getElementById('avatar-right-img').src = photos[0];
+
+        document.getElementById('notif-sender-name').textContent = appState.senderName;
+        document.getElementById('chat-sender-name').textContent = appState.senderName;
+        document.getElementById('notif-preview-text').textContent = appState.notifText;
+        document.getElementById('passcode-hint').textContent = `mật khẩu là: ${appState.passcode}`;
+
+        document.getElementById('avatar-left-name').textContent = appState.leftName;
+        document.getElementById('avatar-right-name').textContent = appState.rightName;
+        document.getElementById('days-center-text').textContent = `${appState.days} ngày`;
+
+        document.getElementById('modal-letter-content').textContent = appState.letter;
+        document.getElementById('modal-letter-sign').textContent = appState.sign;
+      }
+
+      function renderThumbs() {
+        const row = document.getElementById('photo-preview-row');
+        row.innerHTML = '';
+        appState.photos.forEach((src) => {
+          const img = document.createElement('img');
+          img.className = 'photo-thumb';
+          img.src = src;
+          img.alt = 'Ảnh';
+          row.appendChild(img);
+        });
+      }
+
+      function populateForm() {
+        document.getElementById('inp-sender-name').value = appState.senderName;
+        document.getElementById('inp-notif').value = appState.notifText;
+        document.getElementById('inp-left-name').value = appState.leftName;
+        document.getElementById('inp-right-name').value = appState.rightName;
+        document.getElementById('inp-days').value = appState.days;
+        document.getElementById('inp-passcode').value = appState.passcode;
+        document.getElementById('inp-chats').value = appState.chats.join('\n');
+        document.getElementById('inp-letter').value = appState.letter;
+        document.getElementById('inp-sign').value = appState.sign;
+        renderThumbs();
+      }
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.getAttribute('data-close')).classList.remove('is-open');
+        });
+      });
+
+      document.getElementById('btn-letter').addEventListener('click', () => {
+        syncAllContent();
+        document.getElementById('modal-letter').classList.add('is-open');
+      });
+
+      document.getElementById('btn-customize').addEventListener('click', () => {
+        populateForm();
+        document.getElementById('modal-customize').classList.add('is-open');
+      });
+
+      document.querySelectorAll('.preset-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const p = PRESETS[chip.dataset.preset];
+          if (!p) return;
+          document.querySelectorAll('.preset-chip').forEach((c) => c.classList.remove('is-active'));
+          chip.classList.add('is-active');
+          appState.senderName = p.senderName;
+          appState.notifText = p.notifText;
+          appState.leftName = p.leftName;
+          appState.rightName = p.rightName;
+          appState.days = p.days;
+          appState.passcode = p.passcode;
+          appState.chats = [...p.chats];
+          appState.letter = p.letter;
+          appState.sign = p.sign;
+          populateForm();
+          syncAllContent();
+        });
+      });
+
+      if (window.PaymentQrKit && PaymentQrKit.bindPhotoUploader) {
+        PaymentQrKit.bindPhotoUploader(document.getElementById('inp-photos'), {
+          maxCount: 6,
+          maxSide: 720,
+          quality: 0.78,
+          getList: () => appState.photos,
+          onPhotoReady: (url) => {
+            if (appState.photos.length < 6) {
+              appState.photos.push(url);
+              renderThumbs();
+              syncAllContent();
+            }
+          }
+        });
+      }
+
+      document.getElementById('btn-clear-photos').addEventListener('click', () => {
+        appState.photos = [];
+        renderThumbs();
+        syncAllContent();
+      });
+
+      document.getElementById('btn-apply-custom').addEventListener('click', () => {
+        appState.senderName = document.getElementById('inp-sender-name').value.trim() || 'Anh iu ♥';
+        appState.notifText = document.getElementById('inp-notif').value.trim() || 'hello bé iu';
+        appState.leftName = document.getElementById('inp-left-name').value.trim() || 'Sin';
+        appState.rightName = document.getElementById('inp-right-name').value.trim() || 'Yi';
+        appState.days = Math.max(1, parseInt(document.getElementById('inp-days').value, 10) || 1286);
+        const rawCode = document.getElementById('inp-passcode').value.replace(/\D/g, '').slice(0, 4);
+        appState.passcode = rawCode.length === 4 ? rawCode : '0000';
+        const lines = document.getElementById('inp-chats').value.split('\n').map((s) => s.trim()).filter(Boolean);
+        if (lines.length > 0) appState.chats = lines;
+        appState.letter = document.getElementById('inp-letter').value.trim() || PRESETS.valentine.letter;
+        appState.sign = document.getElementById('inp-sign').value.trim() || 'mãi iu em';
+        syncAllContent();
+        document.getElementById('modal-customize').classList.remove('is-open');
+        enterStage1Phone();
+      });
+
+      function getPaymentConfig() {
+        return {
+          templateId: 'valentine_phone_love_universe_3d',
+          templateType: 'valentine',
+          senderName: appState.leftName,
+          receiverName: appState.rightName,
+          occasion: 'Valentine 14/2 • Mật Mã Tình Yêu & Quả Cầu Ảnh',
+          message: appState.letter,
+          payload: {
+            senderName: appState.senderName,
+            notifText: appState.notifText,
+            leftName: appState.leftName,
+            rightName: appState.rightName,
+            days: appState.days,
+            passcode: appState.passcode,
+            chats: appState.chats,
+            sign: appState.sign,
+            photos: appState.photos
+          }
+        };
+      }
+
+      document.getElementById('btn-pay').addEventListener('click', async () => {
+        if (!window.PaymentQrKit) return;
+        const btn = document.getElementById('btn-pay');
+        const old = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '⏳ Đang tạo QR...';
+        try {
+          await PaymentQrKit.createOrderAndPay(getPaymentConfig());
+        } catch (err) {
+          alert(err.message || 'Không thể tạo mã thanh toán, vui lòng thử lại.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = old;
+        }
+      });
+
+      // ---------- 7. Animation Loop ----------
+      const clock = new THREE.Clock();
+      let elapsed = 0;
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        elapsed += dt;
+
+        // Drift ambient pink stardust
+        const sAttr = starGeo.getAttribute('position');
+        for (let i = 0; i < STAR_COUNT; i++) {
+          let z = sAttr.getZ(i) + dt * 0.75;
+          if (z > 5) z = -22;
+          sAttr.setZ(i, z);
+        }
+        sAttr.needsUpdate = true;
+
+        // Stage 4: Particle Heart Spin / Disperse
+        if (particleHeartGroup.visible) {
+          particleHeartGroup.rotation.y = Math.sin(elapsed * 0.55) * 0.14;
+          const baseScale = window.innerWidth < 600 ? 0.64 : 0.96;
+          const pulse = baseScale + Math.sin(elapsed * 2.6) * 0.025;
+          particleHeartGroup.scale.setScalar(pulse);
+          if (heartDispersing) {
+            heartDisperseT += dt;
+            const posAttr = particleHeartGeo.getAttribute('position');
+            for (let i = 0; i < HEART_COUNT; i++) {
+              const i3 = i * 3;
+              heartRingPos[i3] += heartBurstVel[i3] * dt * 1.4;
+              heartRingPos[i3 + 1] += heartBurstVel[i3 + 1] * dt * 1.4;
+              heartRingPos[i3 + 2] += heartBurstVel[i3 + 2] * dt * 1.4;
+            }
+            posAttr.needsUpdate = true;
+            particleHeartMat.opacity = Math.max(0, 0.95 - heartDisperseT * 0.78);
+          }
+        }
+
+        // Stage 5 & Preview: Smooth Entrance, Photo Mosaic Sphere, Burst & Crossfade
+        if (sphereGroup.visible) {
+          if (!appState.sphereExpanding) {
+            if (appState.sphereEnterT < 1) {
+              appState.sphereEnterT = Math.min(1, appState.sphereEnterT + dt / 0.85);
+              const e = 1 - Math.pow(1 - appState.sphereEnterT, 3);
+              sphereGroup.scale.setScalar(0.35 + e * 0.65);
+              sphereTileMeshes.forEach((tile) => { tile.material.opacity = e; });
+            }
+            sphereGroup.rotation.y += dt * 0.32 + sphereSpinY * dt * 2.0;
+            sphereGroup.rotation.x += (0.14 + sphereSpinX * 0.4 - sphereGroup.rotation.x) * Math.min(1, dt * 3);
+            sphereSpinX *= 0.94;
+            sphereSpinY *= 0.94;
+          } else {
+            appState.sphereExpandT += dt;
+            const p = appState.sphereExpandT;
+            const spinEase = 0.35 + Math.min(1, p / 0.6) * 0.65;
+            sphereGroup.rotation.y += dt * spinEase;
+
+            // Part outward in a graceful radial swirl & shrink smoothly instead of blocking camera
+            const ex = Math.pow(p, 1.28) * 4.2;
+            const fadeStart = 0.45;
+            const fadeDur = 1.45;
+            const fadeProg = Math.max(0, Math.min(1, (p - fadeStart) / fadeDur));
+            const smoothFade = fadeProg * fadeProg * (3 - 2 * fadeProg);
+            const tileAlpha = Math.max(0, 1 - smoothFade);
+            const tileScale = Math.max(0.42, 1 - p * 0.24);
+
+            sphereTileMeshes.forEach((tile) => {
+              tile.position.set(tile.userData.dirX * ex * 1.45, tile.userData.dirY * ex * 1.32, tile.userData.dirZ * ex * 0.65);
+              tile.scale.setScalar(tileScale);
+              tile.material.opacity = tileAlpha;
+            });
+
+            // Smooth camera dolly zoom-through during the burst
+            const camProg = Math.min(1, p / 2.1);
+            const camWave = Math.sin(camProg * Math.PI);
+            camera.position.z = appState.baseCamZ - camWave * 0.95;
+
+            if (tileAlpha <= 0.005) {
+              sphereGroup.visible = false;
+              appState.sphereExpanding = false;
+              camera.position.z = appState.baseCamZ;
+            }
+          }
+        }
+
+        // Stage 6 & Crossfade: Photo Gallery Corridor Smooth Fade In/Out + Drift
+        if (corridorGroup.visible) {
+          if (appState.corridorExiting) {
+            appState.corridorFade = Math.max(0, appState.corridorFade - dt * 1.4);
+            if (appState.corridorFade <= 0.005) {
+              corridorGroup.visible = false;
+              appState.corridorExiting = false;
+            }
+          } else if (appState.sphereExpanding) {
+            const cProg = Math.max(0, Math.min(1, (appState.sphereExpandT - 0.55) / 1.25));
+            appState.corridorFade = cProg * cProg * (3 - 2 * cProg);
+          } else {
+            appState.corridorFade = Math.min(1, appState.corridorFade + dt * 1.2);
+          }
+
+          const driftScale = 0.45 + 0.55 * appState.corridorFade;
+          corridorCards.forEach((card) => {
+            card.position.z += card.userData.speed * driftScale * dt;
+            card.position.y += Math.sin(elapsed * 1.1 + card.userData.wobble) * 0.12 * dt;
+            if (card.position.z > 5.5) card.position.z = -22;
+            card.userData.mesh.material.opacity = appState.corridorFade;
+            card.userData.aura.material.opacity = 0.52 * appState.corridorFade;
+          });
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      // ---------- 8. Init (?preview=1 & ?id= hydration) ----------
+      async function init() {
+        updateResponsiveCamera();
+        syncAllContent();
+        animate();
+
+        const params = new URLSearchParams(window.location.search);
+        appState.isPreview = params.get('preview') === '1';
+        if (appState.isPreview) {
+          document.body.classList.add('preview-mode');
+          enterStage5PhotoSphere();
+          return;
+        }
+
+        const orderId = params.get('id');
+        if (orderId) {
+          appState.isViewerMode = true;
+          document.body.classList.add('viewer-mode');
+          try {
+            const res = await fetch(`/api/check-order?code=${encodeURIComponent(orderId)}`);
+            const data = await res.json();
+            if (data && data.order) {
+              const o = data.order;
+              appState.leftName = o.sender_name || appState.leftName;
+              appState.rightName = o.receiver_name || appState.rightName;
+              appState.letter = o.message || appState.letter;
+              const p = o.payload || o.customData || {};
+              if (p.senderName) appState.senderName = p.senderName;
+              if (p.notifText) appState.notifText = p.notifText;
+              if (p.leftName) appState.leftName = p.leftName;
+              if (p.rightName) appState.rightName = p.rightName;
+              if (p.days) appState.days = Number(p.days) || appState.days;
+              if (p.passcode) appState.passcode = p.passcode;
+              if (Array.isArray(p.chats) && p.chats.length > 0) appState.chats = p.chats;
+              if (p.sign) appState.sign = p.sign;
+              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 6);
+              syncAllContent();
+            }
+          } catch (_) {}
+        } else if (window.PaymentQrKit) {
+          PaymentQrKit.restorePendingIfAny(getPaymentConfig());
+        }
+
+        enterStage1Phone();
+      }
+
+      init();
+    })();
+  </script>
+  <script src="../../../shared/tiktok-mode.js" defer></script>
+</body>
+</html>

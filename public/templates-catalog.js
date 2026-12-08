@@ -1,1 +1,829 @@
-function p41_0x31b4(){const _0x1c4a13=['BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZa5mdqXncaWjsWGi2y0m2y1zsa1mcuSicnMzguWndCGmtaWjsK','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGi2zMn2u1zIaWjsWGi2zLyJq3yIa0nsuSicm0yte1ngiGmtaWjsK','m1Dmv1LQqW','s2JdTg5NigDPyw4GmZyWWRaGug9SyxjVAwqGjIbnW6j5igZHU51PignOW7PJ','u+g7O2KGy2JHU4KGXjhHU48GjIbyyw5OigVHUR90igr1ECoQBIaZra','vog7JYbuW6XUAa','y29UzMvZCW','ugHVBMCGDgJgScdeKCoZBMCGBEg7MwmGjIbuAmAWigpHU5uGXjfP4BUdBIa4lZmG4OctidiWlZeW','4O+Zie3HUQT1idneie3HU5TP','vhlHUQnPig5NAgNHU4DTidGGy2JgSmAHBMCGXjhHU5LJimsrW6fVoIbnW6bUigTOW7nHigLqAg9Uzsb0Amo0BMCGySoHBYbnzxnZzw5NzxiSidiGy2JdUIbN4BQLDsddTg0GBMHHDsbRAgKGBMJHUQ1Wig3HUQ10ig3dOYa0ihpHU5eSihrPBIbUAog6R24GvMfSzw50Aw5LiglHUQ10igJHU5LWihf1W6aSifrYW6fPifrPBsbi4BQHDcdeKog6V20GtMFdOhKGwCoQDsWGuxxHUQmGq+g6P3uG4BQIBMGGm0qGyNvUzYbOW6bUAcbSyw5Niog6O25OihbOW6f0ihpdOw5NicyGugHVBMCGDgJgScbZW6fWig9UzYbT4BUFifrOAEg7H3aGq3vWAwqH','yMLYDgHKyxLFC3vTBwvYx2jHBgXVB25ZxZnK','tMJHUQfJifDHBhr6ihf1W70GCgJdOwKGkYbuAgNHU4DWiffs','ugJdOw8Gsg9HienO4BUrDcbi4BQHoIbmW6bTie5NXRdHU51PifNdQNuGqw5Oie5OW6K/','C3vTBwvYx2DSB3C','DgvTCgXHDgvZl2fUBML2zxjZyxj5l2DHBgf4Es0Zzc9PBMrLEc5ODg1S','rog6O2KGBog7PweGC2f0Aw4Gm0qGBEg7Gw0GBEg6OwKGyMf5ihxHU5fUigZgSog7O24GDhjVBMCGz2NdSYWGDNxHU5f0ihBdQw4GBCoGBIbS4BULysbOW6KGBog7Msb2W7jUzYbJDw5Niog6O25OigVHU7CGBMNHU4DTicyGyUg6O25NihtdQM4GA2JHUQ9JihBdOg5NigVdQg0GBMJHUQfJienOAwXSB3v0imoQBsbK4BUlDq','tog7NwKGvog7JYbuW6XUAcbeXRdHU5TPifbOW6fVieHVyq','tUg7LsbWAmoHBYbOB2eGz2JdQxaGDmoQBG','rog6O2KGtMFdOM4GsmoGieHVW6bUzYdeKog6Ow8G4OcIideYienOW7jTifnHBYaZra','q2HHAsb0Aog7P3KGDgLUAcb0CSoQBIbIAEg7G24GXjhdQM0Gm0q','DgvTCgXHDgvZl2fUBML2zxjZyxj5l3jVC2uTAgvHCNqTyMXVB20Tm2qVAw5KzxGUAhrTBa','twvYCNKGq2HYAxn0BwfZiokaOIbhACoHBMCGu2LUAcbbBIbmW6bUAa','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZnImdCYmIaWjsWGiZK5mwiXyIa1mIuSicnMntLLmgiGmtaWjsK','D29Tzw4','D2fYBv9Tzw1VCNK','XjdHU5nPigpHU48GXjfVBsdeKCoZBsaMie3gSgeGC2fVigleG25N','vmoIBsb0AmAWicSGtMJHUQfJig7HU4fU','zw1LCMfSzf9NB2XK','DgvTCgXHDgvZl2HVBgLKyxKVy2HYAxn0BwfZlxrYzwuTm2qVAw5KzxGUAhrTBa','s+g7TYboAEg7H20GwCoQDsdIGkiGXjddS2eGsog7K25Nie7HU58Gsg9Hidne','wg/dOxKGEg/HUQ9UicyGugHVBMCGDgJgScaZrcb0Aw0GyMf5','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZfHmduXzcaWjsWGiZGZmtG0mYa1mcuSicnMndCYyJyGmtaWjsK','8j+oGsbn4BQRDsaZrcbn4BUBAq','q2JdUMmGtEg7Q25NidGVmYaMidiWlZeWiokaOIbcW7mGsg9HieVHU7CGtMNHU4DT','vgJgScbNAEg6PxKGCSoHy2GGBCoPCcaRietHUQv1ihpdOxaGjIbu4BQJAsa2iog6O25O','ywnVDxn0AwnFota','vog6O2KGocdHUQnUAcbJ4BQ3CcdeKCo0Aq','8j+AQVcFKzqGuxxHU5fJiftHUR8GtMfTieDP4BUBAsaXos8Xmq','C2nYyxbIB29Rx2jSDxnO','vSwPifrY4BULifzHBgvUDgLUzsboz+g7JxqGtMFdOg8Gm0q','CM9Zzs1NywXHEhK','D29Tzw5FDgHVDxnHBMrFD2LZAgvZ','vSwPimsrAEg7H3uGv2fSDhOGjIa2ieTODw5Niog6O25OihBdOg5N','y3jPBxnVBL92zwX2zxq','sgfWChKGqMLYDgHKyxKG4OcIieJHU5LWiff1W6aGqUg6PxqGtMFHU50Gm0q','tMJHUQfJieXVzMKGug9WifDLyIbbDwrPBYaRifrOAEg7H3aGuvi','nc41mdaGAog6OxqGvhldOwKGvgLTicyGqUg6O25NihtdQM4','vog7JYbuW6XUAcdIGkiGu+g7O2KGq2JHU4KGXjdHU48Grhv5W6PUifbO4BQTBG','DgvTCgXHDgvZl2jPCNrOzgf5l3n1CNbYAxnLlwDPzNqTyM94l2LUzgv4lMH0BwW','qSoZigHVysdHUQnUAcbR4BU3ig5P4BUhBsaRifrO4BQ7ifbVBgfYB2LKigZHU51PignOW7PJ','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGi2zMztvLysaWjsWGi2y1otHHysa1mIuSicm5zdjMmZyGmtaWjsK','u+g7O2KGq2JHU4KGXjdHU48Grhv5W6PUifbO4BQTBIdIGkiGtSo6DcbuAog6R3qGvSsPBMGGq+g7RxuGm0q','8j+mUsbiB3qGvMfSzw50Aw5Lide0lZi','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZa0mtuYnIaWjsWGiZbKngi1yYa1mIuSicmYzgq0yMyGmtaWjsK','whxHUQv0iog6O25OifBdQsbi4BQ5BIbiW7iGkYbmAw5RigFHU61PigZHUQfP','vevnueXbvevtx0jzx0nbvevht1jz','AgvHCNq','ncb0Aog6UYdeKwNHU4f1imAW4BUByYbUXQeGAog7K25NicyGvhldOwKGDgLTigDOW6LWiog6O25O','8j+NIUkDPo+4JYbuCSoHAsbuAw0GqSsdBMCGvgfU','q+g7LYb4zsb0DEg6P24GBog7MwmGBmAW4BUBDcbUz2fUzYbT4BQ3Dcb0CSsdBMCGA2JHU5vUzYbS4BUtlcbY4BQJAsbI4BULAsb0ACoQBIb04BULihrOW6bUAcbS4BUDAsbJAmo6yYaMimsrW6fUAcbYXQfPigJHU5LWihf1W6aGA+g7TYbUAEg7H20','mY40AYSGXjhdOYb04BQHBW','8j+oHIbiB3qGoc8ZicyGmJaVmta','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZfImtCZnIaWjsWGiZzKm2e1oca1mIuSicnMngnIzdyGmtaWjsK','mtK3mdG1oezztKrcBG','q2JHU68GAog6OxqGm0qGC+g6R2mGBSoPDcaMiff14BQJigpHUQD1idyZiog6O25O','qUg6O25NihtdQM4GA2JHUQ9JihBdOg5NicyGvSoYBMCG4BQJBMGGm0q','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZbKmduXncaWjsWGiZvImtG0nIa1mIuSicnMndCYyJyGmtaWjsK','smoGBMGGDhldRg5OidKGy2JgSmAHBMCGXjhHUQD5igpHUQnTihJdUMm6ihtgSog7Nw5Niog6O25OigVHU7CGBMNHU4DTlcbIW6fUAcbRzw0Gm0qGDgJHUQ9WicyGDgJHU5vPig7HUR9UlcbJDEg7Mw4GySsdBMCGq2fZC2v0DguGCgJdOxqGBMJHUQfJlcdeKEg6V20GC+g7Ksb0DEg7LwKGBEg7M2KSigZHUQ10iglgShuGDgHP4BQ/CcaZrcWGz2NHU68GDgf5igDOW6LWihrPBsbT4BUFiog6O25OigldRsbT4BQTDcWGDMNHUR90imsrAEg7GxuGXRdHU5TJigFHUQvWihnHBYb2W6bVieJfQsbtyw8GXjbP4BUbDsdgR+g7M2mGjIbR4BQ/DcbU4BUrAsbdAmoYBsbtyw8H','s2JdTg5NigDPyw4Gu2nYyxbIB29RigJHU5nUzYbWyxn0zwWGzog7Hsb0AmAWXQfUzZOGA2JHU5fPigZHUQ1WihbOXRdgOw5Niog6O25Oidneigj1BMCGBEg7NYbS4BUBCcbSW7vPlcbIW6fUAcbRzw0G4BQJBMGGmIb04BQNBMCGDgJHU5vPig7HUR9UicyGDNxHU5f0idmGBMJdOxqGy+g6R3qGDmoHy2GGBmoHDcbS4BUzigpHU5f0igldOw5OigldTg5NigXHBIWGBEg7NYb0AgNHU4DWigDP4BQLEsbYW6fJAcb2AEg6V3qGDgf5ihBdOcb0Dw5NigldO28G4BQJBMGGug9SyxjVAwqH','DgvTCgXHDgvZl2jPCNrOzgf5l2jPCNrOzgf5lwnHA2uVAw5KzxGUAhrTBa','mZK3mtq4otrPA3rJEhu','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZi0mdKXyIaWjsWGiZCWmwe1yYa0ocuSicnMndCYyJyGmtaWjsK','vgJHU5vPihBdOg8GBwLJCM8GAg/HURDJignO4BQHBsdeKEg7GYb04BQVDcbU4BQ/BIdgSog7M2mGBMD1EEg7H24SiglHUQD1ihrY4BUDAsbS4BQTCcb04BUPyYbI4BQVBIbWAmoHBYbOB2eGz2JdQxaGDmoQBIe','8j+mUsbn4BQRDsaZrcbn4BUBAq','mte2ie3HUQnUAcbqAgeGtmoQigDOW6LWifrYW6fPifrPBq','8j+mOcbn4BQRDsaZrcbn4BUBAq','DMfSzw50Aw5Lx2HLyxj0xZnK','oc8Z','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZbImtyZnIaWjsWGiZDJm2fLzca1mIuSicnMndCYyJyGmtaWjsK','vog6O2KGocdHUQnUAcaRifrOAEg7H3aGuviGtM9LBa','vhxHUQDUieZHU5LJienO4BQHEsbrDweG4OcIielHU6vPifrPW6PUiftHU6uGq2JHU68','s2JdTg5NigDPyw4Gm0qGC+g6R2mGAog7K25NihtdRg5Oig5OW6jUigVHUR90igJHU6nWihrYW6fPihrPBsbWAgeGBmoQihBdOcbI4BUzihpgShuGDog6RxaG4BQJBMGGXjhdTgK','s8oPBYbJDw5NiglHUQ9Uig3fQwKGDmoQBIaZra','ugJdOw8GAg9Hig7HU58GyNvUzYb0AmoGBMGGy8oHyYbJ4BULBsbJAog7RYaIwgLUAcdeKEg6UxaIlcaIr2NHU49PigDPyw5NiIWGiKJHUQfUAcbWAmo6yYiGyMf5igZgSog7O24GCUg7K2KGAmo6Dcb04BULigZHUQfPihrOW6bUAcaIq2JdUMmGBEg7Q25NidGVmYiGAg/HURDJiciYmc8XmciGy8o5BMCGDmoQBIbUz8AW4BUDAsbUAog6Rw4','nc44mdaGAog6OxqGvhldOwKGvgLTimsr4BQTCcbUAog7I3a','ug9WlvvWieZdONuGXjddOgKSifrYW6fPifrPBsaMidyG4BQJBMG','8j+NPYbiB3qGvhjLBMqGvog6V3q','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZe2mdCXmsaWjsWGiZHHmwq0yIa1ncuSicnMzJHJyJyGmtaWjsK','smoYysb04BQLDsdeKmoGBIbuCMfUAcaRiog6OM5Oidne','uUg7Q25NigHVysbU4BUFicyGXjbVW6eGAg9Hiog6O25OihtdOM0GXjfP4BUdBq','nZiZnJuZEuPfC0Lq','yw5UAxzLCNnHCNLFBg92zv9TyxrYAxHFAgvHCNrFm2q','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZvLm2q1mIaWjsWGiZLKndu2nYa1nsuSicnMnwnMytaGmtaWjsK','4PQHiduGsog7K2KGugJdOw8Gsg9H','DgvTCgXHDgvZl3zHBgvUDgLUzs9YB3nLlxzVCNrLEc9PBMrLEc5ODg1S','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZbJmJm0mcaWjsWGiZLMmtiZosa1mIuSicnMotCZmtyGmtaWjsK','yMLYDgHKyxLFBwvTB3j5x2zPBg1Fm2q','y2HYAxn0BwfZx3rYzwvFm2q','u2LUAcboAog6RxqG4OcIimsqAEg7GxuGXQ/HU5TJifnHBYbcXinUzYaZra','sgfPigtHUQnPihpdOw5NifHHBMGGrmAWXQfUzYaMimsq4BUpifrO4BQVBsb14BUrBIbSXRdHU6nUigDPyw8GDgHVysbKXRdHU5TPimoHBMGGDhleG25NihBdOcaZnIdeKCoOBIb0CUg7NwKSihHV4BQVBIbRW6LWihrO4BQVDcboW7P0ifrO4BQVDcbwXkLUAcbd4BUTDsaMig1VCNbOidqUntaWigJHUQf0ihrOW6bUAcbuCSoHAsbuAw0Gm0qGy8o5BMCGyUg6O25NihtdQM4GXjhdTgKGBog7Qwe','q3xHU5LUieleG25Nifr14BUvAsbn4BUBAsaZrcdIGkiGvgJgScaMieldOw5OifnPBMGGtMJHUQ10','s8oPBYbJDw5NimoHBMGGC8oHBMCGyUg6R24GBCwPAsb0W6PUihJdQsbNACoZicjwW7P0iIbNAgLTihBdOg8GDhldOwKGDgLTihbOysbSW6OGXjhHUQ1WigtHU5nUigtHUQ1WlcbU4BUPDcddOw5OihpdOw5NihBdOg5NigTPBsbU4BUFihlHU5KGDmoQBIdeKCo0AsbS4BUPysaMihBdSM5Nign1BMCG4BQJBMGGm0q','yMLYDgHKyxLFC2HVB3rPBMDFC3rHCL93AxnOxZnK','u2LUAcboAog6Rxq','z29Sza','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZa1mtKYmYaWjsWGiZaWmZu1nca1mcuSicnKngfMmZCGmtaWjsK','8j+mUcblAhuGvSAW4BUDBIbqAmoPCcbuAhxHUQ10','DMfSzw50Aw5Lx2nYExn0ywXFChv6EMXLx2HLyxj0','tog6RxqGXjhHU5nUzYbO4BUtigpdOxqGCgHHigZdQIaZrcbKXRdHU5TPiglHUQD1ihrY4BUDAsbZyw8GjIbT4BQ3DcbO4BUtimoHBMGGDhleG25NlcdeKCoHBMGGDgJHU6LJidqGCxxHUQmGy+g6P3uGA8o9iog7QwmGDhlgSog7M2mGA2HPiglHU6vPihnHBYb44BQ/Ccb0AmoGBMGGBMFdOhKGA+g7TYbUAEg7H20GjIbRAhvUzYdHUQnUAcaZrcbJ4BUNysbOywKGyUg6Ow4','nZiZnvDrtKncAa','yMLYDgHKyxLFEM9KAwfJx2DHBgf4Eq','DMfSzw50Aw5Lx25LB24','vSwPihrY4BULignO4BUVignOW7PJidnelcbqB2XHCM9PzcaMifrPBsbO4BQHDcbZW6fUzW','8j+oHcbiB3qGr2NdOw5NifnPBMG','tCoHEsdHUQnUAcbqB2XHCM9PzcaMifrOAEg7H3aGBSo6DcbJAog6OxKGDhlHU5fU','vgNHUR9UzYbJAgLTihH1W6jUicSGtMJHUQfJigtHUQfVimoQBsbK4BUlDq','nZGXmte4ngL4ENfZEa','8j+oGcbm4BULysbtyxrPBIaZra','Bwf1DMvFCM9Zzq','W4jTihrOyw5Oig7HU5uGXjfHihtHUQDUzYbxzwiGqxvKAw8','8j+mUsaXnc8Yimsq4BQ3yYbcAEg7H3q','s+g7TYboAEg7H20GwCoQDsdIGkiGtweGvhlHUQ1UiftdRg5OifNdQNuGm0q','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZjKmtqXzcaWjsWGiZDKmJu0mIa1ncuSicnMnwm4nZGGmtaWjsK','DgvTCgXHDgvZl2jPCNrOzgf5l3nOB290Aw5Nlxn0yxiTD2LZAc0Zzc9PBMrLEc5ODg1S','q2JdUMmGtEg7Q25Nie7eG20GtEg7M2KG4OcIiftdOgKGtog7MwmGqSoSBMGGqw4','DgvTCgXHDgvZl2HVBgLKyxKVDgv0lwzPCMv3B3jRCY9PBMrLEc5ODg1S','mI4XAYSGXjhdOYb04BQHBW','y29UzMvZC19WB2XHCM9Pzf9KyxrLx3rPy2TLDf8Zza','s2H1BMCG4BQJBMGGug9SyxjVAwqGm0qGEM9VBsbJAog6Rw0','yw5UAxzLCNnHCNK','qUg6R24GnsbSXRdHU6n0ihbOW6fVigHVysbSACoQBIb0AEg6V3aGA+g7GYbJW6j1ignODxNHU4DUihtdRg5OihNdQNuSigVHUR90ihrOW7PJiglHURfUzYbJW7OGBUg7LsbJAog7KxqGAog6OsbZACoQDsdeKEg6OwKGySoHyYaItmoGBsbUz8AW4BUDAsb5W6P1igfUAcbUAmoPifTuW6PUxt8I','CgfYDhLFBMvVBG','DgvTCgXHDgvZl3zHBgvUDgLUzs9ZD2vLDc11BML2zxjZzs0Zzc9PBMrLEc5ODg1S','y29UzMvZC19TzwX0Aw5Nx2LJzv9OzwfYDa','tMJHUQfJieHHChb5iejPCNrOzgf5','8j+NPYbu4BQ/DcdeKgLUAcbnW7LPidiWmJC','r2NHU68GXjhHU4mGDgJHUQ9WihpdOw5NigtHUQnPig5NW6jUigJdOcWGy2JHU68GAog6OxqGW6fUAcbZW6fUzYaZrcbIAEg6V24GAmoSBMGGDgJdOg5Oiff14BQJiepHUQD1iog6OM5OidyZimo0igVHU7CGBMNHU4DTlcb4B8oHEsb4B+g6R24GDog7M2KGugHVBMCGvgJgScaZrcaMiftdOM0GDgJgScbNW7uGy2JHU68GXjhHUQD5igpHUQnTihJdUMm','8j+mOcbtyw8GqSsdBMCGvog7JYbuW6XUAa','uxxHU5fJiftHUR8GtMfTieDP4BUBAsaXos8XmsdIGkiGq8oHBMGGq+g7RweGs+g7TYboAEg7H20','zMLYzxDVCMTZx2nVBMzLC3m','D2fYBv9NB2XK','yw5UAxzLCNnHCNLFz2fSyxH5x2zSAwDODa','q2HHDcbnzxnZzw5NzxiGmtqVmIaMimsq4BQ/BsbUz8oGEsb5W6P1idne','XjddS2eGsog7K25Nie7HU58Gsg9HicyGvSwPifrY4BULieVHU7CGtMNHU4DTidne','mJq4otiWmev6DfL6tq','tog7KwmGwg/dOxKGsg9HieJHU5nUzYdIGkiGvSwPimsqAEg7H3uGv2fSDhOGm0q','qSoHBMGGu2LUAcboAog6RxqGvgJHU5vPie7HUR9UicyGugJdOw8Gsg9H','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZa3mtmYnIaWjsWGiZmXmta0mIa1mIuSicnLyZq4otKGmtaWjsK','y29UzMvZC19SB3zLx2XLDhrLCL9IB3r0Bgu','s+g7TYboAEg7H20GwCoQDsdIGkiGuxxHUQmGq+g6P3uG4BQIBMGGvSwPifrY4BULidne','mZi3ntK3mKTJEgXKzW','vgNHUR9UzYbZW7nUzYbIAEg7G24GjIboAog6OwmGq2HPBgW','sog7MxaG4BQIBMGGjIbcW6fUAcblzw0Gq+g6R3qGtmoHDcaZrcdIGkiGu2LUAcboAog6RxqGu2nYyxbIB29R','W4fUAcbZW6fUzYbdyxvZDgLJCYaMieTODw5Niog6O25Oidne','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZa5mdqXocaWjsWGiZLKmtC0zca1mcuSicnMyMjMmJqGmtaWjsK','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZuWmdCYncaWjsWGi2jLmtiZyYa1nsuSicnMyJCXoduGmtaWjsK','q2JHUQfTie7HU6uGsg9HifBdOg5Nig3HU58GvgJgScbqAmoHCcdeKog7JW','DMfSzw50Aw5Lx2n1CgLKx2fYCM93xZnK','q2JHUQfTigJHU5LWihf1W6aGCSAHAsbIDw5Niog6O25OigVHU7CGBMNHU4DT','smwPifnHBYdeKgNHU4f1imAV4BUByYaMienOW7jTifnHBYbYACoQBMC','DgvTCgXHDgvZl3DVBwvUl2zSB3DLCI1IB3vXDwv0lwXLDhrLCI0Zzc9PBMrLEc5ODg1S','rvzftLrFq0furuDpuKLfuW','D29Tzw5FzMXVD2LUz19ZAwXRxZnK','vgHP4BUhCcbNAEg6PxKGCSoHy2GGkYbcW6nViog6O25OifbVBgfYB2LK','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZjImduXmsaWjsWGi2jLmtiZyYa1ncuSicnMzguWndCGmtaWjsK','q8oIEsbuAmo0BMCGtM9LBcaZrcbiB8oGBMCGr2LHicyGq+g7RsbdAog7IsbuyxK','DgvTCgXHDgvZl2HVBgLKyxKVC3bYAw5NlwjSB3nZB20Tm2qVAw5KzxGUAhrTBa','DgvTCgXHDgvZl2fUBML2zxjZyxj5l2XVDMuTBwf0CML4lwHLyxj0ltnKl2LUzgv4lMH0BwW','rog6O2KGtMFdOM4GsmoGieVHU7CGtMNHU4DTiokaOIblAhvUzYdHUQnUAcbqB2XHCM9PzcbJ4BQ3CcdeKCo0Asb0CSo0AsbSXQeGBog7Rw5NlcbJyw1LCMeGEM9VBsbJAog6Rw0GDog7Q25NigVHU7CGBMNHU4DTicyGBMJHUQfJieXVzMKVq2HPBgXVDxq','q8oHBMGGq+g7RweGqSoTie3HUQ10ide5lZeXiokaOIblAmo0BMCGr2LHBIbl4BU3ie5P4BUhBsaZnJdcSa','DgvTCgXHDgvZl3DVBwvUl3rOB3vZyw5KlxDPC2HLCY1MAxjLD29YA3mVAw5KzxGUAhrTBa','ncbrDEg6OYbJ4BQNDsbRW70G4BUPyYaMieTODw5Niog6O25Oidne','tMJHUQfJieXVzMKGjIbdAgLSBg91Dcb0AmAWigDPW6nU','s+g7TYboAEg7H20GwCoQDsdIGkiGXjdHU5nUzYbi4BUtiepdOxqGW4fUAcbtW6fUzYaZra','DgvTCgXHDgvZl2nVBMzLC3mVBwvSDgLUzY1Py2uTAgvHCNqVAw5KzxGUAhrTBa','q2JHUQfTig7HU5fPihtHU6TUzYbUz8o0AsbZyw8GXjhHU4mGDgJHUQ9WihpdOw5NignOW7jTihnHBYbI4BQJBIbT4BUhBMGGDgHLBYbUz8oGEsbZAw5OigDP4BUVysbe4BQJAsboz8oIBIbiW6aGos4WmdaGAog6OxqSihBdSM5NiefZDhjVBgfIzsaXmIbJDw5NlcbI4BQJBMCGA2JHUQ9JihtdQM4Gm0qGjIa2igTODw5Niog6O25OigVHU7CGBMNHU4DTigjHEsbXDwfUAce','q29UigZeG24GBMFdOhKGC2LUAcaMieldOw5OigHVysaYihtHUQDUzYaZra','C3rVCNLIB29Rx21Pzg5Pz2H0','DMfSzw50Aw5Lx2XVDMvFyM9VA18Zza','vgHYzwuUANmGm0qGkYbcB2TLAcdeKwNHU4DUiog6O25O','CM9Zzv9NB2XK','XjdHUQfPihrP4BUhyYbWAmoHBYbOB2eGrMLUywXL','8j+sMcbiB3qGvMfSzw50Aw5Lide0lZi','whuGDSoGBMCGCgH1BIb0CSoGBYb44BQ/CcbJAog7RYbuW6bPieZHU5LJ','q8oIEsbuW6XUAcbzW6P1idneiokaOIdeKmoIBsbdAog7K2KGtUg6O3KGtog7Mwm','q8AHBIbTXRbHihnHBYbIXinUzYbY4BUXyYbZW6fUzYb0CSoQBIdeKEg7K2KGy+g7JYbIW7rUzYbSyxuGDSoGimsrW6bUimsrB20GXjhdS20GBog6RxaGBmoYzsWGzog6Q24GDog7M2KGA2HV4BQJBMGGA2JHUQ9JidiGBMFdTgKGC2fVimsr4BUlBMGGBEg7H25OihzHignO4BQHBsb24BUHimoYysb0AmoGBMGGBog7NwKGDog7JYb0W6XUAcaMigTODw5Niog6O25Oidne','tSoPBIbSW7iGEg8GBEg7NYbO4BUzCcbXDCoGiglHUQv0ig5N4BUDidne','tMJHUQfJifpdOw8GqUg6R2mGlYdeKmoGBIbuCMfUAcboyw0','s2JHU5fPigleG25NihrHBIaMieZHU61Hiog6Pw0Gm0q','vhldOwKGDgLTig7HU6L0ihpdOw5NicyGsgNHU4DUiog6O25O','DgvTCgXHDgvZl3DVBwvUl2DSB3DPBMCTzMXVD2vYlwDHCMrLBI9PBMrLEc5ODg1S','8j+oGIbiB3qGu2LUAcboAog6Rxq','yMLYDgHKyxLFC2nYyxbIB29Rx2n1yMvFy2fRzv8Zza','DgvTCgXHDgvZl2fUBML2zxjZyxj5l2XVDMuTDhjLzs0Zzc9PBMrLEc5ODg1S','CgLUAW','y3jPBxnVBL9HENvYzq','sgfWChKGqMLYDgHKyxKG4OcIietHUQnPie5NW6jUieJdOcbiB8oGBMCGXjdHUQfV','W4jTihrOyw5OifBdUNqGkYboAog6OwmGmtqVmG','sgfWChKGvMfSzw50Aw5L4OczCYbeyxKGmtqVmIdIGkiGq3xHU5fUifpdOwnOiftdRg5OifNdQNu','qSoHBMGGsg9HicyGXjbP4BUbDsdgR+g7M2mGu2fVieleG25NidneiokaOIbtAw5Oie5O4BQTDcdeKog7MwmGqUg6O24','vhlHUQnPig5NAgNHU4DTiduGy2JgSmAHBMCGBmoJBMCGBEg6Ow46imsrW7nHigJHU5nUzYaZrcbOW6KGBUg7Psb2W6aGyNvUzYbU4BUFlcbKDsbOW6bUAcb2XAKGDhlHU6uGy8oIDsbJAmo6yYaMiog6O25OifbVBgfYB2LKidnelcbJAog6Ow0Gz2NHU68Gz29TidiUnJaWigJHUQf0ihpdOw5NihrOW6bUAcbuCSoHAsbuAw0GCgHHigZdQIbY4BUtAsbIW7LUzYbU4BUvihtHU5TPifrYW6fPifrPBsbiB2eGCxvHEsa2igVHU7CGBMNHU4DTicyGmYbUAog7I3aGDgLTig3HU58GDgJgSce','DgvTCgXHDgvZl3DVBwvUl2nYExn0ywWTCM9Zzs0Zzc9PBMrLEc5ODg1S','mtiGq2JdSM0Gu2fVihrOzw8GBMFdOhKGC2LUAa','CM9Zzv9ZAwXR','ms4XAYSGXjhdOYb04BQHBW','sgfWChKGqMLYDgHKyxKG4OcIien14BUzBIbcXinUzYbuDEg7LwKGtEg7M2KGm0q','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZfImgyWysaWjsWGiZnImwmXmIa0ocuSicmWzJi5ndiGmtaWjsK','ugJdOw8Gsg9HieDPyw8GvgJHU6THicyGq291BNrKB3DUiftHUR90idiWmJC','yNvYz3vUzhLFz29Sza','vMfSzw50Aw5Lide0lZiG4OcIie3HUQ10ie3dOYbuW6XUAcbzW6P1icyGuxxHUQmGq+g6P3uG4BQIBMG','vgJHUQnTigpHU48GjIbiB2eGm0qGyNvUzYbU4BUFigXPW6PUigHVW6bU','DgvTCgXHDgvZl3zHBgvUDgLUzs9SB3zLlwjVB2STm2qVAw5KzxGUAhrTBa','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZe2mdGYzsaWjsWGiZvImtq2mIa1mcuSicnMndCYyJyGmtaWjsK','sg9HimsqW6bVic8Gsg9Hie1HAsbsXQfPidneiokaOIbiW6fPieZHU5LJimsq4BQNDsbyDCoIBG','vog7JYbuW6XUAcbeXRdHU5TPie3gSgeGu2fVieleG25N','DgvTCgXHDgvZl2fUBML2zxjZyxj5l2nVC21PyY1WAg90BY1ZCgHLCMuVAw5KzxGUAhrTBa','CM9Tyw5Jzq','tEg7M2KGCMeGBEg6R3q','tEg6Q3uGsg90ifrYzw5K','DgvTCgXHDgvZl3zHBgvUDgLUzs9JDxbPzc1HCNjVDY0Zzc9PBMrLEc5ODg1S','ugJdOw8GAg9HihJHUR9WifpHU5eGvhxHU5vPicyGvhldOwKGvgLT','BwvUC2rHEq','tCoGBIbRAmoZysbPugHVBMuGjIbn4BQTDcbTW6mGmIbJAmo6igFHUQv1','8j+tVcbn4BQRDsaZrcbn4BUBAq','vevnueXbvevtx0nbvefmt0C','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZa0mdGXncaWjsWGiZe3mJu1nca1nsuSicmZmtjLodeGmtaWjsK','rog6O2KGtMFdOM4GsmoGieVHU7CGtMNHU4DTidne','tCo0ihbO4BUpBMCGCgJdOw8GAg9Himsrysb04BQNBMCGy2JdOM4GDgJHU7fJicGXmsbSB+g6OwKGCgJdOw8GAg9HksWGW6jTihrOyw5Oig7HU5uGC+g7Kw5Nimsr4BUzBMCSig3dOg4Gy2JdUMmGvog6V3qGDgHPW6PUzYbSACoQBMC','vSAW4BUDBIbiB2eGW4fUAcbtW6fUzYaZrcdIGkiGvhleG20Gsg9HimsqDweGtUg7NW','u8oHy2GGzgeGm0qGjIbm4BQTDcb0CMfUzYbJ4BUvihtdRwnO','vhldOwKGDgLTigDOW6LWiog6O25OidNdLZKGkYbqB2XHCM9PzcbU4BUvAq','mteGBg/HUQfPihbOW6fVigHVysbJAmoIBIb0Aog7Swm','yMLYDgHKyxK','DgvTCgXHDgvZl2nVBMzLC3mVD2LZAc1TzxrLB3iTC2HVD2vYl2LUzgv4lMH0BwW','vhv54BQ/DcbJDEg7Mw4GDog7PsbJAog7RYaRieZHUQ9Jig3dOxK','mtKVmte','mI44AYSGXjhdOYb04BQHBW','s+g7TYboAEg7H20GwCoQDq','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZjImdyXocaWjsWGiZLKmtC0zca1mIuSicnMndCYyJyGmtaWjsK','tCAWysbTysb0CUg6Rw4Gte9wrsaMienO4BUVigrVDc1TyxrYAxGGm0q','q2JHUQfTig3HU58GA2JdS2eGBEg7GsdeKwf5ihrYW6fPihrPBsb2W6bUzYb0CSoQBIbJDEg7Kw4GC8oHy2GGzgeGm0qSigZHUQ10ihrYyw5NigDP4BQLEsb14BUrBIbJB25Nig3HU4fTihf1ysbJAhxHU5DPidKGDhjHBMCGyMf5ihBdUsb2W7KGXjhHU4mGzog7Sw5Nig7HU5vPieZdONuGXjddOgKGq+g7LsbuW61JAcWGvhldOwKGvgLTieDP4BQLEsaZigZHU5TWicyGnIblAhvUzYdHUQjUAcbl4BU3ie5P4BUhBsbKXRdHU5TPimoHBMGGBUg6V24G4BQLBsbJW7LUzYbby291C3rPyYbhDwL0yxiGotaGqLbn','qSoHBMGGA2vTidnelcbdyxnZzxr0zsaMimsq4BQ/Bsb0DEg7LwKGBEg7M2K','DgvTCgXHDgvZl2nVBMzLC3mVCMvKlxrOCMvHzc1Kzxn0Aw55l2LUzgv4lMH0BwW','ugJdOw8GAg9Hie1VCNbOAw5NifrLEhqGm0q','DgvTCgXHDgvZl2jPCNrOzgf5l3nJCMfWyM9VAY1JDwjLlwnHA2uTm2qVAw5KzxGUAhrTBa','q2JdUMmGBEg7Q25NidGVmW','8j+nVIbuAmAWiftdRg5OifrYB25NienOywK','sgfWChKGqMLYDgHKyxKG4OcIienOW7PJie3HU6TUzYbtAw5Oie5O4BQTDa','DgvTCgXHDgvZl2nVBMzLC3mVCg9SyxjVAwqTzgf0zs10AwnRzxqTm2qVAw5KzxGUAhrTBa','sgfWChKGvMfSzw50Aw5L4OczCYbeyxKGmtqVmG','DgvTCgXHDgvZl2jPCNrOzgf5l3n1Bw1LCI1IywXSB29UCY0Zzc9PBMrLEc5ODg1S','tweGvhlHUQ1UiftdRg5OifNdQNuGjIbuCSoHAsbuAw0Gs+g7TYboAEg7H20Gm0q','sgfWChKGvMfSzw50Aw5L4OczCYbeyxKGmtqVmIdIGkiGtEg6O25OieDOW6LWifbOysbmW6O','q2H1EEg6V24GqMf5ie5NW6jUieJdOa','yw5UAxzLCNnHCNLFCM9Zzv9OzwfYDf9IBg9VBv8Zza','tmoSifJdRcdeKog7JYaZrcdIGkiGr2LLBYbrDEg6UYdeKog6P3uGtSsdBq','tog7Hsbu4BQ/DcaMie5VzwW','oc8ZicyGmJaVmta','qSoZBMCGEguGDhxHUQDUigZHU5LJihf1ysbT4BQ3Dcb0CSsdBMC','nIdeKmoOBIbS4BUtBMCGjIbn4BQ3DcbuCSsdBMCGAgNHU4DUiog6O25O','q3xHU5fUifpdOwnOiftdRg5OifNdQNuG4OcIifpdOwnOifbVCc1vCcaZrcbd4BUviftdRwnO','DgvTCgXHDgvZl2jPCNrOzgf5l3PVzgLHyY1NywXHEhKVAw5KzxGUAhrTBa','vog7JYbuW6XUAcdIGkiGvhldOwKGvgLTieleG25NifrHBG','ms40AYSGXjhdOYb04BQHBW','q2JHUQfTigHV4BQ3yYbRW6LVig5N4BUnBIbS4BUTysbUAog7JYbZXRdHU59Piog6Pw0GA2JHU5fPigleG25NihbOysbSW6OGm0qGCUg6Ow4GBUg7QxqGW6fUAcbJyw0TDSoGBMCSihBHU6eGDgfUihrOW6bUAcaYmIbT4BQJBMGGySsdBMCGjIa0lJGWmcbO4BQHDcbuCSoHAsbuAw0GXjhHU48GCUg7SwmGXjhHUQ1Wig5O4BUlCcbSDwiTzhvIigpdUw5NimsrW6bUiefJB3vZDgLJidy2iejqtq','tCoHEsdHUQnUAcbqB2XHCM9PzcbO4BUtBMCGA2vTignO4BULCcbYysb04BQLBsdHUQnUAcb0CUg7Kw5NicjJW7jUihrOAEg6V3uGzw0Ilcb0AgNHU4DWig3HU51PimsrAsbO4BQ5BIbOW7iGA8oOBsbUW7P0ihtHU6SGy2JHU5fPignO4BQHEsb0CUg7Kw4GC2NdQNuGBog6P3KSig3gSgeGDgLTidneicjzzwf5isiSignO4BUnBIbS4BUly2GGCUg6O25OlcaXmcddVsb0XRdHU59UzYdeKwKGy2JgOwKGDSoGihH14BQLDcbwW6KGsog6Uw4GsmoYigFHU61PigZHUQfPiq','uxxHUQmGy+g6P3uGDgJHU6D5ihrPBMGGm0qGDhldQM4GyUg7HYbN4BUxihpHU5nPiog6Pw0GW6fWlcbS4BQVyYbOB+g6T2mGy2JHUQfTimsr4BUdigldO28GDhv54BQ/DcbJDEg7Mw4GDhldOg8GDog7Psb0AmoGBMGGBog7NwKGy2JdUMmGjIbT4BUFihf1W6aGA+g7TYbUAEg7H20Gm0q','wg9HEsaZnJdcScb0XRdgOw5NihtdOwm','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZjImdyXncaWjsWGi2jLmtiZyYa1mIuSicnMndnMnwuGmtaWjsK','CM9Zzv9LBwvYywXK','ChjPC21FzgLHBw9Uza','D29Tzw5Fy3j5C3rHBf9YB3nLxZnK','DgvTCgXHDgvZl2HVBgLKyxKVCMvPBMrLzxiTCMLKzs9PBMrLEc5ODg1S','vSoYBMCGCxvHEsa2igVHU7CGBMNHU4DTicyGmYbUAog7I3aGDgLTig3HU58GDgJgSa','8j+tLIbiB3qGvMfSzw50Aw5Lide0lZi','r2LLBYbrDEg6UYdeKog6P3uGtSsdBq','vgNHUR9UzYbWAgeGBmoQigXLBMCGA2vUzYaRifrOAEg7H3aGuvi','q2JHU41UigtHU4TWidGVmYbOB+g6T2mGmJaVmtaGkYbbBgj1BsdHUQnUAa','qUg6RxqGBSo6DcbJAgfPihBHU6eGW7jHigZHU51PihtHU48GDmoSBMG','8j+oIcbn4BQRDsaZrcbn4BUBAq','uxxHUQmGq+g6P3uGvhv54BQ/DcbnysbuAhxHUQ10iokaOIbuDxNHUR90iftHU6uGq2JHU68Gm0q','tMJHUQfJifbPyw5VimoQBsddOwKGkYbuAgNHU4DWiffs','tMFdOM4GAmoGidKUmdaWigJHUQf0icyGnIblAhvUzYdHUQnUAa','XjddS2eGAog7K25NihbOysbSW6OGm0qGAmoPig7HU58GXjfHihtHUQDUzW','tmoHihrOXRaGz2NHUQv5ihldOwnOifbVBgfYB2LKicyGvgJHUQmGC2fVigleG25N','uxxHUQmGy+g6P3uGDhv54BQ/DcaZrcaRie5OW6aGz+g7LYbRAmoZAsbIyxK','quKGz+g7O2KGW70GDgJgScb0W6XUAa','yw5UAxzLCNnHCNLFy29ZBwLJx3bOB3rVx3nWAgvYzq','8j+mJcbn4BQRDsaZrcbn4BUBAq','DMfSzw50Aw5L','q2JHU5fUzYbSW7nHicyGnJbMChmGBCAW4BUJDcbTW6a','vog6O2KGnIdHUQnUAcaRie5O4BQHyYbZAw5Oig5O4BQTDcb2DwK','tMJHUQfJienOAwXSB3v0icSGvgNHUR9UzYbNACoZimoQBq','r2JdQxaGDog7M2KGocdHUQnUAcaZra','vgJHU5vPig7HUR9Uihf1ysbnAwnYBY9dAog6Ow0','q2JHU6vWiog6OM5OifbVBgfYB2LKicyGvSoPieJHURLUieJdSIbu4BUpiftdRg5Oidne','vog7JYbuW6XUAcdIGkiGvgJgScbuW6XUAcbuCM9UzYbdAgfP','tEg6RxqGtCoJiftdRg5OifNdQNuGmtqVmIdIGkiGuxxHUQmGq+g6P3uG4BQIBMGGjIbuAmAWien1CgLKidne','mtC1ofvkBxrzAW','uxxHUQmGy+g6P3uG4BQJBMGGEg9HEsWGugHVBMCGDgJgScaMifrOAEg7H3aGq3vWAwq','XjddS2eGAog7K25NihbOysbSW6OGDhjVBMCGC3xHU5f0ihtHU6SGDog7QYbOW6KGBUg7NYb04BURBMCGBog7M3aGy8oHBMGGDhjVBMCGBog7K25NigVdRw5OigHVW6bUzYbNAweSihbOW6f0ihpdOw5NignHDxn0AwnZigX1BMCGBgLUAcbRW6HTihrP4BQ/BMCGXjhdOg4GugLHBM8GDgHHBMGGA2HP4BQ/DcaMigTODw5Niog6O25OigVHU7CGBMNHU4DTidne','qUg7PwKGDgNdQM4GDog7PsbJAog7RYaMifr1EEg6V3qGCSAHAsaYigZHU5TW','Ag9SAwrHEv9MAxjLD29YA3m','uxxHUQmGq+g6P3uG4BQIBMGGvSwPifrY4BULidneiokaOIbuW6jTifrOXRaGs+g7TYboAEg7H20','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZjLmdG1ncaWjsWGiZLKmtC0zca1nsuSicnMzJjHoduGmtaWjsK','Dw5KzwzPBMvK','DgvTCgXHDgvZl2jPCNrOzgf5l21LBw9YEs1MAwXTltnKl2LUzgv4lMH0BwW','y29UzMvZC19YzwrFDgHYzwfKx2rLC3rPBNK','mJaVmta','8j+mUsbqAgeGtmoQieHVW6bUzYbhAwe','DMfSzw50Aw5Lx3jVC2vFDM9YDgv4','DgvTCgXHDgvZl2nVBMzLC3mVBg92zs1Szxr0zxiTyM90DgXLl2LUzgv4lMH0BwW','mJGGCxxHUQmGySoZBMCGyMf5iezYzxnUzwWGCgJdOxqGC8oHBMCG4BQPBIbJAog7QweGBmo1Asboz8o0Asbtyw8GjIa2ieTODw5Niog6OM5OifbVBgfYB2LKidneigldQM4GDhjVBMCSignO4BQHBsbU4BUvihbOW6fVigHVysbeDwfSlunHBNzHCYb04BUBAsbrDEg6OYbcW7nUzYbiB8oGBMCGs2LTigldUw5NihtHU49HidqUmJaWigJHUQf0ifpHU5eGvhxHU5vPicyGvhldOwKGvgLTie7HUQ9UzYbi4BQHiq','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZq1mgeWysaWjsWGi2i5mwmXyYa1nsuSicnMntLLmgiGmtaWjsK','q2JHUQfTigHV4BQ3yYbUAog6Pw4Gz2NHU68GBSoPBIbSW7iGEg8GEg/HUQ9Uiog7KwmGosb2W7jUzYbXDweGmYbUAog7I3aGAmoPig7HUQ9WlcbI4BQTDcb0Dw5Nig7HUQ9Wig7gOsa2igpdOw5OidneicyGnc44mdaGAog6OxqGugJdOw8Gsg9Hie1VCNbOAw5NidmGy2JgSmAHBMCGy2JHU68GA8oOBsa2ieTODw5Niog6OM5OieVHU7CGtMNHU4DTlcbc4BQJBMCGvmoQBIaZrcaMig5O4BQHyYaXmtqGqLbniq','DgvTCgXHDgvZl3zHBgvUDgLUzs9JCNLZDgfSlxb1ENPSzs1OzwfYDc9PBMrLEc5ODg1S','s+g7TYboAEg7H20GwCoQDsdIGkiGrog6O2KGtMFdOM4GsmoGieVHU7CGtMNHU4DT','u2LUAcboAog6RxqG4OcIieJHU5LWiog6OM5OicyGqSoHBMGGs2vTiepHUQ90ieZdOxqGm0q','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGi2y3zwvKyIaWjsWGi2u1owq5oca1mIuSicm5odvLmMyGmtaWjsK','DgvTCgXHDgvZl21LBNnKyxKVC2vJCMv0lwrVB3iTmtKXms9PBMrLEc5ODg1S','XjdHU5nUzYbO4BUtigpdOxqGCgHHigZdQIaMielHU6vPihnHBYaZra','CgvHy2HFzMXVCMfS','q8oHBMGGXjhHU5nUzYbJ4BUpidneimsrDw5NimsrXRbHihrYB25NimsrW6PTigH1EEg7Gw4GzgNHU4D1lcbSW6bUihpdS25NimoHBMGGC8oHBMCGXjhdOw5OihrO4BUPyYbOW6bUzYb0CSsdBsdeKCoZysbOB2eGCgJdOxqGC8oHBMCGyNvUzYbU4BUFigtHU41Jig3dOg4GAmoSBMGGA8oOBsb0AEg6V25NignOAw0GEhxdOM4GjIbNAwfPimsrAEg7H3uGW6PTigtHU4T1','tEg7NYbRAmoZysbJW6fUAcbJ4BUTysbI4BQXBMCGBMFdOhKGA+g7TYbUAEg7H20','vhldOwKGvgLTieleG25NifrHBIdIGkiGW4fUAcbm4BUTysdHUQrTiftdRg5OifNdQNuGm0q','D2fSDhO','Ag9SAwrHEq','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZi0mdCXyYaWjsWGiZLKmtC0zca1mcuSicnMowe4zdqGmtaWjsK','DgvTCgXHDgvZl2fUBML2zxjZyxj5l2DHBgf4Es1MBgLNAhqTm2qVAw5KzxGUAhrTBa','z2fSyxH5','yMLYDgHKyxLFy2fRzv9PBNrLCMfJDgL2zq','rog6O2KGtog7PweGqMf5idneiokaOIbwW6LUie3dOg4Gs+g7TYboAEg7H20','Bw9VBMXPDf90zwfS','nsbO4BUtAsbWAmoHBYbOB2eGBgNdQM4GDgNHUR9W','CM95ywXFyw1LDgH5C3q','8j+tT/cFKOWGsg90iftHU48GvmoSBMGGtEg7M2K','qUg6O25NihtdQM4GjIdeKog6V20GBMFdOhKGECoQDsaRiffs','tMFdOg4Gtog7NwKGq2JdUMmG4OcIifbOW6fVieHVysbnB3jWAgLUzYbuzxH0','tCAWysbJAog7RYbmt1zfihtdRw0GBog6PxaGBmoHBMGGXjhHUR9Tig5NXRdHU6nJidmTmI0Xig1VCNbOAw5NigrVDc1TyxrYAxGGDgJdOg5Oicjl4BU2ie5j4BUgtsdIGkiGmsboXijniokaOIbzW4Pvie5iqvuIlcbIDw5NihtHU49HihrOW6bUAcbI4BUPyYb0CMfUAcbuCSoHAsbuAw0G4BQIBMGGoCoxosWGDgJHURSGug9SyxjVAwqGDMNHUR90ihrHEsaMihtHU50GDgJgScbNAEg6PxKGA2vTigtdOw4GySsdBMCGA2vVigVHU7CGBMNHU4DT','vog7JYbuW6XUAcdIGkiGvSoPieJHURLUieJdSIbqB2XHCM9PzcaZra','tMJHUQfJiefJB3vZDgLJicSGvgHP4BUhCcbruG','BgLUzwfYlwDYywrPzw50kdeZnwrLzYWGiZnImdC2ncaWjsWGi2rImJC3nYa1nsuSicnMyMjMmJqGmtaWjsK','qSoHBMGGA2vTiog6O25OidiGDog6P25NihrO4BUvAsbU4BQ/BIaMigpHUQ90idmGBMJdOxq','q8o0igFdOwKGBMJHU48Gzog6Q24GBog7KwKGDhlgSog7M2mGy+g7Lw5NihBdSM0Gy+g7Lsb0W61JAcWGBMJHUQ1Wig3HUQ10igTO4BQPDsbUz8oGEsbR4BU3ig5P4BUhBsbT4BUFihr1BMCGy8oHBMGGy+g7RweGySAW4BUByYb2W6bVihBfQsb0CUg7PsdeKCoQBsaZnJdcScdHUQnUAcbqB2XHCM9PzcWGBCoIEsbS4BUDAsbJAmo6yYb2W6aGCgHVBMCGDgJgScbN4BQLDsaXos8Xmq'];p41_0x31b4=function(){return _0x1c4a13;};return p41_0x31b4();}const p41_0x5aa012=p41_0x4e38;(function(_0x258ec1,_0x55ae54){const _0x3cff0f=p41_0x4e38,_0x1c970f=_0x258ec1();while(!![]){try{const _0x10b67d=-parseInt(_0x3cff0f(0x1db))/0x1+parseInt(_0x3cff0f(0x1c0))/0x2*(-parseInt(_0x3cff0f(0x2db))/0x3)+-parseInt(_0x3cff0f(0x217))/0x4+parseInt(_0x3cff0f(0x1ee))/0x5*(-parseInt(_0x3cff0f(0x2ab))/0x6)+parseInt(_0x3cff0f(0x211))/0x7+-parseInt(_0x3cff0f(0x1f5))/0x8+parseInt(_0x3cff0f(0x1c7))/0x9;if(_0x10b67d===_0x55ae54)break;else _0x1c970f['push'](_0x1c970f['shift']());}catch(_0x4d989a){_0x1c970f['push'](_0x1c970f['shift']());}}}(p41_0x31b4,0xcd0f2));function p41_0x4e38(_0x3fc795,_0x4d35e9){_0x3fc795=_0x3fc795-0x190;const _0x31b4e5=p41_0x31b4();let _0x4e3878=_0x31b4e5[_0x3fc795];if(p41_0x4e38['IAzOzU']===undefined){var _0x5b7b29=function(_0x2fb774){const _0x26561f='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x1bc1f9='',_0x4e6817='';for(let _0x1b2629=0x0,_0x13b817,_0x18716c,_0x23a7a9=0x0;_0x18716c=_0x2fb774['charAt'](_0x23a7a9++);~_0x18716c&&(_0x13b817=_0x1b2629%0x4?_0x13b817*0x40+_0x18716c:_0x18716c,_0x1b2629++%0x4)?_0x1bc1f9+=String['fromCharCode'](0xff&_0x13b817>>(-0x2*_0x1b2629&0x6)):0x0){_0x18716c=_0x26561f['indexOf'](_0x18716c);}for(let _0x39c80e=0x0,_0x13f9b5=_0x1bc1f9['length'];_0x39c80e<_0x13f9b5;_0x39c80e++){_0x4e6817+='%'+('00'+_0x1bc1f9['charCodeAt'](_0x39c80e)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x4e6817);};p41_0x4e38['yelqLN']=_0x5b7b29,p41_0x4e38['WWKoPq']={},p41_0x4e38['IAzOzU']=!![];}const _0x351002=_0x31b4e5[0x0];p41_0x4e38['nsXjWu']!==_0x351002&&(p41_0x4e38['WWKoPq']={},p41_0x4e38['nsXjWu']=_0x351002);const _0x525f2a=p41_0x4e38['WWKoPq'][_0x3fc795];return _0x525f2a===undefined?(_0x4e3878=p41_0x4e38['yelqLN'](_0x4e3878),p41_0x4e38['WWKoPq'][_0x3fc795]=_0x4e3878):_0x4e3878=_0x525f2a,_0x4e3878;}const EVENT_CATEGORIES=[{'id':'hot','name':p41_0x5aa012(0x25b),'icon':'🔥','isHighlight':!0x0},{'id':p41_0x5aa012(0x2df),'name':p41_0x5aa012(0x2de),'icon':'💘'},{'id':'anniversary','name':p41_0x5aa012(0x26e),'icon':'💑'},{'id':p41_0x5aa012(0x269),'name':p41_0x5aa012(0x1e8),'icon':'🎂'},{'id':p41_0x5aa012(0x2a2),'name':'Valentine','icon':'🌹'},{'id':'women','name':p41_0x5aa012(0x282),'icon':'🌸'},{'id':'mensday','name':p41_0x5aa012(0x26c),'icon':'👔'},{'id':p41_0x5aa012(0x2c7),'name':p41_0x5aa012(0x281),'icon':'🧧'}],CONFESS_TEMPLATES=[{'id':p41_0x5aa012(0x200),'category':p41_0x5aa012(0x2df),'isHot':!0x0,'hotRank':0x12,'salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x2a8),'subtitle':p41_0x5aa012(0x28a),'badge':p41_0x5aa012(0x2d0),'price':0x7148,'oldPrice':0xe678,'engineUrl':p41_0x5aa012(0x279),'previewGradient':p41_0x5aa012(0x2bf),'previewEmoji':'📷','features':[p41_0x5aa012(0x1f3),'Mưa\x20tim\x203D\x20&\x20Lên\x20lịch\x2010\x20hoạt\x20động\x20hẹn\x20hò',p41_0x5aa012(0x1b7)],'preset':{'occasion':p41_0x5aa012(0x2d4),'theme':'cream_polaroid'}},{'id':p41_0x5aa012(0x206),'category':p41_0x5aa012(0x2df),'isHot':!0x0,'hotRank':0x6,'salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x2c5),'subtitle':p41_0x5aa012(0x289),'badge':p41_0x5aa012(0x1bb),'price':0x7148,'oldPrice':0xe678,'engineUrl':p41_0x5aa012(0x22f),'previewGradient':p41_0x5aa012(0x1e0),'previewEmoji':'🧊','features':[p41_0x5aa012(0x23d),p41_0x5aa012(0x1d5),p41_0x5aa012(0x2d5)],'preset':{'occasion':p41_0x5aa012(0x287),'theme':'ice_ember'}},{'id':p41_0x5aa012(0x2b4),'category':p41_0x5aa012(0x2df),'isHot':!0x0,'hotRank':0x7,'salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x1b4),'subtitle':p41_0x5aa012(0x1e4),'badge':'🪢\x20Chỉ\x20Đỏ\x20Duyên\x20Phận','price':0x7148,'oldPrice':0xe678,'engineUrl':p41_0x5aa012(0x273),'previewGradient':'linear-gradient(135deg,\x20#1b0510\x200%,\x20#9f1239\x2048%,\x20#0284c7\x20100%)','previewEmoji':'🪢','features':[p41_0x5aa012(0x2dd),p41_0x5aa012(0x1af),p41_0x5aa012(0x1d9)],'preset':{'occasion':p41_0x5aa012(0x1b0),'theme':p41_0x5aa012(0x244)}},{'id':p41_0x5aa012(0x215),'category':'confess','salesCount':p41_0x5aa012(0x25a),'title':'Thư\x20Tình\x20Trong\x20Chai\x20•\x20Ánh\x20Sáng\x20Đại\x20Dương\x203D','subtitle':'Chiếc\x20chai\x20thủy\x20tinh\x20phát\x20sáng\x20trôi\x20dạt\x20trên\x20mặt\x20biển\x20đêm\x20ánh\x20trăng,\x20bật\x20nút\x20chai\x20vỡ\x20òa\x20thành\x20lời\x20tỏ\x20tình\x20hạt\x20sao\x20&\x20khung\x20ảnh\x20kỷ\x20niệm\x20trên\x20mặt\x20sóng\x20cùng\x20tiếng\x20sóng\x20rì\x20rào','badge':p41_0x5aa012(0x277),'price':0x7148,'oldPrice':0xe678,'engineUrl':p41_0x5aa012(0x2b8),'previewGradient':p41_0x5aa012(0x1b6),'previewEmoji':'🍾','features':[p41_0x5aa012(0x194),p41_0x5aa012(0x297),p41_0x5aa012(0x218)],'preset':{'occasion':p41_0x5aa012(0x2a9),'theme':p41_0x5aa012(0x2cd)}},{'id':'confess_wish_meteor_shower','category':p41_0x5aa012(0x2df),'salesCount':p41_0x5aa012(0x25a),'title':'Mưa\x20Sao\x20Băng\x20Điều\x20Ước\x20•\x20Hai\x20Ngôi\x20Sao\x20Va\x20Chạm','subtitle':p41_0x5aa012(0x23a),'badge':p41_0x5aa012(0x20a),'price':0x7148,'oldPrice':0xe678,'engineUrl':p41_0x5aa012(0x26a),'previewGradient':p41_0x5aa012(0x214),'previewEmoji':'🌠','features':[p41_0x5aa012(0x19a),'2\x20Ngôi\x20sao\x20va\x20chạm\x20tỏ\x20tình\x203D','Khung\x20ảnh\x203D\x20&\x20Nhạc\x20Lofi\x20êm\x20dịu'],'preset':{'occasion':p41_0x5aa012(0x257),'theme':'starlight_rose'}},{'id':p41_0x5aa012(0x20c),'category':p41_0x5aa012(0x2df),'salesCount':p41_0x5aa012(0x1bd),'title':p41_0x5aa012(0x2e5),'subtitle':p41_0x5aa012(0x203),'badge':p41_0x5aa012(0x1de),'price':0x4a38,'oldPrice':0x9858,'engineUrl':'templates/confess/fireworks/index.html','previewGradient':'linear-gradient(135deg,\x20#090418\x200%,\x20#4c1d95\x2055%,\x20#ec4899\x20100%)','previewEmoji':'🎆','features':[p41_0x5aa012(0x2ce),'Cú\x20nổ\x20chốt\x20hạ\x20siêu\x20đại\x20bác',p41_0x5aa012(0x2a3)],'preset':{'occasion':p41_0x5aa012(0x191),'theme':p41_0x5aa012(0x243)}}],ANNIVERSARY_TEMPLATES=[{'id':p41_0x5aa012(0x1dc),'category':p41_0x5aa012(0x202),'isHot':!0x0,'hotRank':0xf,'salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x27c),'subtitle':p41_0x5aa012(0x2d3),'badge':'💜💌\x20Hot\x20Kỷ\x20Niệm\x20Mới','price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x228),'previewGradient':p41_0x5aa012(0x1c3),'previewEmoji':'💜','features':[p41_0x5aa012(0x270),p41_0x5aa012(0x267),p41_0x5aa012(0x1a3)],'preset':{'occasion':p41_0x5aa012(0x1fa),'theme':'violet_wine'}},{'id':p41_0x5aa012(0x27f),'category':p41_0x5aa012(0x202),'isHot':!0x0,'hotRank':0xc,'salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x210),'subtitle':p41_0x5aa012(0x249),'badge':p41_0x5aa012(0x1ca),'price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x195),'previewGradient':p41_0x5aa012(0x1dd),'previewEmoji':'🌹','features':['Đóa\x20hồng\x203D\x20bung\x20nở\x20cánh\x20mượt\x20mà',p41_0x5aa012(0x1f1),p41_0x5aa012(0x292)],'preset':{'occasion':p41_0x5aa012(0x19e),'theme':p41_0x5aa012(0x1f7)}},{'id':p41_0x5aa012(0x2a0),'category':'anniversary','salesCount':'Mới\x20ra\x20mắt','title':p41_0x5aa012(0x2b0),'subtitle':p41_0x5aa012(0x209),'badge':'🪐\x20Mẫu\x203D\x20Mới','price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x258),'previewGradient':p41_0x5aa012(0x1c8),'previewEmoji':'🪐','features':[p41_0x5aa012(0x1c1),p41_0x5aa012(0x19f),'Tâm\x20thư\x20gõ\x20chữ\x20+\x20Xoay\x20360°\x20&\x20Thiệp\x20QR'],'preset':{'occasion':p41_0x5aa012(0x216),'theme':p41_0x5aa012(0x1a9)}},{'id':'anniversary_star_hourglass_3d','category':p41_0x5aa012(0x202),'salesCount':p41_0x5aa012(0x25a),'title':'Đồng\x20Hồ\x20Cát\x20Ánh\x20Sáng\x203D\x20•\x20Dòng\x20Chảy\x20Thời\x20Gian','subtitle':p41_0x5aa012(0x1ed),'badge':p41_0x5aa012(0x2e1),'price':0x9858,'oldPrice':0x10d88,'engineUrl':'templates/anniversary/star-hourglass-3d/index.html','previewGradient':p41_0x5aa012(0x21b),'previewEmoji':'⏳','features':[p41_0x5aa012(0x2c1),p41_0x5aa012(0x22c),'Bụi\x20sao\x20xếp\x20ngày\x20kỷ\x20niệm\x20+\x20Nhạc'],'preset':{'occasion':p41_0x5aa012(0x22e),'theme':'rose_gold'}},{'id':'anniversary_love_tree_3d','category':'anniversary','isHot':!0x0,'hotRank':0x8,'salesCount':'Mới\x20ra\x20mắt','title':p41_0x5aa012(0x239),'subtitle':'Mầm\x20cây\x20ánh\x20sáng\x203D\x20sinh\x20trưởng\x20đâm\x20chồi\x20nở\x20hoa\x20anh\x20đào,\x20treo\x206\x20chiếc\x20đèn\x20lồng\x20kỷ\x20niệm\x20phát\x20sáng\x20lung\x20linh\x20dưới\x20ánh\x20trăng\x20cùng\x20tiếng\x20Piano\x20êm\x20ái','badge':'🏮\x20Mẫu\x203D\x20Mới','price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x242),'previewGradient':p41_0x5aa012(0x2d9),'previewEmoji':'🏮','features':['Cây\x20hoa\x20anh\x20đào\x203D\x20nở\x20hoa',p41_0x5aa012(0x284),'Nhạc\x20Piano\x20êm\x20ái\x20&\x20Bảng\x20tên\x203D'],'preset':{'occasion':'Kỷ\x20Niệm\x20Yêu\x20•\x20Cây\x20Tình\x20Yêu\x203D','theme':p41_0x5aa012(0x19c)}},{'id':p41_0x5aa012(0x20e),'category':p41_0x5aa012(0x202),'salesCount':'Mới\x20ra\x20mắt','title':p41_0x5aa012(0x27e),'subtitle':p41_0x5aa012(0x229),'badge':'💑\x20Hot\x20Kỷ\x20Niệm\x20Yêu','price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x2c9),'previewGradient':p41_0x5aa012(0x255),'previewEmoji':'🌌','features':[p41_0x5aa012(0x201),p41_0x5aa012(0x22d),p41_0x5aa012(0x2d1)],'preset':{'occasion':'Kỷ\x20Niệm\x20Yêu\x20•\x20Chuyến\x20Bay\x20Ngân\x20Hà','theme':'galaxy_rose','melody':'lofi_stars'}},{'id':'galaxy_love_3d','category':p41_0x5aa012(0x202),'isHot':!0x0,'hotRank':0x9,'salesCount':'1.8k+\x20đã\x20tạo','title':p41_0x5aa012(0x263),'subtitle':'16.000\x20vì\x20sao\x20xoắn\x20ốc\x203D\x20bay\x20quanh\x20trái\x20tim\x20pha\x20lê\x20&\x20khung\x20ảnh\x20Polaroid','badge':'🔥\x20Best\x20Seller\x20TikTok','price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x2e7),'previewGradient':p41_0x5aa012(0x2b1),'previewEmoji':'🪐','features':[p41_0x5aa012(0x2a6),p41_0x5aa012(0x28c),p41_0x5aa012(0x19b)],'preset':{'occasion':p41_0x5aa012(0x2bd),'defaultShape':p41_0x5aa012(0x2ca),'theme':p41_0x5aa012(0x243),'melody':p41_0x5aa012(0x259)}}],BIRTHDAY_TEMPLATES=[{'id':p41_0x5aa012(0x241),'category':p41_0x5aa012(0x269),'isHot':!0x0,'hotRank':0x10,'salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x219),'subtitle':p41_0x5aa012(0x1c5),'badge':'🎂🎀\x20Hot\x20Sinh\x20Nhật\x20Mới','price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x275),'previewGradient':p41_0x5aa012(0x1b3),'previewEmoji':'🎂','features':['Khối\x20lập\x20phương\x20ảnh\x203D\x20bung\x20mở',p41_0x5aa012(0x2d7),p41_0x5aa012(0x224)],'preset':{'occasion':p41_0x5aa012(0x2be),'theme':p41_0x5aa012(0x1a7)}},{'id':p41_0x5aa012(0x1e7),'category':'birthday','isHot':!0x0,'hotRank':0xb,'salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x248),'subtitle':'Trải\x20nghiệm\x207\x20chương\x20lãng\x20mạn:\x20con\x20lăn\x20ngày\x20sinh\x20nhật\x20phát\x20sáng,\x20bánh\x20hoa\x20hồng\x202\x20tầng\x203D\x20thắp\x20que\x20diêm\x20&\x20thổi\x20nến\x20qua\x20micro,\x20chọn\x201\x20trong\x204\x20thẻ\x20điều\x20ước\x20thắt\x20nơ\x20hồng,\x20trái\x20tim\x20ghép\x20ảnh\x20mosaic\x20&\x20cánh\x20hoa\x20rơi,\x20thư\x20giấy\x20rách\x20+\x20Polaroid\x20và\x20thả\x20điều\x20ước\x20theo\x20sao\x20băng!','badge':p41_0x5aa012(0x1cc),'price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x1fc),'previewGradient':p41_0x5aa012(0x1fb),'previewEmoji':'🌠','features':[p41_0x5aa012(0x231),p41_0x5aa012(0x1ba),p41_0x5aa012(0x29d)],'preset':{'occasion':p41_0x5aa012(0x1e3),'theme':p41_0x5aa012(0x251)}},{'id':p41_0x5aa012(0x1e1),'category':p41_0x5aa012(0x269),'isHot':!0x0,'hotRank':0xa,'salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x1e5),'subtitle':p41_0x5aa012(0x1c4),'badge':p41_0x5aa012(0x260),'price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x2b3),'previewGradient':'linear-gradient(135deg,\x20#2b1322\x200%,\x20#9d174d\x2052%,\x20#f59e0b\x20100%)','previewEmoji':'📼','features':[p41_0x5aa012(0x272),'Bưu\x20thiếp\x20lật\x203D\x20&\x20Ghép\x20tim\x20mở\x20ảnh',p41_0x5aa012(0x220)],'preset':{'occasion':p41_0x5aa012(0x24e),'theme':p41_0x5aa012(0x199)}},{'id':'birthday_surprise_gift_box','category':'birthday','isHot':!0x0,'hotRank':0x4,'salesCount':p41_0x5aa012(0x25a),'title':'Hộp\x20Quà\x20Bất\x20Ngờ\x203D\x20•\x20Bật\x20Tung\x20Phép\x20Màu\x20Sinh\x20Nhật','subtitle':p41_0x5aa012(0x2bb),'badge':p41_0x5aa012(0x1a1),'price':0x7148,'oldPrice':0xe678,'engineUrl':p41_0x5aa012(0x1b1),'previewGradient':'linear-gradient(135deg,\x20#be185d\x200%,\x20#7c3aed\x2052%,\x20#22d3ee\x20100%)','previewEmoji':'🎁','features':[p41_0x5aa012(0x23b),'Pháo\x20hoa\x20xếp\x203\x20chương\x20chữ\x20+\x20Ảnh','Nhạc\x20sôi\x20động\x20&\x20Thiệp\x20QR'],'preset':{'occasion':p41_0x5aa012(0x1ad),'theme':p41_0x5aa012(0x204)}},{'id':p41_0x5aa012(0x1ef),'category':p41_0x5aa012(0x269),'isHot':!0x0,'hotRank':0x5,'salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x193),'subtitle':p41_0x5aa012(0x230),'badge':p41_0x5aa012(0x2a1),'price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x286),'previewGradient':'linear-gradient(135deg,\x20#240c45\x200%,\x20#7c3aed\x2052%,\x20#ec4899\x20100%)','previewEmoji':'🌌','features':[p41_0x5aa012(0x24b),p41_0x5aa012(0x29b),'Nhạc\x20Celesta\x20du\x20dương\x20+\x20Thiệp\x20QR'],'preset':{'occasion':p41_0x5aa012(0x245),'theme':p41_0x5aa012(0x2cf)}},{'id':p41_0x5aa012(0x2e3),'category':p41_0x5aa012(0x269),'salesCount':p41_0x5aa012(0x25a),'title':'Bong\x20Bóng\x20Mùa\x20Hè\x203D\x20•\x20Kỷ\x20Niệm\x20Tuổi\x20Mới','subtitle':p41_0x5aa012(0x2b9),'badge':p41_0x5aa012(0x298),'price':0x7148,'oldPrice':0xbf68,'engineUrl':p41_0x5aa012(0x27b),'previewGradient':p41_0x5aa012(0x2da),'previewEmoji':'🎈','features':['28\x20Bóng\x20bay\x203D\x20ẩn\x20ảnh\x20Polaroid',p41_0x5aa012(0x25d),p41_0x5aa012(0x2a4)],'preset':{'occasion':'Happy\x20Birthday\x20•\x20Bong\x20Bóng\x20Mùa\x20Hè','theme':p41_0x5aa012(0x2e6)}},{'id':p41_0x5aa012(0x2cb),'category':p41_0x5aa012(0x269),'salesCount':p41_0x5aa012(0x1ff),'title':p41_0x5aa012(0x213),'subtitle':p41_0x5aa012(0x1c9),'badge':p41_0x5aa012(0x240),'price':0x7148,'oldPrice':0xbf68,'engineUrl':p41_0x5aa012(0x1c6),'previewGradient':p41_0x5aa012(0x2d6),'previewEmoji':'🎂','features':[p41_0x5aa012(0x2a7),p41_0x5aa012(0x192),p41_0x5aa012(0x207)],'preset':{'occasion':p41_0x5aa012(0x278)}}],VALENTINE_TEMPLATES=[{'id':'valentine_phone_love_universe_3d','category':p41_0x5aa012(0x2a2),'isHot':!0x0,'hotRank':0xd,'salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x2aa),'subtitle':p41_0x5aa012(0x2e2),'badge':'📱\x20Hot\x20Valentine\x2014/2','price':0x9858,'oldPrice':0x10d88,'engineUrl':'templates/valentine/phone-love-universe-3d/index.html','previewGradient':p41_0x5aa012(0x1d8),'previewEmoji':'📱','features':[p41_0x5aa012(0x25f),p41_0x5aa012(0x20f),p41_0x5aa012(0x2ac)],'preset':{'occasion':p41_0x5aa012(0x252),'theme':p41_0x5aa012(0x1f0)}},{'id':p41_0x5aa012(0x1ec),'category':'valentine','isHot':!0x0,'hotRank':0x1,'salesCount':p41_0x5aa012(0x25a),'title':'Mảnh\x20Ghép\x20Pha\x20Lê\x20•\x20Trái\x20Tim\x20Rubik\x20Thủy\x20Tinh\x203D','subtitle':'Chạm\x20từng\x20nhịp\x20hoặc\x20nhấn\x20giữ\x20tụ\x20lực\x20ghép\x20116\x20mảnh\x20pha\x20lê\x20vát\x20cạnh\x20GLSL\x20tán\x20sắc\x20cầu\x20vồng\x20quanh\x20lõi\x204.600\x20hạt\x20ánh\x20sáng,\x20khóa\x20Mảnh\x20Khóa\x20Tâm\x20180°\x20\x22KENG!\x22\x20và\x20xoay\x20Rubik\x203\x20tầng\x20trình\x20diễn\x20lăng\x20kính\x20cùng\x20Glass\x20Harmonica\x2086\x20BPM!','badge':'💎\x20Hot\x20Valentine\x2014/2','price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x2bc),'previewGradient':p41_0x5aa012(0x1cf),'previewEmoji':'💎','features':[p41_0x5aa012(0x1cb),'Xoay\x20Rubik\x203\x20tầng\x20&\x20Lật\x206\x20ô\x20ảnh',p41_0x5aa012(0x295)],'preset':{'occasion':p41_0x5aa012(0x27d),'theme':p41_0x5aa012(0x28f),'melody':'glass_harmonica'}},{'id':p41_0x5aa012(0x233),'category':'valentine','isHot':!0x0,'hotRank':0x2,'salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x285),'subtitle':p41_0x5aa012(0x271),'badge':p41_0x5aa012(0x293),'price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x254),'previewGradient':'linear-gradient(135deg,\x20#2b0612\x200%,\x20#881337\x2054%,\x20#fbbf24\x20100%)','previewEmoji':'📖','features':[p41_0x5aa012(0x266),p41_0x5aa012(0x1d6),'Tiếng\x20lật\x20giấy\x20+\x20Nhạc\x20Acoustic'],'preset':{'occasion':p41_0x5aa012(0x247),'theme':'royal_burgundy','melody':p41_0x5aa012(0x1a4)}},{'id':p41_0x5aa012(0x2b7),'category':p41_0x5aa012(0x2a2),'isHot':!0x0,'hotRank':0x3,'salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x212),'subtitle':'Xoay\x20vòng\x20đánh\x20thức\x20lốc\x20xoáy\x20220\x20cánh\x20hoa\x20hồng\x203D\x20&\x205.200\x20hạt\x20ánh\x20sáng\x20theo\x20nhịp\x20Waltz\x203/4,\x20ngưng\x20đọng\x20thời\x20gian\x200.65s\x20rồi\x20kết\x20thành\x20Trái\x20Tim\x203D\x20lộng\x20lẫy\x20cùng\x20bảng\x20tên\x20&\x206\x20khung\x20ảnh\x20viền\x20vàng\x20cổ\x20điển','badge':p41_0x5aa012(0x1b5),'price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x1df),'previewGradient':p41_0x5aa012(0x225),'previewEmoji':'🌹','features':['220\x20Cánh\x20hoa\x20hồng\x20xoáy\x20Trái\x20Tim',p41_0x5aa012(0x1ab),p41_0x5aa012(0x2e4)],'preset':{'occasion':'Happy\x20Valentine’s\x20Day\x2014/2\x20•\x20Lốc\x20Xoáy\x20Hoa\x20Hồng','theme':p41_0x5aa012(0x1ac),'melody':p41_0x5aa012(0x2c6)}},{'id':p41_0x5aa012(0x21e),'category':p41_0x5aa012(0x2a2),'salesCount':p41_0x5aa012(0x25a),'title':'Mũi\x20Tên\x20Cupid\x203D\x20•\x20Nhịp\x20Đập\x20Trái\x20Tim','subtitle':p41_0x5aa012(0x1e6),'badge':p41_0x5aa012(0x237),'price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x25c),'previewGradient':p41_0x5aa012(0x28d),'previewEmoji':'💘','features':[p41_0x5aa012(0x1d3),p41_0x5aa012(0x23e),p41_0x5aa012(0x246)],'preset':{'occasion':p41_0x5aa012(0x27a),'theme':'ruby_valentine','melody':p41_0x5aa012(0x259)}},{'id':p41_0x5aa012(0x1cd),'category':'valentine','salesCount':p41_0x5aa012(0x24d),'title':p41_0x5aa012(0x1a8),'subtitle':p41_0x5aa012(0x1d2),'badge':p41_0x5aa012(0x1f9),'price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x205),'previewGradient':p41_0x5aa012(0x21c),'previewEmoji':'🌹','features':['Trái\x20tim\x203D\x20phát\x20sáng',p41_0x5aa012(0x1a5),p41_0x5aa012(0x29f)],'preset':{'occasion':p41_0x5aa012(0x27a),'defaultShape':p41_0x5aa012(0x1b9),'theme':'pink','melody':p41_0x5aa012(0x259)}}],WOMEN_TEMPLATES=[{'id':'women_flower_bouquet_letter_3d','category':'women','isHot':!0x0,'hotRank':0x11,'salesCount':p41_0x5aa012(0x25a),'title':'Bó\x20Hoa\x20Kỷ\x20Niệm\x20&\x20Thư\x20Tay\x203D\x20•\x20Quà\x208/3\x20&\x2020/10','subtitle':'Rừng\x20hoa\x20nở\x20rộ\x20quanh\x20ảnh\x20kỷ\x20niệm,\x20gói\x20từng\x20bông\x20hoa\x20chứa\x20ảnh\x20vào\x20bó\x20hoa\x20giấy\x20kraft\x20nơ\x20đỏ\x20tag\x20viết\x20tay\x20kèm\x20thẻ\x20lời\x20chúc\x20Polaroid,\x20phong\x20thư\x20đóng\x20dấu\x20bưu\x20điện\x20và\x20lá\x20thư\x20giấy\x20kem\x20cổ\x20điển\x20dán\x20băng\x20keo\x20hồng!','badge':'💐💌\x20Hot\x208/3\x20&\x2020/10\x20Mới','price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x221),'previewGradient':'linear-gradient(135deg,\x20#391b26\x200%,\x20#c84b66\x2048%,\x20#fdeede\x20100%)','previewEmoji':'💐','features':[p41_0x5aa012(0x1da),p41_0x5aa012(0x1b2),p41_0x5aa012(0x2e0)],'preset':{'occasion':p41_0x5aa012(0x1a2),'occasionType':p41_0x5aa012(0x2b5),'theme':p41_0x5aa012(0x2c2)}},{'id':p41_0x5aa012(0x290),'category':p41_0x5aa012(0x198),'salesCount':p41_0x5aa012(0x25a),'title':'Bông\x20Hồng\x20Thủy\x20Tinh\x203D\x20•\x20Nụ\x20Hồng\x20Pha\x20Lê\x20Hé\x20Nở','subtitle':p41_0x5aa012(0x2ad),'badge':p41_0x5aa012(0x2b6),'price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x24a),'previewGradient':p41_0x5aa012(0x1a0),'previewEmoji':'🌹','features':[p41_0x5aa012(0x29c),p41_0x5aa012(0x21a),p41_0x5aa012(0x29a)],'preset':{'occasion':'Chúc\x20mừng\x208/3','occasionType':p41_0x5aa012(0x1ce),'theme':'ruby_rose'}},{'id':p41_0x5aa012(0x1aa),'category':'women','salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x2d2),'subtitle':p41_0x5aa012(0x1d4),'badge':p41_0x5aa012(0x1be),'price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x22b),'previewGradient':p41_0x5aa012(0x26f),'previewEmoji':'🎆','features':[p41_0x5aa012(0x274),p41_0x5aa012(0x296),p41_0x5aa012(0x1ae)],'preset':{'occasion':p41_0x5aa012(0x276),'occasionType':p41_0x5aa012(0x1ce),'theme':p41_0x5aa012(0x235)}},{'id':'women_glowing_flower_garden','category':p41_0x5aa012(0x198),'salesCount':'Mới\x20ra\x20mắt','title':p41_0x5aa012(0x265),'subtitle':p41_0x5aa012(0x2c3),'badge':p41_0x5aa012(0x1eb),'price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x23f),'previewGradient':'linear-gradient(135deg,\x20#07191e\x200%,\x20#0f5156\x2048%,\x20#f472b6\x20100%)','previewEmoji':'🌷','features':[p41_0x5aa012(0x253),'Chạm\x20gieo\x20hoa\x20sáng\x20&\x20Khung\x20ảnh\x203D',p41_0x5aa012(0x1f4)],'preset':{'occasion':p41_0x5aa012(0x276),'occasionType':'8/3','theme':p41_0x5aa012(0x28e)}},{'id':p41_0x5aa012(0x223),'category':'women','salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x2cc),'subtitle':p41_0x5aa012(0x190),'badge':p41_0x5aa012(0x1f6),'price':0x9858,'oldPrice':0x10d88,'engineUrl':'templates/women/flowing-silk-3d/index.html','previewGradient':p41_0x5aa012(0x2c8),'previewEmoji':'🎀','features':['Vén\x20lụa\x20satin\x203D\x20tương\x20tác',p41_0x5aa012(0x1c2),p41_0x5aa012(0x2a5)],'preset':{'occasion':p41_0x5aa012(0x276),'occasionType':p41_0x5aa012(0x1ce),'theme':p41_0x5aa012(0x24c)}}],MENSDAY_TEMPLATES=[{'id':'mensday_secret_door_1911','category':p41_0x5aa012(0x25e),'isHot':!0x0,'hotRank':0xe,'salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x22a),'subtitle':p41_0x5aa012(0x2d8),'badge':p41_0x5aa012(0x1a6),'price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x2c0),'previewGradient':p41_0x5aa012(0x1bf),'previewEmoji':'🚪','features':[p41_0x5aa012(0x2c4),p41_0x5aa012(0x2dc),'Phong\x20thư\x20Gấu\x2019/11\x20+\x20Tùy\x20chỉnh\x20&\x20Nhạc'],'preset':{'occasion':p41_0x5aa012(0x20b),'theme':p41_0x5aa012(0x232)}}],HOLIDAY_TEMPLATES=[{'id':p41_0x5aa012(0x1e2),'category':'holiday','salesCount':p41_0x5aa012(0x26d),'title':p41_0x5aa012(0x226),'subtitle':'Cây\x20thông\x203D\x20đính\x20album\x20ảnh,\x20tuyết\x20rơi\x20lãng\x20mạn,\x20biến\x20hình\x20Trái\x20Tim\x20và\x20hỗ\x20trợ\x20điều\x20khiển\x20cử\x20chỉ\x20tay\x20AI','badge':p41_0x5aa012(0x1f2),'price':0x9858,'oldPrice':0x10d88,'engineUrl':p41_0x5aa012(0x19d),'previewGradient':p41_0x5aa012(0x1ea),'previewEmoji':'🎄','features':['Cây\x20thông\x20tuyết\x20rơi\x203D','Điều\x20khiển\x20cử\x20chỉ\x20tay\x20AI',p41_0x5aa012(0x1d0)],'preset':{'occasion':'Merry\x20Christmas\x20&\x20Happy\x20New\x20Year'}},{'id':p41_0x5aa012(0x2af),'category':p41_0x5aa012(0x2c7),'salesCount':p41_0x5aa012(0x288),'title':p41_0x5aa012(0x250),'subtitle':p41_0x5aa012(0x264),'badge':p41_0x5aa012(0x208),'price':0x61a8,'oldPrice':0xafc8,'engineUrl':p41_0x5aa012(0x1fe),'previewGradient':p41_0x5aa012(0x2ba),'previewEmoji':'🎆','features':[p41_0x5aa012(0x268),p41_0x5aa012(0x1f8),p41_0x5aa012(0x236)],'preset':{'occasion':'Chúc\x20Mừng\x20Năm\x20Mới\x202027\x20•\x20Tết\x20Đinh\x20Mùi','theme':p41_0x5aa012(0x1e9)}},{'id':'reindeer_sleigh_magic','category':p41_0x5aa012(0x2c7),'salesCount':'Mới\x20ra\x20mắt','title':p41_0x5aa012(0x1d1),'subtitle':p41_0x5aa012(0x1bc),'badge':'🦌\x20Noel\x20Điện\x20Ảnh','price':0x88b8,'oldPrice':0xe678,'engineUrl':p41_0x5aa012(0x291),'previewGradient':p41_0x5aa012(0x262),'previewEmoji':'🛷','features':[p41_0x5aa012(0x283),p41_0x5aa012(0x2ae),p41_0x5aa012(0x21f)],'preset':{'occasion':p41_0x5aa012(0x196),'theme':p41_0x5aa012(0x1e9)}},{'id':'spring_blossom_3d','category':p41_0x5aa012(0x2c7),'salesCount':'Mới\x20ra\x20mắt','title':p41_0x5aa012(0x256),'subtitle':'Camera\x20bay\x20xuyên\x20màn\x20mưa\x20cánh\x20hoa\x203D\x20hiệu\x20ứng\x20Bokeh,\x20chạm\x20Nụ\x20Hoa\x20Vàng\x20mở\x20cuốn\x20thư\x20pháp\x20đỏ\x20&\x20tùy\x20chọn\x20Bắc/Nam','badge':'🌸\x20VIP\x20Tết\x202027','price':0xc350,'oldPrice':0x15ba8,'engineUrl':p41_0x5aa012(0x227),'previewGradient':p41_0x5aa012(0x197),'previewEmoji':'🌸','features':[p41_0x5aa012(0x234),p41_0x5aa012(0x21d),p41_0x5aa012(0x23c)],'preset':{'occasion':'Chúc\x20Mừng\x20Năm\x20Mới\x202027','theme':'gold'}},{'id':'red_envelope_3d','category':p41_0x5aa012(0x2c7),'salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x280),'subtitle':'Vuốt\x20mở\x20bao\x20lì\x20xì\x203D\x20(3\x20skin\x20tùy\x20chọn),\x20hàng\x20trăm\x20đồng\x20xu\x20vàng\x20phun\x20trào\x20xếp\x20chữ\x20\x22Tài\x20Lộc\x20-\x20Bình\x20An\x22\x20&\x20chạm\x20Gieo\x20Quẻ\x20Đầu\x20Năm\x20/\x20Voucher','badge':p41_0x5aa012(0x1d7),'price':0x9858,'oldPrice':0x13498,'engineUrl':'templates/holiday/red-envelope-3d/index.html','previewGradient':'linear-gradient(135deg,\x20#450a0a\x200%,\x20#b91c1c\x2055%,\x20#f59e0b\x20100%)','previewEmoji':'🧧','features':['Vuốt\x20mở\x20bao\x20lì\x20xì\x203D\x20+\x203\x20Skin',p41_0x5aa012(0x238),p41_0x5aa012(0x294)],'preset':{'occasion':p41_0x5aa012(0x1fd),'theme':'gold'}},{'id':'snow_globe_magic','category':'holiday','salesCount':p41_0x5aa012(0x25a),'title':p41_0x5aa012(0x299),'subtitle':p41_0x5aa012(0x28b),'badge':'🔮\x20Noel\x20Ma\x20Thuật','price':0x9858,'oldPrice':0x10d88,'engineUrl':'templates/holiday/snow-globe-magic/index.html','previewGradient':p41_0x5aa012(0x24f),'previewEmoji':'🔮','features':[p41_0x5aa012(0x29e),p41_0x5aa012(0x26b),'Mở\x20quà\x203D\x20xem\x20thư\x20&\x20ảnh\x20+\x20Nhạc'],'preset':{'occasion':'Merry\x20Christmas','theme':p41_0x5aa012(0x20d)}}],TEMPLATES_CATALOG=[...CONFESS_TEMPLATES,...ANNIVERSARY_TEMPLATES,...BIRTHDAY_TEMPLATES,...VALENTINE_TEMPLATES,...WOMEN_TEMPLATES,...MENSDAY_TEMPLATES,...HOLIDAY_TEMPLATES],TEMPLATES_BY_CATEGORY={'confess':CONFESS_TEMPLATES,'anniversary':ANNIVERSARY_TEMPLATES,'birthday':BIRTHDAY_TEMPLATES,'valentine':VALENTINE_TEMPLATES,'women':WOMEN_TEMPLATES,'mensday':MENSDAY_TEMPLATES,'holiday':HOLIDAY_TEMPLATES};p41_0x5aa012(0x2b2)!=typeof window&&(window['EVENT_CATEGORIES']=EVENT_CATEGORIES,window[p41_0x5aa012(0x261)]=TEMPLATES_CATALOG,window[p41_0x5aa012(0x1b8)]=TEMPLATES_BY_CATEGORY),'undefined'!=typeof globalThis&&(globalThis[p41_0x5aa012(0x222)]=EVENT_CATEGORIES,globalThis[p41_0x5aa012(0x261)]=TEMPLATES_CATALOG,globalThis['TEMPLATES_BY_CATEGORY']=TEMPLATES_BY_CATEGORY);
+/**
+ * CENTRAL REGISTRY: DANH MỤC SỰ KIỆN & TEMPLATE QUÀ TẶNG CÁ NHÂN HÓA
+ * Cấu trúc tách biệt theo từng Sự kiện (Category), mỗi sự kiện hỗ trợ mở rộng 6 - 10+ bộ Template độc lập.
+ *
+ * Cấu trúc thư mục phát triển từng bộ Template:
+ * - templates/confess/<ten-bo-template>/index.html
+ * - templates/anniversary/<ten-bo-template>/index.html
+ * - templates/birthday/<ten-bo-template>/index.html
+ * - templates/valentine/<ten-bo-template>/index.html
+ * - templates/women/<ten-bo-template>/index.html
+ * - templates/holiday/<ten-bo-template>/index.html
+ */
+
+const EVENT_CATEGORIES = [
+  { id: 'hot', name: 'Mẫu Hot Trend', icon: '🔥', isHighlight: true },
+  { id: 'confess', name: 'Tỏ Tình', icon: '💘' },
+  { id: 'anniversary', name: 'Kỷ Niệm Yêu', icon: '💑' },
+  { id: 'birthday', name: 'Sinh Nhật', icon: '🎂' },
+  { id: 'valentine', name: 'Valentine', icon: '🌹' },
+  { id: 'women', name: '8/3 & 20/10', icon: '🌸' },
+  { id: 'mensday', name: '19/11', icon: '👔' },
+  { id: 'holiday', name: 'Lễ Tết & Noel', icon: '🧧' }
+];
+
+// ============================================================================
+// 1. SỰ KIỆN TỎ TÌNH (CONFESS) -> Thư mục: templates/confess/
+// ============================================================================
+const CONFESS_TEMPLATES = [
+  {
+    id: 'confess_polaroid_date_ticket_3d',
+    category: 'confess',
+    isHot: true,
+    hotRank: 18,
+    salesCount: 'Mới ra mắt',
+    title: 'Chụp Ảnh Polaroid & Vé Hẹn Hò Tỏ Tình 3D',
+    subtitle: 'Máy ảnh Polaroid hồng kem chụp ra tấm ảnh trống "còn thiếu em", thiệp mời đi hẹn hò kèm nút từ chối chạy trốn siêu lầy, mưa tim 3D "Yeay!", chọn lịch rảnh, 10 ý tưởng đi chơi và xuất Vé Hẹn Hò gửi lại!',
+    badge: '📷💌 Hot Tỏ Tình Mới',
+    price: 29000,
+    oldPrice: 59000,
+    engineUrl: 'templates/confess/polaroid-date-ticket-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #f7eedb 0%, #e59d98 52%, #985e2f 100%)',
+    previewEmoji: '📷',
+    features: ['Máy ảnh Polaroid & Thiệp nút chạy trốn', 'Mưa tim 3D & Lên lịch 10 hoạt động hẹn hò', 'Xuất ảnh Vé Hẹn Hò + Link gửi lại'],
+    preset: {
+      occasion: 'Tỏ Tình • Vé Hẹn Hò Polaroid 3D',
+      theme: 'cream_polaroid'
+    }
+  },
+  {
+    id: 'confess_melting_ice_heart',
+    category: 'confess',
+    isHot: true,
+    hotRank: 6,
+    salesCount: 'Mới ra mắt',
+    title: 'Trái Tim Băng Tan • Ánh Lửa Ấm Tình Yêu 3D',
+    subtitle: 'Chạm hoặc kéo ngọn lửa nhỏ sưởi ấm khối băng pha lê 3D rạn nứt ánh cam-vàng, vỡ tan thành 22 mảnh băng & 4.800 hạt Trái Tim đỏ rực đập nhịp lub-dub cùng đàn Acoustic 66 BPM',
+    badge: '🧊❤️ Trái Tim Băng Tan',
+    price: 29000,
+    oldPrice: 59000,
+    engineUrl: 'templates/confess/melting-ice-heart/index.html',
+    previewGradient: 'linear-gradient(135deg, #0c2340 0%, #9f1239 52%, #f97316 100%)',
+    previewEmoji: '🧊',
+    features: ['Khối băng tan & Lửa ấm 3D', '4.800 hạt Trái Tim đập nhịp', 'Nhạc Acoustic + Thiệp QR'],
+    preset: {
+      occasion: 'Tỏ Tình • Trái Tim Băng Tan',
+      theme: 'ice_ember'
+    }
+  },
+  {
+    id: 'confess_red_thread_destiny',
+    category: 'confess',
+    isHot: true,
+    hotRank: 7,
+    salesCount: 'Mới ra mắt',
+    title: 'Sợi Chỉ Đỏ Duyên Phận • Nút Thắt Vĩnh Cửu 3D',
+    subtitle: 'Hai dải sáng Xanh Dương & Đỏ Thắm uốn lượn giao thoa dưới ánh trăng và 36 đèn trời, xoắn kép thắt Nút Thắt Vĩnh Cửu & morph 4.500 hạt thành Trái Tim 3D cùng bảng tên đôi lứa',
+    badge: '🪢 Chỉ Đỏ Duyên Phận',
+    price: 29000,
+    oldPrice: 59000,
+    engineUrl: 'templates/confess/red-thread-destiny/index.html',
+    previewGradient: 'linear-gradient(135deg, #1b0510 0%, #9f1239 48%, #0284c7 100%)',
+    previewEmoji: '🪢',
+    features: ['Sợi chỉ đỏ & Xanh kết duyên 3D', '4.500 hạt Trái Tim & Bảng tên', 'Hòa tấu Đàn Tranh + Ảnh 3D'],
+    preset: {
+      occasion: 'Tỏ Tình • Sợi Chỉ Đỏ Duyên Phận',
+      theme: 'crimson_azure'
+    }
+  },
+  {
+    id: 'confess_love_letter_bottle',
+    category: 'confess',
+    salesCount: 'Mới ra mắt',
+    title: 'Thư Tình Trong Chai • Ánh Sáng Đại Dương 3D',
+    subtitle: 'Chiếc chai thủy tinh phát sáng trôi dạt trên mặt biển đêm ánh trăng, bật nút chai vỡ òa thành lời tỏ tình hạt sao & khung ảnh kỷ niệm trên mặt sóng cùng tiếng sóng rì rào',
+    badge: '🍾 Thư Tình Trong Chai',
+    price: 29000,
+    oldPrice: 59000,
+    engineUrl: 'templates/confess/love-letter-bottle/index.html',
+    previewGradient: 'linear-gradient(135deg, #041526 0%, #0d4b5c 52%, #2dd4bf 100%)',
+    previewEmoji: '🍾',
+    features: ['Chai thủy tinh trên biển đêm 3D', 'Bật nút chai vỡ òa lời tỏ tình', 'Tiếng sóng biển & Nhạc Chill'],
+    preset: {
+      occasion: 'Tỏ Tình • Thư Tình Trong Chai',
+      theme: 'moonlit_teal'
+    }
+  },
+  {
+    id: 'confess_wish_meteor_shower',
+    category: 'confess',
+    salesCount: 'Mới ra mắt',
+    title: 'Mưa Sao Băng Điều Ước • Hai Ngôi Sao Va Chạm',
+    subtitle: 'Cơn mưa sao băng rực sáng trên đồi cỏ bông lau và đàn đom đóm lập lòe, dẫn tới khoảnh khắc 2 ngôi sao định mệnh va chạm vỡ òa thành lời tỏ tình & khung ảnh 3D',
+    badge: '🌠 Sao Băng Tỏ Tình',
+    price: 29000,
+    oldPrice: 59000,
+    engineUrl: 'templates/confess/wish-meteor-shower/index.html',
+    previewGradient: 'linear-gradient(135deg, #071326 0%, #311042 52%, #ec4899 100%)',
+    previewEmoji: '🌠',
+    features: ['Đồi cỏ đom đóm & Mưa sao băng', '2 Ngôi sao va chạm tỏ tình 3D', 'Khung ảnh 3D & Nhạc Lofi êm dịu'],
+    preset: {
+      occasion: 'Tỏ Tình Dưới Mưa Sao Băng',
+      theme: 'starlight_rose'
+    }
+  },
+  {
+    id: 'fireworks_confess',
+    category: 'confess',
+    salesCount: '3.4k+ đã tạo',
+    title: 'Pháo Hoa Chốt Hạ: Làm Người Yêu Anh Nhé?',
+    subtitle: 'Bắn 5 lượt pháo hoa liên tiếp kể câu chuyện tình yêu, kết thúc bằng cú nổ chốt hạ siêu đại bác "Làm người yêu anh nhé [Tên]?"',
+    badge: '⚡ 5 Hồi Pháo Hoa',
+    price: 19000,
+    oldPrice: 39000,
+    engineUrl: 'templates/confess/fireworks/index.html',
+    previewGradient: 'linear-gradient(135deg, #090418 0%, #4c1d95 55%, #ec4899 100%)',
+    previewEmoji: '🎆',
+    features: ['5 hồi pháo hoa liên tiếp', 'Cú nổ chốt hạ siêu đại bác', 'Chống lóa & 60fps mượt mà'],
+    preset: {
+      occasion: 'Lời Tỏ Tình Dưới Pháo Hoa',
+      theme: 'pink'
+    }
+  }
+];
+
+// ============================================================================
+// 2. SỰ KIỆN KỶ NIỆM YÊU (ANNIVERSARY) -> Thư mục: templates/anniversary/
+// ============================================================================
+const ANNIVERSARY_TEMPLATES = [
+  {
+    id: 'anniversary_love_matrix_heart_3d',
+    category: 'anniversary',
+    isHot: true,
+    hotRank: 15,
+    salesCount: 'Mới ra mắt',
+    title: 'Ma Trận Tình Yêu & Trái Tim Kỷ Niệm 3D',
+    subtitle: 'Mưa chữ LOVE tím lấp lánh đếm ngược 3-2-1 morphing dot-matrix thành "KỶ NIỆM • 1 NĂM • YÊU NHAU", bung tỏa thành bức tranh Trái Tim Ảnh 9×9, thẻ Polaroid viết tay & tờ thư giấy kem dán băng keo kỷ niệm',
+    badge: '💜💌 Hot Kỷ Niệm Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/anniversary/love-matrix-heart-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #0d0514 0%, #5b1846 52%, #f472b6 100%)',
+    previewEmoji: '💜',
+    features: ['Mưa ma trận LOVE & Chữ dot-matrix 3D', 'Trái tim ghép ảnh 9×9 + Polaroid nổi', 'Thư giấy rách mép + Dấu sáp & Tải 6 ảnh'],
+    preset: {
+      occasion: 'Kỷ Niệm Yêu • Ma Trận Tình Yêu 3D',
+      theme: 'violet_wine'
+    }
+  },
+  {
+    id: 'anniversary_rose_heart_bloom_3d',
+    category: 'anniversary',
+    isHot: true,
+    hotRank: 12,
+    salesCount: 'Mới ra mắt',
+    title: 'Đóa Hồng Nở Hoa & Vũ Trụ Kỷ Niệm 3D',
+    subtitle: 'Trải nghiệm 5 chương lãng mạn: đóa hồng 3D hé nụ và bung nở, du hành vũ trụ câu chúc & ảnh Polaroid 3D, chạm giữ gom 2.600 hạt sáng thành Trái Tim pha lê rồi bùng nổ tới Trái Tim Hoa quay 6 kỷ niệm & 3 nhịp tim mở thư!',
+    badge: '🌹 Mẫu 3D Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/anniversary/rose-heart-bloom-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #5e3d52 0%, #9d4567 55%, #f5cfa0 100%)',
+    previewEmoji: '🌹',
+    features: ['Đóa hồng 3D bung nở cánh mượt mà', 'Vũ trụ chữ chúc 3D, Polaroid & Tim hạt sáng', 'Vòng quay 6 kỷ niệm & 3 nhịp tim mở thư'],
+    preset: {
+      occasion: 'Kỷ Niệm Yêu • Đóa Hồng Nở Hoa 3D',
+      theme: 'mauve_rose'
+    }
+  },
+  {
+    id: 'anniversary_cosmic_photo_sphere',
+    category: 'anniversary',
+    salesCount: 'Mới ra mắt',
+    title: 'Quả Cầu Ảnh Vũ Trụ 3D • Tâm Thư Kỷ Niệm',
+    subtitle: 'Giữ để thắp sáng dải ngân hà, chữ hạt ánh sáng 3D biến hình thành Quả Cầu Ảnh 63 ô kỷ niệm, xoáy xoắn tới Phong Thư 3D & Tâm thư gõ chữ đầy cảm xúc',
+    badge: '🪐 Mẫu 3D Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/anniversary/cosmic-photo-sphere/index.html',
+    previewGradient: 'linear-gradient(135deg, #24091b 0%, #701a5c 48%, #f472b6 100%)',
+    previewEmoji: '🪐',
+    features: ['Chữ hạt 3D sắc nét & Quả cầu 63 ảnh', 'Xoáy xoắn & Phong thư 3D tim bay', 'Tâm thư gõ chữ + Xoay 360° & Thiệp QR'],
+    preset: {
+      occasion: 'Kỷ Niệm Yêu • Quả Cầu Ảnh Vũ Trụ 3D',
+      theme: 'rose-galaxy'
+    }
+  },
+  {
+    id: 'anniversary_star_hourglass_3d',
+    category: 'anniversary',
+    salesCount: 'Mới ra mắt',
+    title: 'Đồng Hồ Cát Ánh Sáng 3D • Dòng Chảy Thời Gian',
+    subtitle: 'Lật đồng hồ cát pha lê 3D dưới bầu trời sao & mặt hồ ánh trăng, đánh thức 4 quả cầu ký ức trước khi bụi sao xếp thành ngày kỷ niệm & khung ảnh 3D của hai bạn',
+    badge: '⏳ Mẫu 3D Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/anniversary/star-hourglass-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #090418 0%, #9d174d 50%, #fbbf24 100%)',
+    previewEmoji: '⏳',
+    features: ['Đồng hồ cát pha lê & Bụi sao 3D', '4 Quả cầu ký ức & Khung ảnh 3D', 'Bụi sao xếp ngày kỷ niệm + Nhạc'],
+    preset: {
+      occasion: 'Kỷ Niệm Yêu • Đồng Hồ Cát Ánh Sáng 3D',
+      theme: 'rose_gold'
+    }
+  },
+  {
+    id: 'anniversary_love_tree_3d',
+    category: 'anniversary',
+    isHot: true,
+    hotRank: 8,
+    salesCount: 'Mới ra mắt',
+    title: 'Cây Tình Yêu 3D • Đâm Chồi Nảy Lộc',
+    subtitle: 'Mầm cây ánh sáng 3D sinh trưởng đâm chồi nở hoa anh đào, treo 6 chiếc đèn lồng kỷ niệm phát sáng lung linh dưới ánh trăng cùng tiếng Piano êm ái',
+    badge: '🏮 Mẫu 3D Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/anniversary/love-tree-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #090414 0%, #f43f5e 50%, #fde047 100%)',
+    previewEmoji: '🏮',
+    features: ['Cây hoa anh đào 3D nở hoa', '6 Đèn lồng & Mặt Trăng hiện ảnh', 'Nhạc Piano êm ái & Bảng tên 3D'],
+    preset: {
+      occasion: 'Kỷ Niệm Yêu • Cây Tình Yêu 3D',
+      theme: 'emerald_gold'
+    }
+  },
+  {
+    id: 'anniversary_galaxy_flight',
+    category: 'anniversary',
+    salesCount: 'Mới ra mắt',
+    title: 'Chuyến Bay Ngân Hà',
+    subtitle: 'Dải Ngân Hà Kỷ Niệm • Khung ảnh Polaroid cặp đôi trôi lơ lửng, camera zoom chậm từng kỷ niệm & nhạc Lofi/Chillout',
+    badge: '💑 Hot Kỷ Niệm Yêu',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/anniversary/galaxy-flight-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #16082e 0%, #5b1462 50%, #f472b6 100%)',
+    previewEmoji: '🌌',
+    features: ['Khung ảnh Polaroid 3D zoom chậm', 'Nhạc Lofi & Chillout thư giãn', 'Bảng tên & Đếm ngày yêu + QR'],
+    preset: {
+      occasion: 'Kỷ Niệm Yêu • Chuyến Bay Ngân Hà',
+      theme: 'galaxy_rose',
+      melody: 'lofi_stars'
+    }
+  },
+  {
+    id: 'galaxy_love_3d',
+    category: 'anniversary',
+    isHot: true,
+    hotRank: 9,
+    salesCount: '1.8k+ đã tạo',
+    title: 'Dải Ngân Hà Kỷ Niệm 3D',
+    subtitle: '16.000 vì sao xoắn ốc 3D bay quanh trái tim pha lê & khung ảnh Polaroid',
+    badge: '🔥 Best Seller TikTok',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/anniversary/galaxy-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #2e0854 0%, #9d174d 55%, #ff2a85 100%)',
+    previewEmoji: '🪐',
+    features: ['Ghép tới 8 ảnh 3D', 'Xoay 360° tương tác', 'Tâm thư + Nhạc nền'],
+    preset: {
+      occasion: 'Kỷ Niệm Yêu • Dải Ngân Hà Kỷ Niệm',
+      defaultShape: 'galaxy',
+      theme: 'pink',
+      melody: 'romance'
+    }
+  }
+];
+
+// ============================================================================
+// 3. SỰ KIỆN SINH NHẬT (BIRTHDAY) -> Thư mục: templates/birthday/
+// ============================================================================
+const BIRTHDAY_TEMPLATES = [
+  {
+    id: 'birthday_scrapbook_cube_cake_3d',
+    category: 'birthday',
+    isHot: true,
+    hotRank: 16,
+    salesCount: 'Mới ra mắt',
+    title: 'Hộp Ảnh & Bánh Kem Cắt Lát 3D • Sinh Nhật Scrapbook',
+    subtitle: 'Không gian Scrapbook hồng pastel dễ thương: khối lập phương ảnh 3D bung mở lớp lõi, bánh kem ảnh 2 tầng thổi nến & vuốt 3 nhát cắt tách lát lộ cốt bánh bông lan, mở thiệp giấy rách viết tay và tung bão ảnh Polaroid!',
+    badge: '🎂🎀 Hot Sinh Nhật Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/birthday/scrapbook-cube-cake-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #ffe5ea 0%, #f598aa 52%, #9d2f36 100%)',
+    previewEmoji: '🎂',
+    features: ['Khối lập phương ảnh 3D bung mở', 'Bánh kem ảnh 2 tầng thổi nến & cắt 3 nhát', 'Thiệp giấy rách + Bão ảnh Polaroid'],
+    preset: {
+      occasion: 'Sinh Nhật • Hộp Ảnh & Bánh Kem Cắt Lát 3D',
+      theme: 'scrapbook_blush'
+    }
+  },
+  {
+    id: 'birthday_shooting_star_wish_3d',
+    category: 'birthday',
+    isHot: true,
+    hotRank: 11,
+    salesCount: 'Mới ra mắt',
+    title: 'Bánh Hoa & Điều Ước Sao Băng 3D • Sinh Nhật Độc Bản',
+    subtitle: 'Trải nghiệm 7 chương lãng mạn: con lăn ngày sinh nhật phát sáng, bánh hoa hồng 2 tầng 3D thắp que diêm & thổi nến qua micro, chọn 1 trong 4 thẻ điều ước thắt nơ hồng, trái tim ghép ảnh mosaic & cánh hoa rơi, thư giấy rách + Polaroid và thả điều ước theo sao băng!',
+    badge: '🌠 Mẫu 3D Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/birthday/shooting-star-wish-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #2d141d 0%, #7d2542 54%, #f5c878 100%)',
+    previewEmoji: '🌠',
+    features: ['Con lăn ngày sinh & Bánh hoa 2 tầng 3D', '4 thẻ điều ước nơ hồng & Trái tim ghép ảnh', 'Lá thư giấy rách Polaroid & Thả sao băng'],
+    preset: {
+      occasion: 'Sinh Nhật • Điều Ước Sao Băng 3D',
+      theme: 'burgundy_gold'
+    }
+  },
+  {
+    id: 'birthday_memory_film_3d',
+    category: 'birthday',
+    isHot: true,
+    hotRank: 10,
+    salesCount: 'Mới ra mắt',
+    title: 'Cuộn Băng Tuổi Mới 3D • Thư & Bánh Sinh Nhật',
+    subtitle: 'Hành trình 9 chương đầy cảm xúc: tường ảnh kỷ niệm, bánh kem 3D thắp & thổi nến, cuộn băng Cassette phát nhạc, đếm số tuổi mới, lật bưu thiếp 3D, giữ tay ghép tim mở ảnh bí mật, viết điều ước gấp sao vào Hũ Sao Điều Ước & kết nối Chòm Sao!',
+    badge: '📼 Mẫu 3D Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/birthday/memory-film-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #2b1322 0%, #9d174d 52%, #f59e0b 100%)',
+    previewEmoji: '📼',
+    features: ['Bánh kem 3D, Cassette & Đếm tuổi mới', 'Bưu thiếp lật 3D & Ghép tim mở ảnh', 'Hũ Sao Điều Ước & Chòm Sao riêng'],
+    preset: {
+      occasion: 'Happy Birthday • Cuộn Băng Tuổi Mới 3D',
+      theme: 'warm_memory'
+    }
+  },
+  {
+    id: 'birthday_surprise_gift_box',
+    category: 'birthday',
+    isHot: true,
+    hotRank: 4,
+    salesCount: 'Mới ra mắt',
+    title: 'Hộp Quà Bất Ngờ 3D • Bật Tung Phép Màu Sinh Nhật',
+    subtitle: 'Chạm hoặc nhấn giữ nén lò xo xoắn ốc 9 vòng qua 3 nhịp hé nắp, bật tung nắp nơ 6 cánh 3D & 4.800 hạt Pháo Hoa Morphing 3 chương chữ kèm 6 Khung Ảnh Kỷ Niệm, Bảng Tên 3D & nhạc 114 BPM!',
+    badge: '🎁 Mẫu 3D Mới',
+    price: 29000,
+    oldPrice: 59000,
+    engineUrl: 'templates/birthday/surprise-gift-box/index.html',
+    previewGradient: 'linear-gradient(135deg, #be185d 0%, #7c3aed 52%, #22d3ee 100%)',
+    previewEmoji: '🎁',
+    features: ['Nén lò xo mở hộp quà bất ngờ 3D', 'Pháo hoa xếp 3 chương chữ + Ảnh', 'Nhạc sôi động & Thiệp QR'],
+    preset: {
+      occasion: 'Happy Birthday • Hộp Quà Bất Ngờ 3D',
+      theme: 'party_neon'
+    }
+  },
+  {
+    id: 'birthday_zodiac_galaxy',
+    category: 'birthday',
+    isHot: true,
+    hotRank: 5,
+    salesCount: 'Mới ra mắt',
+    title: 'Dải Ngân Hà Hoàng Đạo • 12 Chòm Sao 3D',
+    subtitle: 'Chạm nối từng ngôi sao để thắp sáng chòm sao bản mệnh theo ngày sinh giữa Dải Ngân Hà 9.000 hạt, vòng Astrolabe 12 cung, bảng khắc tên 3D & 6 khung ảnh kỷ niệm bay quanh!',
+    badge: '🌌 Mẫu 3D Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/birthday/zodiac-galaxy/index.html',
+    previewGradient: 'linear-gradient(135deg, #240c45 0%, #7c3aed 52%, #ec4899 100%)',
+    previewEmoji: '🌌',
+    features: ['12 Chòm Sao theo ngày sinh', 'Ngân hà 9.000 hạt & 6 Khung ảnh', 'Nhạc Celesta du dương + Thiệp QR'],
+    preset: {
+      occasion: 'Happy Birthday • Dải Ngân Hà Hoàng Đạo',
+      theme: 'royal_amethyst'
+    }
+  },
+  {
+    id: 'birthday_summer_balloons_3d',
+    category: 'birthday',
+    salesCount: 'Mới ra mắt',
+    title: 'Bong Bóng Mùa Hè 3D • Kỷ Niệm Tuổi Mới',
+    subtitle: '28 quả bóng bay Fresnel phát sáng ẩn chứa lõi Ngôi Sao & 6 Khung Ảnh Polaroid 3D bên trong, chạm nổ pháo hoa Dual-Canvas tới Quả Bóng Hoàng Kim bùng tỏa 4.200 hạt Số Tuổi & Trái Tim Nắng Hạ!',
+    badge: '🎈 Mẫu 3D Mới',
+    price: 29000,
+    oldPrice: 49000,
+    engineUrl: 'templates/birthday/summer-balloons-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #ff7e5f 0%, #feb47b 45%, #4a154b 100%)',
+    previewEmoji: '🎈',
+    features: ['28 Bóng bay 3D ẩn ảnh Polaroid', 'Pháo hoa xếp Số Tuổi & Trái Tim', 'Tải 6 ảnh + Nhạc sinh nhật vui'],
+    preset: {
+      occasion: 'Happy Birthday • Bong Bóng Mùa Hè',
+      theme: 'summer_glow'
+    }
+  },
+  {
+    id: 'birthday_cake_interactive',
+    category: 'birthday',
+    salesCount: '2.1k+ đã tạo',
+    title: 'Bánh Sinh Nhật Thổi Nến & Pháo Hoa',
+    subtitle: 'Thổi vào micro hoặc chạm để tắt nến ước nguyện, bầu trời lập tức bắn pháo hoa ghép tên!',
+    badge: '🎂 Hot Sinh Nhật',
+    price: 29000,
+    oldPrice: 49000,
+    engineUrl: 'templates/birthday/birthday-cake/index.html',
+    previewGradient: 'linear-gradient(135deg, #3b0764 0%, #db2777 55%, #fbbf24 100%)',
+    previewEmoji: '🎂',
+    features: ['Thổi nến qua Micro/Chạm', 'Nổ pháo hoa ghép tên', 'Nhạc Happy Birthday'],
+    preset: {
+      occasion: 'Happy Birthday • Chúc Mừng Sinh Nhật'
+    }
+  }
+];
+
+// ============================================================================
+// 4. SỰ KIỆN VALENTINE 14/2 (VALENTINE) -> Thư mục: templates/valentine/
+// ============================================================================
+const VALENTINE_TEMPLATES = [
+  {
+    id: 'valentine_phone_love_universe_3d',
+    category: 'valentine',
+    isHot: true,
+    hotRank: 13,
+    salesCount: 'Mới ra mắt',
+    title: 'Mật Mã Tình Yêu 14/2 • Quả Cầu Ảnh & Thư Cupid 3D',
+    subtitle: 'Trải nghiệm 8 chương độc đáo: Màn khóa iPhone thông báo Messenger, 2 chú gấu ôm nhau khi nhập mật mã 4 số, tin nhắn Valentine bật hộp quà, Trái Tim Hạt Đếm Ngày Yêu, Quả Cầu Ảnh 3D bung hành lang ảnh phát sáng & Phong thư sáp ong mở Thiệp Cupid!',
+    badge: '📱 Hot Valentine 14/2',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/valentine/phone-love-universe-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #160711 0%, #8a1d4b 54%, #ff8cb6 100%)',
+    previewEmoji: '📱',
+    features: ['Màn khóa iPhone & Mật mã 2 chú gấu', 'Chat Messenger 14/2 & Đếm ngày yêu 3D', 'Quả cầu ảnh xoay, Phong thư & Thiệp Cupid'],
+    preset: {
+      occasion: 'Valentine 14/2 • Mật Mã Tình Yêu & Quả Cầu Ảnh',
+      theme: 'valentine_neon'
+    }
+  },
+  {
+    id: 'valentine_crystal_puzzle_heart',
+    category: 'valentine',
+    isHot: true,
+    hotRank: 1,
+    salesCount: 'Mới ra mắt',
+    title: 'Mảnh Ghép Pha Lê • Trái Tim Rubik Thủy Tinh 3D',
+    subtitle: 'Chạm từng nhịp hoặc nhấn giữ tụ lực ghép 116 mảnh pha lê vát cạnh GLSL tán sắc cầu vồng quanh lõi 4.600 hạt ánh sáng, khóa Mảnh Khóa Tâm 180° "KENG!" và xoay Rubik 3 tầng trình diễn lăng kính cùng Glass Harmonica 86 BPM!',
+    badge: '💎 Hot Valentine 14/2',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/valentine/crystal-puzzle-heart/index.html',
+    previewGradient: 'linear-gradient(135deg, #0b1636 0%, #7c3aed 52%, #f472b6 100%)',
+    previewEmoji: '💎',
+    features: ['116 Mảnh Pha Lê ghép Trái Tim', 'Xoay Rubik 3 tầng & Lật 6 ô ảnh', 'Tiếng pha lê leng keng + Thiệp QR'],
+    preset: {
+      occasion: 'Happy Valentine’s Day 14/2 • Mảnh Ghép Pha Lê',
+      theme: 'prism_diamond',
+      melody: 'glass_harmonica'
+    }
+  },
+  {
+    id: 'valentine_love_book_3d',
+    category: 'valentine',
+    isHot: true,
+    hotRank: 2,
+    salesCount: 'Mới ra mắt',
+    title: 'Cuốn Sách Tình Yêu • Sách Pop-Up 3D Cổ Tích',
+    subtitle: 'Chạm mở khóa mề đay trái tim vàng trên cuốn sách da 3D, lật trang giấy uốn cong mềm qua chuỗi 9 trang bay vù vù để dựng nổi Lâu Đài Cổ Tích, Trái Tim Giấy 3 lớp & 6 Khung Ảnh Kỷ Niệm dưới ánh nến ấm cùng Acoustic Guitar 90 BPM',
+    badge: '📖 Hot Valentine 14/2',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/valentine/love-book-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #2b0612 0%, #881337 54%, #fbbf24 100%)',
+    previewEmoji: '📖',
+    features: ['Sách da 3D & Lật trang cổ tích', 'Pop-Up Lâu Đài, Trái Tim & 6 ảnh', 'Tiếng lật giấy + Nhạc Acoustic'],
+    preset: {
+      occasion: 'Happy Valentine’s Day 14/2 • Cuốn Sách Tình Yêu',
+      theme: 'royal_burgundy',
+      melody: 'acoustic_90'
+    }
+  },
+  {
+    id: 'valentine_rose_vortex',
+    category: 'valentine',
+    isHot: true,
+    hotRank: 3,
+    salesCount: 'Mới ra mắt',
+    title: 'Lốc Xoáy Hoa Hồng • Vũ Điệu Waltz 3D',
+    subtitle: 'Xoay vòng đánh thức lốc xoáy 220 cánh hoa hồng 3D & 5.200 hạt ánh sáng theo nhịp Waltz 3/4, ngưng đọng thời gian 0.65s rồi kết thành Trái Tim 3D lộng lẫy cùng bảng tên & 6 khung ảnh viền vàng cổ điển',
+    badge: '🌹 Hot Valentine 14/2',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/valentine/rose-vortex/index.html',
+    previewGradient: 'linear-gradient(135deg, #2b0511 0%, #be123c 54%, #fde047 100%)',
+    previewEmoji: '🌹',
+    features: ['220 Cánh hoa hồng xoáy Trái Tim', 'Vũ điệu Waltz & 6 Khung ảnh vàng', 'Nhạc Waltz quý phái + Thiệp QR'],
+    preset: {
+      occasion: 'Happy Valentine’s Day 14/2 • Lốc Xoáy Hoa Hồng',
+      theme: 'crimson_velvet',
+      melody: 'waltz'
+    }
+  },
+  {
+    id: 'valentine_cupid_arrow_3d',
+    category: 'valentine',
+    salesCount: 'Mới ra mắt',
+    title: 'Mũi Tên Cupid 3D • Nhịp Đập Trái Tim',
+    subtitle: 'Kéo cung ánh sáng bắn mũi tên xé gió "Vút" ghim vào trái tim pha lê đập dồn dập, nứt ánh sáng vàng kim nở rộ tên đôi lứa & vòng cung ảnh 3D',
+    badge: '💘 Hot Valentine 14/2',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/valentine/cupid-arrow-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #2b0614 0%, #be123c 52%, #f43f5e 100%)',
+    previewEmoji: '💘',
+    features: ['Kéo cung bắn mũi tên 3D', 'Trái tim nứt sáng & Hiện ảnh', 'Âm thanh Vút + Nhạc 14/2'],
+    preset: {
+      occasion: 'Happy Valentine’s Day 14/2',
+      theme: 'ruby_valentine',
+      melody: 'romance'
+    }
+  },
+  {
+    id: 'valentine_heart_3d',
+    category: 'valentine',
+    salesCount: '1.1k+ đã tạo',
+    title: 'Vũ Trụ Valentine Ngọt Ngào 3D',
+    subtitle: 'Không gian 3D sắc hồng tình nhân kết hợp trái tim pha lê và bộ sưu tập ảnh đôi',
+    badge: '🌹 14/2 Đặc Biệt',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/valentine/sweet-universe-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #500724 0%, #be123c 55%, #fb7185 100%)',
+    previewEmoji: '🌹',
+    features: ['Trái tim 3D phát sáng', 'Tải 8 ảnh cặp đôi', 'AI gợi ý thư tình'],
+    preset: {
+      occasion: 'Happy Valentine’s Day 14/2',
+      defaultShape: 'heart',
+      theme: 'pink',
+      melody: 'romance'
+    }
+  }
+];
+
+// ============================================================================
+// 5. SỰ KIỆN NGÀY PHỤ NỮ 8/3 & 20/10 (WOMEN) -> Thư mục: templates/women/
+// ============================================================================
+const WOMEN_TEMPLATES = [
+  {
+    id: 'women_flower_bouquet_letter_3d',
+    category: 'women',
+    isHot: true,
+    hotRank: 17,
+    salesCount: 'Mới ra mắt',
+    title: 'Bó Hoa Kỷ Niệm & Thư Tay 3D • Quà 8/3 & 20/10',
+    subtitle: 'Rừng hoa nở rộ quanh ảnh kỷ niệm, gói từng bông hoa chứa ảnh vào bó hoa giấy kraft nơ đỏ tag viết tay kèm thẻ lời chúc Polaroid, phong thư đóng dấu bưu điện và lá thư giấy kem cổ điển dán băng keo hồng!',
+    badge: '💐💌 Hot 8/3 & 20/10 Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/women/flower-bouquet-letter-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #391b26 0%, #c84b66 48%, #fdeede 100%)',
+    previewEmoji: '💐',
+    features: ['Rừng hoa nở & Đoá hoa ảnh tâm điểm', 'Bó hoa ảnh kỷ niệm + Thẻ Polaroid lời chúc', 'Phong thư đóng mộc & Thư cổ điển 8/3 – 20/10'],
+    preset: {
+      occasion: 'Chúc Mừng 8/3 & 20/10 • Bó Hoa Kỷ Niệm',
+      occasionType: '20/10',
+      theme: 'peach_floral'
+    }
+  },
+  {
+    id: 'women_crystal_rose_3d',
+    category: 'women',
+    salesCount: 'Mới ra mắt',
+    title: 'Bông Hồng Thủy Tinh 3D • Nụ Hồng Pha Lê Hé Nở',
+    subtitle: 'Đóa hồng pha lê trong suốt từ từ hé nở từng lớp cánh trong lồng kính hoàng gia, phát sáng caustics lung linh kèm tiếng đàn Piano thanh khiết & khung ảnh kỷ niệm 3D',
+    badge: '🌹 Pha Lê Hoàng Gia',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/women/crystal-rose-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #1a051d 0%, #831843 50%, #f472b6 100%)',
+    previewEmoji: '🌹',
+    features: ['Đóa hồng pha lê 3D hé nở đa tầng', 'Ánh sáng Caustics & Khung ảnh 3D', 'Nhạc Piano êm ái + Thiệp QR'],
+    preset: {
+      occasion: 'Chúc mừng 8/3',
+      occasionType: '8/3',
+      theme: 'ruby_rose'
+    }
+  },
+  {
+    id: 'women_thousand_wishes',
+    category: 'women',
+    salesCount: 'Mới ra mắt',
+    title: 'Ngàn Lời Chúc • Pháo Hoa Morphing Text',
+    subtitle: 'Pháo hoa nở bung thành các cụm chữ "Xinh đẹp", "Giỏi giang", "Hạnh phúc" bay lượn rồi hút tụ lại thành "Chúc mừng 8/3" hoặc "20/10" cùng tên người nhận',
+    badge: '🎆 Hot 8/3 & 20/10',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/women/thousand-wishes-fireworks/index.html',
+    previewGradient: 'linear-gradient(135deg, #2b0618 0%, #9d174d 52%, #f472b6 100%)',
+    previewEmoji: '🎆',
+    features: ['Pháo hoa Morphing Text 3D', 'Chọn dịp 8/3 hoặc 20/10 + Album ảnh', 'Nhạc Lofi Pop Web Audio + Thiệp QR'],
+    preset: {
+      occasion: 'Chúc mừng 8/3',
+      occasionType: '8/3',
+      theme: 'rose_gold'
+    }
+  },
+  {
+    id: 'women_glowing_flower_garden',
+    category: 'women',
+    salesCount: 'Mới ra mắt',
+    title: 'Vườn Hoa Ánh Sáng 3D • Trăm Hoa Đua Nở',
+    subtitle: 'Cánh đồng cỏ 3D đung đưa trong đêm huyền diệu, làn sóng ánh sáng đánh thức hàng trăm đóa hoa phát sáng bung nở dọc màn hình kèm tiếng chim xuân & giai điệu êm dịu',
+    badge: '🌸 Khu Vườn Phép Thuật',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/women/glowing-flower-garden/index.html',
+    previewGradient: 'linear-gradient(135deg, #07191e 0%, #0f5156 48%, #f472b6 100%)',
+    previewEmoji: '🌷',
+    features: ['Thảm cỏ & Hoa 3D bung nở liên hoàn', 'Chạm gieo hoa sáng & Khung ảnh 3D', 'Tiếng chim xuân + Nhạc dạo êm dịu'],
+    preset: {
+      occasion: 'Chúc mừng 8/3',
+      occasionType: '8/3',
+      theme: 'rose_emerald'
+    }
+  },
+  {
+    id: 'women_flowing_silk_3d',
+    category: 'women',
+    salesCount: 'Mới ra mắt',
+    title: 'Dải Lụa Bay 3D • Vén Màn Kỷ Niệm',
+    subtitle: 'Dải lụa satin 3D mềm mại bay uốn lượn trong gió, vuốt vén màn lụa hé lộ vòng cung ảnh kỷ niệm & bảng tên khắc vàng kèm nhạc Chillout êm dịu',
+    badge: '🎀 Lụa Satin 3D',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/women/flowing-silk-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #24071c 0%, #9d174d 50%, #f9a8d4 100%)',
+    previewEmoji: '🎀',
+    features: ['Vén lụa satin 3D tương tác', 'Bảng tên khắc vàng & Vòng ảnh 3D', 'Nhạc Chillout + Tiếng gió êm'],
+    preset: {
+      occasion: 'Chúc mừng 8/3',
+      occasionType: '8/3',
+      theme: 'rose_silk'
+    }
+  }
+];
+
+// ============================================================================
+// 6. SỰ KIỆN 19/11 QUỐC TẾ NAM GIỚI (MENSDAY) -> Thư mục: templates/mensday/
+// ============================================================================
+const MENSDAY_TEMPLATES = [
+  {
+    id: 'mensday_secret_door_1911',
+    category: 'mensday',
+    isHot: true,
+    hotRank: 14,
+    salesCount: 'Mới ra mắt',
+    title: 'Cánh Cửa Bí Mật 19/11 • Không Gian Kỷ Niệm 360°',
+    subtitle: 'Cô gái nhỏ dẫn lối trước cổng vòm cổ tích, nhập mật khẩu ngày kỷ niệm mở tung cánh cửa bước vào vũ trụ đêm 360° ảnh Polaroid, mây lời chúc và phong thư gấu 19/11',
+    badge: '🚪👔 Quốc Tế Nam Giới 19/11',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/mensday/secret-door-1911/index.html',
+    previewGradient: 'linear-gradient(135deg, #1b1736 0%, #6d3a58 52%, #f4cbd6 100%)',
+    previewEmoji: '🚪',
+    features: ['Mở khóa cánh cửa bằng ngày kỷ niệm', 'Không gian 360° Polaroid & Mây lời chúc', 'Phong thư Gấu 19/11 + Tùy chỉnh & Nhạc'],
+    preset: {
+      occasion: 'Quốc Tế Nam Giới 19/11 • Cánh Cửa Kỷ Niệm',
+      theme: 'storybook_midnight'
+    }
+  }
+];
+
+// ============================================================================
+// 7. SỰ KIỆN LỄ TẾT & GIÁNG SINH (HOLIDAY) -> Thư mục: templates/holiday/
+// ============================================================================
+const HOLIDAY_TEMPLATES = [
+  {
+    id: 'christmas_tree_3d',
+    category: 'holiday',
+    salesCount: '2.8k+ đã tạo',
+    title: 'Cây Thông Noel 3D Hoàng Gia & Cử Chỉ Tay',
+    subtitle: 'Cây thông 3D đính album ảnh, tuyết rơi lãng mạn, biến hình Trái Tim và hỗ trợ điều khiển cử chỉ tay AI',
+    badge: '🎄 Hot Giáng Sinh',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/holiday/christmas-tree-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #051923 0%, #003554 50%, #d4af37 100%)',
+    previewEmoji: '🎄',
+    features: ['Cây thông tuyết rơi 3D', 'Điều khiển cử chỉ tay AI', 'Tải 8 ảnh + Thiệp QR Noel'],
+    preset: {
+      occasion: 'Merry Christmas & Happy New Year'
+    }
+  },
+  {
+    id: 'holiday_fireworks',
+    category: 'holiday',
+    salesCount: '1.4k+ đã tạo',
+    title: 'Pháo Hoa Giao Thừa & Countdown Tết 2027',
+    subtitle: 'Mô phỏng pháo hoa đa tầng chân thực (11 loại pháo hoa), âm thanh nổ sống động, màn chúc Tết thiêng liêng',
+    badge: '🧧 Tết Đinh Mùi 2027',
+    price: 25000,
+    oldPrice: 45000,
+    engineUrl: 'templates/holiday/tet-fireworks/index.html',
+    previewGradient: 'linear-gradient(135deg, #450a0a 0%, #b91c1c 55%, #f59e0b 100%)',
+    previewEmoji: '🎆',
+    features: ['11 loại pháo hoa chân thực', 'Âm thanh nổ đa tầng Web Audio', 'Đại tiệc pháo hoa Finale'],
+    preset: {
+      occasion: 'Chúc Mừng Năm Mới 2027 • Tết Đinh Mùi',
+      theme: 'gold'
+    }
+  },
+  {
+    id: 'reindeer_sleigh_magic',
+    category: 'holiday',
+    salesCount: 'Mới ra mắt',
+    title: 'Tuần Lộc Chạy Qua • Bụi Tiên Tụ Chữ',
+    subtitle: 'Cỗ xe tuần lộc lướt ngang mặt trăng khổng lồ, rải bụi tiên tụ thành lời chúc & đánh rơi hộp quà kỷ niệm',
+    badge: '🦌 Noel Điện Ảnh',
+    price: 35000,
+    oldPrice: 59000,
+    engineUrl: 'templates/holiday/reindeer-ride/index.html',
+    previewGradient: 'linear-gradient(135deg, #040814 0%, #172554 55%, #312e81 100%)',
+    previewEmoji: '🛷',
+    features: ['Bóng xe tuần lộc qua mặt trăng', 'Bụi tiên tụ chữ & Tuyết rơi 2 lớp', 'Chạm hộp quà rơi bung ảnh kỷ niệm'],
+    preset: {
+      occasion: 'Merry Christmas • Giáng Sinh An Lành',
+      theme: 'gold'
+    }
+  },
+  {
+    id: 'spring_blossom_3d',
+    category: 'holiday',
+    salesCount: 'Mới ra mắt',
+    title: 'Hoa Đào / Hoa Mai Rơi 3D • Hái Lộc Đầu Xuân',
+    subtitle: 'Camera bay xuyên màn mưa cánh hoa 3D hiệu ứng Bokeh, chạm Nụ Hoa Vàng mở cuốn thư pháp đỏ & tùy chọn Bắc/Nam',
+    badge: '🌸 VIP Tết 2027',
+    price: 50000,
+    oldPrice: 89000,
+    engineUrl: 'templates/holiday/spring-blossom-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #3b0722 0%, #991b1b 52%, #f59e0b 100%)',
+    previewEmoji: '🌸',
+    features: ['Three.js 3D + Bokeh điện ảnh', 'Chạm Nụ Hoa Vàng mở Thư Pháp Đỏ', 'Nhạc Sáo Bắc / Đàn Tranh Nam'],
+    preset: {
+      occasion: 'Chúc Mừng Năm Mới 2027',
+      theme: 'gold'
+    }
+  },
+  {
+    id: 'red_envelope_3d',
+    category: 'holiday',
+    salesCount: 'Mới ra mắt',
+    title: 'Lì Xì Đỏ 3D • Gieo Quẻ Đầu Năm',
+    subtitle: 'Vuốt mở bao lì xì 3D (3 skin tùy chọn), hàng trăm đồng xu vàng phun trào xếp chữ "Tài Lộc - Bình An" & chạm Gieo Quẻ Đầu Năm / Voucher',
+    badge: '🧧 Hot Trend Tết',
+    price: 39000,
+    oldPrice: 79000,
+    engineUrl: 'templates/holiday/red-envelope-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #450a0a 0%, #b91c1c 55%, #f59e0b 100%)',
+    previewEmoji: '🧧',
+    features: ['Vuốt mở bao lì xì 3D + 3 Skin', 'Xu vàng phun trào xếp chữ Tài Lộc', 'Gieo Quẻ Đầu Năm'],
+    preset: {
+      occasion: 'Chúc Mừng Năm Mới • Tài Lộc Bình An',
+      theme: 'gold'
+    }
+  },
+  {
+    id: 'snow_globe_magic',
+    category: 'holiday',
+    salesCount: 'Mới ra mắt',
+    title: 'Quả Cầu Tuyết Ma Thuật • Tuyết Tụ Chữ 3D',
+    subtitle: 'Quả cầu thủy tinh 3D trên bệ gỗ sồi ấm áp, lắc hoặc chạm để bão tuyết cuộn trào tụ thành lời chúc & mở quà kỷ niệm 3D',
+    badge: '🔮 Noel Ma Thuật',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/holiday/snow-globe-magic/index.html',
+    previewGradient: 'linear-gradient(135deg, #1b0f0a 0%, #3b1c12 48%, #0f2942 100%)',
+    previewEmoji: '🔮',
+    features: ['Quả cầu tuyết 3D + Nhà gỗ khói bay', 'Tuyết cuộn tụ chữ + Lắc máy', 'Mở quà 3D xem thư & ảnh + Nhạc'],
+    preset: {
+      occasion: 'Merry Christmas',
+      theme: 'warm_gold'
+    }
+  }
+];
+
+// Gộp tất cả bộ Template từ 7 Sự kiện vào Danh mục Tổng (TEMPLATES_CATALOG)
+const TEMPLATES_CATALOG = [
+  ...CONFESS_TEMPLATES,
+  ...ANNIVERSARY_TEMPLATES,
+  ...BIRTHDAY_TEMPLATES,
+  ...VALENTINE_TEMPLATES,
+  ...WOMEN_TEMPLATES,
+  ...MENSDAY_TEMPLATES,
+  ...HOLIDAY_TEMPLATES
+];
+
+const TEMPLATES_BY_CATEGORY = {
+  confess: CONFESS_TEMPLATES,
+  anniversary: ANNIVERSARY_TEMPLATES,
+  birthday: BIRTHDAY_TEMPLATES,
+  valentine: VALENTINE_TEMPLATES,
+  women: WOMEN_TEMPLATES,
+  mensday: MENSDAY_TEMPLATES,
+  holiday: HOLIDAY_TEMPLATES
+};
+
+if (typeof window !== 'undefined') {
+  window.EVENT_CATEGORIES = EVENT_CATEGORIES;
+  window.TEMPLATES_CATALOG = TEMPLATES_CATALOG;
+  window.TEMPLATES_BY_CATEGORY = TEMPLATES_BY_CATEGORY;
+}
+if (typeof globalThis !== 'undefined') {
+  globalThis.EVENT_CATEGORIES = EVENT_CATEGORIES;
+  globalThis.TEMPLATES_CATALOG = TEMPLATES_CATALOG;
+  globalThis.TEMPLATES_BY_CATEGORY = TEMPLATES_BY_CATEGORY;
+}

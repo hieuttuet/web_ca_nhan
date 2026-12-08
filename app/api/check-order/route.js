@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import {
   DEFAULT_EDITS_LIMIT,
+  isOrderDeleted,
   isOrderExpired,
   stripPrivateOrderMeta,
   verifyEditToken
@@ -41,6 +42,18 @@ export async function GET(req) {
     }
 
     const order = rows[0];
+    if (isOrderDeleted(order)) {
+      return NextResponse.json({
+        status: 'DELETED',
+        deleted: true,
+        order: {
+          order_code: order.order_code,
+          status: 'DELETED',
+          deleted_at: order.payload?._meta?.deletedAt || null
+        }
+      });
+    }
+
     if (order.status === 'PAID' && isOrderExpired(order)) {
       return NextResponse.json({
         status: 'EXPIRED',

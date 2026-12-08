@@ -1,1 +1,1215 @@
-const p3_0x5767df=p3_0x36cb;(function(_0xd22bb9,_0x329b55){const _0x405a2c=p3_0x36cb,_0x20e8cd=_0xd22bb9();while(!![]){try{const _0x1d4085=parseInt(_0x405a2c(0x267))/0x1*(parseInt(_0x405a2c(0x221))/0x2)+-parseInt(_0x405a2c(0x195))/0x3+-parseInt(_0x405a2c(0x1fa))/0x4*(parseInt(_0x405a2c(0x1ce))/0x5)+-parseInt(_0x405a2c(0x23f))/0x6+parseInt(_0x405a2c(0x17f))/0x7+-parseInt(_0x405a2c(0x19e))/0x8+-parseInt(_0x405a2c(0x25c))/0x9*(-parseInt(_0x405a2c(0x2bc))/0xa);if(_0x1d4085===_0x329b55)break;else _0x20e8cd['push'](_0x20e8cd['shift']());}catch(_0x44352d){_0x20e8cd['push'](_0x20e8cd['shift']());}}}(p3_0x4b93,0x9f24f));function createRomanticPlaceholderDataUrl(_0x229aba,_0x270e38,_0x5d14b6,_0x6ed9e5,_0x54751f){const _0x4ea810=p3_0x36cb,_0x43b4d0=document['createElement'](_0x4ea810(0x1c4));_0x43b4d0[_0x4ea810(0x224)]=0x190,_0x43b4d0[_0x4ea810(0x147)]=0x1e0;const _0xf2655e=_0x43b4d0['getContext']('2d');_0xf2655e[_0x4ea810(0x160)]='#fff9fc',_0xf2655e[_0x4ea810(0x22b)](0x0,0x0,0x190,0x1e0);const _0x360749=_0xf2655e[_0x4ea810(0x255)](0x18,0x18,0x178,0x178);_0x360749[_0x4ea810(0x286)](0x0,_0x5d14b6),_0x360749['addColorStop'](0x1,_0x6ed9e5),_0xf2655e[_0x4ea810(0x160)]=_0x360749,_0xf2655e['fillRect'](0x18,0x18,0x160,0x160),_0xf2655e[_0x4ea810(0x160)]='rgba(255,255,255,0.65)';for(let _0x26cd98=0x0;_0x26cd98<0x23;_0x26cd98++){const _0x1593b8=0x1e+0x61*_0x26cd98%0x154,_0x270fcf=0x1e+0x3d*_0x26cd98%0x154,_0x47c41c=_0x26cd98%0x3+0x1;_0xf2655e['beginPath'](),_0xf2655e[_0x4ea810(0x1ec)](_0x1593b8,_0x270fcf,_0x47c41c,0x0,0x2*Math['PI']),_0xf2655e['fill']();}const _0xcdbe7=_0xf2655e['createRadialGradient'](0xc8,0xaf,0xa,0xc8,0xaf,0x6e);return _0xcdbe7[_0x4ea810(0x286)](0x0,_0x4ea810(0x229)),_0xcdbe7['addColorStop'](0x1,_0x4ea810(0x1a9)),_0xf2655e['fillStyle']=_0xcdbe7,_0xf2655e[_0x4ea810(0x1c7)](),_0xf2655e[_0x4ea810(0x1ec)](0xc8,0xaf,0x6e,0x0,0x2*Math['PI']),_0xf2655e[_0x4ea810(0x188)](),_0xf2655e[_0x4ea810(0x22d)]=_0x4ea810(0x28a),_0xf2655e[_0x4ea810(0x1ee)]='center',_0xf2655e[_0x4ea810(0x16d)]=_0x4ea810(0x1cb),_0xf2655e['fillText'](_0x54751f,0xc8,0xaf),_0xf2655e[_0x4ea810(0x22d)]=_0x4ea810(0x18d),_0xf2655e['fillStyle']=_0x4ea810(0x252),_0xf2655e[_0x4ea810(0x222)](_0x229aba,0xc8,0x145),_0xf2655e[_0x4ea810(0x22d)]=_0x4ea810(0x187),_0xf2655e[_0x4ea810(0x160)]=_0x4ea810(0x20f),_0xf2655e[_0x4ea810(0x222)](_0x270e38,0xc8,0x1ae),_0x43b4d0[_0x4ea810(0x288)](_0x4ea810(0x29b),0.85);}const DEFAULT_PHOTOS=[{'url':createRomanticPlaceholderDataUrl(p3_0x5767df(0x210),p3_0x5767df(0x1c8),p3_0x5767df(0x254),'#6b21a8','💑'),'caption':p3_0x5767df(0x22f)},{'url':createRomanticPlaceholderDataUrl(p3_0x5767df(0x1a3),p3_0x5767df(0x171),p3_0x5767df(0x16a),'#3b0764','🌹'),'caption':p3_0x5767df(0x1b3)},{'url':createRomanticPlaceholderDataUrl(p3_0x5767df(0x240),p3_0x5767df(0x1e8),p3_0x5767df(0x226),p3_0x5767df(0x151),'🥰'),'caption':p3_0x5767df(0x197)},{'url':createRomanticPlaceholderDataUrl(p3_0x5767df(0x231),'Chuyến\x20đi\x20đáng\x20nhớ','#a855f7',p3_0x5767df(0x212),'🎡'),'caption':'Cùng\x20nhau\x20tạo\x20nên\x20ngàn\x20vạn\x20ký\x20ức'},{'url':createRomanticPlaceholderDataUrl(p3_0x5767df(0x14a),'Mãi\x20bên\x20nhau\x20nhé',p3_0x5767df(0x242),p3_0x5767df(0x1fd),'🌠'),'caption':p3_0x5767df(0x256)},{'url':createRomanticPlaceholderDataUrl(p3_0x5767df(0x177),p3_0x5767df(0x208),p3_0x5767df(0x1dd),p3_0x5767df(0x1c2),'💍'),'caption':p3_0x5767df(0x213)}],THEME_PALETTES={'pink':{'inside':p3_0x5767df(0x2bd),'outside':'#7e22ce','heart':p3_0x5767df(0x2b8)},'purple':{'inside':p3_0x5767df(0x193),'outside':p3_0x5767df(0x199),'heart':p3_0x5767df(0x1e9)},'blue':{'inside':p3_0x5767df(0x162),'outside':p3_0x5767df(0x25d),'heart':'#0ea5e9'},'gold':{'inside':p3_0x5767df(0x1e6),'outside':'#db2777','heart':p3_0x5767df(0x21e)}},AI_WISH_TEMPLATES=[p3_0x5767df(0x19a),p3_0x5767df(0x191),p3_0x5767df(0x154),p3_0x5767df(0x1bf)],SHAPE_MODES=[p3_0x5767df(0x259),p3_0x5767df(0x22c),p3_0x5767df(0x260),p3_0x5767df(0x245)],SHAPE_LABELS={'galaxy':{'icon':'🪐','text':p3_0x5767df(0x29e)},'heart':{'icon':'💖','text':p3_0x5767df(0x164)},'ring':{'icon':'💍','text':p3_0x5767df(0x239)},'sphere':{'icon':'🔮','text':p3_0x5767df(0x143)}};let appState={'templateId':p3_0x5767df(0x270),'price':0x9858,'sender':p3_0x5767df(0x1e5),'receiver':p3_0x5767df(0x14d),'occasion':p3_0x5767df(0x25a),'theme':p3_0x5767df(0x24f),'defaultShape':p3_0x5767df(0x259),'anniversaryDate':'','melody':p3_0x5767df(0x1f6),'message':AI_WISH_TEMPLATES[0x0],'photos':JSON[p3_0x5767df(0x293)](JSON[p3_0x5767df(0x1d2)](DEFAULT_PHOTOS))},currentOrderCode=null,orderPollInterval=null;function applyTemplateFromUrlParam(){const _0x46a682=p3_0x5767df;try{const _0x36fd0d=new URLSearchParams(window[_0x46a682(0x16e)][_0x46a682(0x203)])[_0x46a682(0x184)](_0x46a682(0x2a2));if(_0x36fd0d&&window[_0x46a682(0x1e2)]){const _0x11c481=window['TEMPLATES_CATALOG'][_0x46a682(0x1df)](_0x486752=>_0x486752['id']===_0x36fd0d);_0x11c481&&(appState[_0x46a682(0x2b9)]=_0x11c481['id'],appState[_0x46a682(0x16c)]=_0x11c481['price'],_0x11c481[_0x46a682(0x244)]&&(appState['occasion']=_0x11c481[_0x46a682(0x244)][_0x46a682(0x1d5)]||appState[_0x46a682(0x1d5)],appState[_0x46a682(0x1a5)]=_0x11c481['preset']['defaultShape']||appState['defaultShape'],appState['theme']=_0x11c481[_0x46a682(0x244)][_0x46a682(0x21b)]||appState[_0x46a682(0x21b)],appState['melody']=_0x11c481[_0x46a682(0x244)][_0x46a682(0x29f)]||appState['melody']));}}catch(_0x252dd0){}}let isRecipientGiftMode=!0x1;async function loadStateFromServer(){const _0x548773=p3_0x5767df;try{const _0x185b23=new URLSearchParams(window[_0x548773(0x16e)][_0x548773(0x203)])[_0x548773(0x184)]('id');if(!_0x185b23)return!0x1;const _0x1fa18f=await fetch(_0x548773(0x219)[_0x548773(0x247)](encodeURIComponent(_0x185b23))),_0x461f85=await _0x1fa18f[_0x548773(0x281)]();if(_0x1fa18f['ok']&&_0x548773(0x26d)===_0x461f85['status']&&_0x461f85[_0x548773(0x1ab)]){isRecipientGiftMode=!0x0;const _0x11eb06=_0x461f85[_0x548773(0x1ab)],_0x44dc38=_0x11eb06['payload']||{};return appState={...appState,'sender':_0x11eb06[_0x548773(0x14b)]||appState[_0x548773(0x194)],'receiver':_0x11eb06['receiver_name']||appState[_0x548773(0x29d)],'occasion':_0x11eb06[_0x548773(0x1d5)]||appState[_0x548773(0x1d5)],'message':_0x11eb06['message']||appState[_0x548773(0x142)],'theme':_0x44dc38[_0x548773(0x21b)]||appState[_0x548773(0x21b)],'defaultShape':_0x44dc38[_0x548773(0x1a5)]||appState[_0x548773(0x1a5)],'anniversaryDate':_0x44dc38[_0x548773(0x1e4)]||'','melody':_0x44dc38[_0x548773(0x29f)]||_0x548773(0x1f6),'photos':Array[_0x548773(0x202)](_0x44dc38['photos'])&&_0x44dc38[_0x548773(0x15c)]['length']>0x0?_0x44dc38[_0x548773(0x15c)]:appState[_0x548773(0x15c)]},!0x0;}}catch(_0x4506d5){console[_0x548773(0x16f)]('Could\x20not\x20load\x20order\x20from\x20server:',_0x4506d5);}return!0x1;}const MELODIES={'romance':[523.25,659.25,783.99,1046.5,987.77,783.99,659.25,783.99,0x1b8,523.25,659.25,0x370,783.99,659.25,523.25,659.25,349.23,0x1b8,523.25,698.46,659.25,523.25,0x1b8,523.25,0x188,493.88,587.33,783.99,659.25,587.33,493.88,0x188],'birthday':[0x188,0x188,0x1b8,0x188,523.25,493.88,0x188,0x188,0x1b8,0x188,587.33,523.25,0x188,0x188,783.99,659.25,523.25,493.88,0x1b8,698.46,698.46,659.25,523.25,587.33,523.25],'canon':[659.25,587.33,523.25,493.88,0x1b8,0x188,0x1b8,493.88,523.25,783.99,659.25,587.33,523.25,659.25,587.33,493.88]};class RomanticMusicBox{constructor(){const _0x2cb6b3=p3_0x5767df;this[_0x2cb6b3(0x237)]=null,this[_0x2cb6b3(0x2b0)]=!0x1,this[_0x2cb6b3(0x205)]=null,this['noteIndex']=0x0;}[p3_0x5767df(0x299)](){const _0x45696c=p3_0x5767df;if(!this[_0x45696c(0x237)]){const _0x715174=window[_0x45696c(0x176)]||window[_0x45696c(0x1ca)];this[_0x45696c(0x237)]=new _0x715174();}_0x45696c(0x161)===this[_0x45696c(0x237)][_0x45696c(0x292)]&&this[_0x45696c(0x237)][_0x45696c(0x262)]();}['playNote'](_0x533959){const _0x35356f=p3_0x5767df;if(!this[_0x35356f(0x237)]||!this[_0x35356f(0x2b0)])return;const _0x51c5f0=this[_0x35356f(0x237)][_0x35356f(0x144)],_0x11fb57=this[_0x35356f(0x237)]['createOscillator'](),_0xe354d9=this[_0x35356f(0x237)]['createOscillator'](),_0x8f6378=this[_0x35356f(0x237)][_0x35356f(0x1c0)]();_0x11fb57[_0x35356f(0x279)]=_0x35356f(0x1f7),_0x11fb57[_0x35356f(0x233)][_0x35356f(0x295)](_0x533959,_0x51c5f0),_0xe354d9[_0x35356f(0x279)]=_0x35356f(0x2af),_0xe354d9['frequency']['setValueAtTime'](0x2*_0x533959,_0x51c5f0);const _0x1eb034=this[_0x35356f(0x237)][_0x35356f(0x1c0)]();_0x1eb034[_0x35356f(0x22e)]['setValueAtTime'](0.03,_0x51c5f0),_0x1eb034[_0x35356f(0x22e)][_0x35356f(0x1ac)](0.0001,_0x51c5f0+1.2),_0x8f6378[_0x35356f(0x22e)][_0x35356f(0x295)](0.001,_0x51c5f0),_0x8f6378[_0x35356f(0x22e)][_0x35356f(0x1a6)](0.11,_0x51c5f0+0.03),_0x8f6378[_0x35356f(0x22e)]['exponentialRampToValueAtTime'](0.0008,_0x51c5f0+2.4),_0x11fb57['connect'](_0x8f6378),_0xe354d9['connect'](_0x1eb034),_0x1eb034[_0x35356f(0x2b5)](_0x8f6378),_0x8f6378[_0x35356f(0x2b5)](this['ctx'][_0x35356f(0x211)]),_0x11fb57['start'](_0x51c5f0),_0xe354d9['start'](_0x51c5f0),_0x11fb57[_0x35356f(0x1b7)](_0x51c5f0+2.5),_0xe354d9[_0x35356f(0x1b7)](_0x51c5f0+2.5);}[p3_0x5767df(0x207)](){const _0x31b637=p3_0x5767df;if(this['init'](),this[_0x31b637(0x2b0)])return;this[_0x31b637(0x2b0)]=!0x0;const _0x118f5b=document[_0x31b637(0x274)](_0x31b637(0x21f));_0x118f5b&&(_0x118f5b[_0x31b637(0x257)][_0x31b637(0x2ba)](_0x31b637(0x2a4)),_0x118f5b['textContent']='🔊');const _0x313ffb=()=>{const _0x303948=_0x31b637;if(!this['isPlaying'])return;const _0x45afe8=MELODIES[appState[_0x303948(0x29f)]]||MELODIES[_0x303948(0x1f6)],_0x2e3ca7=_0x45afe8[this[_0x303948(0x1f0)]%_0x45afe8[_0x303948(0x20a)]];this[_0x303948(0x291)](_0x2e3ca7),this['noteIndex']++,this[_0x303948(0x205)]=setTimeout(_0x313ffb,0x1cc);};_0x313ffb();}[p3_0x5767df(0x1b7)](){const _0x5ae854=p3_0x5767df;this['isPlaying']=!0x1;const _0x18b20d=document[_0x5ae854(0x274)](_0x5ae854(0x21f));_0x18b20d&&(_0x18b20d[_0x5ae854(0x257)][_0x5ae854(0x186)](_0x5ae854(0x2a4)),_0x18b20d[_0x5ae854(0x2ab)]='🔇'),this[_0x5ae854(0x205)]&&clearTimeout(this[_0x5ae854(0x205)]);}[p3_0x5767df(0x19d)](){const _0x448e41=p3_0x5767df;this[_0x448e41(0x2b0)]?this[_0x448e41(0x1b7)]():this[_0x448e41(0x207)]();}}const musicBox=new RomanticMusicBox();let scene,camera,renderer,controls,raycaster,mouse,galaxyPoints,galaxyGeometry,galaxyMaterial,photoGroup,centerHeartGroup,centerHeartMesh,photoMeshes=[],fireworkSystems=[],currentShape=p3_0x5767df(0x259),isCinematicTour=!0x1,tourAngle=0x0;const PARTICLE_COUNT=0x3e80;let currentPositions,shapePositions={'galaxy':null,'heart':null,'ring':null,'sphere':null};function createGlowTexture(){const _0x5e517c=p3_0x5767df,_0x486ab9=document[_0x5e517c(0x273)](_0x5e517c(0x1c4));_0x486ab9['width']=0x40,_0x486ab9['height']=0x40;const _0x2fdf7e=_0x486ab9[_0x5e517c(0x238)]('2d'),_0x391885=_0x2fdf7e[_0x5e517c(0x277)](0x20,0x20,0x0,0x20,0x20,0x20);return _0x391885[_0x5e517c(0x286)](0x0,_0x5e517c(0x1bd)),_0x391885[_0x5e517c(0x286)](0.25,_0x5e517c(0x190)),_0x391885[_0x5e517c(0x286)](0.6,'rgba(255,\x20100,\x20180,\x200.25)'),_0x391885[_0x5e517c(0x286)](0x1,_0x5e517c(0x271)),_0x2fdf7e[_0x5e517c(0x160)]=_0x391885,_0x2fdf7e[_0x5e517c(0x22b)](0x0,0x0,0x40,0x40),new THREE[(_0x5e517c(0x21d))](_0x486ab9);}function initThreeScene(){const _0x271b0d=p3_0x5767df,_0x268616=document[_0x271b0d(0x274)]('canvas-container');scene=new THREE[(_0x271b0d(0x196))](),scene['fog']=new THREE[(_0x271b0d(0x24c))](0x5020a,0.015),camera=new THREE['PerspectiveCamera'](0x3c,window[_0x271b0d(0x282)]/window[_0x271b0d(0x294)],0.1,0xc8),camera[_0x271b0d(0x2b6)][_0x271b0d(0x23a)](0x0,0x8,0x16),renderer=new THREE[(_0x271b0d(0x140))]({'antialias':!0x0,'powerPreference':_0x271b0d(0x2a0)}),renderer[_0x271b0d(0x215)](window[_0x271b0d(0x282)],window[_0x271b0d(0x294)]),renderer['setPixelRatio'](Math[_0x271b0d(0x166)](window[_0x271b0d(0x1a8)],0x2)),_0x268616[_0x271b0d(0x248)](renderer['domElement']),controls=new THREE[(_0x271b0d(0x26f))](camera,renderer[_0x271b0d(0x1ae)]),controls['enableDamping']=!0x0,controls['dampingFactor']=0.05,controls[_0x271b0d(0x223)]=0x30,controls[_0x271b0d(0x201)]=0x4,controls[_0x271b0d(0x1cd)]=!0x0,controls[_0x271b0d(0x27c)]=0.7,raycaster=new THREE[(_0x271b0d(0x20c))](),mouse=new THREE[(_0x271b0d(0x2aa))](),buildMorphingGalaxy(),buildCenterHeartCore(),photoGroup=new THREE[(_0x271b0d(0x249))](),scene[_0x271b0d(0x2ba)](photoGroup),rebuildPhotoCards(),window[_0x271b0d(0x2ae)]('resize',onWindowResize),renderer[_0x271b0d(0x1ae)][_0x271b0d(0x2ae)](_0x271b0d(0x1ea),onPointerDown),animate();}function buildMorphingGalaxy(){const _0x53b04a=p3_0x5767df;galaxyPoints&&(scene['remove'](galaxyPoints),galaxyGeometry[_0x53b04a(0x1d9)](),galaxyMaterial[_0x53b04a(0x1d9)]()),galaxyGeometry=new THREE[(_0x53b04a(0x204))](),shapePositions[_0x53b04a(0x259)]=new Float32Array(0xbb80),shapePositions[_0x53b04a(0x22c)]=new Float32Array(0xbb80),shapePositions['ring']=new Float32Array(0xbb80),shapePositions[_0x53b04a(0x245)]=new Float32Array(0xbb80),currentPositions=new Float32Array(0xbb80);const _0x484845=new Float32Array(0xbb80),_0x1ae78e=THEME_PALETTES[appState['theme']]||THEME_PALETTES[_0x53b04a(0x24f)],_0x104892=new THREE['Color'](_0x1ae78e['inside']),_0x5e8589=new THREE[(_0x53b04a(0x235))](_0x1ae78e[_0x53b04a(0x169)]);for(let _0xab043b=0x0;_0xab043b<0x3e80;_0xab043b++){const _0x5a30dc=0x3*_0xab043b,_0x41e0f6=0x14*Math[_0x53b04a(0x1bb)](Math[_0x53b04a(0x2b2)](),1.6),_0x4ce92e=_0xab043b%0x5/0x5*Math['PI']*0x2,_0x4b58fd=1.35*_0x41e0f6,_0x53f759=0.45*(0x1+0.12*_0x41e0f6),_0x46a9ba=Math['pow'](Math['random'](),0x3)*(Math[_0x53b04a(0x2b2)]()<0.5?0x1:-0x1)*_0x53f759,_0x2f3440=Math[_0x53b04a(0x1bb)](Math[_0x53b04a(0x2b2)](),0x3)*(Math[_0x53b04a(0x2b2)]()<0.5?0x1:-0x1)*(0.55*_0x53f759),_0x41e64d=Math[_0x53b04a(0x1bb)](Math[_0x53b04a(0x2b2)](),0x3)*(Math[_0x53b04a(0x2b2)]()<0.5?0x1:-0x1)*_0x53f759;shapePositions[_0x53b04a(0x259)][_0x5a30dc]=Math[_0x53b04a(0x15a)](_0x4ce92e+_0x4b58fd)*_0x41e0f6+_0x46a9ba,shapePositions[_0x53b04a(0x259)][_0x5a30dc+0x1]=_0x2f3440,shapePositions['galaxy'][_0x5a30dc+0x2]=Math[_0x53b04a(0x2b3)](_0x4ce92e+_0x4b58fd)*_0x41e0f6+_0x41e64d;const _0x1b33b7=Math['random']()*Math['PI']*0x2,_0x5c6542=Math[_0x53b04a(0x2b2)]()*Math['PI']-Math['PI']/0x2,_0x3fe581=0.48*(0.55+0.45*Math['cbrt'](Math[_0x53b04a(0x2b2)]())),_0x1e9d1e=0x10*Math[_0x53b04a(0x1bb)](Math[_0x53b04a(0x2b3)](_0x1b33b7),0x3),_0x321171=0xd*Math[_0x53b04a(0x15a)](_0x1b33b7)-0x5*Math[_0x53b04a(0x15a)](0x2*_0x1b33b7)-0x2*Math['cos'](0x3*_0x1b33b7)-Math['cos'](0x4*_0x1b33b7),_0x3e9688=0x8*(Math[_0x53b04a(0x2b2)]()-0.5)*Math[_0x53b04a(0x2b3)](_0x1b33b7)*Math['cos'](_0x5c6542);shapePositions['heart'][_0x5a30dc]=_0x1e9d1e*_0x3fe581,shapePositions['heart'][_0x5a30dc+0x1]=_0x321171*_0x3fe581+1.2,shapePositions[_0x53b04a(0x22c)][_0x5a30dc+0x2]=_0x3e9688*_0x3fe581;const _0x15f266=_0xab043b%0x2,_0x3e414c=Math['random']()*Math['PI']*0x2,_0x4174bf=11.5+2.2*(Math[_0x53b04a(0x2b2)]()-0.5),_0x5f3ebe=1.1*(Math['random']()-0.5);let _0xe1eadc=Math[_0x53b04a(0x15a)](_0x3e414c)*_0x4174bf,_0x354ed6=_0x5f3ebe,_0x2ede95=Math[_0x53b04a(0x2b3)](_0x3e414c)*_0x4174bf;const _0x10d698=0x0===_0x15f266?0.45:-0.45;shapePositions[_0x53b04a(0x260)][_0x5a30dc]=_0xe1eadc,shapePositions[_0x53b04a(0x260)][_0x5a30dc+0x1]=_0x354ed6*Math[_0x53b04a(0x15a)](_0x10d698)-_0x2ede95*Math[_0x53b04a(0x2b3)](_0x10d698),shapePositions[_0x53b04a(0x260)][_0x5a30dc+0x2]=_0x354ed6*Math['sin'](_0x10d698)+_0x2ede95*Math[_0x53b04a(0x15a)](_0x10d698);const _0xb850a7=Math[_0x53b04a(0x18b)](0x2*Math['random']()-0x1),_0x36c3e5=Math[_0x53b04a(0x2b2)]()*Math['PI']*0x2,_0x53c6dd=9.5*(0.82+0.18*Math['random']());shapePositions[_0x53b04a(0x245)][_0x5a30dc]=_0x53c6dd*Math[_0x53b04a(0x2b3)](_0xb850a7)*Math[_0x53b04a(0x15a)](_0x36c3e5),shapePositions['sphere'][_0x5a30dc+0x1]=_0x53c6dd*Math[_0x53b04a(0x2b3)](_0xb850a7)*Math['sin'](_0x36c3e5),shapePositions[_0x53b04a(0x245)][_0x5a30dc+0x2]=_0x53c6dd*Math['cos'](_0xb850a7);const _0x1b8c86=shapePositions[currentShape]||shapePositions[_0x53b04a(0x259)];currentPositions[_0x5a30dc]=_0x1b8c86[_0x5a30dc],currentPositions[_0x5a30dc+0x1]=_0x1b8c86[_0x5a30dc+0x1],currentPositions[_0x5a30dc+0x2]=_0x1b8c86[_0x5a30dc+0x2];const _0x5bacf6=_0x104892[_0x53b04a(0x1a4)]()['lerp'](_0x5e8589,_0x41e0f6/0x14);_0x484845[_0x5a30dc]=_0x5bacf6['r'],_0x484845[_0x5a30dc+0x1]=_0x5bacf6['g'],_0x484845[_0x5a30dc+0x2]=_0x5bacf6['b'];}galaxyGeometry[_0x53b04a(0x1a0)](_0x53b04a(0x2b6),new THREE[(_0x53b04a(0x29a))](currentPositions,0x3)),galaxyGeometry[_0x53b04a(0x1a0)](_0x53b04a(0x24b),new THREE[(_0x53b04a(0x29a))](_0x484845,0x3)),galaxyMaterial=new THREE['PointsMaterial']({'size':0.24,'sizeAttenuation':!0x0,'depthWrite':!0x1,'blending':THREE['AdditiveBlending'],'vertexColors':!0x0,'map':createGlowTexture(),'transparent':!0x0,'opacity':0.92}),galaxyPoints=new THREE[(_0x53b04a(0x1db))](galaxyGeometry,galaxyMaterial),scene['add'](galaxyPoints);}function p3_0x4b93(){const _0x722bd0=['q29SB3i','Bg9VA0f0','y3r4','z2v0q29UDgv4Da','tMJHUQTUifrPBMGGvSoIBG','C2v0','CM90yxrLwG','C3jJ','DgLRDg9RlwnSzwfUlw1Vzgu','C2HVDW','mtqZotK4mM51vhvuzG','tUg7PsbdXRdHU51PiepHU6DHievT','8j+sJcbdAog6Ow0GtEg7NYbuW6jTifrOXRa','i2rImJC3nW','y2HHBMDL','ChjLC2v0','C3bOzxjL','y3rHlxbYAwnLlwjHzgDL','y29Uy2f0','yxbWzw5Kq2HPBgq','r3jVDxa','yNrUlwvUDgvYlwDHBgf4Eq','y29SB3i','rM9NrxHWmG','yM9SzcaYmhb4icjqBhvZiePHA2fYDgeGu2fUCYiSihnHBNmTC2vYAwy','4PYOie3dS24GuxxdOcbwXAKGvhlHU6uGrmoGBMGGuMNdQM5NienOBYa','CgLUAW','CxvLCNLtzwXLy3rVCG','8j+tSIbrDCoPDcbruIbn4BUFieTOW7nHifBfQsbuCUg7PsaZra','i2zMzMzMzG','lI4U','i2zMngq5na','y3jLyxrLtgLUzwfYr3jHzgLLBNq','rmo5ihBHUQfUig7eG20GC2f1ihBHUQTUigDP4BUVihBHURLUig5NDxNdQM4','y2XHC3nmAxn0','smoJEsb0CMNHU4nUigTOywKGBmoQBIbwzxjJzwWGDSoGigpdOgKGXjhHURD0iejP4BQ/BIbTW7rPihrYXRdHU51UzYdeKEg7GYbZ4BUTigtHU6vUzYb0AgfUAcb0B8oHBIb04BUXimsr4BUzBMCU','z2fSyxH5','tog7NwKGvog7JYbuW6XUAcbu4BURifrYW6fPifrPBq','Bw9KywWTy3jLyxrVCG','ndK1mdaYn29nC1LlyG','iZqZmZHJyq','s+g7TYbUAEg7H20GBMFHU410ig5NW6bViokCQa','Aw1N','CMLUzW','Aw50zxjZzwn0t2jQzwn0','CMvZDw1L','mc44nq','Cgf0Ag5HBwu','CxvLCNLtzwXLy3rVCKfSBa','DMfSDwu','mteXn3fAvxrdtG','Dgv4Da','C3rYB2TLu3r5Bgu','y2fWDgLVBG','C3bSAwnL','Aw50CM8TyMfKz2u','uefjra','4PYOie3dK04GuvxdGcbwXAGGvflHU6qGs+g7TIbosEg7HK0Gm0qG4PYO','t3jIAxrdB250CM9SCW','z2fSyxH5x2XVDMvFm2q','CMDIysGWlcaWlcaWlcaWkq','lM1VzgfSlwnSB3nL','y3jLyxrLrwXLBwvUDa','z2v0rwXLBwvUDej5swq','DgfYz2v0','ugf5BwvUDffYs2L0','y3jLyxrLuMfKAwfSr3jHzgLLBNq','z2v0qxr0CMLIDxrL','DhLWzq','y3jLyxrL','DxbKyxrL','yxv0B1jVDgf0zvnWzwvK','yNrUlxjLy2LWAwvUDc1JCMvHDguTDMLYywW','Dg9mB2nHBgvtDhjPBMC','Aw50CM8TB3zLCMXHEq','zgf0ytPPBwfNzs93zwjW','ANnVBG','Aw5UzxjxAwr0Aa','Aw5WDxqTB2nJyxnPB24','Bw9KywWTBgv0DgvY','C2f2zq','ywrKq29SB3jtDg9W','Aw50CM8TC3vIDgL0Bgu','Dg9eyxrHvvjm','AhvKlwrHExmTy291BNrLCG','odzWEcbZyw5ZlxnLCMLM','DxnLCKrHDge','tMJHUQ1WigZHU51PignOW7OGDgJdRwnOignOBYbI4BUPyYdHUQnUAcbR4BU3ig5P4BUhBsbUW6b5oG','Aw5SAw5LlwjSB2nR','Aw5KzxHpzG','twvZAa','zgf5CY1JB3vUDc1UDw0','CgXHEu5VDgu','C3rHDgu','CgfYC2u','Aw5UzxjizwLNAhq','C2v0vMfSDwvbDfrPBwu','zMXVB3i','yMv6AwvYq3vYDMvuBW','yw5VBNLTB3vZ','Aw5PDa','qNvMzMvYqxr0CMLIDxrL','Aw1Hz2uVANbLzW','CM91BMq','CMvJzwL2zxi','tMFdOM4GsmoGidne','BwvSB2r5','AgLNAc1WzxjMB3jTyw5Jzq','z2vV','DhbS','lI4VlI4VlI4VAw5KzxGUAhrTBa','ywn0AxzL','8j+tSIbrDCoPDcbTW6mGuviGXjhHU4mGySAW4BUByYb2W6bVie5NW6jUieJdOcaZra','BgLMzq','Bw9KywWTBgLNAhrIB3G','zgLZywjSzwq','rxH0CNvKzuDLB21LDhj5','vMvJDg9YmG','Dgv4DenVBNrLBNq','zgLZCgXHEq','i3rOzw1LlxbPy2TLCIaUDgHLBwuTy2HPCa','ywrKrxzLBNrmAxn0zw5LCG','DhjPyw5NBgu','AxnqBgf5Aw5N','CMvTB3zLrxzLBNrmAxn0zw5LCG','CMfUzg9T','C2LU','ChvZAa','y29UBMvJDa','Cg9ZAxrPB24','Aw5WDxqTBwvZC2fNzq','i2zMmMe4nq','DgvTCgXHDgvjza','ywrK','C3rYB2TL','mtb3vNvptfq','i2zMnwnHoa','y2XPzw50wa','twvZAejHC2LJtwf0zxjPywW','i2zMowvJnG','v2vIr0Xszw5KzxjLCG','yM9KEq','BwvZC2fNzq','q+g6P3uGugHHieZdQG','y3vYCMvUDfrPBwu','4PYfimsqW6mGDgJdQM0G4BQJBMGGDSoGBYbwXAKGvhlHU6uGm0qH','B3bHy2L0Eq','AgvPz2H0','BM93','wg9HEsaZnJdcScaMignO4BQHBsdHUQnUAcbR4BU3ig5P4BUhBsaZra','tog7NwKGsog7QweGrmAW4BUBAsbtyw8','C2vUzgvYx25HBwu','Aw5WDxqTCMvJzwL2zxi','twLUAcbbBMG','ugXHBMvhzw9TzxrYEq','8j+oIsbwXAKGvhlHU6uGm0qGXjddOYbt4BQ1BIbtW6bUzYe','CMvHzefZrgf0yvvsta','iZGZmtG0mW','CgLSBc1IDg4','AhLWB3q','q2JdUMmGBEg7Q25Nig5NW6b5imsr4BQ3yYbIAEg7H3qGy+g7P2eGBMFgSog7NwKGy29UigFdOwKGDhv54BUhDcb24BUDAsbUAog6PxqHie1VBMCGzw0GBhxdTg4GBEg7Iw0Gy8AW4BUDAsb0Aog6RxqGDmAWXQfPlcbT4BUnAsdeKwNHU4f1imAW4BUByYdeKEg7GxuGAmoZysb0AmoGBMGGAgNHU4DUihrO4BUXyY4Grmo5iog7NYbI4BQLDcbJ4BUPimsrW6j1lcb0CSoHAsb0Aw0Gyw5OihBHUQTUigX1W7rUihHVyxKGCxvHBMGGzw0GBMJgScbJW6fJigJdOg5OihrPBMGGEg9HEsbXDwfUAcbT4BQ3Dcb0CUg7NwKHipcFQPdWN5kw','lZGG4BQJBMG','Bwf4','y29TChjLC3nuB0vUy29KzwrvuKLdB21WB25LBNq','zNjVBq','rog7Q25NiejHEq','y29Z','r+g7RwKG','CgHVDg9Z','iIaVpGOGicaGica8yNv0Dg9Uihr5Cgu9iMj1DhrVBIiGy2XHC3m9iNbOB3rVlxjLBw92zsiGDgL0Bgu9iLJdS2eG4BQJBMGIpUkCLtWVyNv0Dg9UpGOGicaG','DMvS','CgHVDg8TDxbSB2fKlwDYAwq','zMLSBfn0EwXL','C3vZCgvUzgvK','iZm4yMrMoa','u3bYAxrL','vhldOwKGvgLTidne','yNrUlxrVCc1OB21L','BwLU','yMfZzvK','CgHVDg8TywrKlwXHyMvS','B3v0C2LKzq','i2vJndG5oq','yMfZzufUz2XL','ChjPy2u','Dgv4DejHC2vSAw5L','Bg9JyxrPB24','D2fYBG','zgL2','tUg6R20GDgf5imsrAsbRAog6R3aGDgJHUR8Gz2LHBG','8j+sJca8yJ4','tMJHUQvUihBdOg8G4BQJBMGGXjhHU4mGXjhHU5vPigZHU51PignOW7OGDgJdRwnO','BgLUzvDPzhrO','lMH1zc1IB3r0B20TyMfY','qxvKAw9dB250zxH0','vmAWXQfUzYbmywKGsog6Ow5OifbOW7PJ','y2XPy2S','zNvUy3rPB24','ug9PBNrZtwf0zxjPywW','y2XHC3noyw1L','C3rVCfbYB3bHz2f0Aw9U','iZfLmdKZnG','AgLKzgvU','nti5nJe0nfL0suPSwa','y3jVC3npCMLNAw4','lNbOB3rVlxjLBw92zq','y2vUDgvY','CMvWBgfJzq','z2v0','i2zKzta0nW','CMvTB3zL','yM9SzcaYnNb4icjeyw5JAw5NifnJCMLWDciSign1CNnPDMuSihnHBNmTC2vYAwy','zMLSBa','4PYOimsqW6mGy+g6RxaGBMJHUQ10ifBfQsbuCUg7PsaZrcb0AgvVihrOW7rUzYb0Aw4Gy+g7P2eGyUg6Ow4H','DxjS','ywnVCW','8j+tUsdeKmoJiglHUQ10ienO4BQ/imsr4BUziff1yxKGvgLRvg9RicHdAog6Ow0GBog6OwKGz8oZyYbWAog6O2KGXjhHU4mGAgNHU4DUig7dUNqP','yM9SzcaYmNb4icjqBhvZiePHA2fYDgeGu2fUCYiSihnHBNmTC2vYAwy','BMvLzhnvCgrHDgu','zMLSzxm','CMDIysGYntuSidiXmcWGmJqWlcaWlJG1kq','tMFgSog7NwKGDgeGBSoZAsb2XAKGDhlHU6uGCUg7Mw5NigZHU5TUigTOW7rUzYbJW7mGXjfP4BUdBsbK4BURBMCSigpfQw5NigDP4BUrBMCGBMJgScb0W6XUAcbJ4BQJBsbHBMGGzmoGBMGGy2HVigvTihBHUQ15lIbn4BUxAsbI4BUPyYdHUQnUAcbIyxKGBmAW4BUJBIbUXQfPimsrW6j5imsr4BUbDsbSW6aGBEg7MxqGBEg6O25OigDOW6LWigJHUQfUAcbWAmo6yYbTW6aGyw5OihrYW6jUihf1W70GBMJHUQv0lIbzW6P1igvTihrO4BQTDcbUAgNHU4f1isdINkG','4O+Zimsqyw5NihtHUQfVig3dOYbruI4UlG','i2mWodrMyW','C2vUzgvY','mJiXnJGWognXCvjmCG','u2nLBMu','tUg7PsbJXRdHU51PigZdOg0GDgfUignO4BQJEsbJ4BQJig5NW6jUigJdOa','y2XPzw50wq','iZnIodjMnG','r2NHU69HigJdOg5NihtHU7CGDSoSihnHBYb0CM9UzYb2XAKGDhlHU6uGyMfVigXHlcb0Aog6RxqGA+g7SYbKAEg7H3uGA2HPignOW7PUzYbTW6XUAcbS4BQHAsb0W6XTihrO4BQLEsbUAgf1lIbd4BQJBsdgOw4GBMFgSog7NwKGDgJgSmAHBMCGXjhdOYbSDCo0BIbSW6aGW6fUAcbZW6fUzYbK4BUlDsbKW6bUzYbUAog6PxqGDhjVBMCGy3xHU5LJimsr4BUDAsbHBMGUienOW7PJignOBYbOW6bUAcb0CSoSBMGGy+g7P2eGy2JdUM5Nig3dRg5Oig3dO2KGCUg7SwmGCUg7OsbUAmAWigtHUQnPig5NW6jUigJdOcbUW6b5ig5OW6KHiokDPo+4JW','CgHVDg8Ty291BNqTBgfIzwW','C2nHBgu','Dg9Nz2XL','nteYnJqXnKnwCNzitW','C2XPy2u','C2v0qxr0CMLIDxrL','rg91yMXLu2LKzq','ntaWide4ChGGiLbSDxmGsMfRyxj0ysbtyw5ZiIWGC2fUCY1ZzxjPzG','tMJHU69UzYbcDEg7LwKGsog6Uw4GsmoY','y2XVBMu','zgvMyxvSDfnOyxbL','BgLUzwfYuMfTCfrVvMfSDwvbDfrPBwu','iZnImdC2na','zgv2AwnLugL4zwXsyxrPBW','CMDIysGYntuSmJu1ldi1nsWWkq','yxnWzwn0','B3jKzxi','zxHWB25LBNrPywXsyw1Wvg9wywX1zuf0vgLTzq','yxr0CMLIDxrLCW','zg9TrwXLBwvUDa','ifrOXRdgOw5NifNdQNuG8j+sLG','Aw5WDxqTCgHVDg8TzMLSzq','BgLNAhrIB3GTy2fWDgLVBG','yxjYyxK','tEg7L2KGz2NdONKGCgJdUNqGySoQBIbLBsdeKEg7GxuGBmoGihbOW6LWig3dOhu','yNrUlw9Wzw4TBgv0DgvY','B25SB2fK','yNrUlxbYB2nLzwqTCgf5BwvUDa','C3rVCa','Bgv0DgvYlw1VzgfSlxrPDgXL','Aw50zxjZzwn0t2jQzwn0CW','CMDIysGYmcWGocWGmZGSidaUnZGP','Cg93','y2XPCa','CMDIysGYntuSidi1nsWGmJu1lcaXkq','DhjPBq','q8oZig5O4BUVBMCGA2HV4BQJBMGGA2JHUQ9JihrOB8oHBMCGCxvHig5OXRbUzYbS4BQHAsdHU58GDhjVBMCGDgLTihn14BUrDcdeKEg7NwKUiefUAcdeKCoJigDVBsb04BQLDcbJ4BQJig5O4BUVBMCGA+g7TYbUAEg7H20GXjhHURLWig5O4BQLDcbJ4BUNysbOywKGXjhHU6LHimsr4BQ3Dcb2W6bVigtHUQnPig5NW6jUigJdOcaZrcbUW6b5imsr4BUdiglHUQv0igpHU6KGA2HPig7dOg8GBEg7NYbYysWGzw0Gy8wPBMCGDgJHUQv5ig3dRg5OimsrXRdHU6nJihNdQNuGDgJgSmAHBMCGDhlHU41UihBHURLUisdWN4Y5','y3jLyxrLr2fPBG','iZrHzgu4ma','iZu4mwm4nW','yM9Szca0nNb4icjeyw5JAw5NifnJCMLWDciSign1CNnPDMuSihnHBNmTC2vYAwy','y2fUDMfZ','B3jPz2LU','phnWyw4+8j+QKcbn4BUFie3dS24GuxxdOcbd4BUNysa','yMvNAw5qyxrO','W4fUAcbT4BQVDcdeKEg6P3uGDgNdQM4G4PYO','CM91BMrszwn0','D2vIA2L0qxvKAw9dB250zxH0','BwLKzgXL','i2uYztHMma','yxv0B1jVDgf0zq','nJvwyMrrtMK','u3bYAxrLtwf0zxjPywW','Aw5ZAwrL','CM90yxrPB24','C3rYAw5NAwz5','Bgv0DgvYlw1VzgfSlxnPz24','iokDPo+4JYa','B2nJyxnPB24','CMvZDwX0','4O+Zimsqyw5NihtHU5fPimAWDsdHUQnUAcbSW6PUie5NW6jUieJdOcaZrc4UlG','lMH1zc1IB3r0B20TyMfYige','zgLZCg9Zzq','8j+oRcdeKgfUzYbIyxKGXjfP4BUhBIdHUQnUAcb04BUXimsr4BUzBMCGCxvHigpdOwmGA+g7TYbUAEg7H20','ug9PBNrZ','u2HHCgu','i2uXmwq0oa','Aw5WDxqTBwvSB2r5','zMLUza','Aw5WDxqTC2vUzgvY','CMDIysGYntuSide1ocWGmtK4lcaWlJC1kq','vevnueXbvevtx0nbvefmt0C','yNrUlwnHBwvYys10B3vY','yw5UAxzLCNnHCNLeyxrL','qUg6O28GtMfT','i2zIyMyYna','s2HV4BQJBMGGA2JHUQ9Jig5N4BUnDcbUz8oGBYdINkG','W4fUAcbU4BQVBMCG4BQLBsddOxaGBMJHUQv0','i2e4ntvMnW','Cg9PBNrLCMrVD24','y2HPBgrYzw4','yxjJ','zgf0ys1JBg9Zzq','Dgv4DefSAwDU','iIbHBhq9iUg6OM5Oia','BM90zuLUzgv4','Ahr0Chm6lY9HCgKUCxjZzxj2zxiUy29Tl3yXl2nYzwf0zs1XCI1JB2rLlZ9ZAxPLpti4mhGYodaMy29SB3i9odmXodqZjMrHDge9','z2LMDc1JyxjKlwnHBNzHCW','C3r5Bgu','CgHVDg9eyxrH','z2v0vgLTzq','CM9Tyw5Jzq','C2LUzq','yNrUlw9Wzw4Ty3jLyxrVCG','AxrHBgLJide4ChGGiLbSDxmGsMfRyxj0ysbtyw5ZiIWGC2fUCY1ZzxjPzG','odeXndbfCNLQsu8','Cg9PBNrZ','zhjHD0LTywDL','iZrJmwq5nq','Aw50CM8TDgL0Bgu','BM9Uzq','rw0GECoQDq','BwLUrgLZDgfUy2u','AxnbCNjHEq','C2vHCMnO','qNvMzMvYr2vVBwv0CNK','DgLTzxi','BgLNAhrIB3GTAw1N','C3rHCNq','tMFdTgKGBMJdOcaMig5O4BUVBMCGz2NHUQvJig3gOq','DMKTvK4','BgvUz3rO','Aw5WDxqTzgvMyxvSDc1ZAgfWzq','uMf5y2fZDgvY','re9nq29UDgvUDeXVywrLza','zgf0yxnLDa','i2jLmtG1za','tog6P24GXjdHUQD1ieFHURDWieFHU6e','zgvZDgLUyxrPB24','iZfLmwi0yG','wCoQDsb0AmAWXQfUzYb04BURigHP4BUhBIb04BQHAsdeKEg6V24GBCoJAsbTW6nP','zM9YrwfJAa','C2v0u2L6zq','qwrKAxrPDMvcBgvUzgLUzW','Cg9PBNrLCNvW','4Ocuie5NXRdHU51PihrOXRdgOw5NoIa','l2fWAs9JAgvJAY1VCMrLCJ9JB2rLpq','CMDIysGYntuSide1ocWGmtK4lcaWlJu1kq','DgHLBwu','yNrUlw1VCNbOlxnOyxbL','q2fUDMfZvgv4DhvYzq','i2y1owuWyG','yNrUlw11C2LJ','iZLKmtC0za','mJiWme5otfzgtG','zMLSBfrLEhq','Bwf4rgLZDgfUy2u','D2LKDgG','ChjLDMLLDW','i2y0m2y1zq','y3jLyxrLt3jKzxjbBMrqyxK','AhvKlw9Jy2fZAw9U','CMDIysGYntuSmJu1ldi1nsWWlJm1kq','Aw5Uzxjive1m','zMLSBfjLy3q','AgvHCNq','zM9UDa','z2fPBG','tMFdOhKGXjhHUQD1ihrPW6PUihrYW6fPihrPBsbYDw5Nimsr4BUzBMC','BwfW','s+g7TYboAEg7H20GtMFHU410ie5NW6bV','i2zMzJHMyW','zNjLCxvLBMn5','C2v0rNjVBunHBwvYyq'];p3_0x4b93=function(){return _0x722bd0;};return p3_0x4b93();}function spawnFireworkBurst(){const _0x1264a5=p3_0x5767df,_0x29209d=new THREE['BufferGeometry'](),_0x36a942=new Float32Array(0x4ec),_0x48bab8=[],_0x122195=new Float32Array(0x4ec),_0x3e1408=0xe*(Math['random']()-0.5),_0x21d0bc=0x2+0x7*Math[_0x1264a5(0x2b2)](),_0x54bf92=0xe*(Math[_0x1264a5(0x2b2)]()-0.5),_0xcd3fd6=['#ff4d94',_0x1264a5(0x185),'#38bdf8','#c084fc',_0x1264a5(0x1c1)],_0x271122=new THREE[(_0x1264a5(0x235))](_0xcd3fd6[Math[_0x1264a5(0x296)](Math[_0x1264a5(0x2b2)]()*_0xcd3fd6[_0x1264a5(0x20a)])]);for(let _0xcc8041=0x0;_0xcc8041<0x1a4;_0xcc8041++){const _0x5a894e=0x3*_0xcc8041;_0x36a942[_0x5a894e]=_0x3e1408,_0x36a942[_0x5a894e+0x1]=_0x21d0bc,_0x36a942[_0x5a894e+0x2]=_0x54bf92;const _0x162160=Math[_0x1264a5(0x18b)](0x2*Math['random']()-0x1),_0x2b58f9=Math['random']()*Math['PI']*0x2,_0x115b0d=0.08+0.22*Math[_0x1264a5(0x2b2)]();_0x48bab8[_0x1264a5(0x2b4)]({'vx':_0x115b0d*Math['sin'](_0x162160)*Math[_0x1264a5(0x15a)](_0x2b58f9),'vy':_0x115b0d*Math[_0x1264a5(0x2b3)](_0x162160)*Math['sin'](_0x2b58f9),'vz':_0x115b0d*Math[_0x1264a5(0x15a)](_0x162160)}),_0x122195[_0x5a894e]=_0x271122['r'],_0x122195[_0x5a894e+0x1]=_0x271122['g'],_0x122195[_0x5a894e+0x2]=_0x271122['b'];}_0x29209d['setAttribute'](_0x1264a5(0x2b6),new THREE['BufferAttribute'](_0x36a942,0x3)),_0x29209d[_0x1264a5(0x1a0)]('color',new THREE[(_0x1264a5(0x29a))](_0x122195,0x3));const _0x12b106=new THREE[(_0x1264a5(0x17a))]({'size':0.38,'vertexColors':!0x0,'blending':THREE[_0x1264a5(0x216)],'map':createGlowTexture(),'transparent':!0x0,'opacity':0x1,'depthWrite':!0x1}),_0x2aa6ab=new THREE['Points'](_0x29209d,_0x12b106);scene['add'](_0x2aa6ab),fireworkSystems[_0x1264a5(0x2b4)]({'points':_0x2aa6ab,'geo':_0x29209d,'mat':_0x12b106,'vel':_0x48bab8,'life':0x1});}function buildCenterHeartCore(){const _0x3e5486=p3_0x5767df;centerHeartGroup&&scene[_0x3e5486(0x186)](centerHeartGroup),centerHeartGroup=new THREE[(_0x3e5486(0x249))]();const _0x2147c1=new THREE[(_0x3e5486(0x1dc))]();_0x2147c1['moveTo'](0.5,0.5),_0x2147c1['bezierCurveTo'](0.5,0.5,0.4,0x0,0x0,0x0),_0x2147c1[_0x3e5486(0x297)](-0.6,0x0,-0.6,0.7,-0.6,0.7),_0x2147c1[_0x3e5486(0x297)](-0.6,1.1,-0.3,1.54,0.5,1.9),_0x2147c1['bezierCurveTo'](1.2,1.54,1.6,1.1,1.6,0.7),_0x2147c1['bezierCurveTo'](1.6,0.7,1.6,0x0,0x1,0x0),_0x2147c1[_0x3e5486(0x297)](0.7,0x0,0.5,0.5,0.5,0.5);const _0x3f1a4b=new THREE[(_0x3e5486(0x2a9))](_0x2147c1,{'depth':0.4,'bevelEnabled':!0x0,'bevelSegments':0x5,'steps':0x1,'bevelSize':0.15,'bevelThickness':0.15});_0x3f1a4b[_0x3e5486(0x182)](),_0x3f1a4b[_0x3e5486(0x23b)](Math['PI']);const _0x85e178=THEME_PALETTES[appState['theme']]||THEME_PALETTES[_0x3e5486(0x24f)];centerHeartMesh=new THREE[(_0x3e5486(0x28f))](_0x3f1a4b,new THREE[(_0x3e5486(0x13e))]({'color':_0x85e178[_0x3e5486(0x22c)]})),centerHeartMesh['scale'][_0x3e5486(0x23a)](1.1,1.1,1.1),centerHeartGroup[_0x3e5486(0x2ba)](centerHeartMesh);const _0x24bff6=new THREE[(_0x3e5486(0x163))](new THREE['SpriteMaterial']({'map':createGlowTexture(),'color':_0x85e178[_0x3e5486(0x1d0)],'blending':THREE[_0x3e5486(0x216)],'transparent':!0x0,'opacity':0.75}));_0x24bff6[_0x3e5486(0x19c)][_0x3e5486(0x23a)](6.5,6.5,0x1),centerHeartGroup[_0x3e5486(0x2ba)](_0x24bff6);const _0x233491=document[_0x3e5486(0x273)](_0x3e5486(0x1c4));_0x233491[_0x3e5486(0x224)]=0x200,_0x233491[_0x3e5486(0x147)]=0x80;const _0x37f68e=_0x233491['getContext']('2d');_0x37f68e['fillStyle']=_0x3e5486(0x1ba),_0x37f68e[_0x3e5486(0x269)]=_0x3e5486(0x1e1),_0x37f68e[_0x3e5486(0x174)]=0x4,_0x37f68e['beginPath'](),_0x37f68e[_0x3e5486(0x1c9)](0x24,0x18,0x1b8,0x50,0x28),_0x37f68e['fill'](),_0x37f68e[_0x3e5486(0x2bb)](),_0x37f68e[_0x3e5486(0x22d)]='bold\x2030px\x20\x22Plus\x20Jakarta\x20Sans\x22,\x20sans-serif',_0x37f68e['fillStyle']='#ffffff',_0x37f68e[_0x3e5486(0x1ee)]=_0x3e5486(0x182),_0x37f68e[_0x3e5486(0x16d)]=_0x3e5486(0x1cb),_0x37f68e[_0x3e5486(0x222)](_0x3e5486(0x241),0x100,0x40);const _0x41b639=new THREE['Sprite'](new THREE[(_0x3e5486(0x1cf))]({'map':new THREE[(_0x3e5486(0x21d))](_0x233491),'transparent':!0x0}));_0x41b639[_0x3e5486(0x2b6)][_0x3e5486(0x23a)](0x0,-2.2,0x0),_0x41b639[_0x3e5486(0x19c)]['set'](4.2,1.05,0x1),centerHeartGroup[_0x3e5486(0x2ba)](_0x41b639),scene['add'](centerHeartGroup);}function createPolaroidTexture(_0x537648,_0x2ba91c){const _0xf01f51=p3_0x5767df,_0xf55302=document[_0xf01f51(0x273)](_0xf01f51(0x1c4));_0xf55302[_0xf01f51(0x224)]=0x190,_0xf55302[_0xf01f51(0x147)]=0x1e0;const _0x159339=_0xf55302['getContext']('2d');_0x159339['fillStyle']=_0xf01f51(0x232),_0x159339[_0xf01f51(0x1c7)](),_0x159339[_0xf01f51(0x1c9)](0x8,0x8,0x180,0x1d0,0x16),_0x159339[_0xf01f51(0x188)]();const _0x46ec8c=new Image();_0x46ec8c[_0xf01f51(0x180)]=_0xf01f51(0x298),_0x46ec8c[_0xf01f51(0x1b5)]=()=>{const _0x2c6b0a=_0xf01f51;_0x159339[_0x2c6b0a(0x285)](),_0x159339[_0x2c6b0a(0x1c7)](),_0x159339[_0x2c6b0a(0x1c9)](0x1a,0x1a,0x15c,0x15c,0xe),_0x159339[_0x2c6b0a(0x1bc)]();const _0x56c190=Math[_0x2c6b0a(0x156)](0x15c/_0x46ec8c[_0x2c6b0a(0x224)],0x15c/_0x46ec8c[_0x2c6b0a(0x147)]),_0x508bf4=_0x46ec8c[_0x2c6b0a(0x224)]*_0x56c190,_0x5f0de6=_0x46ec8c['height']*_0x56c190;_0x159339[_0x2c6b0a(0x1fc)](_0x46ec8c,0x1a+(0x15c-_0x508bf4)/0x2,0x1a+(0x15c-_0x5f0de6)/0x2,_0x508bf4,_0x5f0de6),_0x159339['restore'](),_0x159339[_0x2c6b0a(0x22d)]=_0x2c6b0a(0x187),_0x159339[_0x2c6b0a(0x160)]=_0x2c6b0a(0x220),_0x159339['textAlign']='center',_0x159339[_0x2c6b0a(0x222)](_0x537648['caption']||_0x2c6b0a(0x25e),0xc8,0x1aa),_0x2ba91c(new THREE[(_0x2c6b0a(0x21d))](_0xf55302));},_0x46ec8c['onerror']=()=>_0x2ba91c(new THREE[(_0xf01f51(0x21d))](_0xf55302)),_0x46ec8c[_0xf01f51(0x23c)]=_0x537648[_0xf01f51(0x18a)];}function rebuildPhotoCards(){const _0x47a3e5=p3_0x5767df;if(!photoGroup)return;for(;photoGroup[_0x47a3e5(0x1eb)]['length']>0x0;)photoGroup['remove'](photoGroup[_0x47a3e5(0x1eb)][0x0]);photoMeshes=[];const _0x398dc9=appState[_0x47a3e5(0x15c)]||[],_0x128775=_0x398dc9[_0x47a3e5(0x20a)];_0x398dc9[_0x47a3e5(0x214)]((_0xa7848f,_0x3486ba)=>{const _0x32d4d4=_0x47a3e5,_0x9e85b4=_0x3486ba/_0x128775*Math['PI']*0x2,_0x268be6=new THREE[(_0x32d4d4(0x14e))](2.6,3.12),_0x97f1dd=new THREE['MeshBasicMaterial']({'color':0xffffff,'side':THREE[_0x32d4d4(0x1a1)],'transparent':!0x0}),_0x1acb05=new THREE[(_0x32d4d4(0x28f))](_0x268be6,_0x97f1dd),_0x126784=1.6*Math[_0x32d4d4(0x2b3)](1.7*_0x3486ba);_0x1acb05['position']['set'](9.2*Math[_0x32d4d4(0x15a)](_0x9e85b4),_0x126784,9.2*Math[_0x32d4d4(0x2b3)](_0x9e85b4)),_0x1acb05[_0x32d4d4(0x28b)]={'isPhotoCard':!0x0,'photoIndex':_0x3486ba,'baseAngle':_0x9e85b4,'baseY':_0x126784,'orbitRadius':9.2,'photoData':_0xa7848f},createPolaroidTexture(_0xa7848f,_0xc8744a=>{const _0x8dc19b=_0x32d4d4;_0x97f1dd[_0x8dc19b(0x230)]=_0xc8744a,_0x97f1dd[_0x8dc19b(0x18e)]=!0x0;}),photoGroup[_0x32d4d4(0x2ba)](_0x1acb05),photoMeshes[_0x32d4d4(0x2b4)](_0x1acb05);});}let pointerDownPos={'x':0x0,'y':0x0};function onPointerDown(_0x5ca53a){const _0x32dd4f=p3_0x5767df;pointerDownPos={'x':_0x5ca53a['clientX'],'y':_0x5ca53a[_0x32dd4f(0x198)]};const _0x20f475=_0x41315d=>{const _0x478a6e=_0x32dd4f;window[_0x478a6e(0x2b1)]('pointerup',_0x20f475);const _0x26d042=_0x41315d[_0x478a6e(0x2be)]-pointerDownPos['x'],_0x425554=_0x41315d['clientY']-pointerDownPos['y'];Math[_0x478a6e(0x153)](_0x26d042,_0x425554)<0x6&&handleCanvasClick(_0x41315d);};window['addEventListener'](_0x32dd4f(0x217),_0x20f475);}function handleCanvasClick(_0x38b891){const _0x35bb51=p3_0x5767df;mouse['x']=_0x38b891[_0x35bb51(0x2be)]/window['innerWidth']*0x2-0x1,mouse['y']=-_0x38b891[_0x35bb51(0x198)]/window[_0x35bb51(0x294)]*0x2+0x1,raycaster[_0x35bb51(0x234)](mouse,camera);const _0x467471=raycaster[_0x35bb51(0x1b9)](photoMeshes);_0x467471['length']>0x0?openPhotoLightbox(_0x467471[0x0]['object'][_0x35bb51(0x28b)][_0x35bb51(0x1f4)]):centerHeartMesh&&raycaster[_0x35bb51(0x261)](centerHeartMesh)['length']>0x0&&openLoveLetterModal();}function onWindowResize(){const _0x1cc4f4=p3_0x5767df;camera[_0x1cc4f4(0x1aa)]=window[_0x1cc4f4(0x282)]/window[_0x1cc4f4(0x294)],camera['updateProjectionMatrix'](),renderer[_0x1cc4f4(0x215)](window[_0x1cc4f4(0x282)],window['innerHeight']);}function animate(){const _0x16cf78=p3_0x5767df;requestAnimationFrame(animate);const _0x50aaae=0.001*performance['now'](),_0x3da9fc=shapePositions[currentShape]||shapePositions[_0x16cf78(0x259)];if(_0x3da9fc&&galaxyGeometry){const _0x4430cd=galaxyGeometry[_0x16cf78(0x1ad)][_0x16cf78(0x2b6)];let _0x32da59=!0x1;for(let _0x367ff5=0x0;_0x367ff5<0xbb80;_0x367ff5++){const _0xe978ca=_0x3da9fc[_0x367ff5]-_0x4430cd[_0x16cf78(0x1b2)][_0x367ff5];Math['abs'](_0xe978ca)>0.002&&(_0x4430cd[_0x16cf78(0x1b2)][_0x367ff5]+=0.055*_0xe978ca,_0x32da59=!0x0);}_0x32da59&&(_0x4430cd[_0x16cf78(0x18e)]=!0x0);}if(galaxyPoints&&(galaxyPoints[_0x16cf78(0x1d1)]['y']=0.07*_0x50aaae),centerHeartMesh){const _0xab48b4=1.05+0.08*Math['sin'](4.2*_0x50aaae)+0.04*Math[_0x16cf78(0x2b3)](8.4*_0x50aaae);centerHeartMesh[_0x16cf78(0x19c)]['set'](_0xab48b4,_0xab48b4,_0xab48b4),centerHeartMesh[_0x16cf78(0x1d1)]['y']=0.8*_0x50aaae;}photoMeshes['forEach']((_0x19105f,_0x4c25d7)=>{const _0x35a146=_0x16cf78,_0x18c7bf=_0x19105f[_0x35a146(0x28b)][_0x35a146(0x16b)]+0.14*_0x50aaae,_0x33097a=_0x19105f[_0x35a146(0x28b)]['orbitRadius'];_0x19105f[_0x35a146(0x2b6)]['x']=Math[_0x35a146(0x15a)](_0x18c7bf)*_0x33097a,_0x19105f[_0x35a146(0x2b6)]['z']=Math[_0x35a146(0x2b3)](_0x18c7bf)*_0x33097a,_0x19105f[_0x35a146(0x2b6)]['y']=_0x19105f[_0x35a146(0x28b)][_0x35a146(0x167)]+0.45*Math[_0x35a146(0x2b3)](1.8*_0x50aaae+_0x4c25d7),_0x19105f[_0x35a146(0x236)](camera['position']);});for(let _0x170b38=fireworkSystems[_0x16cf78(0x20a)]-0x1;_0x170b38>=0x0;_0x170b38--){const _0x247b64=fireworkSystems[_0x170b38];if(_0x247b64[_0x16cf78(0x2a6)]-=0.016,_0x247b64[_0x16cf78(0x2a6)]<=0x0){scene[_0x16cf78(0x186)](_0x247b64[_0x16cf78(0x1fb)]),_0x247b64[_0x16cf78(0x2a1)][_0x16cf78(0x1d9)](),_0x247b64['mat']['dispose'](),fireworkSystems['splice'](_0x170b38,0x1);continue;}_0x247b64['mat'][_0x16cf78(0x146)]=_0x247b64['life'];const _0x51a175=_0x247b64[_0x16cf78(0x2a1)]['attributes'][_0x16cf78(0x2b6)][_0x16cf78(0x1b2)];for(let _0xa40345=0x0;_0xa40345<_0x247b64[_0x16cf78(0x15e)][_0x16cf78(0x20a)];_0xa40345++){const _0x43f181=0x3*_0xa40345;_0x51a175[_0x43f181]+=_0x247b64[_0x16cf78(0x15e)][_0xa40345]['vx'],_0x51a175[_0x43f181+0x1]+=_0x247b64['vel'][_0xa40345]['vy'],_0x51a175[_0x43f181+0x2]+=_0x247b64[_0x16cf78(0x15e)][_0xa40345]['vz'],_0x247b64[_0x16cf78(0x15e)][_0xa40345]['vy']-=0.0022;}_0x247b64[_0x16cf78(0x2a1)]['attributes']['position'][_0x16cf78(0x18e)]=!0x0;}if(isCinematicTour){tourAngle+=0.0065;const _0x5b19da=13.5+4.5*Math[_0x16cf78(0x2b3)](1.5*tourAngle),_0xc8e53c=3.2+3.8*Math[_0x16cf78(0x15a)](0x2*tourAngle);camera[_0x16cf78(0x2b6)][_0x16cf78(0x23a)](Math['cos'](tourAngle)*_0x5b19da,_0xc8e53c,Math[_0x16cf78(0x2b3)](tourAngle)*_0x5b19da),camera[_0x16cf78(0x236)](0x0,0.5,0x0);}else controls[_0x16cf78(0x27b)]();renderer['render'](scene,camera);}function syncUIFromState(){const _0x16fbe0=p3_0x5767df,_0x17896c=''[_0x16fbe0(0x247)](appState[_0x16fbe0(0x29d)],'\x20❤️\x20')[_0x16fbe0(0x247)](appState[_0x16fbe0(0x194)]);document[_0x16fbe0(0x274)](_0x16fbe0(0x1fe))[_0x16fbe0(0x2ab)]=_0x17896c,document[_0x16fbe0(0x274)]('hud-couple-names')['textContent']=_0x17896c,document[_0x16fbe0(0x274)](_0x16fbe0(0x228))[_0x16fbe0(0x2ab)]=appState[_0x16fbe0(0x1d5)],document['getElementById'](_0x16fbe0(0x26c))[_0x16fbe0(0x2ab)]='✨\x20'[_0x16fbe0(0x247)](appState[_0x16fbe0(0x1d5)],'\x20✨');const _0x3202d4=document[_0x16fbe0(0x274)](_0x16fbe0(0x289));if(appState[_0x16fbe0(0x1e4)]){const _0x2cdf3d=new Date(appState[_0x16fbe0(0x1e4)]),_0x4a91b5=Math[_0x16fbe0(0x156)](0x1,Math[_0x16fbe0(0x296)]((Date[_0x16fbe0(0x148)]()-_0x2cdf3d[_0x16fbe0(0x1f5)]())/0x5265c00));document[_0x16fbe0(0x274)](_0x16fbe0(0x290))[_0x16fbe0(0x2ab)]=_0x4a91b5['toLocaleString'](_0x16fbe0(0x209)),_0x3202d4[_0x16fbe0(0x1f3)]['display']=_0x16fbe0(0x28d);}else _0x3202d4[_0x16fbe0(0x1f3)][_0x16fbe0(0x2ac)]=_0x16fbe0(0x1ff);currentShape=appState['defaultShape']||'galaxy',updateMorphButtonLabel(),document['getElementById'](_0x16fbe0(0x1b8))[_0x16fbe0(0x2ab)]=_0x16fbe0(0x15b)[_0x16fbe0(0x247)](appState[_0x16fbe0(0x29d)],_0x16fbe0(0x1af)),document[_0x16fbe0(0x274)]('letter-modal-body')[_0x16fbe0(0x2ab)]=appState['message'],document[_0x16fbe0(0x274)](_0x16fbe0(0x1d3))[_0x16fbe0(0x2ab)]=_0x16fbe0(0x218)['concat'](appState[_0x16fbe0(0x194)],'\x20—'),document[_0x16fbe0(0x274)](_0x16fbe0(0x1e0))[_0x16fbe0(0x266)]=appState[_0x16fbe0(0x194)],document[_0x16fbe0(0x274)](_0x16fbe0(0x14c))[_0x16fbe0(0x266)]=appState[_0x16fbe0(0x29d)],document[_0x16fbe0(0x274)](_0x16fbe0(0x283))[_0x16fbe0(0x266)]=appState[_0x16fbe0(0x1d5)],document[_0x16fbe0(0x274)](_0x16fbe0(0x20b))[_0x16fbe0(0x266)]=appState[_0x16fbe0(0x1a5)],document[_0x16fbe0(0x274)]('input-anniversary-date')[_0x16fbe0(0x266)]=appState[_0x16fbe0(0x1e4)]||'',document['getElementById'](_0x16fbe0(0x1de))[_0x16fbe0(0x266)]=appState[_0x16fbe0(0x29f)]||_0x16fbe0(0x1f6),document[_0x16fbe0(0x274)](_0x16fbe0(0x2b7))[_0x16fbe0(0x266)]=appState[_0x16fbe0(0x142)],document[_0x16fbe0(0x265)](_0x16fbe0(0x2ad))['forEach'](_0x5dcd85=>{const _0x46d26d=_0x16fbe0;_0x5dcd85[_0x46d26d(0x257)][_0x46d26d(0x19d)](_0x46d26d(0x2a4),_0x5dcd85['dataset'][_0x46d26d(0x21b)]===appState[_0x46d26d(0x21b)]);});const _0x2e2879=document['getElementById'](_0x16fbe0(0x246));_0x2e2879&&appState[_0x16fbe0(0x16c)]&&(_0x2e2879[_0x16fbe0(0x2ab)]=Number(appState[_0x16fbe0(0x16c)])[_0x16fbe0(0x27e)](_0x16fbe0(0x209))+'đ');const _0x3146c0=document[_0x16fbe0(0x274)](_0x16fbe0(0x1b6));if(_0x3146c0&&appState['price']&&(_0x3146c0[_0x16fbe0(0x22a)]='💳\x20Tạo\x20Link\x20&\x20Thiệp\x20QR\x20('['concat'](Number(appState[_0x16fbe0(0x16c)])[_0x16fbe0(0x27e)]('vi-VN'),'đ)')),isRecipientGiftMode){const _0x29e754=document['getElementById'](_0x16fbe0(0x1f8));_0x29e754&&(_0x29e754[_0x16fbe0(0x1f3)]['display']=_0x16fbe0(0x1ff));const _0x16fd2f=document[_0x16fbe0(0x274)]('btn-bottom-back')||document[_0x16fbe0(0x250)](_0x16fbe0(0x1d8));_0x16fd2f&&(_0x16fd2f[_0x16fbe0(0x1f3)][_0x16fbe0(0x2ac)]=_0x16fbe0(0x1ff));const _0x18999c=document['getElementById'](_0x16fbe0(0x165));if(_0x18999c&&(_0x18999c[_0x16fbe0(0x1f3)][_0x16fbe0(0x2ac)]='none'),!document['getElementById'](_0x16fbe0(0x27d))){const _0x4e4f19=document[_0x16fbe0(0x273)]('a');_0x4e4f19['id']='btn-recipient-create-viral',_0x4e4f19['href']=_0x16fbe0(0x2a3),_0x4e4f19[_0x16fbe0(0x17b)]=_0x16fbe0(0x152),_0x4e4f19[_0x16fbe0(0x1f3)]['textDecoration']=_0x16fbe0(0x1ff),_0x4e4f19[_0x16fbe0(0x1f3)][_0x16fbe0(0x146)]=_0x16fbe0(0x263),_0x4e4f19[_0x16fbe0(0x22a)]='<span>🎁</span><span>Tạo\x20Món\x20Quà\x20Tương\x20Tự</span>';const _0xd019f5=document['querySelector'](_0x16fbe0(0x175));_0xd019f5&&_0xd019f5[_0x16fbe0(0x248)](_0x4e4f19);}const _0x187358=document[_0x16fbe0(0x274)](_0x16fbe0(0x26c));_0x187358&&(_0x187358[_0x16fbe0(0x2ab)]=_0x16fbe0(0x24e)[_0x16fbe0(0x247)](appState[_0x16fbe0(0x29d)],'\x20✨'));const _0x55c646=document[_0x16fbe0(0x274)](_0x16fbe0(0x287));_0x55c646&&(_0x55c646[_0x16fbe0(0x22a)]=_0x16fbe0(0x172)[_0x16fbe0(0x247)](appState['sender'],'</b>\x20đã\x20dành\x20trọn\x20yêu\x20thương\x20gửi\x20tặng\x20bạn\x20một\x20vũ\x20trụ\x203D\x20kỳ\x20diệu.\x20Chạm\x20để\x20bước\x20vào\x20dải\x20ngân\x20hà\x20kỷ\x20niệm\x20nhé!'));const _0x2b202c=document[_0x16fbe0(0x274)](_0x16fbe0(0x24a));_0x2b202c&&(_0x2b202c[_0x16fbe0(0x22a)]=_0x16fbe0(0x1c6)[_0x16fbe0(0x247)](appState[_0x16fbe0(0x194)],'</span>'));}renderPhotoUploaderGrid();}function updateMorphButtonLabel(){const _0x5c91b7=p3_0x5767df,_0xec346d=SHAPE_LABELS[currentShape]||SHAPE_LABELS[_0x5c91b7(0x259)];document['getElementById']('icon-morph-shape')[_0x5c91b7(0x2ab)]=_0xec346d['icon'],document[_0x5c91b7(0x274)]('label-morph-shape')[_0x5c91b7(0x2ab)]=_0xec346d[_0x5c91b7(0x268)];}function renderPhotoUploaderGrid(){const _0x418aaf=p3_0x5767df,_0x28718c=document[_0x418aaf(0x274)](_0x418aaf(0x15f));if(_0x28718c[_0x418aaf(0x22a)]='',appState[_0x418aaf(0x15c)][_0x418aaf(0x214)]((_0x5d1a94,_0x5615f9)=>{const _0x32673c=_0x418aaf,_0xa219e6=document[_0x32673c(0x273)](_0x32673c(0x170));_0xa219e6[_0x32673c(0x17b)]='photo-thumb',_0xa219e6['title']=_0x32673c(0x173),_0xa219e6['innerHTML']='\x0a\x20\x20\x20\x20\x20\x20<img\x20src=\x22'[_0x32673c(0x247)](_0x5d1a94[_0x32673c(0x18a)],_0x32673c(0x1ef))[_0x32673c(0x247)](_0x5615f9+0x1,_0x32673c(0x15d)),_0xa219e6[_0x32673c(0x250)](_0x32673c(0x25f))[_0x32673c(0x2ae)]('click',()=>{const _0x50e5bc=_0x32673c,_0xf7d3a=prompt(_0x50e5bc(0x28c),_0x5d1a94[_0x50e5bc(0x26a)]||'');null!==_0xf7d3a&&(_0x5d1a94[_0x50e5bc(0x26a)]=_0xf7d3a[_0x50e5bc(0x1be)]()||'Kỷ\x20niệm\x20ngọt\x20ngào\x20✨',showToast('✨\x20Đã\x20cập\x20nhật\x20chú\x20thích\x20ảnh!'));}),_0xa219e6['querySelector'](_0x32673c(0x181))[_0x32673c(0x2ae)](_0x32673c(0x178),_0x531bb3=>{const _0xba583d=_0x32673c;_0x531bb3[_0xba583d(0x17c)](),appState['photos'][_0xba583d(0x20a)]<=0x1?showToast('Cần\x20giữ\x20lại\x20ít\x20nhất\x201\x20bức\x20ảnh\x20kỷ\x20niệm\x20nhé!'):(appState[_0xba583d(0x15c)][_0xba583d(0x26b)](_0x5615f9,0x1),renderPhotoUploaderGrid());}),_0x28718c[_0x32673c(0x248)](_0xa219e6);}),appState[_0x418aaf(0x15c)][_0x418aaf(0x20a)]<0x8){const _0x74d5cf=document[_0x418aaf(0x273)]('div');_0x74d5cf[_0x418aaf(0x17b)]=_0x418aaf(0x168),_0x74d5cf['innerHTML']='<span\x20style=\x22font-size:1.3rem;\x22>➕</span><span>Thêm\x20ảnh</span>',_0x74d5cf[_0x418aaf(0x2ae)](_0x418aaf(0x178),()=>{const _0x3958db=_0x418aaf;document[_0x3958db(0x274)](_0x3958db(0x1b0))['click']();}),_0x28718c[_0x418aaf(0x248)](_0x74d5cf);}document[_0x418aaf(0x274)](_0x418aaf(0x19b))['textContent']=''[_0x418aaf(0x247)](appState[_0x418aaf(0x15c)][_0x418aaf(0x20a)],_0x418aaf(0x155));}function compressUploadedImage(_0xe069ba,_0x4cfdc6=0x2d0,_0x5e87f3=0.78){return new Promise(_0x28efa8=>{const _0x1a7449=p3_0x36cb,_0x2db4ed=new FileReader();_0x2db4ed[_0x1a7449(0x1b5)]=_0x77e1c8=>{const _0x1fb020=_0x1a7449,_0x25f817=new Image();_0x25f817[_0x1fb020(0x1b5)]=()=>{const _0x28cd63=_0x1fb020,_0x6869d2=document[_0x28cd63(0x273)](_0x28cd63(0x1c4)),_0x21cab3=Math[_0x28cd63(0x166)](_0x4cfdc6/_0x25f817['width'],_0x4cfdc6/_0x25f817[_0x28cd63(0x147)],0x1);var _0x34b6ad;_0x6869d2[_0x28cd63(0x224)]=Math[_0x28cd63(0x29c)](_0x25f817[_0x28cd63(0x224)]*_0x21cab3),_0x6869d2['height']=Math['round'](_0x25f817[_0x28cd63(0x147)]*_0x21cab3),_0x6869d2[_0x28cd63(0x238)]('2d')[_0x28cd63(0x1fc)](_0x25f817,0x0,0x0,_0x6869d2[_0x28cd63(0x224)],_0x6869d2[_0x28cd63(0x147)]),_0x28efa8(_0x28cd63(0x179)==typeof compressCanvasSmart?compressCanvasSmart(_0x6869d2,0.78):0x0===(_0x34b6ad=_0x6869d2['toDataURL']('image/webp',0.78))[_0x28cd63(0x28e)](_0x28cd63(0x280))?_0x34b6ad:_0x6869d2['toDataURL'](_0x28cd63(0x29b),0.78));},_0x25f817['src']=_0x77e1c8[_0x1fb020(0x275)][_0x1fb020(0x1d6)];},_0x2db4ed[_0x1a7449(0x150)](_0xe069ba);});}function openLoveLetterModal(){const _0x25700a=p3_0x5767df;document[_0x25700a(0x274)](_0x25700a(0x284))[_0x25700a(0x257)][_0x25700a(0x186)]('hidden');}function openPhotoLightbox(_0x254002){const _0x45e5c5=p3_0x5767df;document['getElementById'](_0x45e5c5(0x206))[_0x45e5c5(0x23c)]=_0x254002[_0x45e5c5(0x18a)],document['getElementById'](_0x45e5c5(0x1b1))[_0x45e5c5(0x2ab)]=_0x254002[_0x45e5c5(0x26a)]||_0x45e5c5(0x1e7),document[_0x45e5c5(0x274)](_0x45e5c5(0x2a7))[_0x45e5c5(0x257)][_0x45e5c5(0x186)](_0x45e5c5(0x17e));}function showToast(_0x34e7bd){const _0x1b5fd5=p3_0x5767df,_0x4bf05c=document[_0x1b5fd5(0x274)]('toast');_0x4bf05c[_0x1b5fd5(0x2ab)]=_0x34e7bd,_0x4bf05c[_0x1b5fd5(0x257)][_0x1b5fd5(0x2ba)](_0x1b5fd5(0x23e)),setTimeout(()=>_0x4bf05c['classList'][_0x1b5fd5(0x186)](_0x1b5fd5(0x23e)),0xa28);}function readCreatorFormIntoState(){const _0x2c0eb8=p3_0x5767df;appState[_0x2c0eb8(0x194)]=document[_0x2c0eb8(0x274)](_0x2c0eb8(0x1e0))[_0x2c0eb8(0x266)][_0x2c0eb8(0x1be)]()||'Người\x20thương',appState[_0x2c0eb8(0x29d)]=document['getElementById']('input-receiver')[_0x2c0eb8(0x266)][_0x2c0eb8(0x1be)]()||_0x2c0eb8(0x200),appState[_0x2c0eb8(0x1d5)]=document[_0x2c0eb8(0x274)](_0x2c0eb8(0x283))[_0x2c0eb8(0x266)],appState['defaultShape']=document[_0x2c0eb8(0x274)](_0x2c0eb8(0x20b))[_0x2c0eb8(0x266)],appState['anniversaryDate']=document['getElementById']('input-anniversary-date')[_0x2c0eb8(0x266)],appState[_0x2c0eb8(0x29f)]=document[_0x2c0eb8(0x274)](_0x2c0eb8(0x1de))[_0x2c0eb8(0x266)],appState[_0x2c0eb8(0x142)]=document[_0x2c0eb8(0x274)]('input-message')[_0x2c0eb8(0x266)]['trim']()||AI_WISH_TEMPLATES[0x0];}function applyCreatorChangesTo3D(){readCreatorFormIntoState(),syncUIFromState(),buildMorphingGalaxy(),buildCenterHeartCore(),rebuildPhotoCards();}function generateShareableUrl(){const _0x5dcedc=p3_0x5767df,_0x16f0dc={'sender':appState[_0x5dcedc(0x194)],'receiver':appState[_0x5dcedc(0x29d)],'occasion':appState[_0x5dcedc(0x1d5)],'theme':appState[_0x5dcedc(0x21b)],'defaultShape':appState['defaultShape'],'anniversaryDate':appState['anniversaryDate'],'melody':appState[_0x5dcedc(0x29f)],'message':appState[_0x5dcedc(0x142)],'photos':appState[_0x5dcedc(0x15c)][_0x5dcedc(0x19f)](0x0,0x6)},_0x503ef0=LZString[_0x5dcedc(0x157)](JSON[_0x5dcedc(0x1d2)](_0x16f0dc));return''[_0x5dcedc(0x247)](window['location']['origin']+window['location'][_0x5dcedc(0x264)],'#gift=')['concat'](_0x503ef0);}function p3_0x36cb(_0x39246f,_0x106ec7){_0x39246f=_0x39246f-0x13e;const _0x4b9328=p3_0x4b93();let _0x36cbb4=_0x4b9328[_0x39246f];if(p3_0x36cb['WcYgMO']===undefined){var _0x2cef72=function(_0x5e19e3){const _0x3d7db2='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x3b05c6='',_0x229aba='';for(let _0x270e38=0x0,_0x5d14b6,_0x6ed9e5,_0x54751f=0x0;_0x6ed9e5=_0x5e19e3['charAt'](_0x54751f++);~_0x6ed9e5&&(_0x5d14b6=_0x270e38%0x4?_0x5d14b6*0x40+_0x6ed9e5:_0x6ed9e5,_0x270e38++%0x4)?_0x3b05c6+=String['fromCharCode'](0xff&_0x5d14b6>>(-0x2*_0x270e38&0x6)):0x0){_0x6ed9e5=_0x3d7db2['indexOf'](_0x6ed9e5);}for(let _0x43b4d0=0x0,_0xf2655e=_0x3b05c6['length'];_0x43b4d0<_0xf2655e;_0x43b4d0++){_0x229aba+='%'+('00'+_0x3b05c6['charCodeAt'](_0x43b4d0)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x229aba);};p3_0x36cb['hpQZOM']=_0x2cef72,p3_0x36cb['gyENEZ']={},p3_0x36cb['WcYgMO']=!![];}const _0x3837d8=_0x4b9328[0x0];p3_0x36cb['pfxeyX']!==_0x3837d8&&(p3_0x36cb['gyENEZ']={},p3_0x36cb['pfxeyX']=_0x3837d8);const _0x292816=p3_0x36cb['gyENEZ'][_0x39246f];return _0x292816===undefined?(_0x36cbb4=p3_0x36cb['hpQZOM'](_0x36cbb4),p3_0x36cb['gyENEZ'][_0x39246f]=_0x36cbb4):_0x36cbb4=_0x292816,_0x36cbb4;}function renderGiftCardCanvas(_0x4967bf){const _0x2f7ad8=p3_0x5767df,_0x177956=document[_0x2f7ad8(0x274)](_0x2f7ad8(0x1f2))['getContext']('2d'),_0x59a5a8=_0x177956['createLinearGradient'](0x0,0x0,0x258,0x30c);_0x59a5a8[_0x2f7ad8(0x286)](0x0,_0x2f7ad8(0x17d)),_0x59a5a8[_0x2f7ad8(0x286)](0.5,_0x2f7ad8(0x1a7)),_0x59a5a8['addColorStop'](0x1,'#090314'),_0x177956[_0x2f7ad8(0x160)]=_0x59a5a8,_0x177956['fillRect'](0x0,0x0,0x258,0x30c),_0x177956[_0x2f7ad8(0x160)]='rgba(255,255,255,0.6)';for(let _0x4c15a3=0x0;_0x4c15a3<0x41;_0x4c15a3++){const _0x1b0e03=0x59*_0x4c15a3%0x244+0xa,_0x341623=0x71*_0x4c15a3%0x2f8+0xa;_0x177956[_0x2f7ad8(0x1c7)](),_0x177956[_0x2f7ad8(0x1ec)](_0x1b0e03,_0x341623,_0x4c15a3%0x2+0x1,0x0,0x2*Math['PI']),_0x177956['fill']();}_0x177956[_0x2f7ad8(0x269)]=_0x2f7ad8(0x21a),_0x177956[_0x2f7ad8(0x174)]=0x4,_0x177956[_0x2f7ad8(0x1c7)](),_0x177956[_0x2f7ad8(0x1c9)](0x18,0x18,0x228,0x2dc,0x1c),_0x177956[_0x2f7ad8(0x2bb)](),_0x177956[_0x2f7ad8(0x22d)]=_0x2f7ad8(0x24d),_0x177956[_0x2f7ad8(0x160)]=_0x2f7ad8(0x13f),_0x177956[_0x2f7ad8(0x1ee)]=_0x2f7ad8(0x182),_0x177956[_0x2f7ad8(0x222)](_0x2f7ad8(0x26e),0x12c,0x56),_0x177956[_0x2f7ad8(0x22d)]=_0x2f7ad8(0x1c3),_0x177956[_0x2f7ad8(0x160)]=_0x2f7ad8(0x252),_0x177956[_0x2f7ad8(0x222)](''[_0x2f7ad8(0x247)](appState['receiver'],_0x2f7ad8(0x1d4))[_0x2f7ad8(0x247)](appState[_0x2f7ad8(0x194)]),0x12c,0x96),_0x177956[_0x2f7ad8(0x22d)]=_0x2f7ad8(0x1a2),_0x177956[_0x2f7ad8(0x160)]=_0x2f7ad8(0x185),_0x177956['fillText'](appState[_0x2f7ad8(0x1d5)],0x12c,0xbe),_0x177956[_0x2f7ad8(0x160)]=_0x2f7ad8(0x252),_0x177956[_0x2f7ad8(0x1c7)](),_0x177956[_0x2f7ad8(0x1c9)](0x91,0xe1,0x136,0x136,0x18),_0x177956[_0x2f7ad8(0x188)]();const _0x509f01=encodeURIComponent(_0x4967bf[_0x2f7ad8(0x20a)]<0x3b6?_0x4967bf:window[_0x2f7ad8(0x16e)][_0x2f7ad8(0x1c5)]+window['location'][_0x2f7ad8(0x264)]),_0x5b9139=new Image();_0x5b9139[_0x2f7ad8(0x180)]='anonymous',_0x5b9139[_0x2f7ad8(0x1b5)]=()=>{_0x177956['drawImage'](_0x5b9139,0xa5,0xf5,0x10e,0x10e);},_0x5b9139[_0x2f7ad8(0x23c)]=_0x2f7ad8(0x1f1)[_0x2f7ad8(0x247)](_0x509f01),_0x177956[_0x2f7ad8(0x22d)]=_0x2f7ad8(0x18d),_0x177956['fillStyle']=_0x2f7ad8(0x13f),_0x177956[_0x2f7ad8(0x222)](_0x2f7ad8(0x2a5),0x12c,0x253),_0x177956['font']=_0x2f7ad8(0x1f9),_0x177956[_0x2f7ad8(0x160)]=_0x2f7ad8(0x1cc);const _0x171023=appState[_0x2f7ad8(0x142)][_0x2f7ad8(0x20a)]>0x5a?appState[_0x2f7ad8(0x142)][_0x2f7ad8(0x19f)](0x0,0x5a)+_0x2f7ad8(0x253):appState[_0x2f7ad8(0x142)];_0x177956[_0x2f7ad8(0x222)]('\x22'[_0x2f7ad8(0x247)](_0x171023['slice'](0x0,0x30),'\x22'),0x12c,0x285),_0x171023[_0x2f7ad8(0x20a)]>0x30&&_0x177956[_0x2f7ad8(0x222)]('\x22'['concat'](_0x171023[_0x2f7ad8(0x19f)](0x30),'\x22'),0x12c,0x2a3);}async function openVietQRModal(){const _0x172ad7=p3_0x5767df;applyCreatorChangesTo3D();const _0x5cd6cc=document[_0x172ad7(0x274)](_0x172ad7(0x1b6)),_0x52dbf2=_0x5cd6cc[_0x172ad7(0x2ab)];_0x5cd6cc[_0x172ad7(0x2ab)]=_0x172ad7(0x192),_0x5cd6cc[_0x172ad7(0x2a8)]=!0x0;try{await PaymentQrKit[_0x172ad7(0x227)]({'templateId':appState[_0x172ad7(0x2b9)]||_0x172ad7(0x270),'templateType':_0x172ad7(0x259),'senderName':appState[_0x172ad7(0x194)],'receiverName':appState[_0x172ad7(0x29d)],'occasion':appState[_0x172ad7(0x1d5)],'message':appState[_0x172ad7(0x142)],'payload':{'templateId':appState[_0x172ad7(0x2b9)],'theme':appState[_0x172ad7(0x21b)],'defaultShape':appState['defaultShape'],'anniversaryDate':appState[_0x172ad7(0x1e4)],'melody':appState['melody'],'photos':appState[_0x172ad7(0x15c)][_0x172ad7(0x19f)](0x0,0x8)},'emoji':'🪐','waitTitle':_0x172ad7(0x251),'successTitle':_0x172ad7(0x14f),'cardTitle':_0x172ad7(0x26e),'scanLabel':'Quét\x20mã\x20QR\x20để\x20bước\x20vào\x20Ngân\x20Hà\x203D','footerHint':_0x172ad7(0x149),'gradientStops':[_0x172ad7(0x212),_0x172ad7(0x151),'#090d16']}),document[_0x172ad7(0x274)]('modal-creator')?.[_0x172ad7(0x257)][_0x172ad7(0x2ba)](_0x172ad7(0x17e));}catch(_0x55d199){alert(_0x55d199[_0x172ad7(0x142)]||_0x172ad7(0x258));}finally{_0x5cd6cc['textContent']=_0x52dbf2,_0x5cd6cc[_0x172ad7(0x2a8)]=!0x1;}}window[p3_0x5767df(0x2ae)](p3_0x5767df(0x20d),async()=>{const _0x1bae74=p3_0x5767df;applyTemplateFromUrlParam(),await loadStateFromServer(),syncUIFromState(),initThreeScene();const _0x1ddbd3=new URLSearchParams(window[_0x1bae74(0x16e)][_0x1bae74(0x203)]);'1'===_0x1ddbd3[_0x1bae74(0x184)](_0x1bae74(0x27a))?(document[_0x1bae74(0x274)](_0x1bae74(0x27f))['classList'][_0x1bae74(0x2ba)](_0x1bae74(0x17e)),document['getElementById'](_0x1bae74(0x25b))['classList'][_0x1bae74(0x186)](_0x1bae74(0x17e))):_0x1ddbd3[_0x1bae74(0x184)]('id')||_0x1ddbd3[_0x1bae74(0x184)](_0x1bae74(0x225))||!window[_0x1bae74(0x276)]||PaymentQrKit['restorePendingIfAny']({'templateId':appState[_0x1bae74(0x2b9)]||_0x1bae74(0x270),'emoji':'🪐','cardTitle':_0x1bae74(0x26e),'scanLabel':'Quét\x20mã\x20QR\x20để\x20bước\x20vào\x20Ngân\x20Hà\x203D','footerHint':'Xoay\x20360°\x20&\x20chạm\x20ảnh\x20kỷ\x20niệm\x203D','gradientStops':[_0x1bae74(0x212),_0x1bae74(0x151),'#090d16']}),document['getElementById']('btn-enter-galaxy')[_0x1bae74(0x2ae)]('click',()=>{const _0x18aaa5=_0x1bae74;document['getElementById']('intro-overlay')[_0x18aaa5(0x257)][_0x18aaa5(0x2ba)](_0x18aaa5(0x17e)),musicBox[_0x18aaa5(0x207)](),spawnFireworkBurst();}),document[_0x1bae74(0x274)](_0x1bae74(0x21f))['addEventListener'](_0x1bae74(0x178),()=>{const _0x3f1dde=_0x1bae74;musicBox[_0x3f1dde(0x19d)]();}),document['getElementById']('btn-firework-burst')[_0x1bae74(0x2ae)](_0x1bae74(0x178),()=>{spawnFireworkBurst(),setTimeout(spawnFireworkBurst,0x12c);}),document['getElementById']('btn-tiktok-mode')[_0x1bae74(0x2ae)](_0x1bae74(0x178),()=>{const _0x5294a0=_0x1bae74;document[_0x5294a0(0x141)][_0x5294a0(0x257)]['toggle'](_0x5294a0(0x23d)),showToast(document[_0x5294a0(0x141)][_0x5294a0(0x257)]['contains'](_0x5294a0(0x23d))?_0x5294a0(0x18c):'Đã\x20hiện\x20thanh\x20điều\x20khiển');}),document[_0x1bae74(0x274)](_0x1bae74(0x21c))['addEventListener'](_0x1bae74(0x178),()=>{const _0x26e5b2=_0x1bae74,_0x594d3d=SHAPE_MODES['indexOf'](currentShape);currentShape=SHAPE_MODES[(_0x594d3d+0x1)%SHAPE_MODES[_0x26e5b2(0x20a)]],updateMorphButtonLabel();}),document['getElementById'](_0x1bae74(0x1e3))['addEventListener'](_0x1bae74(0x178),()=>{const _0x338b16=_0x1bae74;isCinematicTour=!isCinematicTour;const _0x407d76=document[_0x338b16(0x274)](_0x338b16(0x1e3)),_0x1e006e=document[_0x338b16(0x274)]('label-camera-tour');_0x407d76[_0x338b16(0x257)][_0x338b16(0x19d)](_0x338b16(0x2a4),isCinematicTour),_0x1e006e[_0x338b16(0x2ab)]=isCinematicTour?_0x338b16(0x159):'Bay\x20Điện\x20Ảnh',isCinematicTour&&showToast(_0x338b16(0x1da));}),document[_0x1bae74(0x274)](_0x1bae74(0x1b4))[_0x1bae74(0x2ae)](_0x1bae74(0x178),openLoveLetterModal),document['getElementById'](_0x1bae74(0x1f8))[_0x1bae74(0x2ae)](_0x1bae74(0x178),()=>{const _0x4b72f5=_0x1bae74;syncUIFromState(),document['getElementById'](_0x4b72f5(0x25b))[_0x4b72f5(0x257)][_0x4b72f5(0x186)]('hidden');}),document[_0x1bae74(0x265)](_0x1bae74(0x2ad))[_0x1bae74(0x214)](_0x22acd4=>{const _0x3b92fe=_0x1bae74;_0x22acd4[_0x3b92fe(0x2ae)]('click',()=>{const _0x12b2fe=_0x3b92fe;appState[_0x12b2fe(0x21b)]=_0x22acd4[_0x12b2fe(0x20e)][_0x12b2fe(0x21b)],document[_0x12b2fe(0x265)](_0x12b2fe(0x2ad))['forEach'](_0x1d3744=>_0x1d3744['classList']['remove']('active')),_0x22acd4[_0x12b2fe(0x257)][_0x12b2fe(0x2ba)](_0x12b2fe(0x2a4));});});let _0x24a52a=0x0;document[_0x1bae74(0x274)]('btn-ai-wish')['addEventListener'](_0x1bae74(0x178),()=>{const _0x44634c=_0x1bae74;_0x24a52a=(_0x24a52a+0x1)%AI_WISH_TEMPLATES[_0x44634c(0x20a)];const _0x1e8849=document[_0x44634c(0x274)](_0x44634c(0x14c))[_0x44634c(0x266)][_0x44634c(0x1be)]()||'em';let _0x2b6572=AI_WISH_TEMPLATES[_0x24a52a];document['getElementById'](_0x44634c(0x2b7))['value']=_0x2b6572[_0x44634c(0x183)](/người thương/g,_0x1e8849),showToast('🪄\x20AI\x20đã\x20viết\x20lời\x20chúc\x20ngọt\x20ngào\x20mới!');}),document[_0x1bae74(0x274)](_0x1bae74(0x1b0))[_0x1bae74(0x2ae)](_0x1bae74(0x243),async _0x11e3d5=>{const _0x15fc3b=_0x1bae74,_0x494856=Array[_0x15fc3b(0x158)](_0x11e3d5['target'][_0x15fc3b(0x18f)]||[]);if(_0x494856[_0x15fc3b(0x20a)]){showToast(_0x15fc3b(0x1d7));for(const _0x304be0 of _0x494856){if(appState[_0x15fc3b(0x15c)][_0x15fc3b(0x20a)]>=0x8)break;const _0x2572b8=await compressUploadedImage(_0x304be0,0x2d0,0.78);appState[_0x15fc3b(0x15c)][_0x15fc3b(0x2b4)]({'url':_0x2572b8,'caption':''[_0x15fc3b(0x247)](appState[_0x15fc3b(0x29d)],_0x15fc3b(0x1d4))[_0x15fc3b(0x247)](appState[_0x15fc3b(0x194)])});}_0x11e3d5[_0x15fc3b(0x275)][_0x15fc3b(0x266)]='',renderPhotoUploaderGrid(),showToast(_0x15fc3b(0x145));}}),document[_0x1bae74(0x274)]('btn-preview-3d')[_0x1bae74(0x2ae)](_0x1bae74(0x178),()=>{const _0x1d25cc=_0x1bae74;applyCreatorChangesTo3D(),document[_0x1d25cc(0x274)](_0x1d25cc(0x25b))[_0x1d25cc(0x257)][_0x1d25cc(0x2ba)](_0x1d25cc(0x17e)),showToast(_0x1d25cc(0x189));}),document[_0x1bae74(0x274)](_0x1bae74(0x1b6))[_0x1bae74(0x2ae)](_0x1bae74(0x178),openVietQRModal),document[_0x1bae74(0x265)](_0x1bae74(0x272))[_0x1bae74(0x214)](_0x188bd4=>{const _0x3886a0=_0x1bae74;_0x188bd4['addEventListener'](_0x3886a0(0x178),()=>{const _0xa957f=_0x3886a0,_0x1a82ce=_0x188bd4[_0xa957f(0x278)](_0xa957f(0x1ed));_0x1a82ce&&document['getElementById'](_0x1a82ce)?.['classList'][_0xa957f(0x2ba)](_0xa957f(0x17e));});});});
+/**
+ * VŨ TRỤ KỶ NIỆM 3D - PAY-PER-USE PERSONALIZED MICRO WEB
+ * Pure Frontend (Three.js + Web Audio API + LZString URL State + VietQR + Gift Card Generator)
+ */
+
+// ==================== 1. DEFAULT & DEMO DATA ====================
+function createRomanticPlaceholderDataUrl(title, subtitle, grad1, grad2, emoji) {
+  const c = document.createElement('canvas');
+  c.width = 400;
+  c.height = 480;
+  const ctx = c.getContext('2d');
+
+  ctx.fillStyle = '#fff9fc';
+  ctx.fillRect(0, 0, 400, 480);
+
+  const grad = ctx.createLinearGradient(24, 24, 376, 376);
+  grad.addColorStop(0, grad1);
+  grad.addColorStop(1, grad2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(24, 24, 352, 352);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  for (let i = 0; i < 35; i++) {
+    const x = 30 + ((i * 97) % 340);
+    const y = 30 + ((i * 61) % 340);
+    const r = (i % 3) + 1;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const rad = ctx.createRadialGradient(200, 175, 10, 200, 175, 110);
+  rad.addColorStop(0, 'rgba(255,255,255,0.35)');
+  rad.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = rad;
+  ctx.beginPath();
+  ctx.arc(200, 175, 110, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.font = '86px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(emoji, 200, 175);
+
+  ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(title, 200, 325);
+
+  ctx.font = 'bold 26px "Dancing Script", cursive, sans-serif';
+  ctx.fillStyle = '#be185d';
+  ctx.fillText(subtitle, 200, 430);
+
+  return c.toDataURL('image/jpeg', 0.85);
+}
+
+const DEFAULT_PHOTOS = [
+  {
+    url: createRomanticPlaceholderDataUrl('Lần Đầu Gặp Gỡ', 'Ánh mắt đầu tiên ✨', '#ff4d94', '#6b21a8', '💑'),
+    caption: 'Ngày đầu tiên trái tim rung động'
+  },
+  {
+    url: createRomanticPlaceholderDataUrl('Những Buổi Hẹn Hò', 'Nắm tay đi khắp thế gian', '#ec4899', '#3b0764', '🌹'),
+    caption: 'Mỗi giây phút bên em đều là phép màu'
+  },
+  {
+    url: createRomanticPlaceholderDataUrl('Nụ Cười Của Em', 'Ánh nắng ấm áp nhất', '#f43f5e', '#831843', '🥰'),
+    caption: 'Nụ cười làm tan chảy cả ngân hà'
+  },
+  {
+    url: createRomanticPlaceholderDataUrl('Kỷ Niệm Ngọt Ngào', 'Chuyến đi đáng nhớ', '#a855f7', '#1e1b4b', '🎡'),
+    caption: 'Cùng nhau tạo nên ngàn vạn ký ức'
+  },
+  {
+    url: createRomanticPlaceholderDataUrl('Lời Hứa Dưới Sao', 'Mãi bên nhau nhé', '#db2777', '#4c1d95', '🌠'),
+    caption: 'Dù vạn năm sau vẫn giữ vẹn nguyên'
+  },
+  {
+    url: createRomanticPlaceholderDataUrl('Tương Lai Hạnh Phúc', 'Ngôi nhà & những giấc mơ', '#e11d48', '#581c87', '💍'),
+    caption: 'Yêu thương từ hiện tại đến mãi mãi'
+  }
+];
+
+const THEME_PALETTES = {
+  pink: { inside: '#ff5ca8', outside: '#7e22ce', heart: '#ff2a85' },
+  purple: { inside: '#c084fc', outside: '#3b82f6', heart: '#a855f7' },
+  blue: { inside: '#38bdf8', outside: '#4338ca', heart: '#0ea5e9' },
+  gold: { inside: '#fbbf24', outside: '#db2777', heart: '#f59e0b' }
+};
+
+const AI_WISH_TEMPLATES = [
+  "Giữa hàng tỷ vì sao trong vũ trụ bao la, thật kỳ diệu khi chúng mình lại tìm thấy nhau. Cảm ơn người thương đã luôn là ánh sáng dịu dàng nhất trong cuộc đời anh. Chúc cho hành trình của chúng mình mãi rực rỡ như dải ngân hà này nhé! ❤️",
+  "Người ta nói vũ trụ rộng lớn không có điểm dừng, cũng giống như tình cảm anh dành cho em vậy. Mỗi bức ảnh bay lượn nơi đây đều là một mảnh ghép hạnh phúc mà anh trân quý nhất. Yêu em thật nhiều! ✨",
+  "Chúc mừng ngày đặc biệt của người con gái tuyệt vời nhất! Mong em luôn mỉm cười thật tươi, mọi điều ước đều hóa thành hiện thực. Dù ở bất cứ đâu, trái tim anh vẫn luôn xoay quanh em như các hành tinh xoay quanh mặt trời! 🪐💖",
+  "Có những khoảnh khắc thoáng qua nhưng lại ở trong tim suốt đời. Anh đã gom tất cả những kỷ niệm đẹp nhất của hai đứa đặt vào dải ngân hà 3D này để bất cứ khi nào mở ra, em cũng thấy mình được yêu thương trọn vẹn! 🌹"
+];
+
+const SHAPE_MODES = ['galaxy', 'heart', 'ring', 'sphere'];
+const SHAPE_LABELS = {
+  galaxy: { icon: '🪐', text: 'Ngân Hà 3D' },
+  heart: { icon: '💖', text: 'Trái Tim 3D' },
+  ring: { icon: '💍', text: 'Nhẫn Tinh Vân' },
+  sphere: { icon: '🔮', text: 'Cầu Pha Lê' }
+};
+
+let appState = {
+  templateId: 'galaxy_love_3d',
+  price: 39000,
+  sender: 'Bảo Nam',
+  receiver: 'Minh Anh',
+  occasion: 'Lời Tỏ Tình Từ Trái Tim',
+  theme: 'pink',
+  defaultShape: 'galaxy',
+  anniversaryDate: '',
+  melody: 'romance',
+  message: AI_WISH_TEMPLATES[0],
+  photos: JSON.parse(JSON.stringify(DEFAULT_PHOTOS))
+};
+
+let currentOrderCode = null;
+let orderPollInterval = null;
+
+// Áp dụng cấu hình từ ?tpl=... khi khách chọn mẫu từ Trang Chủ Kho Mẫu
+function applyTemplateFromUrlParam() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const tplId = params.get('tpl');
+    if (tplId && window.TEMPLATES_CATALOG) {
+      const found = window.TEMPLATES_CATALOG.find((t) => t.id === tplId);
+      if (found) {
+        appState.templateId = found.id;
+        appState.price = found.price;
+        if (found.preset) {
+          appState.occasion = found.preset.occasion || appState.occasion;
+          appState.defaultShape = found.preset.defaultShape || appState.defaultShape;
+          appState.theme = found.preset.theme || appState.theme;
+          appState.melody = found.preset.melody || appState.melody;
+        }
+      }
+    }
+  } catch (e) {}
+}
+
+let isRecipientGiftMode = false;
+
+// Tải dữ liệu món quà từ Supabase nếu trên URL có ?id=LOVE123456
+async function loadStateFromServer() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('id');
+    if (!orderId) return false;
+
+    const res = await fetch(`/api/check-order?code=${encodeURIComponent(orderId)}`);
+    const data = await res.json();
+    if (res.ok && data.status === 'PAID' && data.order) {
+      isRecipientGiftMode = true;
+      const order = data.order;
+      const p = order.payload || {};
+      appState = {
+        ...appState,
+        sender: order.sender_name || appState.sender,
+        receiver: order.receiver_name || appState.receiver,
+        occasion: order.occasion || appState.occasion,
+        message: order.message || appState.message,
+        theme: p.theme || appState.theme,
+        defaultShape: p.defaultShape || appState.defaultShape,
+        anniversaryDate: p.anniversaryDate || '',
+        melody: p.melody || 'romance',
+        photos: Array.isArray(p.photos) && p.photos.length > 0 ? p.photos : appState.photos
+      };
+      return true;
+    }
+  } catch (err) {
+    console.warn('Could not load order from server:', err);
+  }
+  return false;
+}
+
+// ==================== 2. WEB AUDIO ROMANTIC MUSIC BOX ====================
+const MELODIES = {
+  romance: [
+    523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 783.99,
+    440.00, 523.25, 659.25, 880.00, 783.99, 659.25, 523.25, 659.25,
+    349.23, 440.00, 523.25, 698.46, 659.25, 523.25, 440.00, 523.25,
+    392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 392.00
+  ],
+  birthday: [
+    392.00, 392.00, 440.00, 392.00, 523.25, 493.88, 392.00, 392.00,
+    440.00, 392.00, 587.33, 523.25, 392.00, 392.00, 783.99, 659.25,
+    523.25, 493.88, 440.00, 698.46, 698.46, 659.25, 523.25, 587.33, 523.25
+  ],
+  canon: [
+    659.25, 587.33, 523.25, 493.88, 440.00, 392.00, 440.00, 493.88,
+    523.25, 783.99, 659.25, 587.33, 523.25, 659.25, 587.33, 493.88
+  ]
+};
+
+class RomanticMusicBox {
+  constructor() {
+    this.ctx = null;
+    this.isPlaying = false;
+    this.timer = null;
+    this.noteIndex = 0;
+  }
+
+  init() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AudioCtx();
+    }
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+  }
+
+  playNote(freq) {
+    if (!this.ctx || !this.isPlaying) return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const osc2 = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(freq * 2, now);
+
+    const harmonicGain = this.ctx.createGain();
+    harmonicGain.gain.setValueAtTime(0.03, now);
+    harmonicGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.11, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.4);
+
+    osc.connect(gain);
+    osc2.connect(harmonicGain);
+    harmonicGain.connect(gain);
+    gain.connect(this.ctx.destination);
+
+    osc.start(now);
+    osc2.start(now);
+    osc.stop(now + 2.5);
+    osc2.stop(now + 2.5);
+  }
+
+  start() {
+    this.init();
+    if (this.isPlaying) return;
+    this.isPlaying = true;
+    const musicBtn = document.getElementById('btn-music');
+    if (musicBtn) {
+      musicBtn.classList.add('active');
+      musicBtn.textContent = '🔊';
+    }
+
+    const step = () => {
+      if (!this.isPlaying) return;
+      const list = MELODIES[appState.melody] || MELODIES.romance;
+      const freq = list[this.noteIndex % list.length];
+      this.playNote(freq);
+      this.noteIndex++;
+      this.timer = setTimeout(step, 460);
+    };
+    step();
+  }
+
+  stop() {
+    this.isPlaying = false;
+    const musicBtn = document.getElementById('btn-music');
+    if (musicBtn) {
+      musicBtn.classList.remove('active');
+      musicBtn.textContent = '🔇';
+    }
+    if (this.timer) clearTimeout(this.timer);
+  }
+
+  toggle() {
+    if (this.isPlaying) this.stop();
+    else this.start();
+  }
+}
+
+const musicBox = new RomanticMusicBox();
+
+// ==================== 3. THREE.JS 3D SCENE (4 SHAPES + FIREWORKS) ====================
+let scene, camera, renderer, controls, raycaster, mouse;
+let galaxyPoints, galaxyGeometry, galaxyMaterial;
+let photoMeshes = [];
+let photoGroup;
+let centerHeartGroup, centerHeartMesh;
+let fireworkSystems = [];
+let currentShape = 'galaxy';
+let isCinematicTour = false;
+let tourAngle = 0;
+
+const PARTICLE_COUNT = 16000;
+let shapePositions = {
+  galaxy: null,
+  heart: null,
+  ring: null,
+  sphere: null
+};
+let currentPositions;
+
+function createGlowTexture() {
+  const c = document.createElement('canvas');
+  c.width = 64;
+  c.height = 64;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+  g.addColorStop(0.25, 'rgba(255, 210, 240, 0.85)');
+  g.addColorStop(0.6, 'rgba(255, 100, 180, 0.25)');
+  g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}
+
+function initThreeScene() {
+  const container = document.getElementById('canvas-container');
+  scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x05020a, 0.015);
+
+  camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 200);
+  camera.position.set(0, 8, 22);
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  container.appendChild(renderer.domElement);
+
+  controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.05;
+  controls.maxDistance = 48;
+  controls.minDistance = 4;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.7;
+
+  raycaster = new THREE.Raycaster();
+  mouse = new THREE.Vector2();
+
+  buildMorphingGalaxy();
+  buildCenterHeartCore();
+
+  photoGroup = new THREE.Group();
+  scene.add(photoGroup);
+  rebuildPhotoCards();
+
+  window.addEventListener('resize', onWindowResize);
+  renderer.domElement.addEventListener('pointerdown', onPointerDown);
+
+  animate();
+}
+
+function buildMorphingGalaxy() {
+  if (galaxyPoints) {
+    scene.remove(galaxyPoints);
+    galaxyGeometry.dispose();
+    galaxyMaterial.dispose();
+  }
+
+  galaxyGeometry = new THREE.BufferGeometry();
+  shapePositions.galaxy = new Float32Array(PARTICLE_COUNT * 3);
+  shapePositions.heart = new Float32Array(PARTICLE_COUNT * 3);
+  shapePositions.ring = new Float32Array(PARTICLE_COUNT * 3);
+  shapePositions.sphere = new Float32Array(PARTICLE_COUNT * 3);
+  currentPositions = new Float32Array(PARTICLE_COUNT * 3);
+  const colors = new Float32Array(PARTICLE_COUNT * 3);
+
+  const palette = THEME_PALETTES[appState.theme] || THEME_PALETTES.pink;
+  const colorInside = new THREE.Color(palette.inside);
+  const colorOutside = new THREE.Color(palette.outside);
+
+  const branches = 5;
+  const maxRadius = 20;
+  const spin = 1.35;
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    const i3 = i * 3;
+
+    // 1. Spiral Galaxy
+    const r = Math.pow(Math.random(), 1.6) * maxRadius;
+    const branchAngle = ((i % branches) / branches) * Math.PI * 2;
+    const spinAngle = r * spin;
+    const randomSpread = 0.45 * (1 + r * 0.12);
+    const rx = Math.pow(Math.random(), 3) * (Math.random() < 0.5 ? 1 : -1) * randomSpread;
+    const ry = Math.pow(Math.random(), 3) * (Math.random() < 0.5 ? 1 : -1) * (randomSpread * 0.55);
+    const rz = Math.pow(Math.random(), 3) * (Math.random() < 0.5 ? 1 : -1) * randomSpread;
+
+    shapePositions.galaxy[i3] = Math.cos(branchAngle + spinAngle) * r + rx;
+    shapePositions.galaxy[i3 + 1] = ry;
+    shapePositions.galaxy[i3 + 2] = Math.sin(branchAngle + spinAngle) * r + rz;
+
+    // 2. 3D Volumetric Heart
+    const t = Math.random() * Math.PI * 2;
+    const u = Math.random() * Math.PI - Math.PI / 2;
+    const shell = 0.55 + 0.45 * Math.cbrt(Math.random());
+    const scale = 0.48 * shell;
+    const hx = 16 * Math.pow(Math.sin(t), 3);
+    const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+    const hz = (Math.random() - 0.5) * 8 * Math.sin(t) * Math.cos(u);
+
+    shapePositions.heart[i3] = hx * scale;
+    shapePositions.heart[i3 + 1] = hy * scale + 1.2;
+    shapePositions.heart[i3 + 2] = hz * scale;
+
+    // 3. Double Interlocking Nebula Rings
+    const ringIdx = i % 2;
+    const ringAngle = Math.random() * Math.PI * 2;
+    const ringRadius = 11.5 + (Math.random() - 0.5) * 2.2;
+    const ringThick = (Math.random() - 0.5) * 1.1;
+    let rxPos = Math.cos(ringAngle) * ringRadius;
+    let ryPos = ringThick;
+    let rzPos = Math.sin(ringAngle) * ringRadius;
+    const tilt = ringIdx === 0 ? 0.45 : -0.45;
+    shapePositions.ring[i3] = rxPos;
+    shapePositions.ring[i3 + 1] = ryPos * Math.cos(tilt) - rzPos * Math.sin(tilt);
+    shapePositions.ring[i3 + 2] = ryPos * Math.sin(tilt) + rzPos * Math.cos(tilt);
+
+    // 4. Crystal Star Sphere
+    const phi = Math.acos(2 * Math.random() - 1);
+    const theta = Math.random() * Math.PI * 2;
+    const sr = 9.5 * (0.82 + 0.18 * Math.random());
+    shapePositions.sphere[i3] = sr * Math.sin(phi) * Math.cos(theta);
+    shapePositions.sphere[i3 + 1] = sr * Math.sin(phi) * Math.sin(theta);
+    shapePositions.sphere[i3 + 2] = sr * Math.cos(phi);
+
+    // Initial active shape
+    const activeArr = shapePositions[currentShape] || shapePositions.galaxy;
+    currentPositions[i3] = activeArr[i3];
+    currentPositions[i3 + 1] = activeArr[i3 + 1];
+    currentPositions[i3 + 2] = activeArr[i3 + 2];
+
+    const mixedColor = colorInside.clone().lerp(colorOutside, r / maxRadius);
+    colors[i3] = mixedColor.r;
+    colors[i3 + 1] = mixedColor.g;
+    colors[i3 + 2] = mixedColor.b;
+  }
+
+  galaxyGeometry.setAttribute('position', new THREE.BufferAttribute(currentPositions, 3));
+  galaxyGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+  galaxyMaterial = new THREE.PointsMaterial({
+    size: 0.24,
+    sizeAttenuation: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexColors: true,
+    map: createGlowTexture(),
+    transparent: true,
+    opacity: 0.92
+  });
+
+  galaxyPoints = new THREE.Points(galaxyGeometry, galaxyMaterial);
+  scene.add(galaxyPoints);
+}
+
+// 3D Firework Burst Generator
+function spawnFireworkBurst() {
+  const count = 420;
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(count * 3);
+  const vel = [];
+  const colors = new Float32Array(count * 3);
+
+  const originX = (Math.random() - 0.5) * 14;
+  const originY = 2 + Math.random() * 7;
+  const originZ = (Math.random() - 0.5) * 14;
+
+  const palette = ['#ff4d94', '#fde047', '#38bdf8', '#c084fc', '#4ade80'];
+  const baseColor = new THREE.Color(palette[Math.floor(Math.random() * palette.length)]);
+
+  for (let i = 0; i < count; i++) {
+    const i3 = i * 3;
+    pos[i3] = originX;
+    pos[i3 + 1] = originY;
+    pos[i3 + 2] = originZ;
+
+    const phi = Math.acos(2 * Math.random() - 1);
+    const theta = Math.random() * Math.PI * 2;
+    const speed = 0.08 + Math.random() * 0.22;
+    vel.push({
+      vx: speed * Math.sin(phi) * Math.cos(theta),
+      vy: speed * Math.sin(phi) * Math.sin(theta),
+      vz: speed * Math.cos(phi)
+    });
+
+    colors[i3] = baseColor.r;
+    colors[i3 + 1] = baseColor.g;
+    colors[i3 + 2] = baseColor.b;
+  }
+
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+  const mat = new THREE.PointsMaterial({
+    size: 0.38,
+    vertexColors: true,
+    blending: THREE.AdditiveBlending,
+    map: createGlowTexture(),
+    transparent: true,
+    opacity: 1,
+    depthWrite: false
+  });
+
+  const points = new THREE.Points(geo, mat);
+  scene.add(points);
+  fireworkSystems.push({ points, geo, mat, vel, life: 1.0 });
+}
+
+function buildCenterHeartCore() {
+  if (centerHeartGroup) scene.remove(centerHeartGroup);
+  centerHeartGroup = new THREE.Group();
+
+  const x = 0, y = 0;
+  const heartShape = new THREE.Shape();
+  heartShape.moveTo(x + 0.5, y + 0.5);
+  heartShape.bezierCurveTo(x + 0.5, y + 0.5, x + 0.4, y, x, y);
+  heartShape.bezierCurveTo(x - 0.6, y, x - 0.6, y + 0.7, x - 0.6, y + 0.7);
+  heartShape.bezierCurveTo(x - 0.6, y + 1.1, x - 0.3, y + 1.54, x + 0.5, y + 1.9);
+  heartShape.bezierCurveTo(x + 1.2, y + 1.54, x + 1.6, y + 1.1, x + 1.6, y + 0.7);
+  heartShape.bezierCurveTo(x + 1.6, y + 0.7, x + 1.6, y, x + 1.0, y);
+  heartShape.bezierCurveTo(x + 0.7, y, x + 0.5, y + 0.5, x + 0.5, y + 0.5);
+
+  const geo = new THREE.ExtrudeGeometry(heartShape, {
+    depth: 0.4,
+    bevelEnabled: true,
+    bevelSegments: 5,
+    steps: 1,
+    bevelSize: 0.15,
+    bevelThickness: 0.15
+  });
+  geo.center();
+  geo.rotateZ(Math.PI);
+
+  const palette = THEME_PALETTES[appState.theme] || THEME_PALETTES.pink;
+  centerHeartMesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: palette.heart }));
+  centerHeartMesh.scale.set(1.1, 1.1, 1.1);
+  centerHeartGroup.add(centerHeartMesh);
+
+  const haloSprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: createGlowTexture(),
+      color: palette.inside,
+      blending: THREE.AdditiveBlending,
+      transparent: true,
+      opacity: 0.75
+    })
+  );
+  haloSprite.scale.set(6.5, 6.5, 1);
+  centerHeartGroup.add(haloSprite);
+
+  const labelCanvas = document.createElement('canvas');
+  labelCanvas.width = 512;
+  labelCanvas.height = 128;
+  const lctx = labelCanvas.getContext('2d');
+  lctx.fillStyle = 'rgba(20, 8, 38, 0.78)';
+  lctx.strokeStyle = 'rgba(255, 158, 198, 0.75)';
+  lctx.lineWidth = 4;
+  lctx.beginPath();
+  lctx.roundRect(36, 24, 440, 80, 40);
+  lctx.fill();
+  lctx.stroke();
+
+  lctx.font = 'bold 30px "Plus Jakarta Sans", sans-serif';
+  lctx.fillStyle = '#ffffff';
+  lctx.textAlign = 'center';
+  lctx.textBaseline = 'middle';
+  lctx.fillText('💌 Chạm Mở Tâm Thư', 256, 64);
+
+  const labelSprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(labelCanvas), transparent: true })
+  );
+  labelSprite.position.set(0, -2.2, 0);
+  labelSprite.scale.set(4.2, 1.05, 1);
+  centerHeartGroup.add(labelSprite);
+
+  scene.add(centerHeartGroup);
+}
+
+function createPolaroidTexture(photoItem, callback) {
+  const c = document.createElement('canvas');
+  c.width = 400;
+  c.height = 480;
+  const ctx = c.getContext('2d');
+
+  ctx.fillStyle = '#fff8fc';
+  ctx.beginPath();
+  ctx.roundRect(8, 8, 384, 464, 22);
+  ctx.fill();
+
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(26, 26, 348, 348, 14);
+    ctx.clip();
+
+    const scale = Math.max(348 / img.width, 348 / img.height);
+    const w = img.width * scale;
+    const h = img.height * scale;
+    ctx.drawImage(img, 26 + (348 - w) / 2, 26 + (348 - h) / 2, w, h);
+    ctx.restore();
+
+    ctx.font = 'bold 26px "Dancing Script", cursive, sans-serif';
+    ctx.fillStyle = '#9d174d';
+    ctx.textAlign = 'center';
+    ctx.fillText(photoItem.caption || 'Kỷ niệm ngọt ngào ✨', 200, 426);
+
+    callback(new THREE.CanvasTexture(c));
+  };
+  img.onerror = () => callback(new THREE.CanvasTexture(c));
+  img.src = photoItem.url;
+}
+
+function rebuildPhotoCards() {
+  if (!photoGroup) return;
+  while (photoGroup.children.length > 0) {
+    photoGroup.remove(photoGroup.children[0]);
+  }
+  photoMeshes = [];
+
+  const photos = appState.photos || [];
+  const count = photos.length;
+  const orbitRadius = 9.2;
+
+  photos.forEach((item, idx) => {
+    const angle = (idx / count) * Math.PI * 2;
+    const cardGeo = new THREE.PlaneGeometry(2.6, 3.12);
+    const cardMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      side: THREE.DoubleSide,
+      transparent: true
+    });
+
+    const mesh = new THREE.Mesh(cardGeo, cardMat);
+    const yOffset = Math.sin(idx * 1.7) * 1.6;
+    mesh.position.set(Math.cos(angle) * orbitRadius, yOffset, Math.sin(angle) * orbitRadius);
+
+    mesh.userData = {
+      isPhotoCard: true,
+      photoIndex: idx,
+      baseAngle: angle,
+      baseY: yOffset,
+      orbitRadius: orbitRadius,
+      photoData: item
+    };
+
+    createPolaroidTexture(item, (tex) => {
+      cardMat.map = tex;
+      cardMat.needsUpdate = true;
+    });
+
+    photoGroup.add(mesh);
+    photoMeshes.push(mesh);
+  });
+}
+
+let pointerDownPos = { x: 0, y: 0 };
+function onPointerDown(e) {
+  pointerDownPos = { x: e.clientX, y: e.clientY };
+  const onPointerUp = (upEvent) => {
+    window.removeEventListener('pointerup', onPointerUp);
+    const dx = upEvent.clientX - pointerDownPos.x;
+    const dy = upEvent.clientY - pointerDownPos.y;
+    if (Math.hypot(dx, dy) < 6) {
+      handleCanvasClick(upEvent);
+    }
+  };
+  window.addEventListener('pointerup', onPointerUp);
+}
+
+function handleCanvasClick(event) {
+  mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+  raycaster.setFromCamera(mouse, camera);
+
+  const hitPhotos = raycaster.intersectObjects(photoMeshes);
+  if (hitPhotos.length > 0) {
+    openPhotoLightbox(hitPhotos[0].object.userData.photoData);
+    return;
+  }
+
+  if (centerHeartMesh) {
+    const hitHeart = raycaster.intersectObject(centerHeartMesh);
+    if (hitHeart.length > 0) {
+      openLoveLetterModal();
+    }
+  }
+}
+
+function onWindowResize() {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  const time = performance.now() * 0.001;
+
+  // Smooth Morphing toward active shapePositions[currentShape]
+  const targetArr = shapePositions[currentShape] || shapePositions.galaxy;
+  if (targetArr && galaxyGeometry) {
+    const posAttr = galaxyGeometry.attributes.position;
+    let changed = false;
+    for (let i = 0; i < PARTICLE_COUNT * 3; i++) {
+      const diff = targetArr[i] - posAttr.array[i];
+      if (Math.abs(diff) > 0.002) {
+        posAttr.array[i] += diff * 0.055;
+        changed = true;
+      }
+    }
+    if (changed) posAttr.needsUpdate = true;
+  }
+
+  if (galaxyPoints) {
+    galaxyPoints.rotation.y = time * 0.07;
+  }
+
+  if (centerHeartMesh) {
+    const beat = 1.05 + Math.sin(time * 4.2) * 0.08 + Math.sin(time * 8.4) * 0.04;
+    centerHeartMesh.scale.set(beat, beat, beat);
+    centerHeartMesh.rotation.y = time * 0.8;
+  }
+
+  photoMeshes.forEach((mesh, idx) => {
+    const a = mesh.userData.baseAngle + time * 0.14;
+    const r = mesh.userData.orbitRadius;
+    mesh.position.x = Math.cos(a) * r;
+    mesh.position.z = Math.sin(a) * r;
+    mesh.position.y = mesh.userData.baseY + Math.sin(time * 1.8 + idx) * 0.45;
+    mesh.lookAt(camera.position);
+  });
+
+  // Update 3D Fireworks
+  for (let i = fireworkSystems.length - 1; i >= 0; i--) {
+    const fw = fireworkSystems[i];
+    fw.life -= 0.016;
+    if (fw.life <= 0) {
+      scene.remove(fw.points);
+      fw.geo.dispose();
+      fw.mat.dispose();
+      fireworkSystems.splice(i, 1);
+      continue;
+    }
+    fw.mat.opacity = fw.life;
+    const arr = fw.geo.attributes.position.array;
+    for (let j = 0; j < fw.vel.length; j++) {
+      const j3 = j * 3;
+      arr[j3] += fw.vel[j].vx;
+      arr[j3 + 1] += fw.vel[j].vy;
+      arr[j3 + 2] += fw.vel[j].vz;
+      fw.vel[j].vy -= 0.0022; // gravity
+    }
+    fw.geo.attributes.position.needsUpdate = true;
+  }
+
+  if (isCinematicTour) {
+    tourAngle += 0.0065;
+    const camR = 13.5 + Math.sin(tourAngle * 1.5) * 4.5;
+    const camY = 3.2 + Math.cos(tourAngle * 2.0) * 3.8;
+    camera.position.set(Math.cos(tourAngle) * camR, camY, Math.sin(tourAngle) * camR);
+    camera.lookAt(0, 0.5, 0);
+  } else {
+    controls.update();
+  }
+
+  renderer.render(scene, camera);
+}
+
+// ==================== 4. UI, GIFT CARD & CREATOR STUDIO ====================
+function syncUIFromState() {
+  const coupleTitle = `${appState.receiver} ❤️ ${appState.sender}`;
+  document.getElementById('intro-title').textContent = coupleTitle;
+  document.getElementById('hud-couple-names').textContent = coupleTitle;
+  document.getElementById('hud-occasion').textContent = appState.occasion;
+  document.getElementById('intro-badge').textContent = `✨ ${appState.occasion} ✨`;
+
+  // Anniversary Days Counter
+  const daysPill = document.getElementById('hud-days-counter');
+  if (appState.anniversaryDate) {
+    const start = new Date(appState.anniversaryDate);
+    const diffDays = Math.max(1, Math.floor((Date.now() - start.getTime()) / (1000 * 60 * 60 * 24)));
+    document.getElementById('days-count-num').textContent = diffDays.toLocaleString('vi-VN');
+    daysPill.style.display = 'inline-block';
+  } else {
+    daysPill.style.display = 'none';
+  }
+
+  currentShape = appState.defaultShape || 'galaxy';
+  updateMorphButtonLabel();
+
+  document.getElementById('letter-modal-title').textContent = `Gửi ${appState.receiver} Thương Yêu 💖`;
+  document.getElementById('letter-modal-body').textContent = appState.message;
+  document.getElementById('letter-modal-sign').textContent = `— Người thương: ${appState.sender} —`;
+
+  document.getElementById('input-sender').value = appState.sender;
+  document.getElementById('input-receiver').value = appState.receiver;
+  document.getElementById('input-occasion').value = appState.occasion;
+  document.getElementById('input-default-shape').value = appState.defaultShape;
+  document.getElementById('input-anniversary-date').value = appState.anniversaryDate || '';
+  document.getElementById('input-melody').value = appState.melody || 'romance';
+  document.getElementById('input-message').value = appState.message;
+
+  document.querySelectorAll('#theme-picker .theme-chip').forEach((chip) => {
+    chip.classList.toggle('active', chip.dataset.theme === appState.theme);
+  });
+
+  const priceBadge = document.getElementById('cta-price-badge');
+  if (priceBadge && appState.price) {
+    priceBadge.textContent = Number(appState.price).toLocaleString('vi-VN') + 'đ';
+  }
+  const btnProceed = document.getElementById('btn-proceed-payment');
+  if (btnProceed && appState.price) {
+    btnProceed.innerHTML = `💳 Tạo Link & Thiệp QR (${Number(appState.price).toLocaleString('vi-VN')}đ)`;
+  }
+
+  // Chế độ dành cho Người Nhận Quà (khi mở link có ?id=LOVE...)
+  if (isRecipientGiftMode) {
+    const btnCreator = document.getElementById('btn-open-creator');
+    if (btnCreator) btnCreator.style.display = 'none';
+
+    const backBtn = document.getElementById('btn-bottom-back') || document.querySelector('.hud-bottom-bar a');
+    if (backBtn) backBtn.style.display = 'none';
+
+    const topHomeBtn = document.getElementById('btn-top-home');
+    if (topHomeBtn) topHomeBtn.style.display = 'none';
+
+    if (!document.getElementById('btn-recipient-create-viral')) {
+      const viralBtn = document.createElement('a');
+      viralBtn.id = 'btn-recipient-create-viral';
+      viralBtn.href = '../../../index.html';
+      viralBtn.className = 'pill-btn';
+      viralBtn.style.textDecoration = 'none';
+      viralBtn.style.opacity = '0.85';
+      viralBtn.innerHTML = `<span>🎁</span><span>Tạo Món Quà Tương Tự</span>`;
+      const bottomBar = document.querySelector('.hud-bottom-bar');
+      if (bottomBar) bottomBar.appendChild(viralBtn);
+    }
+
+    const introBadge = document.getElementById('intro-badge');
+    if (introBadge) introBadge.textContent = `✨ Món Quà Vũ Trụ Dành Riêng Cho ${appState.receiver} ✨`;
+
+    const introSubtitle = document.getElementById('intro-subtitle');
+    if (introSubtitle) {
+      introSubtitle.innerHTML = `💌 <b>${appState.sender}</b> đã dành trọn yêu thương gửi tặng bạn một vũ trụ 3D kỳ diệu. Chạm để bước vào dải ngân hà kỷ niệm nhé!`;
+    }
+
+    const btnEnter = document.getElementById('btn-enter-galaxy');
+    if (btnEnter) {
+      btnEnter.innerHTML = `<span>🪐 Mở Món Quà Của ${appState.sender}</span>`;
+    }
+  }
+
+  renderPhotoUploaderGrid();
+}
+
+function updateMorphButtonLabel() {
+  const info = SHAPE_LABELS[currentShape] || SHAPE_LABELS.galaxy;
+  document.getElementById('icon-morph-shape').textContent = info.icon;
+  document.getElementById('label-morph-shape').textContent = info.text;
+}
+
+function renderPhotoUploaderGrid() {
+  const grid = document.getElementById('photo-upload-grid');
+  grid.innerHTML = '';
+
+  appState.photos.forEach((photo, idx) => {
+    const div = document.createElement('div');
+    div.className = 'photo-thumb';
+    div.title = 'Nhấn vào ảnh để đổi lời chú thích';
+    div.innerHTML = `
+      <img src="${photo.url}" alt="Ảnh ${idx + 1}" />
+      <button type="button" class="photo-remove" title="Xóa ảnh">✕</button>
+    `;
+    div.querySelector('img').addEventListener('click', () => {
+      const newCap = prompt('Nhập lời chú thích cho bức ảnh kỷ niệm này:', photo.caption || '');
+      if (newCap !== null) {
+        photo.caption = newCap.trim() || 'Kỷ niệm ngọt ngào ✨';
+        showToast('✨ Đã cập nhật chú thích ảnh!');
+      }
+    });
+    div.querySelector('.photo-remove').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (appState.photos.length <= 1) {
+        showToast('Cần giữ lại ít nhất 1 bức ảnh kỷ niệm nhé!');
+        return;
+      }
+      appState.photos.splice(idx, 1);
+      renderPhotoUploaderGrid();
+    });
+    grid.appendChild(div);
+  });
+
+  if (appState.photos.length < 8) {
+    const addBtn = document.createElement('div');
+    addBtn.className = 'photo-add-label';
+    addBtn.innerHTML = `<span style="font-size:1.3rem;">➕</span><span>Thêm ảnh</span>`;
+    addBtn.addEventListener('click', () => {
+      document.getElementById('input-photo-file').click();
+    });
+    grid.appendChild(addBtn);
+  }
+
+  document.getElementById('photo-count-label').textContent = `${appState.photos.length}/8 ảnh`;
+}
+
+function compressUploadedImage(file, maxSize = 720, quality = 0.78) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        resolve((typeof compressCanvasSmart === 'function' ? compressCanvasSmart(c, 0.78) : (function(w){ return w.indexOf('data:image/webp') === 0 ? w : c.toDataURL('image/jpeg', 0.78); })(c.toDataURL('image/webp', 0.78))));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function openLoveLetterModal() {
+  document.getElementById('modal-letter').classList.remove('hidden');
+}
+
+function openPhotoLightbox(photoData) {
+  document.getElementById('lightbox-img').src = photoData.url;
+  document.getElementById('lightbox-caption').textContent = photoData.caption || 'Khoảnh khắc ngọt ngào ✨';
+  document.getElementById('modal-lightbox').classList.remove('hidden');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function readCreatorFormIntoState() {
+  appState.sender = document.getElementById('input-sender').value.trim() || 'Người thương';
+  appState.receiver = document.getElementById('input-receiver').value.trim() || 'Em yêu';
+  appState.occasion = document.getElementById('input-occasion').value;
+  appState.defaultShape = document.getElementById('input-default-shape').value;
+  appState.anniversaryDate = document.getElementById('input-anniversary-date').value;
+  appState.melody = document.getElementById('input-melody').value;
+  appState.message = document.getElementById('input-message').value.trim() || AI_WISH_TEMPLATES[0];
+}
+
+function applyCreatorChangesTo3D() {
+  readCreatorFormIntoState();
+  syncUIFromState();
+  buildMorphingGalaxy();
+  buildCenterHeartCore();
+  rebuildPhotoCards();
+}
+
+function generateShareableUrl() {
+  const payload = {
+    sender: appState.sender,
+    receiver: appState.receiver,
+    occasion: appState.occasion,
+    theme: appState.theme,
+    defaultShape: appState.defaultShape,
+    anniversaryDate: appState.anniversaryDate,
+    melody: appState.melody,
+    message: appState.message,
+    photos: appState.photos.slice(0, 6)
+  };
+
+  const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(payload));
+  const baseUrl = window.location.origin + window.location.pathname;
+  return `${baseUrl}#gift=${compressed}`;
+}
+
+// Draw Printable / Downloadable Romantic Gift Card Canvas with QR Code
+function renderGiftCardCanvas(shareUrl) {
+  const canvas = document.getElementById('gift-card-canvas');
+  const ctx = canvas.getContext('2d');
+
+  // Deep galaxy gradient background
+  const grad = ctx.createLinearGradient(0, 0, 600, 780);
+  grad.addColorStop(0, '#1e0936');
+  grad.addColorStop(0.5, '#3b0764');
+  grad.addColorStop(1, '#090314');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 600, 780);
+
+  // Decorative stars
+  ctx.fillStyle = 'rgba(255,255,255,0.6)';
+  for (let i = 0; i < 65; i++) {
+    const x = (i * 89) % 580 + 10;
+    const y = (i * 113) % 760 + 10;
+    ctx.beginPath();
+    ctx.arc(x, y, (i % 2) + 1, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Glowing Card Border
+  ctx.strokeStyle = 'rgba(255, 158, 198, 0.55)';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.roundRect(24, 24, 552, 732, 28);
+  ctx.stroke();
+
+  // Header Badge
+  ctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
+  ctx.fillStyle = '#ff9ec6';
+  ctx.textAlign = 'center';
+  ctx.fillText('✨ MÓN QUÀ VŨ TRỤ KỶ NIỆM 3D ✨', 300, 86);
+
+  // Couple Names
+  ctx.font = 'bold 46px "Dancing Script", cursive, sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(`${appState.receiver} ❤️ ${appState.sender}`, 300, 150);
+
+  // Occasion
+  ctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
+  ctx.fillStyle = '#fde047';
+  ctx.fillText(appState.occasion, 300, 190);
+
+  // White QR Box
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.roundRect(145, 225, 310, 310, 24);
+  ctx.fill();
+
+  const qrData = encodeURIComponent(shareUrl.length < 950 ? shareUrl : window.location.origin + window.location.pathname);
+  const qrImg = new Image();
+  qrImg.crossOrigin = 'anonymous';
+  qrImg.onload = () => {
+    ctx.drawImage(qrImg, 165, 245, 270, 270);
+  };
+  qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&color=831843&data=${qrData}`;
+
+  // Bottom Instruction
+  ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
+  ctx.fillStyle = '#ff9ec6';
+  ctx.fillText('📲 Quét mã QR để bước vào Ngân Hà 3D', 300, 595);
+
+  ctx.font = 'italic 18px "Plus Jakarta Sans", sans-serif';
+  ctx.fillStyle = '#e2e8f0';
+  const shortWish = appState.message.length > 90 ? appState.message.slice(0, 90) + '...' : appState.message;
+  ctx.fillText(`"${shortWish.slice(0, 48)}"`, 300, 645);
+  if (shortWish.length > 48) {
+    ctx.fillText(`"${shortWish.slice(48)}"`, 300, 675);
+  }
+}
+
+async function openVietQRModal() {
+  applyCreatorChangesTo3D();
+  const btn = document.getElementById('btn-proceed-payment');
+  const origText = btn.textContent;
+  btn.textContent = '⏳ Đang tạo mã QR...';
+  btn.disabled = true;
+
+  try {
+    await PaymentQrKit.createOrderAndPay({
+      templateId: appState.templateId || 'galaxy_love_3d',
+      templateType: 'galaxy',
+      senderName: appState.sender,
+      receiverName: appState.receiver,
+      occasion: appState.occasion,
+      message: appState.message,
+      payload: {
+        templateId: appState.templateId,
+        theme: appState.theme,
+        defaultShape: appState.defaultShape,
+        anniversaryDate: appState.anniversaryDate,
+        melody: appState.melody,
+        photos: appState.photos.slice(0, 8)
+      },
+      emoji: '🪐',
+      waitTitle: '📲 Quét QR Mở Khóa Vũ Trụ 3D',
+      successTitle: '🎉 Vũ Trụ 3D Đã Sẵn Sàng!',
+      cardTitle: '✨ MÓN QUÀ VŨ TRỤ KỶ NIỆM 3D ✨',
+      scanLabel: 'Quét mã QR để bước vào Ngân Hà 3D',
+      footerHint: 'Xoay 360° & chạm ảnh kỷ niệm 3D',
+      gradientStops: ['#1e1b4b', '#831843', '#090d16']
+    });
+    document.getElementById('modal-creator')?.classList.add('hidden');
+  } catch (err) {
+    alert(err.message || 'Hãy triển khai lên Vercel và cài đặt Biến môi trường để sử dụng thanh toán tự động.');
+  } finally {
+    btn.textContent = origText;
+    btn.disabled = false;
+  }
+}
+
+// ==================== 5. INITIALIZATION & EVENT BINDINGS ====================
+window.addEventListener('DOMContentLoaded', async () => {
+  applyTemplateFromUrlParam();
+  await loadStateFromServer();
+  syncUIFromState();
+  initThreeScene();
+
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('create') === '1') {
+    document.getElementById('intro-overlay').classList.add('hidden');
+    document.getElementById('modal-creator').classList.remove('hidden');
+  } else if (!urlParams.get('id') && !urlParams.get('preview') && window.PaymentQrKit) {
+    PaymentQrKit.restorePendingIfAny({
+      templateId: appState.templateId || 'galaxy_love_3d',
+      emoji: '🪐',
+      cardTitle: '✨ MÓN QUÀ VŨ TRỤ KỶ NIỆM 3D ✨',
+      scanLabel: 'Quét mã QR để bước vào Ngân Hà 3D',
+      footerHint: 'Xoay 360° & chạm ảnh kỷ niệm 3D',
+      gradientStops: ['#1e1b4b', '#831843', '#090d16']
+    });
+  }
+
+  document.getElementById('btn-enter-galaxy').addEventListener('click', () => {
+    document.getElementById('intro-overlay').classList.add('hidden');
+    musicBox.start();
+    spawnFireworkBurst();
+  });
+
+  document.getElementById('btn-music').addEventListener('click', () => {
+    musicBox.toggle();
+  });
+
+  document.getElementById('btn-firework-burst').addEventListener('click', () => {
+    spawnFireworkBurst();
+    setTimeout(spawnFireworkBurst, 300);
+  });
+
+  document.getElementById('btn-tiktok-mode').addEventListener('click', () => {
+    document.body.classList.toggle('tiktok-clean-mode');
+    const isClean = document.body.classList.contains('tiktok-clean-mode');
+    showToast(isClean ? '📹 Đã bật Chế độ Quay TikTok (Chạm lại góc phải để hiện nút)' : 'Đã hiện thanh điều khiển');
+  });
+
+  document.getElementById('btn-morph-shape').addEventListener('click', () => {
+    const idx = SHAPE_MODES.indexOf(currentShape);
+    currentShape = SHAPE_MODES[(idx + 1) % SHAPE_MODES.length];
+    updateMorphButtonLabel();
+  });
+
+  document.getElementById('btn-camera-tour').addEventListener('click', () => {
+    isCinematicTour = !isCinematicTour;
+    const btn = document.getElementById('btn-camera-tour');
+    const label = document.getElementById('label-camera-tour');
+    btn.classList.toggle('active', isCinematicTour);
+    label.textContent = isCinematicTour ? 'Dừng Bay' : 'Bay Điện Ảnh';
+    if (isCinematicTour) {
+      showToast('🎬 Đang bay điện ảnh tự động qua các kỷ niệm');
+    }
+  });
+
+  document.getElementById('btn-open-letter').addEventListener('click', openLoveLetterModal);
+
+  document.getElementById('btn-open-creator').addEventListener('click', () => {
+    syncUIFromState();
+    document.getElementById('modal-creator').classList.remove('hidden');
+  });
+
+  document.querySelectorAll('#theme-picker .theme-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      appState.theme = chip.dataset.theme;
+      document.querySelectorAll('#theme-picker .theme-chip').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  });
+
+  let wishIdx = 0;
+  document.getElementById('btn-ai-wish').addEventListener('click', () => {
+    wishIdx = (wishIdx + 1) % AI_WISH_TEMPLATES.length;
+    const receiverName = document.getElementById('input-receiver').value.trim() || 'em';
+    let tpl = AI_WISH_TEMPLATES[wishIdx];
+    document.getElementById('input-message').value = tpl.replace(/người thương/g, receiverName);
+    showToast('🪄 AI đã viết lời chúc ngọt ngào mới!');
+  });
+
+  document.getElementById('input-photo-file').addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+
+    showToast('⏳ Đang tối ưu ảnh lên Ngân Hà 3D...');
+    for (const file of files) {
+      if (appState.photos.length >= 8) break;
+      const compressedDataUrl = await compressUploadedImage(file, 720, 0.78);
+      appState.photos.push({
+        url: compressedDataUrl,
+        caption: `${appState.receiver} ❤️ ${appState.sender}`
+      });
+    }
+    e.target.value = '';
+    renderPhotoUploaderGrid();
+    showToast('✅ Đã thêm ảnh vào Vũ Trụ 3D!');
+  });
+
+  document.getElementById('btn-preview-3d').addEventListener('click', () => {
+    applyCreatorChangesTo3D();
+    document.getElementById('modal-creator').classList.add('hidden');
+    showToast('✨ Đã cập nhật Vũ Trụ 3D theo thông tin của bạn!');
+  });
+
+  document.getElementById('btn-proceed-payment').addEventListener('click', openVietQRModal);
+
+  document.querySelectorAll('.modal-close').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-close');
+      if (targetId) document.getElementById(targetId)?.classList.add('hidden');
+    });
+  });
+});

@@ -1,1 +1,1482 @@
-function p0_0x22a0(){const _0x539296=['ywrKrxzLBNrmAxn0zw5LCG','zMLSBfn0EwXL','DMLZAwjPBgL0EwnOyw5Nzq','8j+tIYbdB3b5ieXPBMSGuxxdOa','4O+Zimsqyw5NihtHUQfVig3dOYbwAwv0uviUlI4','z3jHzgLLBNrtDg9WCW','DMvYAwzPzwq','zNjHBwvqAg90BW','CgHVDg9eyxrHvxjS','rvHqsvjfra','i2zLzJjMmG','D3jPDgvuzxH0','ChfRlxbSyw4TBw9KywWTDgL0Bgu','lMnYzwf0B3iTB25SEsWGw2rHDgeTy3jLyxrVCI1VBMX5xq','sog7HYb0Aog7Kw5Nimsryw5NigHP4BUdBIb0Aog7IYdHUQnUAcbT4BQRDsbTAw5OigJHU41HlIbiW6n5ihtHUQnPiog6O25OigVHU7CGBMNHU4DTigpHU6DHigHHAsbI4BQHBIdeKEg7GYbTW7nUihf1W6aGW70GBMDOXkLHigJgOw4GBMJdQse','qUg6Ow4GwCoQDsbuAmAWXQfUzW','ChfRlxbSyw4TBgLZDa','AhjLzG','ChjPy2u','mJyYndu2oerPwKXPAa','y2fUrwrPDa','Dgv4DefSAwDU','z2v0sxrLBq','zM9YrwfJAa','iZq1mgeWyq','Bwf4','AgvPz2H0','BgLMzxrPBwu','C3bSAwnL','C21VB3rO','zMLUza','Aw1Hz2uVANbLzW','AM9PBG','C3jJ','CxvLCNLtzwXLy3rVCG','C3rHDhvZ','C2fTCgXLlxbOB3rVCW','p2nVzgu9','tMFgSog7NwKGvgJgSmAHBMC','i21VzgfSlwn1C3rVBwL6zsbPBNb1DfT0ExbLpsjMAwXLiL0SicnTB2rHBc1JCMvHDg9YigLUChv0w3r5Cgu9iMzPBguIxsWGi21VzgfSlwnYzwf0zs1NAwz0igLUChv0w3r5Cgu9iMzPBguIxsWGzM9YBsbPBNb1DfT0ExbLpsjMAwXLiL0','uevoreLorW','sog7HYb0Aog7Kw5Nimsryw5NigtdUw5Niog6O25Ol2JHU41HihrP4BQ/DcbTAw5OigJHU41Hig3HURDJimsr4BUlBMGUieJdO3KGDog6O2KG4BQJBMGGA+g7TYbUAEg7H20GCMNdQM5NigpHU6DHiglHUQfUimsr4BUdig3dS24GCxxdOcddVsbUz2JeQweGAmAHBIbUAmoPiq','ChfRlwj0BI1JB250Aw51zs1Zyw1WBgu','Ag9ZDg5HBwu','y29TChjLC3ndyw52yxntBwfYDa','DgvTCgXHDgvuExbL','mZmXodq2CNn1EujH','8j+tIYbdB3b5ie3dOW','zM9VDgvYsgLUDa','Dg9tDhjPBMC','y2fYzfrPDgXL','ChfRlwj0BI1KB3DUBg9Hzc1JyxjK','ChfRlwfTB3vUDc10zxH0','Dw5KzwzPBMvK','D2fPDfrPDgXL','i2j0BI1ZDwjTAxqTB3jKzxi','zg9JDw1LBNrfBgvTzw50','zwrPDfrVA2vU','ChjLDMLLDW','ChfRlxn1y2nLC3mTzw1VAMK','XjddOYbmXRb1ienO4BUjBMGGu+g7RweGvgJdOg5OiepdTg5Niq','z2v0tgLZDa','zM9UDa','i2j0BI1VCgvUlxnLDhrPBMDZ','i2zMztrLnG','i2j0BI1VCgvUlwn1C3rVBwL6zq','zg93BMXVywq','ChfRlxn0zxaTC3vJy2vZCW','yMfUA0LK','ChfRlxn0zxaTCgXHBG','mtmXnda0DKL3wgD3','B25LCNjVCG','zgL2','y2XHC3noyw1L','AgvHza','uxxdQxqGuviGXjhHU4mGtEg7NYbrDCoGidne','B25vCgXVywq','ChfRlwvKAxqTDxjS','y2fUDMfZ','DMLLD2vYlw1Vzgu','zwrPDa','ChGGiKrHBMnPBMCGu2nYAxb0iIWGr2vVCMDPysWGy3vYC2L2zq','ywrKB24','B25ezw1Vtw9Kzq','ChfRlwj0BI1JB3b5','yNrUlwn1C3rVBwL6zq','D2LKDgG','y2vUDgvY','r8oZAsaXig7eG20','C2nYB2XSsw50B1zPzxC','CxjvCMW','mJG0mdm2nevvs1jAsW','ChfRlw1LBw8TDgv4Da','Aw5Uzxjive1m','lMrVy2STyNrUoM5VDcGUChjPBwfYEsK6BM90kfTPzcO9iNbHEsjDktPUB3qOw2LKkJ0ID2LZAcjDktPUB3qOw2LKkJ0IBgv0DgvYiL0P','i2j0BI1VCgvUlwnYzwf0B3iSicnIDg4TB3bLBI1JCMvHDg9Ylw1VzgfSlcaJyNrUlw9Wzw4Ty3vZDg9TAxPLlcaJyNrUlwn1C3rVBwL6zsWGi2j0BI1VCgvUlxnLDhrPBMDZ','DMKTvK4','ChfRlwj0BI1JB25MAxjTlxbSyw4','B25hAwz0tg9HzgvK','Cgf5Bg9Hza','Dg9vChbLCKnHC2u','pc9IpIbS4BQNBIbZ4BUTysK','CMvZDwX0','Dg9cBg9IigzHAwXLza','C29Tzq','yMXVyG','ywrK','y3jVC3npCMLNAw4','x2jSyw5R','vgHP4BUhCcaZrcdeKmoJifpHURvUifpdOg5Niq','z2v0qxr0CMLIDxrL','Dg9cBg9I','BgLUzvDPzhrO','re9nq29UDgvUDeXVywrLza','ywnJB3vUDe5HBwu','l2fWAs9JAgvJAY1VCMrLCG','yxbWBgLJyxrPB24VANnVBG','pc9ZCgfUpGOGicaGicaGicaGicaGidXZCgfUignSyxnZpsjWCwSTCgXHBI1WCMLJzsi+','z2v0','ChfRlxn0zxaTC2fTCgXLlxDHCM4','pc9KAxy+cIaGicaGicaGica8l2rPDJ4kicaGicaGica8l2rPDJ4kicaGicaG','Bg9JyxrPB24','w2rHDgeTywn0Aw9UpsjJDxn0B21PEMuIxq','Dw5ZAgLMDa','ywn0AxzL','DxjS','Ahr0Chm6lY9HCgKUCxjZzxj2zxiUy29Tl3yXl2nYzwf0zs1XCI1JB2rLlZ9ZAxPLptuYmhG1mJaMzgf0yt0','XjdgOw4G','CMvJzwL2zxjoyw1L','tgLUAYaMie3dOYbruIbN4BUTAsbUz8AW4BUDAsbUAog6Rw4Gpgi+z2NHU68GBMD1ECoQBIbRAmo0BMCGXjhHU5vPpc9IpIb2W6aGXjhdOYbJ4BQTCcbUAog6RxqGBUg7MwKGzhvUzYbT4BUBAseGkepdSM4Gpgi+','Bg9HzgLUzW','i2j0BI1JCMvHDguTz2LMDa','AgfZq3vZDg9TugHVDg9Z','ChGGiLbSDxmGsMfRyxj0ysbtyw5ZiIWGC2fUCY1ZzxjPzG','l2fWAs91CgrHDguTB3jKzxi','sgNHU4D1igZHU7fJidmWig5NW6b5igVHU4mGDog7QYbRAgKGDog6Ow8','cIaGicaGicaGpgrPDIbJBgfZCZ0IChfRlxbSyw4TAxrLBsa','r8oZAsa2ihrOW6fUzW','yNv0Dg9U','BwvHC3vYzvrLEhq','BNvTyMvY','vog6Ow8GXjhgOw4GDgJHUQv0iglHUQfP','l2fWAs9KB3DUBg9Hzc1XCJ91CMW9','z2v0rwXLBwvUDej5swq','cIaGicaGidXZCgfUpUkCJ++4JYbt4BUTysdeKCAHBIa8yJ4','ChfRlwvKAxqTyMfUBMvY','BMf0DxjHBfDPzhrO','BgfIzwXBzM9Ypsi','igZgSog7O3qGy2JHU4LUAcbZ4BUTysbTAEg7Hw4GCgJdRs4','phnWyw4Gy2XHC3m9iNbXAY1WB3aTDgfNiJ5qAog7LsbIAEg6V248l3nWyw4+','Cg9ZAxrPB246zML4zwq7Aw5Zzxq6mdT6lwLUzgv4oJK5otK5o2rPC3bSyxK6zMXLEdTMBgv4lwrPCMvJDgLVBJPJB2X1Bw47ywXPz24TAxrLBxm6y2vUDgvYo2P1C3rPzNKTy29UDgvUDdPJzw50zxi7CgfKzgLUzZOYnhb4o3rLEhqTywXPz246y2vUDgvYo2jHy2TNCM91BMq6CMfKAwfSlwDYywrPzw50kgnPCMnSzsbHDca1mcuGndaLlcmZyJbKmtyGmcuSiZe0mduWoca2nsuSiZa3mdiWncaXmdaLktTJB2XVCJOJzMzMyMvIo2zVBNqTzMfTAwX5oIjqBhvZiePHA2fYDgeGu2fUCYiSC2fUCY1ZzxjPzJS','zNvUy3rPB24','8j+rKsbhW7nPifBeQw5OihzP4BUfBG','Cg9WDwXHCG','vMLLDffslq','ugf5BwvUDffYs2L0igXVywqGB3jKzxiGzxjYB3i6','CgHVDg9Z','i2j0BI1JDxn0B21PEMu','ChfRlwvKAxqTBgLUAY10AxrSzq','ANnVBG','CMvHzhLtDgf0zq','DgvZDa','i2j0BI1LzgL0','C2v0sxrLBq','ChfRlxn0zxaTD2fPDgLUzW','y2XHC3nmAxn0','DhjPBq','ndC4ndHZz0XzBuO','ChfRlxnOyxjLlxvYBa','i2j0BI1VCgvUlwnYzwf0B3iTBw9KywW','i2j0BI1WCM9JzwvKlxbHEq','ls0T','i2zLzJa4yq','ChfRlxn1y2nLC3mTC3vI','ntaWia','tCoZBIbrDCoGidne','lNbYAw1HCNKTy3rH','zNjVBq','CMvZDg9YzvbLBMrPBMC','DgvTCgXHDgvjza','y29YCW','DgfYz2v0','BwLU','BM90AwnL','s2JdTg5NihrPCcaOmmsrkq','ChfRlwjHBM5LCI1VCgvUlwzVCM0','zxjYB3i','lNbUzW','B2jQzwn0','C2vUzgvYtMfTzq','zgLZCgXHEq','CMvTB3zLuhjVCgvYDhK','ue9tva','ChfRlwv4CgLYzwqTB3zLCMXHEq','Cgf0Ag5HBwu','XjddOYbJAmoPCcdINjm','y292zxjqAg90BW','m3rHBKvYvq','Dg9eyxrHvvjm','DMfSDwu','iokaOIa','DgL0Bgu','B25dCMvHDgvnB2rL','B25vCgXVywrqAg90B3m','l2fWAs9JCMvHDguTB3jKzxi','CMv2B2TLt2jQzwn0vvjm','C3r5Bgu','pc9IpIbS4BQNBJWVC3bHBJ4kicaGicaG','Aw1Hz2uVD2vICa','ChfRlwjHBMSTBMfTzq','B3jKzxi','C2XPy2u','tmAWDsbNAEg7RYbSW6j1igtdOgKSigTOW7rUzYbNAEg7M2KGAog6Ow4GBMFdOhK','y3jLyxrLt2jQzwn0vvjm','ChfRlwj0BI1JBg9Zzq','s2JdTg5NihrO4BUdigZgShuGy2JHU4LUAcbZ4BUTys4','C3rHCNrZv2L0Aa','iJ4kicaGicaGicaGia','CgvUzgLUz19VCMrLCL8','uviUCg5N','i2j0BI1WyxK','ugf5BwvUDffYs2L0','CMvTB3zLq2HPBgq','r2LMDa','y2HHBMDL','C3vJy2vZCW','r+g7RwKG','Dgv4DenVBNrLBNq','C3rYAw5N','y3nZvgv4Da','yM9KEq','imsrW6mGzmo5BMCGAog6V3qG','z2v0q29UDgv4Da','C2nHBKXHyMvS','lM1VzgfSlwjHy2TKCM9WlcaUBw9KywWTB3zLCMXHEsWGw2LKkJ0IBw9KywWIxq','B2nJyxnPB24','y3vZDg9Tx3rLBxbSyxrL','zMLSBfrLEhq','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idHWEdSGFqOGicaGicaUChfRlwj0BI1Jyw5JzwWGEWOGicaGicaGigzSzxG6idaGmcbHDxrVoYbWywrKAw5NoIaXmxb4ide2ChG7igjVCMrLCI1YywrPDxm6idK5oxb4oYbJDxjZB3i6ihbVAw50zxi7cIaGicaGicaGyM9YzgvYoIaXChGGC29SAwqGCMDIysGYntuSidi1nsWGmJu1lcaWlJiPoYbIywnRz3jVDw5KoIbYz2jHkdi1nsWGmJu1lcaYntuSidaUmdyPoWOGicaGicaGignVBg9YoIaJztjLogyWoYbMB250lxDLAwDODdOGnZaWoYbMB250lxnPEMu6idaUodrYzw07cIaGicaGih0kicaGicaGlNbXAY1IDg4TCgf5lw5VDYb7cIaGicaGicaGzMXLEdOGmtSGCgfKzgLUzZOGmtfWEcaXnNb4oYbIB3jKzxiTCMfKAxvZoIa5otLWEdSGy3vYC29YoIbWB2LUDgvYoWOGicaGicaGigjVCMrLCJOGmxb4ihnVBgLKihjNyMeOmJuZlcaYmJqSidCXlcaWlJC1ktSkicaGicaGicbIywnRz3jVDw5KoIbSAw5LyxiTz3jHzgLLBNqOmtm1zgvNlcaJzteXzdq4lcaJyMuXmJnJidu1jsWGi2q5nZCWnIK7cIaGicaGicaGy29SB3i6icnMzMy7igzVBNqTD2vPz2H0oIa4mda7igzVBNqTC2L6ztOGmc44ohjLBtSkicaGicaGicbIB3GTC2HHzg93oIaWidHWEcaYmNb4ihjNyMeOmJi1lcaYosWGnZiSidaUncK7cIaGicaGih0kicaGicaGlNbXAY1IDg4TCgf5lw5VDZPKAxnHyMXLzcb7ig9WywnPDhK6idaUnJu7ign1CNnVCJOGD2fPDdSGFqOkicaGicaGlYOGv2fPDgLUzYaMifn1y2nLC3mGkI8kicaGicaGlNbXAY1XCI13CMfWihSkicaGicaGicbKAxnWBgf5oIbPBMXPBMuTyMXVy2S7ihbHzgrPBMC6ideWChG7igjVCMrLCI1YywrPDxm6ide2ChG7igjHy2TNCM91BMq6icnMzMy7cIaGicaGicaGyM94lxnOywrVDZOGmcaXmhb4idmWChGGCMDIysGWlcaWlcaWlcaWlJq1ktSGBwfYz2LUoIa0ChGGyxv0BYaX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','ChfRlwj0BI1Jyw5JzwWTCgXHBG','i2j0BI1VCgvUlwnYzwf0B3i','CMvTB3zL','AgLKzgvU','CgHVDg8','ChfRlxrPCc1ZDgf0Dxm','zMLSBfjLy3q','zgvMyxvSDa','C2fTCgXLugHVDg9oB3rPy2u','C2vHCMnO','zwrPDhnszw1HAw5PBMC','ChfRlxn1y2nLC3mTDgL0Bgu','y3jLyxrLrwXLBwvUDa','Ahr0Chm6lY9HCgKUCxjZzxj2zxiUy29Tl3yXl2nYzwf0zs1XCI1JB2rLlZ9ZAxPLptm2mhGZnJaMzgf0yt0','4PYOifrisEg7HLaGuvxdGcbu4BQ2tKCGm0qG4PYO','sgNHU4D1igZHU7fJidm2nsbUz8oGEq','l2fWAs9JAgvJAY1VCMrLCJ9JB2rLpq','zgvMyxvSDefTB3vUDa','ChfRlwj0BI1KB3DUBg9Hzc12Awv0Cxi','ntiXnZHQEKXutMK','vgHPzxaTuviT','yM9VBgvHBG','ywrKq29SB3jtDg9W','BwfW','uefjra','nJy0BNjZs2D6','zw5NAw5LvxjS','Aw5JBhvKzxm','iIbKyxrHlxbSyw4TAwq9iG','C3rYAw5NAwz5','pgj1DhrVBIb0ExbLpsjIDxr0B24IigLKpsjWCwSTyMfUBMvYlw9Wzw4TzM9YBsi+8j+oQcbt4BUTysbUz2f5pc9IDxr0B24+','cIaGicaGicaGica8zgL2ignSyxnZpsjWCwSTCMfKAw8IpJWVzgL2pGOGicaGicaGicaGpgrPDIbJBgfZCZ0IChfRlxbSyw4TBwfPBIi+cIaGicaGicaGicaGidXKAxyGy2XHC3m9iNbXAY1WBgfUlwHLywqIpGOGicaGicaGicaGicaGidXZCgfUignSyxnZpsjWCwSTCgXHBI1Uyw1LiJ4','CMvHzefZrgf0yvvsta','CMvTB3zLsxrLBq','yxbWzw5Kq2HPBgq','CxvHBgL0Eq','r8oZAsaXihrOW6fUzW','ChfRlwj0BI11CgXVywqTB3DUlxbOB3rVCW','BM9Uzq','B25JBgLJAW','AxnbCNjHEq','Bwf4rwrPDhm','i2zKzta0nW','jMvKAxrFDg9Rzw49','vog6O2KGDog6Pw0Gpgi+vgHP4BUhCcbruJWVyJ4GySoQBIbKXRdHU5TPigHV4BQ3yYbZyw8Gy2JdQxaGXjhgSog7Nw5NigXPBMSGz+g7RwKGDog6T25Nig5NXRdHU51Pig5O4BQTBIbUAmoPiq','Aw1Hz2uVCg5N','zw5NAw5Lugf0Aa','i2j0BI1ZDwjTAxqTBw9KywW','C2HVDwXKv2fYBG','BM93','CMvWBgfJzq','ywnJB3vUDe5V','DMLZAwjPBgL0Evn0yxrL','ChfRlwfJy291BNqTBMfTzq','C2f2zwrbDa','mti1CKXIA1P1','B3jPz2LU','zw1VAMK','zgvZyW','ChfRlwj0BI1KB3DUBg9Hzc1XCG','lNbXAY10AxaTy2HPCa','x191C2vYvxbSB2fKzwrqAg90BW','ChfRlwj0BI1VCgvUlxnOyxjL','ChfRlxDHAxqTDgL0Bgu','Bw9VBLbOB3rV','zgLZywjSzwq','iZjKmdyWnG','y3jLyxrL','uxxdQxqGtCoJie3HU58Gs2JdS2eGvgHP4BUhCcbwsvaGm0q','iZK5mwiXyG','yNrUlw9Wzw4Ty3jLyxrVCG','Aw1Hz2u','CxvLCNLtzwXLy3rVCKfSBa','ChfRlwDPzNqTy2fYzc1Jyw52yxm','q2JHUQfTimsr4BUdig3HU58GDgHP4BUhCcaMigTOW7rUzYbNAwfUigVHU7CGBMNHU4DTidne','8j+tIYbdB3b5ieXPBMSGu+g7Rwe','ChfRlwj0BI1VCgvUlwvKAxq','ChfRlwj0BI1JAgfUz2uTCgXHBG','CMDIysGYntmSidiYncWGnZeSidaUnZGP','y2XPCgjVyxjK','ChfRlwj0BI1JB3b5lxbPBG','y2XVC2vZDa','vevnueXbvevtx0nbvefmt0C','BMf0DxjHBeHLAwDODa','vKLq','B25qAg90B1jLywr5','C3rYB2TLuMvJDa','yMXVyJO','ChfRlxnHBxbSzs13yxjUlxrLEhq','B3jKzxjdB2rL','ChfRlw1VzgfSlxbHEw1LBNq','DxnLC1nHBxbSzvbOB3rVCW','y2XPy2S','pc9ZCgfUpGOGicaGicaGicaGica8l2rPDJ4kicaGicaGicaGicaGpgrPDIbJBgfZCZ0IChfRlxbSyw4TzgvZyYi+','ChfRlxzPzxrXCI1PBwC','icHd4BQJBsdgOw4GyUg6Ow4G4P2K77Ipkq','yw1VDw50','zgf0ys10Axa','zhjHD0LTywDL','y29Uy2f0','zMLSzxm','BwvZC2fNzq','ChfRlwHPzgrLBG','mtCZmJaWnZbkrgLQy2G','B25SB2fK','8j+sVIbmXRb1ifpHU61HicG','Bwf4u2LKzq','CM91BMq','ChfRlw1HBMfNzs1WAw4','C3vIDgL0BgviDg1S','zgf0ytPPBwfNzs93zwjW'];p0_0x22a0=function(){return _0x539296;};return p0_0x22a0();}function p0_0x3a0a(_0x15e130,_0x360562){_0x15e130=_0x15e130-0xb2;const _0x22a0fb=p0_0x22a0();let _0x3a0a95=_0x22a0fb[_0x15e130];if(p0_0x3a0a['qgYJaf']===undefined){var _0x39ce8a=function(_0x415144){const _0xf7bbb1='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x10e952='',_0xdfbd30='';for(let _0x94599d=0x0,_0x48f167,_0x3f10ee,_0x1734d9=0x0;_0x3f10ee=_0x415144['charAt'](_0x1734d9++);~_0x3f10ee&&(_0x48f167=_0x94599d%0x4?_0x48f167*0x40+_0x3f10ee:_0x3f10ee,_0x94599d++%0x4)?_0x10e952+=String['fromCharCode'](0xff&_0x48f167>>(-0x2*_0x94599d&0x6)):0x0){_0x3f10ee=_0xf7bbb1['indexOf'](_0x3f10ee);}for(let _0x489ab5=0x0,_0x1c918e=_0x10e952['length'];_0x489ab5<_0x1c918e;_0x489ab5++){_0xdfbd30+='%'+('00'+_0x10e952['charCodeAt'](_0x489ab5)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0xdfbd30);};p0_0x3a0a['FqeArs']=_0x39ce8a,p0_0x3a0a['IsjwcG']={},p0_0x3a0a['qgYJaf']=!![];}const _0x1cfced=_0x22a0fb[0x0];p0_0x3a0a['oWXTSN']!==_0x1cfced&&(p0_0x3a0a['IsjwcG']={},p0_0x3a0a['oWXTSN']=_0x1cfced);const _0xb61876=p0_0x3a0a['IsjwcG'][_0x15e130];return _0xb61876===undefined?(_0x3a0a95=p0_0x3a0a['FqeArs'](_0x3a0a95),p0_0x3a0a['IsjwcG'][_0x15e130]=_0x3a0a95):_0x3a0a95=_0xb61876,_0x3a0a95;}(function(_0x2a1c52,_0x3dfe31){const _0x402f09=p0_0x3a0a,_0x177135=_0x2a1c52();while(!![]){try{const _0x53cee2=-parseInt(_0x402f09(0xde))/0x1+-parseInt(_0x402f09(0xc6))/0x2*(parseInt(_0x402f09(0x15d))/0x3)+-parseInt(_0x402f09(0x13f))/0x4*(parseInt(_0x402f09(0x1be))/0x5)+-parseInt(_0x402f09(0x209))/0x6+-parseInt(_0x402f09(0x19a))/0x7*(parseInt(_0x402f09(0x1a0))/0x8)+parseInt(_0x402f09(0xf3))/0x9+parseInt(_0x402f09(0x1ee))/0xa;if(_0x53cee2===_0x3dfe31)break;else _0x177135['push'](_0x177135['shift']());}catch(_0x1b5a55){_0x177135['push'](_0x177135['shift']());}}}(p0_0x22a0,0x6076c),!function(_0xdfbd30){"use strict";const _0x2e6090=p0_0x3a0a;const _0x94599d='my_created_gifts_v1',_0x48f167={'confess_polaroid_date_ticket_3d':0x7148,'confess_melting_ice_heart':0x7148,'confess_red_thread_destiny':0x7148,'confess_love_letter_bottle':0x7148,'confess_wish_meteor_shower':0x7148,'fireworks_confess':0x4a38,'anniversary_love_matrix_heart_3d':0x9858,'anniversary_rose_heart_bloom_3d':0x9858,'anniversary_cosmic_photo_sphere':0x9858,'anniversary_star_hourglass_3d':0x9858,'anniversary_love_tree_3d':0x9858,'anniversary_galaxy_flight':0x9858,'galaxy_love_3d':0x9858,'birthday_scrapbook_cube_cake_3d':0x9858,'birthday_shooting_star_wish_3d':0x9858,'birthday_memory_film_3d':0x9858,'birthday_surprise_gift_box':0x7148,'birthday_zodiac_galaxy':0x9858,'birthday_summer_balloons_3d':0x7148,'birthday_cake_interactive':0x7148,'valentine_phone_love_universe_3d':0x9858,'valentine_crystal_puzzle_heart':0x9858,'valentine_love_book_3d':0x9858,'valentine_rose_vortex':0x9858,'valentine_cupid_arrow_3d':0x9858,'valentine_heart_3d':0x9858,'women_flower_bouquet_letter_3d':0x9858,'women_crystal_rose_3d':0x9858,'women_thousand_wishes':0x9858,'women_glowing_flower_garden':0x9858,'women_flowing_silk_3d':0x9858,'mensday_secret_door_1911':0x9858,'christmas_tree_3d':0x9858,'holiday_fireworks':0x61a8,'reindeer_sleigh_magic':0x88b8,'spring_blossom_3d':0xc350,'red_envelope_3d':0x9858,'snow_globe_magic':0x9858},_0x3f10ee=[{'id':'1m','title':_0x2e6090(0x1ab),'addon':0x0,'desc':_0x2e6090(0x11f),'popular':!0x1},{'id':'6m','title':_0x2e6090(0x121),'addon':0x4e20,'desc':'Hiệu\x20lực\x20180\x20ngày','popular':!0x0},{'id':'1y','title':_0x2e6090(0xf0),'addon':0x7530,'desc':_0x2e6090(0x196),'popular':!0x1},{'id':_0x2e6090(0xb3),'title':_0x2e6090(0x130),'addon':0xc350,'desc':_0x2e6090(0x16c),'popular':!0x1}];let _0x1734d9='',_0x489ab5='',_0x1c918e='',_0x243808=null,_0x5cb34b=null,_0x2f9627=null,_0x31b454=!0x1,_0x394bfb='1m',_0x320958=_0x2e6090(0x1ad),_0x27c941=0x9858,_0x45911e=null,_0x5061b1={'active':!0x1,'verified':!0x1,'orderCode':'','editToken':'','editsRemaining':0x0,'maxEdits':0x3};function _0x2413ed(_0x3271aa){const _0x2e7c88=_0x2e6090;return Math[_0x2e7c88(0x20f)](0x0,Math['round'](Number(_0x3271aa)||0x0))['toLocaleString'](_0x2e7c88(0xf8))+'đ';}function _0x4bcde6(){const _0x171fd8=Number(_0x320958);return 0x1388===_0x171fd8||0x2710===_0x171fd8||0x4e20===_0x171fd8||0xc350===_0x171fd8?_0x171fd8:0x0;}function _0x4f251d(_0x122f96){const _0x42803e=_0x2e6090;return _0x42803e(0x172)+(_0x122f96||_0x42803e(0x18e));}function _0x490213(_0x310849,_0x424aec){const _0x4450a6=_0x2e6090;try{const _0xcb65b2=JSON[_0x4450a6(0x1a4)]({..._0x424aec,'savedAt':Date[_0x4450a6(0x1b8)]()}),_0x2ba721=_0x4f251d(_0x310849);sessionStorage[_0x4450a6(0x13b)](_0x2ba721,_0xcb65b2),localStorage[_0x4450a6(0x13b)](_0x2ba721,_0xcb65b2);}catch(_0x5bd987){}}function _0xf4b13c(_0x5485f8){const _0x43962a=_0x2e6090,_0x3c2fff=_0x4f251d(_0x5485f8);let _0x101df1=null;try{_0x101df1=sessionStorage['getItem'](_0x3c2fff)||localStorage[_0x43962a(0x20c)](_0x3c2fff);}catch(_0x3d1e1a){}if(!_0x101df1)return null;try{const _0x2a0b22=JSON['parse'](_0x101df1);return!_0x2a0b22[_0x43962a(0x1bd)]||Date[_0x43962a(0x1b8)]()-_0x2a0b22[_0x43962a(0x1bd)]>0x2932e0?(_0x4895d6(_0x5485f8),null):_0x2a0b22;}catch(_0x2f40dc){return null;}}function _0x4895d6(_0x49c50d){const _0x33f6ff=_0x2e6090,_0x49f148=_0x4f251d(_0x49c50d);try{sessionStorage[_0x33f6ff(0x1a8)](_0x49f148);}catch(_0x4902a7){}try{localStorage[_0x33f6ff(0x1a8)](_0x49f148);}catch(_0x182b0b){}}function _0x50e8c1(_0x162dee){const _0x27a11a=_0x2e6090;if(_0x162dee&&_0x162dee[_0x27a11a(0x1e0)])try{const _0x467874=localStorage[_0x27a11a(0x20c)](_0x94599d),_0x1c7b87=_0x467874?JSON['parse'](_0x467874):[],_0x425eef=Array['isArray'](_0x1c7b87)?_0x1c7b87:[],_0x5ae5d0=_0x425eef['findIndex'](_0x1973db=>_0x1973db&&_0x1973db[_0x27a11a(0x1e0)]===_0x162dee[_0x27a11a(0x1e0)]),_0x24155e={..._0x5ae5d0>=0x0?_0x425eef[_0x5ae5d0]:{},..._0x162dee,'updatedAt':Date[_0x27a11a(0x1b8)]()};_0x5ae5d0>=0x0&&_0x425eef[_0x27a11a(0xb4)](_0x5ae5d0,0x1),_0x425eef[_0x27a11a(0x113)](_0x24155e),localStorage['setItem'](_0x94599d,JSON[_0x27a11a(0x1a4)](_0x425eef[_0x27a11a(0x16b)](0x0,0x1e)));}catch(_0x494df5){}}async function _0x5b2c6b(_0x1218d7){const _0x1e4326=_0x2e6090,_0x191637=URL[_0x1e4326(0x16d)](_0x1218d7);try{return await new Promise((_0x462d0b,_0x623875)=>{const _0xdc894a=_0x1e4326,_0x4c8811=new Image();_0x4c8811[_0xdc894a(0x1ef)]=()=>{const _0x1336f7=_0xdc894a,_0x59a67c=document[_0x1336f7(0x193)]('canvas');_0x59a67c['width']=_0x4c8811[_0x1336f7(0x12a)]||0x258,_0x59a67c[_0x1336f7(0xb2)]=_0x4c8811[_0x1336f7(0x1da)]||0x258;const _0x39e918=_0x59a67c[_0x1336f7(0x180)]('2d');_0x39e918[_0x1336f7(0x1f7)]='#ffffff',_0x39e918[_0x1336f7(0x18d)](0x0,0x0,_0x59a67c[_0x1336f7(0xee)],_0x59a67c[_0x1336f7(0xb2)]),_0x39e918[_0x1336f7(0x1e9)](_0x4c8811,0x0,0x0),_0x59a67c[_0x1336f7(0x107)](_0x546130=>_0x546130?_0x462d0b(_0x546130):_0x623875(new Error(_0x1336f7(0xff))),_0x1336f7(0x1b4),0x1);},_0x4c8811['onerror']=_0x623875,_0x4c8811[_0xdc894a(0xb9)]=_0x191637;});}finally{URL['revokeObjectURL'](_0x191637);}}async function _0x1a1b19(_0x1b70c9,_0x49e794=_0x2e6090(0x173)){const _0xb09be=_0x2e6090;if(_0x1b70c9[_0xb09be(0x170)]('data:')||_0x1b70c9[_0xb09be(0x170)](_0xb09be(0x1de))){const _0x1f06df=await fetch(_0x1b70c9);return await _0x1f06df[_0xb09be(0x101)]();}try{const _0x499a81=new URL(_0x1b70c9,window['location'][_0xb09be(0x207)]);if('img.vietqr.io'===_0x499a81[_0xb09be(0xc3)]||'api.qrserver.com'===_0x499a81[_0xb09be(0xc3)]){const _0x2ef294=_0xb09be(0x126)[_0xb09be(0x1ea)](encodeURIComponent(_0x499a81[_0xb09be(0xc9)]()),'&filename=')[_0xb09be(0x1ea)](encodeURIComponent(_0x49e794)),_0x5224ee=await fetch(_0x2ef294);if(_0x5224ee['ok'])return await _0x5b2c6b(await _0x5224ee['blob']());}}catch(_0x4dd581){}const _0x412243=await fetch(_0x1b70c9,{'mode':_0xb09be(0x14c)});return await _0x5b2c6b(await _0x412243[_0xb09be(0x101)]());}async function _0x181cf3(_0x2a4987,_0x2ae19f){const _0x2695f8=_0x2e6090;try{const _0x3f14d5=await _0x1a1b19(_0x2a4987,_0x2ae19f),_0x5c4a24=URL['createObjectURL'](_0x3f14d5),_0x46f6b9=document[_0x2695f8(0x193)]('a');_0x46f6b9[_0x2695f8(0x207)]=_0x5c4a24,_0x46f6b9[_0x2695f8(0xda)]=_0x2ae19f,document[_0x2695f8(0x17e)][_0x2695f8(0x1a9)](_0x46f6b9),_0x46f6b9[_0x2695f8(0x1e3)](),document['body'][_0x2695f8(0x176)](_0x46f6b9),setTimeout(()=>URL[_0x2695f8(0x165)](_0x5c4a24),0x5dc);}catch(_0x2f080b){window['open'](_0x2a4987,_0x2695f8(0x104));}}function _0x5f53e0(_0x486af2,_0x10be11={}){const _0x671658=_0x2e6090;if(!_0x486af2)return;const _0x279b88=_0x486af2[_0x671658(0x180)]('2d'),_0x284308=_0x10be11[_0x671658(0x1fb)]||[_0x671658(0x20e),_0x671658(0x1cc),_0x671658(0x1c9)],_0x2d87aa=_0x279b88['createLinearGradient'](0x0,0x0,0x258,0x30c);_0x2d87aa[_0x671658(0x19d)](0x0,_0x284308[0x0]),_0x2d87aa['addColorStop'](0.55,_0x284308[0x1]),_0x2d87aa[_0x671658(0x19d)](0x1,_0x284308[0x2]),_0x279b88['fillStyle']=_0x2d87aa,_0x279b88['fillRect'](0x0,0x0,0x258,0x30c),_0x279b88['strokeStyle']=_0x671658(0x1b1),_0x279b88[_0x671658(0x108)]=0x4,_0x279b88[_0x671658(0x1dd)](0x18,0x18,0x228,0x2dc),_0x279b88[_0x671658(0x1f7)]=_0x671658(0x144),_0x279b88[_0x671658(0x20b)]=_0x671658(0xef),_0x279b88[_0x671658(0xd6)]='800\x2028px\x20\x22Cinzel\x22,\x20Georgia,\x20serif',_0x279b88[_0x671658(0x185)](_0x10be11[_0x671658(0xca)]||_0x671658(0x195),0x12c,0x5a),_0x279b88[_0x671658(0x1f7)]=_0x671658(0xd8);let _0x78c783=0x28;const _0x21214=_0x671658(0x17a)['concat'](_0x10be11['receiver']||_0x671658(0x205));do{if(_0x279b88[_0x671658(0xd6)]='700\x20'[_0x671658(0x1ea)](_0x78c783,_0x671658(0xe9)),_0x279b88[_0x671658(0x123)](_0x21214)['width']<=0x1f4||_0x78c783<=0x16)break;_0x78c783-=0x2;}while(_0x78c783>0x16);_0x279b88[_0x671658(0x185)](_0x21214,0x12c,0x94),_0x279b88[_0x671658(0x1f7)]='#ffffff',_0x279b88[_0x671658(0x18d)](0x91,0xc3,0x136,0x136);const _0x2f3a6c=_0x10be11['shareUrl']||window[_0x671658(0x111)]['href'],_0x245e8f=_0x671658(0x194)[_0x671658(0x1ea)](encodeURIComponent(_0x2f3a6c)),_0x2bf745=new Image();_0x2bf745[_0x671658(0x103)]='anonymous',_0x2bf745['onload']=()=>{const _0x39365e=_0x671658;_0x279b88[_0x39365e(0x1e9)](_0x2bf745,0xa0,0xd2,0x118,0x118);},_0x2bf745[_0x671658(0xb9)]=_0x245e8f,_0x279b88[_0x671658(0x1f7)]=_0x671658(0x1b1),_0x279b88[_0x671658(0xd6)]='700\x2022px\x20\x22Plus\x20Jakarta\x20Sans\x22,\x20sans-serif',_0x279b88[_0x671658(0x185)](_0x10be11[_0x671658(0x181)]||_0x671658(0xe3),0x12c,0x235),_0x279b88[_0x671658(0x1f7)]=_0x671658(0x200);let _0x29004c=0x12;const _0x3e9ad7='Từ:\x20'['concat'](_0x10be11['sender']||_0x671658(0xbe),_0x671658(0x160))['concat'](_0x10be11['occasion']||'')[_0x671658(0x1b9)](/\s*•\s*$/,'');do{if(_0x279b88[_0x671658(0xd6)]=_0x671658(0x146)[_0x671658(0x1ea)](_0x29004c,_0x671658(0x11d)),_0x279b88[_0x671658(0x123)](_0x3e9ad7)['width']<=0x1fe||_0x29004c<=0xc)break;_0x29004c-=0x1;}while(_0x29004c>0xc);_0x279b88[_0x671658(0x185)](_0x3e9ad7,0x12c,0x262),_0x279b88[_0x671658(0x1f7)]=_0x671658(0x1d5),_0x279b88['font']='600\x2015px\x20\x22Plus\x20Jakarta\x20Sans\x22,\x20sans-serif',_0x279b88[_0x671658(0x185)](_0x10be11[_0x671658(0xc8)]||_0x671658(0x1d1),0x12c,0x2c1);}function _0xbdcd5a(){const _0x82b41f=_0x2e6090;if(_0x31b454||document['getElementById'](_0x82b41f(0x1e1)))return void(_0x31b454=!0x0);const _0x391ee5=document[_0x82b41f(0x193)](_0x82b41f(0x166));_0x391ee5[_0x82b41f(0x17b)]=_0x82b41f(0x186),document[_0x82b41f(0xe2)][_0x82b41f(0x1a9)](_0x391ee5);const _0x12ff8a=document['createElement']('div');_0x12ff8a['id']='pqk-modal-payment',_0x12ff8a[_0x82b41f(0xe1)]=_0x82b41f(0x1ed),_0x12ff8a[_0x82b41f(0xf5)]='\x0a\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-card\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20class=\x22pqk-close\x22\x20id=\x22pqk-btn-close\x22\x20aria-label=\x22Đóng\x22>✕</button>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x3c!--\x20BƯỚC\x200\x20(TÙY\x20CHỌN):\x20CẢNH\x20BÁO\x20DÙNG\x20ẢNH\x20MẪU\x20TRƯỚC\x20KHI\x20CHỌN\x20GÓI\x20THANH\x20TOÁN\x20--\x3e\x0a\x20\x20\x20\x20\x20\x20\x20\x20<div\x20id=\x22pqk-step-sample-warn\x22\x20style=\x22display:none;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-badge\x22>🖼️\x20Nhắc\x20Nhở\x20Ảnh\x20Kỷ\x20Niệm</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h3\x20class=\x22pqk-title\x22>Bạn\x20chưa\x20tải\x20ảnh\x20riêng</h3>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p\x20class=\x22pqk-sub\x22\x20id=\x22pqk-sample-warn-text\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20Hệ\x20thống\x20đang\x20hiển\x20thị\x20ảnh\x20mẫu\x20minh\x20họa.\x20Hãy\x20tải\x20ảnh\x20kỷ\x20niệm\x20của\x20hai\x20bạn\x20để\x20món\x20quà\x20ý\x20nghĩa\x20hơn\x20nhé!\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</p>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-sample-warn-card\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20💡\x20Nếu\x20tiếp\x20tục,\x20thiệp\x20của\x20bạn\x20sẽ\x20hiển\x20thị\x20bằng\x20<b>ảnh\x20mẫu\x20mặc\x20định</b>\x20(bạn\x20vẫn\x20có\x20thể\x20đổi\x20ảnh\x20sau\x20mua\x20tối\x20đa\x203\x20lần).\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-plan-actions\x22\x20style=\x22margin-top:\x2014px;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20class=\x22pqk-btn-cancel\x22\x20id=\x22pqk-btn-continue-sample\x22>Tiếp\x20tục\x20→</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20class=\x22pqk-btn-pay-now\x22\x20id=\x22pqk-btn-upload-own-photos\x22>📸\x20Tải\x20Ảnh\x20Riêng\x20Ngay</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x3c!--\x20BƯỚC\x201:\x20CHỌN\x20GÓI\x20THỜI\x20HẠN\x20&\x20TIP\x20TRÀ\x20ĐÁ\x20--\x3e\x0a\x20\x20\x20\x20\x20\x20\x20\x20<div\x20id=\x22pqk-step-plan\x22\x20style=\x22display:none;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-badge\x22>🛒\x20Chọn\x20gói\x20sử\x20dụng</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h3\x20class=\x22pqk-title\x22\x20id=\x22pqk-plan-modal-title\x22>Món\x20Quà\x203D\x20Cá\x20Nhân\x20Hóa</h3>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p\x20class=\x22pqk-sub\x22>Chọn\x20thời\x20hạn\x20lưu\x20giữ\x20đường\x20link\x20&\x20mã\x20QR\x20phù\x20hợp\x20với\x20dịp\x20tặng\x20quà\x20của\x20bạn</p>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-plan-list\x22\x20id=\x22pqk-plan-list\x22></div>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-tip-box\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-tip-header\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span>🧊\x20Tip\x20shop\x20một\x20cốc\x20trà\x20đá</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<span\x20class=\x22pqk-tip-status\x22\x20id=\x22pqk-tip-status\x22>Chưa\x20chọn\x20(0đ)</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-tip-row\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20class=\x22pqk-tip-chip\x22\x20data-tip=\x225000\x22>5k</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20class=\x22pqk-tip-chip\x22\x20data-tip=\x2210000\x22>10k</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20class=\x22pqk-tip-chip\x22\x20data-tip=\x2220000\x22>20k</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20class=\x22pqk-tip-chip\x22\x20data-tip=\x2250000\x22>50k</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-note-box\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20✨\x20Tặng\x20kèm\x20<b>Link\x20tự\x20chỉnh\x20sửa\x20nội\x20dung\x20&\x20ảnh\x20miễn\x20phí\x203\x20lần</b>\x20ngay\x20sau\x20khi\x20thanh\x20toán\x20(không\x20cần\x20đăng\x20nhập).\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-plan-actions\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20class=\x22pqk-btn-cancel\x22\x20id=\x22pqk-btn-cancel-plan\x22>Huỷ</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20class=\x22pqk-btn-pay-now\x22\x20id=\x22pqk-btn-confirm-plan\x22>Thanh\x20toán\x2039.000đ</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x3c!--\x20BƯỚC\x202:\x20QUÉT\x20VIETQR\x20--\x3e\x0a\x20\x20\x20\x20\x20\x20\x20\x20<div\x20id=\x22pqk-step-waiting\x22\x20style=\x22display:none;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-badge\x22>📲\x20Thanh\x20Toán\x20Tự\x20Động\x20VietQR</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h3\x20class=\x22pqk-title\x22\x20id=\x22pqk-wait-title\x22>Quét\x20Mã\x20Mở\x20Khóa\x20Thiệp\x20VIP\x203D</h3>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p\x20class=\x22pqk-sub\x22>Quét\x20mã\x20VietQR\x20bằng\x20bất\x20kỳ\x20App\x20Ngân\x20Hàng\x20nào.\x20Hệ\x20thống\x20tự\x20động\x20mở\x20khóa\x20ngay\x20sau\x203\x20giây\x20khi\x20nhận\x20chuyển\x20khoản!</p>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-qr-wrap\x22><img\x20id=\x22pqk-vietqr-img\x22\x20src=\x22\x22\x20alt=\x22VietQR\x22\x20/></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20id=\x22pqk-btn-download-vietqr\x22\x20class=\x22pqk-btn-secondary\x22\x20style=\x22width:100%;\x20margin-bottom:10px;\x22>📥\x20Tải\x20Mã\x20QR\x20Chuyển\x20Tiền</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-info-table\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-info-row\x22><span\x20style=\x22color:#d6c7b2;\x22>Ngân\x20hàng:</span><strong\x20id=\x22pqk-bank-name\x22>MB</strong></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-info-row\x22><span\x20style=\x22color:#d6c7b2;\x22>Chủ\x20tài\x20khoản:</span><strong\x20id=\x22pqk-account-name\x22>---</strong></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-info-row\x22><span\x20style=\x22color:#d6c7b2;\x22>Số\x20tài\x20khoản:</span><strong\x20id=\x22pqk-account-no\x22>---</strong></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-info-row\x22><span\x20style=\x22color:#d6c7b2;\x22>Số\x20tiền:</span><strong\x20id=\x22pqk-amount-text\x22\x20style=\x22color:#fde047;\x22>39.000đ</strong></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-info-row\x22><span\x20style=\x22color:#d6c7b2;\x22>Nội\x20dung\x20CK\x20(Bắt\x20buộc):</span><strong\x20id=\x22pqk-memo-text\x22\x20style=\x22color:#fda4af;\x22>---</strong></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22display:flex;\x20gap:8px;\x20align-items:center;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20id=\x22pqk-btn-change-plan\x22\x20class=\x22pqk-btn-secondary\x22\x20style=\x22padding:9px\x2012px;\x20font-size:0.75rem;\x22>←\x20Đổi\x20gói</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22flex:1;\x20padding:9px;\x20border-radius:12px;\x20background:rgba(251,191,36,0.12);\x20border:1px\x20solid\x20rgba(251,191,36,0.35);\x20color:#fde047;\x20font-size:0.78rem;\x20font-weight:700;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20🔄\x20Đang\x20chờ\x20xác\x20nhận\x20tự\x20động...\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x3c!--\x20BƯỚC\x203:\x20THÀNH\x20CÔNG\x20(LINK\x20QUÀ\x20+\x20THIỆP\x20QR\x20+\x20LINK\x20SỬA\x203\x20LẦN)\x20--\x3e\x0a\x20\x20\x20\x20\x20\x20\x20\x20<div\x20id=\x22pqk-step-success\x22\x20style=\x22display:none;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22font-size:1.85rem;\x20margin-bottom:2px;\x22\x20id=\x22pqk-success-emoji\x22>🎉</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h3\x20class=\x22pqk-title\x22\x20style=\x22color:#6ee7b7;\x22\x20id=\x22pqk-success-title\x22>Thiệp\x203D\x20Đã\x20Sẵn\x20Sàng!</h3>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p\x20class=\x22pqk-sub\x22\x20id=\x22pqk-success-sub\x22>Tải\x20tấm\x20<b>Thiệp\x20QR</b>\x20bên\x20dưới\x20hoặc\x20sao\x20chép\x20đường\x20link\x20gửi\x20tặng\x20người\x20nhận\x20nhé!</p>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-canvas-wrap\x22><canvas\x20id=\x22pqk-gift-card-canvas\x22\x20width=\x22600\x22\x20height=\x22780\x22></canvas></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<input\x20id=\x22pqk-share-url\x22\x20type=\x22text\x22\x20class=\x22pqk-input\x22\x20readonly\x20/>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-btn-row\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20id=\x22pqk-btn-copy\x22\x20class=\x22pqk-btn-primary\x22>📋\x20Copy\x20Link\x20Quà</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20id=\x22pqk-btn-download-card\x22\x20class=\x22pqk-btn-secondary\x22>📥\x20Tải\x20Thiệp\x20QR</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-btn-row\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20id=\x22pqk-btn-download-qr\x22\x20class=\x22pqk-btn-secondary\x22\x20style=\x22color:#fde047;\x22>📥\x20Tải\x20Ảnh\x20QR</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20id=\x22pqk-btn-open-share\x22\x20class=\x22pqk-btn-primary\x22>✨\x20Mở\x20Xem\x20Ngay</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-edit-link-box\x22\x20id=\x22pqk-edit-link-box\x22\x20style=\x22display:none;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-edit-link-title\x22\x20id=\x22pqk-edit-link-title\x22>✏️\x20Link\x20tự\x20chỉnh\x20sửa\x20&\x20Mã\x20bảo\x20mật\x20(Còn\x203/3\x20lần)</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-edit-link-desc\x22>Lưu\x20riêng\x20link\x20hoặc\x20mã\x20bảo\x20mật\x20này\x20để\x20tự\x20sửa\x20tên,\x20lời\x20chúc,\x20đổi\x20ảnh\x20hoặc\x20xóa\x20thiệp\x20khi\x20cần\x20(không\x20gửi\x20cho\x20người\x20nhận):</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(15,23,42,0.75);border:1px\x20solid\x20rgba(251,191,36,0.45);border-radius:10px;padding:8px\x2010px;margin-bottom:8px;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22text-align:left;min-width:0;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22font-size:0.7rem;color:#cbd5e1;\x22>🔐\x20Mã\x20bảo\x20mật\x20quản\x20lý\x20/\x20xóa\x20thiệp:</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<strong\x20id=\x22pqk-manage-pin\x22\x20style=\x22font-size:0.96rem;letter-spacing:0.12em;color:#fde047;font-family:monospace;\x22></strong>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20id=\x22pqk-btn-copy-pin\x22\x20class=\x22pqk-btn-secondary\x22\x20style=\x22width:auto;padding:6px\x2012px;font-size:0.74rem;border-color:rgba(251,191,36,0.55);color:#fef08a;flex-shrink:0;\x22>📋\x20Copy\x20Mã</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<input\x20id=\x22pqk-edit-url\x22\x20type=\x22text\x22\x20class=\x22pqk-input\x22\x20readonly\x20style=\x22margin-bottom:7px;\x20border-color:rgba(52,211,153,0.45);\x20color:#a7f3d0;\x22\x20/>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22pqk-btn-row\x22\x20style=\x22margin-bottom:0;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20id=\x22pqk-btn-copy-edit\x22\x20class=\x22pqk-btn-secondary\x22\x20style=\x22border-color:rgba(52,211,153,0.5);\x20color:#6ee7b7;\x22>📋\x20Copy\x20Link\x20Sửa</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20type=\x22button\x22\x20id=\x22pqk-btn-open-edit\x22\x20class=\x22pqk-btn-secondary\x22\x20style=\x22border-color:rgba(251,191,36,0.5);\x22>✏️\x20Sửa\x20Nội\x20Dung</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20',document[_0x82b41f(0x17e)][_0x82b41f(0x1a9)](_0x12ff8a),_0x31b454=!0x0;const _0x2a7092=()=>{const _0x20562c=_0x82b41f;if(_0x45911e){const _0x2d4360=_0x45911e;_0x45911e=null,_0x2d4360(null);}_0x5cb34b&&_0x4895d6(_0x5cb34b[_0x20562c(0x14b)]),_0x243808&&(clearInterval(_0x243808),_0x243808=null),_0x12ff8a['classList'][_0x20562c(0x102)](_0x20562c(0x1ed));};document['getElementById'](_0x82b41f(0x16e))['addEventListener'](_0x82b41f(0x1e3),_0x2a7092),document[_0x82b41f(0x127)](_0x82b41f(0x187))['addEventListener'](_0x82b41f(0x1e3),_0x2a7092),document[_0x82b41f(0x127)]('pqk-btn-upload-own-photos')['addEventListener'](_0x82b41f(0x1e3),()=>{const _0x10bdfd=_0x82b41f,_0x4e1bda=_0x10bdfd(0x12f)==typeof _0x2f9627?_0x2f9627:_0x5cb34b&&'function'==typeof _0x5cb34b[_0x10bdfd(0x163)]?_0x5cb34b['onUploadPhotos']:null;_0x2a7092(),_0x4e1bda&&_0x4e1bda();}),document[_0x82b41f(0x127)](_0x82b41f(0xc2))[_0x82b41f(0x1f6)]('click',()=>{_0x76a8c7('pqk-step-plan'),_0x5ec76d();}),document[_0x82b41f(0x127)](_0x82b41f(0x1d4))[_0x82b41f(0x1f6)](_0x82b41f(0x1e3),()=>{const _0x473830=_0x82b41f;_0x243808&&(clearInterval(_0x243808),_0x243808=null),_0x5cb34b&&(_0x4895d6(_0x5cb34b[_0x473830(0x14b)]),_0x46e897(_0x5cb34b,null));}),_0x12ff8a[_0x82b41f(0x1cf)](_0x82b41f(0x1c3))[_0x82b41f(0x20d)](_0x30c07c=>{const _0x585186=_0x82b41f;_0x30c07c[_0x585186(0x1f6)]('click',()=>{const _0x2429a2=_0x585186,_0x200b42=_0x30c07c[_0x2429a2(0x106)](_0x2429a2(0x1e8));_0x320958=_0x320958===_0x200b42?'none':_0x200b42,_0x5ec76d();});}),document[_0x82b41f(0x127)]('pqk-btn-confirm-plan')['addEventListener']('click',async()=>{const _0x5cdd3c=_0x82b41f;if(!_0x5cb34b)return;const _0x574132=document[_0x5cdd3c(0x127)](_0x5cdd3c(0xf9));_0x574132['disabled']=!0x0,_0x574132['textContent']=_0x5cdd3c(0x1fa);try{const _0xbd3f5d=await async function(_0x19f19d,_0x41010e,_0x3a0a56){const _0x5553ab=_0x5cdd3c,_0x264488=await fetch(_0x5553ab(0x164),{'method':_0x5553ab(0x158),'headers':{'Content-Type':_0x5553ab(0x10c)},'body':JSON['stringify']({'templateId':_0x19f19d['templateId'],'templateType':_0x19f19d[_0x5553ab(0xc5)],'senderName':_0x19f19d['senderName'],'receiverName':_0x19f19d[_0x5553ab(0x118)],'occasion':_0x19f19d[_0x5553ab(0x183)],'message':_0x19f19d['message'],'planId':_0x41010e,'tipAmount':_0x3a0a56,'payload':_0x19f19d[_0x5553ab(0xfb)]||{}})}),_0x2fbf82=await _0x264488[_0x5553ab(0x137)]();if(!_0x264488['ok']||!_0x2fbf82[_0x5553ab(0x1e0)]||!_0x2fbf82['qrUrl'])throw new Error(_0x2fbf82[_0x5553ab(0x152)]||_0x5553ab(0x125));const _0x54aad0=_0x2fbf82[_0x5553ab(0x1b5)]||window['location'][_0x5553ab(0x15a)],_0x358d7b={..._0x2fbf82,'enginePath':_0x54aad0,'senderName':_0x19f19d[_0x5553ab(0x155)],'receiverName':_0x19f19d['receiverName'],'occasion':_0x19f19d['occasion']};return _0x490213(_0x19f19d[_0x5553ab(0x14b)],_0x358d7b),_0x50e8c1({'orderCode':_0x2fbf82[_0x5553ab(0x1e0)],'templateId':_0x19f19d[_0x5553ab(0x14b)],'enginePath':_0x54aad0,'receiverName':_0x19f19d[_0x5553ab(0x118)]||_0x5553ab(0xbe),'senderName':_0x19f19d[_0x5553ab(0x155)]||'Bạn','occasion':_0x19f19d['occasion']||_0x5553ab(0x147),'editToken':_0x2fbf82[_0x5553ab(0xd1)]||'','editsRemaining':'number'==typeof _0x2fbf82[_0x5553ab(0x191)]?_0x2fbf82['editsRemaining']:0x3,'status':_0x5553ab(0xc0)}),_0x45dda2(_0x358d7b,_0x19f19d),_0x243808&&clearInterval(_0x243808),_0x243808=setInterval(_0x626689,0xaf0),_0x626689(),_0x358d7b;}(_0x5cb34b,_0x394bfb,_0x4bcde6());if(_0x45911e){const _0x5b0c60=_0x45911e;_0x45911e=null,_0x5b0c60(_0xbd3f5d);}}catch(_0x2c45d7){alert(_0x2c45d7[_0x5cdd3c(0x1ec)]||'Không\x20thể\x20khởi\x20tạo\x20mã\x20VietQR.\x20Vui\x20lòng\x20thử\x20lại!');}finally{_0x574132[_0x5cdd3c(0x1c8)]=!0x1,_0x5ec76d();}}),document[_0x82b41f(0x127)](_0x82b41f(0x199))[_0x82b41f(0x1f6)]('click',()=>{const _0x50d9eb=_0x82b41f,_0xe4c7d1=document[_0x50d9eb(0x127)]('pqk-vietqr-img')['src'];_0xe4c7d1&&_0x181cf3(_0xe4c7d1,_0x50d9eb(0x132)['concat'](_0x1734d9||_0x50d9eb(0x177),_0x50d9eb(0x153)));}),document[_0x82b41f(0x127)]('pqk-btn-copy')[_0x82b41f(0x1f6)](_0x82b41f(0x1e3),async()=>{const _0x21891a=_0x82b41f,_0x1a564b=document[_0x21891a(0x127)](_0x21891a(0xec));try{await navigator['clipboard'][_0x21891a(0x201)](document[_0x21891a(0x127)](_0x21891a(0x140))['value']),_0x1a564b[_0x21891a(0x17b)]='Đã\x20chép\x20✓',setTimeout(()=>{const _0x3c5386=_0x21891a;_0x1a564b['textContent']=_0x3c5386(0x1f9);},0x7d0);}catch(_0x32bf1c){}}),document[_0x82b41f(0x127)](_0x82b41f(0x1d7))[_0x82b41f(0x1f6)]('click',async()=>{const _0x1d315a=_0x82b41f,_0x4e67fa=document[_0x1d315a(0x127)](_0x1d315a(0x1d7)),_0x3e7d29=(document[_0x1d315a(0x127)](_0x1d315a(0x1f3))[_0x1d315a(0x17b)]||'')[_0x1d315a(0x13e)]();if(_0x3e7d29)try{await navigator[_0x1d315a(0x1d6)][_0x1d315a(0x201)](_0x3e7d29),_0x4e67fa[_0x1d315a(0x17b)]=_0x1d315a(0x15b),setTimeout(()=>{const _0xd86383=_0x1d315a;_0x4e67fa[_0xd86383(0x17b)]=_0xd86383(0xc7);},0x7d0);}catch(_0x1b26cb){}}),document[_0x82b41f(0x127)]('pqk-btn-copy-edit')[_0x82b41f(0x1f6)](_0x82b41f(0x1e3),async()=>{const _0x3170e0=_0x82b41f,_0x239991=document[_0x3170e0(0x127)]('pqk-btn-copy-edit');try{await navigator[_0x3170e0(0x1d6)][_0x3170e0(0x201)](document['getElementById'](_0x3170e0(0xe5))['value']),_0x239991[_0x3170e0(0x17b)]='Đã\x20chép\x20Link\x20Sửa\x20✓',setTimeout(()=>{const _0x2ee7fc=_0x3170e0;_0x239991[_0x2ee7fc(0x17b)]=_0x2ee7fc(0x1d2);},0x898);}catch(_0x46f067){}}),document[_0x82b41f(0x127)](_0x82b41f(0x1d3))[_0x82b41f(0x1f6)](_0x82b41f(0x1e3),()=>{const _0x94bb1c=_0x82b41f,_0x1f9515=document[_0x94bb1c(0x127)](_0x94bb1c(0xe5))[_0x94bb1c(0x15f)];_0x1f9515&&(window[_0x94bb1c(0x111)][_0x94bb1c(0x207)]=_0x1f9515);}),document[_0x82b41f(0x127)](_0x82b41f(0xcb))['addEventListener'](_0x82b41f(0x1e3),async()=>{const _0x580b51=_0x82b41f,_0x484e49=document[_0x580b51(0x127)]('pqk-gift-card-canvas');await _0x181cf3(_0x484e49[_0x580b51(0x15e)](_0x580b51(0x1b4)),_0x580b51(0x19b)['concat'](_0x1734d9||'VIP',_0x580b51(0x153)));}),document[_0x82b41f(0x127)](_0x82b41f(0x1c2))[_0x82b41f(0x1f6)]('click',async()=>{const _0x247e78=_0x82b41f,_0x196670=document[_0x247e78(0x127)]('pqk-share-url')['value'],_0xeebe3a=_0x247e78(0x116)[_0x247e78(0x1ea)](encodeURIComponent(_0x196670));await _0x181cf3(_0xeebe3a,'QR-'['concat'](_0x1734d9||_0x247e78(0x1db),_0x247e78(0x153)));});const _0x176668=()=>{const _0x5e161b=_0x82b41f;if(_0x1734d9&&!_0x12ff8a[_0x5e161b(0x13d)]['contains'](_0x5e161b(0x1ed))){const _0x3a0e5a=document['getElementById'](_0x5e161b(0x13c));_0x3a0e5a&&_0x5e161b(0x1ad)!==_0x3a0e5a[_0x5e161b(0x166)][_0x5e161b(0x156)]&&_0x626689();}};window[_0x82b41f(0x1f6)](_0x82b41f(0x1f8),()=>{const _0x23b7cb=_0x82b41f;'visible'===document[_0x23b7cb(0x1bb)]&&_0x176668();}),window[_0x82b41f(0x1f6)]('focus',_0x176668);}function _0x76a8c7(_0x120ea2){const _0x582acd=_0x2e6090;[_0x582acd(0x10f),_0x582acd(0xdd),_0x582acd(0x13c),_0x582acd(0xdb)][_0x582acd(0x20d)](_0x3707c9=>{const _0xb45902=_0x582acd,_0x85ab0b=document[_0xb45902(0x127)](_0x3707c9);_0x85ab0b&&(_0x85ab0b[_0xb45902(0x166)]['display']=_0x3707c9===_0x120ea2?'block':_0xb45902(0x1ad));});}function _0x5ec76d(){const _0x1d8f27=_0x2e6090,_0x2b9a0e=document[_0x1d8f27(0x127)](_0x1d8f27(0x206));if(!_0x2b9a0e)return;_0x2b9a0e[_0x1d8f27(0xf5)]=_0x3f10ee[_0x1d8f27(0x19e)](_0x4e32f9=>{const _0x148641=_0x1d8f27,_0x34865d=_0x27c941+_0x4e32f9[_0x148641(0xea)];return _0x148641(0x120)['concat'](_0x4e32f9['id']===_0x394bfb?_0x148641(0x114):'',_0x148641(0x1a3))[_0x148641(0x1ea)](_0x4e32f9['id'],_0x148641(0x171))[_0x148641(0x1ea)](_0x4e32f9[_0x148641(0x131)]?_0x148641(0x12d):'',_0x148641(0x1a6))[_0x148641(0x1ea)](_0x4e32f9[_0x148641(0x161)],_0x148641(0x10d))[_0x148641(0x1ea)](_0x2413ed(_0x34865d),_0x148641(0x1e4))['concat'](_0x4e32f9[_0x148641(0x1c1)],_0x148641(0x110));})[_0x1d8f27(0xb8)](''),_0x2b9a0e[_0x1d8f27(0x1cf)]('.pqk-plan-item')[_0x1d8f27(0x20d)](_0x5efb57=>{const _0x4207e3=_0x1d8f27;_0x5efb57[_0x4207e3(0x1f6)](_0x4207e3(0x1e3),()=>{const _0x10ea54=_0x4207e3;_0x394bfb=_0x5efb57[_0x10ea54(0x106)]('data-plan-id')||'1m',_0x5ec76d();});}),document[_0x1d8f27(0x127)](_0x1d8f27(0x1e1))[_0x1d8f27(0x1cf)](_0x1d8f27(0x1c3))[_0x1d8f27(0x20d)](_0x6aae71=>{const _0x47957e=_0x1d8f27;_0x6aae71[_0x47957e(0x13d)]['toggle'](_0x47957e(0x114),_0x6aae71[_0x47957e(0x106)]('data-tip')===_0x320958);});const _0x5a5350=_0x4bcde6();document[_0x1d8f27(0x127)](_0x1d8f27(0x18c))[_0x1d8f27(0x17b)]=_0x5a5350>0x0?'+'['concat'](_0x2413ed(_0x5a5350),_0x1d8f27(0x1e6)):_0x1d8f27(0x150);const _0x49bf5c=document[_0x1d8f27(0x127)](_0x1d8f27(0xf9));_0x49bf5c&&!_0x49bf5c[_0x1d8f27(0x1c8)]&&(_0x49bf5c['textContent']='Thanh\x20toán\x20'['concat'](_0x2413ed((function(){const _0x331080=_0x1d8f27,_0x2e15e3=_0x3f10ee[_0x331080(0xb6)](_0x3bace5=>_0x3bace5['id']===_0x394bfb)||_0x3f10ee[0x0];return _0x27c941+_0x2e15e3[_0x331080(0xea)]+_0x4bcde6();}()))));}function _0x46e897(_0x2fe3b2,_0x508f1e){const _0x42db0c=_0x2e6090;_0xbdcd5a(),_0x5cb34b=_0x2fe3b2,_0x508f1e&&(_0x45911e=_0x508f1e),_0x27c941=function(_0xdc3e0d,_0x1cf39b){const _0x389587=p0_0x3a0a;if(_0xdfbd30['TEMPLATES_CATALOG']&&Array[_0x389587(0x1af)](_0xdfbd30[_0x389587(0x1d9)])){const _0x4d30fe=_0xdfbd30[_0x389587(0x1d9)][_0x389587(0xb6)](_0x211663=>_0x211663['id']===_0xdc3e0d)||_0xdfbd30['TEMPLATES_CATALOG']['find'](_0x6bc2bd=>_0x6bc2bd[_0x389587(0x1a1)]&&window['location']['pathname']['endsWith']('/'+String(_0x6bc2bd[_0x389587(0x1a1)])[_0x389587(0x1b9)](/^\/+/,'')));if(_0x4d30fe&&Number(_0x4d30fe[_0x389587(0x208)])>0x0)return 0x3e8*Math[_0x389587(0x1f2)](Number(_0x4d30fe[_0x389587(0x208)])/0x3e8);}return _0xdc3e0d&&_0x48f167[_0xdc3e0d]?_0x48f167[_0xdc3e0d]:Number(_0x1cf39b)>0x0?0x3e8*Math['round'](Number(_0x1cf39b)/0x3e8):0x9858;}(_0x2fe3b2[_0x42db0c(0x14b)],_0x2fe3b2[_0x42db0c(0x198)]),document[_0x42db0c(0x127)](_0x42db0c(0x202))['textContent']=_0x2fe3b2[_0x42db0c(0x183)]||_0x2fe3b2['cardTitle']||'VIP\x20-\x20Món\x20Quà\x20Kỷ\x20Niệm,\x20Tình\x20Yêu,\x20Sinh\x20Nhật';const _0x5112bb=function(_0x15ca10){const _0x4a71c6=_0x42db0c;if(_0x4a71c6(0x19c)==typeof _0x15ca10[_0x4a71c6(0x1e2)])return{'shouldWarn':Boolean(_0x15ca10[_0x4a71c6(0x1e2)]&&!_0x15ca10[_0x4a71c6(0x11c)]&&!_0x5061b1[_0x4a71c6(0x114)]),'notice':_0x15ca10['samplePhotoNotice']||null,'onUpload':_0x4a71c6(0x12f)==typeof _0x15ca10[_0x4a71c6(0x163)]?_0x15ca10[_0x4a71c6(0x163)]:null};if(_0x5061b1[_0x4a71c6(0x114)])return{'shouldWarn':!0x1,'notice':null,'onUpload':null};const _0x1c67e2=document[_0x4a71c6(0xba)](_0x4a71c6(0xbf));if(!_0x1c67e2)return{'shouldWarn':!0x1,'notice':null,'onUpload':null};const _0x4b1d3f=_0x15ca10&&_0x15ca10[_0x4a71c6(0xfb)]||{},_0x454445=Boolean(_0x4a71c6(0xcd)!=typeof window&&window[_0x4a71c6(0x1c4)]),_0xb83ce0=_0x5c8525=>{const _0x5b1a16=_0x4a71c6;if(_0x5b1a16(0x17c)!=typeof _0x5c8525)return!0x1;const _0x4ce99d=_0x5c8525[_0x5b1a16(0x13e)]();return!(!_0x4ce99d||_0x4ce99d[_0x5b1a16(0x1a2)](_0x5b1a16(0xbc)))&&(!(!/\/storage\/v1\/object\//i[_0x5b1a16(0x139)](_0x4ce99d)&&!/supabase\.co\/storage\//i['test'](_0x4ce99d))||_0x454445&&(/^data:image\//i[_0x5b1a16(0x139)](_0x4ce99d)||/^blob:/i[_0x5b1a16(0x139)](_0x4ce99d)));};let _0x361924=!0x1;if(Array[_0x4a71c6(0x1af)](_0x4b1d3f['photos'])&&(_0x361924=_0x4b1d3f[_0x4a71c6(0x134)][_0x4a71c6(0x100)](_0x7990e2=>{const _0x52030d=_0x4a71c6;return _0xb83ce0(_0x7990e2)||(_0x449fc7=_0x7990e2)&&_0x52030d(0x154)==typeof _0x449fc7&&_0xb83ce0(_0x449fc7[_0x52030d(0x115)]||_0x449fc7['dataUrl']||_0x449fc7[_0x52030d(0xb9)]);var _0x449fc7;})),!_0x361924){for(const _0x478450 of[_0x4a71c6(0x18b),_0x4a71c6(0x1c7),_0x4a71c6(0x1fd),_0x4a71c6(0x1fe),_0x4a71c6(0x1ce),_0x4a71c6(0x15c)])if(_0xb83ce0(_0x4b1d3f[_0x478450])){_0x361924=!0x0;break;}}return{'shouldWarn':!_0x361924,'notice':_0x15ca10[_0x4a71c6(0x18f)]||_0x4a71c6(0xc1),'onUpload':_0x4a71c6(0x12f)==typeof _0x15ca10['onUploadPhotos']?_0x15ca10[_0x4a71c6(0x163)]:()=>{const _0x3da091=_0x4a71c6,_0x2870a4=document[_0x3da091(0x127)]('btn-open-customize')||document[_0x3da091(0x127)](_0x3da091(0xed))||document['getElementById'](_0x3da091(0x1cd))||document['getElementById']('btn-open-creator-modal');_0x2870a4&&_0x2870a4[_0x3da091(0x1e3)](),setTimeout(()=>{const _0x432650=_0x3da091,_0x17b2b8=_0x1c67e2['id']&&document[_0x432650(0xba)](_0x432650(0x12b)[_0x432650(0x1ea)](_0x1c67e2['id'],'\x22]'))||_0x1c67e2[_0x432650(0x1d8)]('.form-group,\x20.form-field,\x20.photo-multi-box')||_0x1c67e2;_0x17b2b8&&_0x432650(0x12f)==typeof _0x17b2b8[_0x432650(0xf1)]&&_0x17b2b8[_0x432650(0xf1)]({'behavior':_0x432650(0xb5),'block':_0x432650(0xef)});},0x5a);}};}(_0x2fe3b2);_0x2f9627=_0x5112bb['onUpload'];const _0xf1cfb5=document[_0x42db0c(0x127)](_0x42db0c(0x1df)),_0xd1dda3=document[_0x42db0c(0x127)](_0x42db0c(0x1ac));_0x5112bb[_0x42db0c(0x1b7)]?(_0xf1cfb5&&(_0xf1cfb5['innerHTML']=_0x5112bb[_0x42db0c(0x14f)]||_0x42db0c(0x204)),_0xd1dda3&&(_0xd1dda3[_0x42db0c(0x166)][_0x42db0c(0x156)]='function'==typeof _0x5112bb[_0x42db0c(0xe4)]?'inline-flex':_0x42db0c(0x1ad)),_0x76a8c7('pqk-step-sample-warn')):(_0x76a8c7(_0x42db0c(0xdd)),_0x5ec76d()),document['getElementById']('pqk-modal-payment')[_0x42db0c(0x13d)][_0x42db0c(0x189)]('pqk-hidden');}function _0x45dda2(_0x33ec7a,_0x45e443){const _0x42ea5f=_0x2e6090;_0xbdcd5a(),_0x5cb34b=_0x45e443,_0x1734d9=_0x33ec7a[_0x42ea5f(0x1e0)],_0x489ab5=_0x33ec7a[_0x42ea5f(0xd1)]||_0x489ab5||'',_0x1c918e=_0x33ec7a['enginePath']||window[_0x42ea5f(0x111)]['pathname'],document[_0x42ea5f(0x127)](_0x42ea5f(0x1c6))[_0x42ea5f(0x17b)]=_0x45e443[_0x42ea5f(0xce)]||_0x42ea5f(0x1cb),_0x76a8c7(_0x42ea5f(0x13c)),document[_0x42ea5f(0x127)](_0x42ea5f(0x1e5))[_0x42ea5f(0xb9)]=_0x33ec7a[_0x42ea5f(0xf2)]||'',document[_0x42ea5f(0x127)](_0x42ea5f(0x169))['textContent']=_0x33ec7a[_0x42ea5f(0xdc)]||'MB',document[_0x42ea5f(0x127)](_0x42ea5f(0x1bc))[_0x42ea5f(0x17b)]=_0x33ec7a[_0x42ea5f(0x10a)]||_0x42ea5f(0x143),document[_0x42ea5f(0x127)]('pqk-account-no')['textContent']=_0x33ec7a[_0x42ea5f(0x1ba)]||_0x42ea5f(0x143),document[_0x42ea5f(0x127)](_0x42ea5f(0xcc))[_0x42ea5f(0x17b)]=_0x2413ed(_0x33ec7a[_0x42ea5f(0x1e7)]||_0x45e443[_0x42ea5f(0x198)]||0x9858),document[_0x42ea5f(0x127)](_0x42ea5f(0xf4))[_0x42ea5f(0x17b)]=_0x33ec7a[_0x42ea5f(0x1e0)]||_0x42ea5f(0x143),document['getElementById'](_0x42ea5f(0x1e1))['classList']['remove'](_0x42ea5f(0x1ed));}function _0x12de0d(_0x4acb9b,_0x1045ba={}){const _0x56ecd=_0x2e6090;_0xbdcd5a();const _0x138161=_0x5cb34b||{};_0x138161[_0x56ecd(0x14b)]&&_0x4895d6(_0x138161[_0x56ecd(0x14b)]),_0x243808&&(clearInterval(_0x243808),_0x243808=null),_0x76a8c7(_0x56ecd(0xdb)),document[_0x56ecd(0x127)](_0x56ecd(0xd3))[_0x56ecd(0x17b)]=_0x1045ba['emoji']||_0x138161[_0x56ecd(0x1c0)]||'🎉',document['getElementById'](_0x56ecd(0x192))[_0x56ecd(0x17b)]=_0x1045ba[_0x56ecd(0x161)]||_0x138161['successTitle']||_0x56ecd(0x105),document['getElementById'](_0x56ecd(0x145))[_0x56ecd(0xf5)]=_0x1045ba[_0x56ecd(0x1f4)]||_0x56ecd(0x1b3);const _0x40eb4d=''[_0x56ecd(0x1ea)](window[_0x56ecd(0x111)][_0x56ecd(0x1bf)],'/q/')[_0x56ecd(0x1ea)](encodeURIComponent(_0x4acb9b));document[_0x56ecd(0x127)]('pqk-share-url')[_0x56ecd(0x15f)]=_0x40eb4d,document[_0x56ecd(0x127)](_0x56ecd(0x1c5))[_0x56ecd(0x1ae)]=()=>{const _0x5f4ea8=_0x56ecd;window['location'][_0x5f4ea8(0x207)]=_0x40eb4d;},_0x5f53e0(document['getElementById'](_0x56ecd(0x1d0)),{'shareUrl':_0x40eb4d,'cardTitle':_0x138161[_0x56ecd(0xca)],'receiver':_0x138161[_0x56ecd(0x118)],'sender':_0x138161['senderName'],'occasion':_0x138161['occasion'],'scanLabel':_0x138161['scanLabel'],'footerHint':_0x138161['footerHint'],'gradientStops':_0x138161[_0x56ecd(0x1fb)]});const _0x46c135=_0x1045ba[_0x56ecd(0xd1)]||_0x489ab5||'',_0x162a4a='number'==typeof _0x1045ba['editsRemaining']?_0x1045ba[_0x56ecd(0x191)]:0x3,_0x1c8a52=document[_0x56ecd(0x127)]('pqk-edit-link-box');if(_0x46c135){const _0xd92e0d=function(_0x238047,_0x3b40fb,_0x1e7873){const _0x52a0bc=_0x56ecd;if(!_0x238047||!_0x3b40fb)return'';const _0x11963d=_0x1e7873||window[_0x52a0bc(0x111)][_0x52a0bc(0x15a)];return''[_0x52a0bc(0x1ea)](window[_0x52a0bc(0x111)][_0x52a0bc(0x1bf)])[_0x52a0bc(0x1ea)](_0x11963d,'?id=')[_0x52a0bc(0x1ea)](encodeURIComponent(_0x238047),_0x52a0bc(0x1b2))[_0x52a0bc(0x1ea)](encodeURIComponent(_0x3b40fb));}(_0x4acb9b,_0x46c135,_0x1c918e||window[_0x56ecd(0x111)][_0x56ecd(0x15a)]);document[_0x56ecd(0x127)](_0x56ecd(0x136))[_0x56ecd(0x17b)]='✏️\x20Link\x20tự\x20chỉnh\x20sửa\x20&\x20Mã\x20bảo\x20mật\x20(Còn\x20'[_0x56ecd(0x1ea)](_0x162a4a,'/3\x20lần)'),document['getElementById'](_0x56ecd(0x1f3))['textContent']=_0x46c135,document['getElementById'](_0x56ecd(0xe5))[_0x56ecd(0x15f)]=_0xd92e0d,_0x1c8a52[_0x56ecd(0x166)]['display']='block',_0x50e8c1({'orderCode':_0x4acb9b,'editToken':_0x46c135,'editsRemaining':_0x162a4a,'enginePath':_0x1c918e||window[_0x56ecd(0x111)][_0x56ecd(0x15a)],'receiverName':_0x138161[_0x56ecd(0x118)]||'','occasion':_0x138161[_0x56ecd(0x183)]||'','status':_0x56ecd(0x19f)});}else _0x1c8a52[_0x56ecd(0x166)][_0x56ecd(0x156)]=_0x56ecd(0x1ad);document[_0x56ecd(0x127)]('pqk-modal-payment')[_0x56ecd(0x13d)]['remove'](_0x56ecd(0x1ed));}async function _0x626689(){const _0x24ce45=_0x2e6090;if(_0x1734d9)try{const _0x1c27d9=await fetch(_0x24ce45(0x197)['concat'](encodeURIComponent(_0x1734d9))),_0x36b429=await _0x1c27d9['json']();_0x1c27d9['ok']&&_0x36b429&&_0x24ce45(0x19f)===_0x36b429[_0x24ce45(0xbb)]&&_0x12de0d(_0x1734d9,{'editToken':_0x489ab5,'editsRemaining':0x3});}catch(_0x4b97d1){}}function _0x239a85(){const _0x4a3119=_0x2e6090;_0x5061b1[_0x4a3119(0x114)]&&_0x5061b1[_0x4a3119(0x1fc)]&&(document[_0x4a3119(0xd0)][_0x4a3119(0x13d)][_0x4a3119(0x189)](_0x4a3119(0xe7)),document[_0x4a3119(0x17e)]&&document['body']['classList'][_0x4a3119(0x189)]('viewer-mode'),document[_0x4a3119(0x1cf)](_0x4a3119(0x203))[_0x4a3119(0x20d)](_0x257a3d=>{const _0x5b7e10=_0x4a3119,_0x19cab0=_0x257a3d['id']||'',_0x4927ca=_0x257a3d['className']||'';/modal/i[_0x5b7e10(0x139)](_0x19cab0)||_0x5b7e10(0x17c)==typeof _0x4927ca&&/modal-backdrop|modal-overlay|creator-modal/[_0x5b7e10(0x139)](_0x4927ca)||(_0x5b7e10(0x1ad)===_0x257a3d[_0x5b7e10(0x166)]['display']&&_0x257a3d['style'][_0x5b7e10(0x157)](_0x5b7e10(0x156)),_0x257a3d['classList'][_0x5b7e10(0x189)](_0x5b7e10(0x18a)));}),['#btn-open-payment',_0x4a3119(0x11b),_0x4a3119(0x174),'#btn-proceed-payment',_0x4a3119(0x142),'#btn-create-order','#btn-submit-creator',_0x4a3119(0x1b6),_0x4a3119(0xcf),'.cta-create',_0x4a3119(0x148)][_0x4a3119(0x20d)](_0x5de361=>{const _0x4be479=_0x4a3119;document[_0x4be479(0x1cf)](_0x5de361)[_0x4be479(0x20d)](_0x24a1aa=>{const _0x2041e2=_0x4be479;if(_0x24a1aa[_0x2041e2(0x1d8)]('#pqk-modal-payment'))return;const _0x6dbdc4=Boolean(_0x24a1aa[_0x2041e2(0x1d8)](_0x2041e2(0x182)));_0x24a1aa[_0x2041e2(0xf5)]=_0x6dbdc4?'💾\x20Lưu\x20Chỉnh\x20Sửa\x20('['concat'](_0x5061b1[_0x2041e2(0x191)],'/')[_0x2041e2(0x1ea)](_0x5061b1[_0x2041e2(0x1b0)],')'):_0x2041e2(0x1f0)[_0x2041e2(0x1ea)](_0x5061b1[_0x2041e2(0x191)],'/')[_0x2041e2(0x1ea)](_0x5061b1[_0x2041e2(0x1b0)],')');});}),(function(){const _0x46cdf8=_0x4a3119;if(!_0x5061b1['active']||!_0x5061b1[_0x46cdf8(0x1fc)]||!document['body'])return;let _0x49adce=document[_0x46cdf8(0x127)]('pqk-edit-banner');_0x49adce||(_0xbdcd5a(),_0x49adce=document[_0x46cdf8(0x193)](_0x46cdf8(0xe0)),_0x49adce['id']=_0x46cdf8(0x129),document[_0x46cdf8(0x17e)][_0x46cdf8(0x1a9)](_0x49adce));const _0x9de783=_0x5061b1[_0x46cdf8(0x191)],_0x62b1d4=_0x5061b1[_0x46cdf8(0x1b0)];_0x49adce['innerHTML']=_0x46cdf8(0x128)[_0x46cdf8(0x1ea)](_0x5061b1[_0x46cdf8(0x1e0)],'</b>\x20•\x20Còn\x20<b>')[_0x46cdf8(0x1ea)](_0x9de783,'/')['concat'](_0x62b1d4,_0x46cdf8(0x167))[_0x46cdf8(0x1ea)](_0x9de783>0x0?_0x46cdf8(0x1a5):'','\x0a\x20\x20\x20\x20');const _0x438b6c=document[_0x46cdf8(0x127)](_0x46cdf8(0x151));_0x438b6c&&(_0x438b6c[_0x46cdf8(0x1ae)]=()=>{const _0x490096=_0x46cdf8,_0xd9a22e=(function(){const _0x45df97=p0_0x3a0a,_0x1a10bf=[_0x45df97(0xd9),_0x45df97(0x135),_0x45df97(0x188),_0x45df97(0x141),_0x45df97(0xd7),_0x45df97(0x13a),_0x45df97(0x112),_0x45df97(0xf6)];for(const _0x5c6878 of _0x1a10bf){const _0x1b360c=document['querySelector'](_0x5c6878);if(_0x1b360c&&/tùy chỉnh|sửa|tạo|ảnh|thông tin/i['test'](_0x1b360c[_0x45df97(0x17b)]||''))return _0x1b360c;}return Array[_0x45df97(0x149)](document[_0x45df97(0x1cf)](_0x45df97(0x122)))[_0x45df97(0xb6)](_0x4ccedb=>/tùy chỉnh|chỉnh sửa/i[_0x45df97(0x139)](_0x4ccedb[_0x45df97(0x17b)]||''))||null;}())||document[_0x490096(0xba)](_0x490096(0xf7));_0xd9a22e&&_0xd9a22e['click']();});}()));}function _0x3c5bf6(){const _0x4f891c=_0x2e6090;if(document[_0x4f891c(0x127)](_0x4f891c(0x159)))return;const _0x58edb5=document[_0x4f891c(0x193)]('div');_0x58edb5['id']=_0x4f891c(0x159),_0x58edb5[_0x4f891c(0x166)][_0x4f891c(0x17d)]=_0x4f891c(0x12e),_0x58edb5[_0x4f891c(0xf5)]='\x0a\x20\x20\x20\x20\x20\x20<div\x20style=\x22font-size:3.2rem;margin-bottom:12px;\x22>⏳</div>\x0a\x20\x20\x20\x20\x20\x20<h2\x20style=\x22font-size:1.45rem;color:#fef08a;margin:0\x200\x2010px;\x22>Đường\x20link\x20món\x20quà\x20đã\x20hết\x20thời\x20hạn\x20lưu\x20trữ</h2>\x0a\x20\x20\x20\x20\x20\x20<p\x20style=\x22font-size:0.92rem;color:#fde68a;opacity:0.88;max-width:420px;margin:0\x200\x2022px;line-height:1.55;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20Món\x20quà\x203D\x20này\x20đã\x20kết\x20thúc\x20chu\x20kỳ\x20lưu\x20giữ\x20trực\x20tuyến.\x20Bạn\x20có\x20thể\x20quay\x20về\x20trang\x20chủ\x20để\x20tạo\x20món\x20quà\x20mới\x20nhé!\x0a\x20\x20\x20\x20\x20\x20</p>\x0a\x20\x20\x20\x20\x20\x20<a\x20href=\x22/\x22\x20style=\x22padding:12px\x2024px;border-radius:999px;background:linear-gradient(135deg,#b91c1c,#dc2626\x2055%,#d97706);border:1.5px\x20solid\x20#fde047;color:#fffbeb;text-decoration:none;font-weight:700;font-size:0.9rem;\x22>✨\x20Về\x20Kho\x20Mẫu\x20Quà\x20Tặng\x203D</a>\x0a\x20\x20\x20\x20',(document[_0x4f891c(0x17e)]||document[_0x4f891c(0xd0)])['appendChild'](_0x58edb5);}function _0x4e4ab3(_0x5109de={}){const _0xe2af7d=_0x2e6090;if(_0x5061b1[_0xe2af7d(0x114)])return!0x1;const _0x1f58a2=new URLSearchParams(window[_0xe2af7d(0x111)][_0xe2af7d(0x190)]);if(_0x1f58a2[_0xe2af7d(0x10e)]('id')||'1'===_0x1f58a2[_0xe2af7d(0x10e)](_0xe2af7d(0xd2)))return!0x1;const _0x530724=_0xf4b13c(_0x5109de[_0xe2af7d(0x14b)]);return!(!_0x530724||!_0x530724['orderCode']||(_0x45dda2(_0x530724,{..._0x5109de,..._0x530724}),_0x243808&&clearInterval(_0x243808),_0x243808=setInterval(_0x626689,0xaf0),_0x626689(),0x0));}function _0x44ba5f(_0x2654f4,_0xd13991=0.78){const _0x58aa39=_0x2e6090;if(!_0x2654f4||_0x58aa39(0x12f)!=typeof _0x2654f4[_0x58aa39(0x15e)])return'';try{const _0x2fb0a4=_0x2654f4['toDataURL'](_0x58aa39(0x168),_0xd13991);if('string'==typeof _0x2fb0a4&&_0x2fb0a4[_0x58aa39(0x170)](_0x58aa39(0x1f5)))return _0x2fb0a4;}catch(_0x49fc4b){}return _0x2654f4[_0x58aa39(0x15e)](_0x58aa39(0xb7),_0xd13991);}function _0x4ca197(){const _0x2f7d3f=_0x2e6090;/[?&]edit_token=([^&]+)/['test'](window[_0x2f7d3f(0x111)][_0x2f7d3f(0x190)])&&_0x5061b1[_0x2f7d3f(0x1fc)]||(document['documentElement']&&document[_0x2f7d3f(0xd0)][_0x2f7d3f(0x13d)]['add'](_0x2f7d3f(0xe7)),document[_0x2f7d3f(0x17e)]&&document[_0x2f7d3f(0x17e)][_0x2f7d3f(0x13d)][_0x2f7d3f(0x102)](_0x2f7d3f(0xe7)),document['querySelectorAll'](_0x2f7d3f(0x203))[_0x2f7d3f(0x20d)](_0x1e645e=>{const _0x59f807=_0x2f7d3f;_0x1e645e[_0x59f807(0x166)]['display']='none';}));}_0xdfbd30[_0x2e6090(0xc4)]||(_0xdfbd30[_0x2e6090(0xc4)]=_0x44ba5f),(async function(){const _0xec08e1=_0x2e6090;if(_0xec08e1(0xcd)==typeof window)return;const _0x5710dd=new URLSearchParams(window[_0xec08e1(0x111)][_0xec08e1(0x190)]);if('1'===_0x5710dd[_0xec08e1(0x10e)](_0xec08e1(0xd2)))return;const _0x409b12=(_0x5710dd[_0xec08e1(0x10e)]('id')||'')[_0xec08e1(0x13e)]()[_0xec08e1(0xfc)](),_0x2ab0ce=(_0x5710dd[_0xec08e1(0x10e)]('edit_token')||'')[_0xec08e1(0x13e)]();if(_0x409b12)try{const _0x16bdc8=_0x2ab0ce?'?code='[_0xec08e1(0x1ea)](encodeURIComponent(_0x409b12),_0xec08e1(0x1b2))[_0xec08e1(0x1ea)](encodeURIComponent(_0x2ab0ce)):_0xec08e1(0xbd)[_0xec08e1(0x1ea)](encodeURIComponent(_0x409b12)),_0x4bd46c=await fetch('/api/check-order'['concat'](_0x16bdc8)),_0xaa5cf=await _0x4bd46c[_0xec08e1(0x137)]();if(_0xaa5cf&&_0xec08e1(0x1ff)===_0xaa5cf[_0xec08e1(0xbb)])return void(document[_0xec08e1(0x17e)]?_0x3c5bf6():window[_0xec08e1(0x1f6)](_0xec08e1(0x109),_0x3c5bf6));if(_0x2ab0ce){if(_0x4bd46c['ok']&&_0xaa5cf&&_0xaa5cf[_0xec08e1(0x20a)]){_0x5061b1={'active':!0x0,'verified':!0x0,'orderCode':_0x409b12,'editToken':_0x2ab0ce,'editsRemaining':_0xec08e1(0x124)==typeof _0xaa5cf[_0xec08e1(0x191)]?_0xaa5cf[_0xec08e1(0x191)]:0x3,'maxEdits':_0xaa5cf['maxEdits']||0x3},_0x1734d9=_0x409b12,_0x489ab5=_0x2ab0ce,_0x1c918e=window[_0xec08e1(0x111)][_0xec08e1(0x15a)];const _0x1703d6=()=>{_0x239a85(),setTimeout(_0x239a85,0x190),setTimeout(_0x239a85,0x44c),setTimeout(_0x239a85,0x960);};_0xec08e1(0x11a)===document[_0xec08e1(0x138)]?document[_0xec08e1(0x1f6)](_0xec08e1(0x109),_0x1703d6):_0x1703d6();}else _0x4ca197();}}catch(_0x245a20){}}()),_0xdfbd30[_0x2e6090(0x175)]={'PLANS':_0x3f10ee,'init':async function(_0x4be168={}){const _0x54f372=_0x2e6090,_0x40d89c=new URLSearchParams(window[_0x54f372(0x111)][_0x54f372(0x190)]),_0x1af670=_0x40d89c['get']('tpl')||_0x4be168[_0x54f372(0x14b)]||_0x54f372(0x184),_0x46c1c0=_0x40d89c[_0x54f372(0x10e)]('id'),_0x41a85f=(_0x40d89c['get']('edit_token')||'')[_0x54f372(0x13e)]();if(_0x46c1c0)try{const _0x3c7b4c=_0x41a85f?_0x54f372(0xbd)[_0x54f372(0x1ea)](encodeURIComponent(_0x46c1c0),_0x54f372(0x1b2))['concat'](encodeURIComponent(_0x41a85f)):'?code='[_0x54f372(0x1ea)](encodeURIComponent(_0x46c1c0)),_0x233b4f=await fetch(_0x54f372(0x10b)['concat'](_0x3c7b4c)),_0x1af905=await _0x233b4f[_0x54f372(0x137)]();if(_0x1af905&&'EXPIRED'===_0x1af905[_0x54f372(0xbb)])return _0x3c5bf6(),{'mode':'expired'};if(_0x233b4f['ok']&&_0x54f372(0x19f)===_0x1af905[_0x54f372(0xbb)]&&_0x1af905['order'])return _0x41a85f&&_0x1af905[_0x54f372(0x20a)]?(_0x5061b1={'active':!0x0,'verified':!0x0,'orderCode':_0x46c1c0['toUpperCase'](),'editToken':_0x41a85f,'editsRemaining':_0x54f372(0x124)==typeof _0x1af905[_0x54f372(0x191)]?_0x1af905[_0x54f372(0x191)]:0x3,'maxEdits':_0x1af905[_0x54f372(0x1b0)]||0x3},_0x1734d9=_0x46c1c0[_0x54f372(0xfc)](),_0x489ab5=_0x41a85f,_0x1c918e=window['location']['pathname'],_0x54f372(0x12f)==typeof _0x4be168['onGiftLoaded']&&await _0x4be168[_0x54f372(0xfa)](_0x1af905['order']),_0x239a85(),{'mode':_0x54f372(0xe8),'order':_0x1af905[_0x54f372(0x16a)],'editsRemaining':_0x5061b1['editsRemaining']}):(_0x4ca197(),_0x54f372(0x12f)==typeof _0x4be168[_0x54f372(0xfa)]&&await _0x4be168[_0x54f372(0xfa)](_0x1af905['order']),{'mode':'recipient','order':_0x1af905[_0x54f372(0x16a)]});}catch(_0x4e695c){console['warn'](_0x54f372(0x133),_0x4e695c);}return'1'===_0x40d89c[_0x54f372(0x10e)]('demo')&&'function'==typeof _0x4be168['onDemoMode']?(_0x4be168[_0x54f372(0xeb)](),{'mode':'demo'}):'1'===_0x40d89c[_0x54f372(0x10e)](_0x54f372(0x1ca))&&_0x54f372(0x12f)==typeof _0x4be168[_0x54f372(0x162)]?(_0x4be168['onCreateMode'](),{'mode':_0x54f372(0x1ca)}):(!/[?&]preview=1(?:&|$)/[_0x54f372(0x139)](window[_0x54f372(0x111)]['search'])&&!0x1!==_0x4be168[_0x54f372(0x14a)]&&_0x1af670&&_0x4e4ab3({'templateId':_0x1af670,'emoji':_0x4be168[_0x54f372(0x1c0)],'cardTitle':_0x4be168[_0x54f372(0xca)],'gradientStops':_0x4be168[_0x54f372(0x1fb)]}),{'mode':_0x54f372(0x18e)});},'applyRecipientUI':_0x4ca197,'savePendingOrder':_0x490213,'loadPendingOrder':_0xf4b13c,'clearPendingOrder':_0x4895d6,'rasterizeBlobToPng':_0x5b2c6b,'urlToImageBlob':_0x1a1b19,'downloadBlobImage':_0x181cf3,'renderGiftQrCard':_0x5f53e0,'createOrderAndPay':async function(_0x2ead14={}){const _0xea8c08=_0x2e6090;return _0x5061b1[_0xea8c08(0x114)]&&_0x5061b1[_0xea8c08(0x1fc)]?await async function(_0x2f92a6){const _0x4a3234=_0xea8c08;if(_0x5061b1['editsRemaining']<=0x0)return alert(_0x4a3234(0x117)[_0x4a3234(0x1ea)](_0x5061b1[_0x4a3234(0x1e0)],_0x4a3234(0x17f))[_0x4a3234(0x1ea)](_0x5061b1[_0x4a3234(0x1b0)],'/')['concat'](_0x5061b1[_0x4a3234(0x1b0)],_0x4a3234(0x12c))),null;const _0x22e0b=await fetch(_0x4a3234(0x11e),{'method':'POST','headers':{'Content-Type':_0x4a3234(0x10c)},'body':JSON['stringify']({'orderCode':_0x5061b1[_0x4a3234(0x1e0)],'editToken':_0x5061b1['editToken'],'senderName':_0x2f92a6[_0x4a3234(0x155)],'receiverName':_0x2f92a6['receiverName'],'occasion':_0x2f92a6[_0x4a3234(0x183)],'message':_0x2f92a6[_0x4a3234(0x1ec)],'payload':_0x2f92a6['payload']||{}})}),_0x6e9162=await _0x22e0b[_0x4a3234(0x137)]();if(!_0x22e0b['ok']||!_0x6e9162[_0x4a3234(0x179)])throw new Error(_0x6e9162[_0x4a3234(0x152)]||_0x4a3234(0x16f));return _0x5061b1['editsRemaining']=_0x4a3234(0x124)==typeof _0x6e9162['editsRemaining']?_0x6e9162[_0x4a3234(0x191)]:Math[_0x4a3234(0x20f)](0x0,_0x5061b1['editsRemaining']-0x1),_0x5cb34b=_0x2f92a6,_0x239a85(),setTimeout(_0x239a85,0x50),_0x12de0d(_0x5061b1['orderCode'],{'emoji':'✅','title':_0x4a3234(0xd4),'subtitleHtml':_0x4a3234(0x119)['concat'](_0x5061b1[_0x4a3234(0x191)],'/')[_0x4a3234(0x1ea)](_0x5061b1[_0x4a3234(0x1b0)],_0x4a3234(0xfd)),'editToken':_0x5061b1[_0x4a3234(0xd1)],'editsRemaining':_0x5061b1['editsRemaining']}),_0x6e9162;}(_0x2ead14):await new Promise(_0x3e722d=>{_0x46e897(_0x2ead14,_0x3e722d);});},'restorePendingIfAny':_0x4e4ab3,'compressCanvasSmart':_0x44ba5f,'compressImageFile':function(_0x2f7b51,_0x53842a=0x2d0,_0x1f9803=0.78){return new Promise(_0x21d61b=>{const _0xe2771b=p0_0x3a0a;if(!_0x2f7b51)return _0x21d61b('');const _0x2775f2=new FileReader();_0x2775f2['onload']=_0xa2c305=>{const _0x126af6=p0_0x3a0a,_0x13005e=new Image();_0x13005e['onload']=()=>{const _0x4af380=p0_0x3a0a;let _0x2404cc=_0x13005e[_0x4af380(0xee)],_0x15fdd8=_0x13005e[_0x4af380(0xb2)];const _0xe2506c=Math[_0x4af380(0x14e)](0x2d0,_0x53842a||0x2d0);(_0x2404cc>_0xe2506c||_0x15fdd8>_0xe2506c)&&(_0x2404cc>=_0x15fdd8?(_0x15fdd8=Math[_0x4af380(0x1f2)](_0x15fdd8*_0xe2506c/_0x2404cc),_0x2404cc=_0xe2506c):(_0x2404cc=Math[_0x4af380(0x1f2)](_0x2404cc*_0xe2506c/_0x15fdd8),_0x15fdd8=_0xe2506c));const _0x5d13a4=document[_0x4af380(0x193)](_0x4af380(0xe6));_0x5d13a4[_0x4af380(0xee)]=_0x2404cc,_0x5d13a4[_0x4af380(0xb2)]=_0x15fdd8,_0x5d13a4[_0x4af380(0x180)]('2d')[_0x4af380(0x1e9)](_0x13005e,0x0,0x0,_0x2404cc,_0x15fdd8),_0x21d61b(_0x44ba5f(_0x5d13a4,_0x1f9803));},_0x13005e['onerror']=()=>_0x21d61b(''),_0x13005e['src']=_0xa2c305[_0x126af6(0x14d)][_0x126af6(0xfe)];},_0x2775f2[_0xe2771b(0xdf)]=()=>_0x21d61b(''),_0x2775f2[_0xe2771b(0x1a7)](_0x2f7b51);});},'bindPhotoUploader':function(_0x59182f,_0x232844={}){const _0x3f692c=_0x2e6090;if(!_0x59182f)return;const _0x33325b=_0x232844['maxCount']||0x6,_0xd66a96=Math[_0x3f692c(0x14e)](0x2d0,_0x232844[_0x3f692c(0x1f1)]||0x2d0),_0x4c63b4=_0x3f692c(0x124)==typeof _0x232844[_0x3f692c(0x1aa)]?Math[_0x3f692c(0x14e)](0.8,_0x232844[_0x3f692c(0x1aa)]):0.78;_0x59182f['addEventListener'](_0x3f692c(0x178),_0x4bc266=>{const _0x1b2ceb=_0x3f692c,_0x16896b=_0x1b2ceb(0x12f)==typeof _0x232844[_0x1b2ceb(0xd5)]?_0x232844[_0x1b2ceb(0xd5)]():[];Array[_0x1b2ceb(0x149)](_0x4bc266[_0x1b2ceb(0x14d)][_0x1b2ceb(0x1eb)]||[])[_0x1b2ceb(0x16b)](0x0,Math[_0x1b2ceb(0x20f)](0x0,_0x33325b-_0x16896b['length']))[_0x1b2ceb(0x20d)](_0x183463=>{const _0x5f039d=_0x1b2ceb,_0x7d23dd=new FileReader();_0x7d23dd[_0x5f039d(0x1ef)]=_0x2e4e22=>{const _0x5bece0=_0x5f039d,_0x11ba96=new Image();_0x11ba96[_0x5bece0(0x1ef)]=()=>{const _0x853049=_0x5bece0,_0x515bf1=Math[_0x853049(0x14e)](0x1,_0xd66a96/Math[_0x853049(0x20f)](_0x11ba96[_0x853049(0xee)],_0x11ba96['height'])),_0x29c63f=document[_0x853049(0x193)](_0x853049(0xe6));_0x29c63f[_0x853049(0xee)]=Math[_0x853049(0x1f2)](_0x11ba96[_0x853049(0xee)]*_0x515bf1),_0x29c63f['height']=Math[_0x853049(0x1f2)](_0x11ba96['height']*_0x515bf1),_0x29c63f[_0x853049(0x180)]('2d')[_0x853049(0x1e9)](_0x11ba96,0x0,0x0,_0x29c63f[_0x853049(0xee)],_0x29c63f['height']);const _0x886e2c=_0x44ba5f(_0x29c63f,_0x4c63b4);_0x853049(0x12f)==typeof _0x232844[_0x853049(0x1dc)]&&_0x232844['onPhotoReady'](_0x886e2c);},_0x11ba96['src']=_0x2e4e22['target'][_0x5bece0(0xfe)];},_0x7d23dd[_0x5f039d(0x1a7)](_0x183463);}),_0x4bc266[_0x1b2ceb(0x14d)][_0x1b2ceb(0x15f)]='';});}};}(window));
+/**
+ * SHARED PAYMENT, PACKAGE SELECTOR, TRÀ ĐÁ TIP, QR CARD & POST-PURCHASE EDIT KIT
+ * (shared/payment-qr-kit.js)
+ * Dùng chung cho toàn bộ 38/38 template HTML/JS trong Web Cá Nhân Hóa:
+ *  1. Chọn gói thời hạn (1 tháng / 6 tháng / 1 năm / Vĩnh viễn) + Tip trà đá (5k / 10k / 20k / 50k)
+ *  2. Thanh toán VietQR tự động (/api/create-order + /api/check-order + lưu PendingOrder 45p)
+ *  3. Xuất Link quà (/q/LOVE... — không hiển thị gói hay hạn dùng lên link khách nhận) + Thiệp QR 600x780
+ *  4. Xuất Link tự chỉnh sửa sau mua (?id=LOVE...&edit_token=... tối đa 3 lần, không cần đăng nhập)
+ *  5. Upload & nén ảnh kỷ niệm client-side (bindPhotoUploader / compressImageFile)
+ */
+(function (global) {
+  'use strict';
+
+  const ORDER_TTL_MS = 45 * 60 * 1000;
+  const MY_GIFTS_STORAGE_KEY = 'my_created_gifts_v1';
+
+  const CATALOG_BASE_PRICES = {
+    confess_polaroid_date_ticket_3d: 29000,
+    confess_melting_ice_heart: 29000,
+    confess_red_thread_destiny: 29000,
+    confess_love_letter_bottle: 29000,
+    confess_wish_meteor_shower: 29000,
+    fireworks_confess: 19000,
+    anniversary_love_matrix_heart_3d: 39000,
+    anniversary_rose_heart_bloom_3d: 39000,
+    anniversary_cosmic_photo_sphere: 39000,
+    anniversary_star_hourglass_3d: 39000,
+    anniversary_love_tree_3d: 39000,
+    anniversary_galaxy_flight: 39000,
+    galaxy_love_3d: 39000,
+    birthday_scrapbook_cube_cake_3d: 39000,
+    birthday_shooting_star_wish_3d: 39000,
+    birthday_memory_film_3d: 39000,
+    birthday_surprise_gift_box: 29000,
+    birthday_zodiac_galaxy: 39000,
+    birthday_summer_balloons_3d: 29000,
+    birthday_cake_interactive: 29000,
+    valentine_phone_love_universe_3d: 39000,
+    valentine_crystal_puzzle_heart: 39000,
+    valentine_love_book_3d: 39000,
+    valentine_rose_vortex: 39000,
+    valentine_cupid_arrow_3d: 39000,
+    valentine_heart_3d: 39000,
+    women_flower_bouquet_letter_3d: 39000,
+    women_crystal_rose_3d: 39000,
+    women_thousand_wishes: 39000,
+    women_glowing_flower_garden: 39000,
+    women_flowing_silk_3d: 39000,
+    mensday_secret_door_1911: 39000,
+    christmas_tree_3d: 39000,
+    holiday_fireworks: 25000,
+    reindeer_sleigh_magic: 35000,
+    spring_blossom_3d: 50000,
+    red_envelope_3d: 39000,
+    snow_globe_magic: 39000
+  };
+
+  const PLANS = [
+    {
+      id: '1m',
+      title: 'Gói 1 tháng',
+      addon: 0,
+      desc: 'Hiệu lực 30 ngày kể từ khi tạo',
+      popular: false
+    },
+    {
+      id: '6m',
+      title: 'Gói 6 tháng',
+      addon: 20000,
+      desc: 'Hiệu lực 180 ngày',
+      popular: true
+    },
+    {
+      id: '1y',
+      title: 'Gói 1 năm',
+      addon: 30000,
+      desc: 'Hiệu lực 365 ngày',
+      popular: false
+    },
+    {
+      id: 'lifetime',
+      title: '👑 Gói Vĩnh viễn',
+      addon: 50000,
+      desc: 'Lưu giữ lâu dài, không giới hạn ngày',
+      popular: false
+    }
+  ];
+
+  let activeOrderCode = '';
+  let activeEditToken = '';
+  let activeEnginePath = '';
+  let pollTimer = null;
+  let activeConfig = null;
+  let activeSampleUploadCb = null;
+  let modalInjected = false;
+
+  // Trạng thái chọn gói & tip
+  let selectedPlanId = '1m';
+  let selectedTipMode = 'none'; // 'none' | '5000' | '10000' | '20000' | '50000'
+  let currentBasePrice = 39000;
+  let pendingPlanResolver = null;
+
+  // Trạng thái sửa sau mua (?id=LOVE...&edit_token=...)
+  let editSession = {
+    active: false,
+    verified: false,
+    orderCode: '',
+    editToken: '',
+    editsRemaining: 0,
+    maxEdits: 3
+  };
+
+  function formatVnd(amount) {
+    const clean = Math.max(0, Math.round(Number(amount) || 0));
+    return clean.toLocaleString('vi-VN') + 'đ';
+  }
+
+  function resolveTemplateBasePrice(templateId, fallbackAmount) {
+    if (global.TEMPLATES_CATALOG && Array.isArray(global.TEMPLATES_CATALOG)) {
+      const found =
+        global.TEMPLATES_CATALOG.find((t) => t.id === templateId) ||
+        global.TEMPLATES_CATALOG.find(
+          (t) => t.engineUrl && window.location.pathname.endsWith('/' + String(t.engineUrl).replace(/^\/+/, ''))
+        );
+      if (found && Number(found.price) > 0) {
+        return Math.round(Number(found.price) / 1000) * 1000;
+      }
+    }
+    if (templateId && CATALOG_BASE_PRICES[templateId]) {
+      return CATALOG_BASE_PRICES[templateId];
+    }
+    if (Number(fallbackAmount) > 0) {
+      return Math.round(Number(fallbackAmount) / 1000) * 1000;
+    }
+    return 39000;
+  }
+
+  function getSelectedTipAmount() {
+    const amt = Number(selectedTipMode);
+    return amt === 5000 || amt === 10000 || amt === 20000 || amt === 50000 ? amt : 0;
+  }
+
+  function getSelectedTotalAmount() {
+    const plan = PLANS.find((p) => p.id === selectedPlanId) || PLANS[0];
+    return currentBasePrice + plan.addon + getSelectedTipAmount();
+  }
+
+  // ==================== 1. PENDING ORDER & MY GIFTS HISTORY ====================
+  function getPendingKey(templateId) {
+    return 'pending_order_' + (templateId || 'default');
+  }
+
+  function savePendingOrder(templateId, data) {
+    try {
+      const payload = JSON.stringify({ ...data, savedAt: Date.now() });
+      const k = getPendingKey(templateId);
+      sessionStorage.setItem(k, payload);
+      localStorage.setItem(k, payload);
+    } catch (_) {}
+  }
+
+  function loadPendingOrder(templateId) {
+    const k = getPendingKey(templateId);
+    let raw = null;
+    try {
+      raw = sessionStorage.getItem(k) || localStorage.getItem(k);
+    } catch (_) {}
+    if (!raw) return null;
+    try {
+      const p = JSON.parse(raw);
+      if (!p.savedAt || Date.now() - p.savedAt > ORDER_TTL_MS) {
+        clearPendingOrder(templateId);
+        return null;
+      }
+      return p;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function clearPendingOrder(templateId) {
+    const k = getPendingKey(templateId);
+    try { sessionStorage.removeItem(k); } catch (_) {}
+    try { localStorage.removeItem(k); } catch (_) {}
+  }
+
+  function buildEditUrl(orderCode, editToken, enginePath) {
+    if (!orderCode || !editToken) return '';
+    const pathPart = enginePath || window.location.pathname;
+    return `${window.location.origin}${pathPart}?id=${encodeURIComponent(orderCode)}&edit_token=${encodeURIComponent(editToken)}`;
+  }
+
+  function saveGiftToLocalHistory(entry) {
+    if (!entry || !entry.orderCode) return;
+    try {
+      const raw = localStorage.getItem(MY_GIFTS_STORAGE_KEY);
+      const list = raw ? JSON.parse(raw) : [];
+      const arr = Array.isArray(list) ? list : [];
+      const idx = arr.findIndex((x) => x && x.orderCode === entry.orderCode);
+      const merged = {
+        ...(idx >= 0 ? arr[idx] : {}),
+        ...entry,
+        updatedAt: Date.now()
+      };
+      if (idx >= 0) arr.splice(idx, 1);
+      arr.unshift(merged);
+      localStorage.setItem(MY_GIFTS_STORAGE_KEY, JSON.stringify(arr.slice(0, 30)));
+    } catch (_) {}
+  }
+
+  // ==================== 2. QR DOWNLOAD & RASTER PNG ====================
+  async function rasterizeBlobToPng(blob) {
+    const url = URL.createObjectURL(blob);
+    try {
+      return await new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = img.naturalWidth || 600;
+          c.height = img.naturalHeight || 600;
+          const g = c.getContext('2d');
+          g.fillStyle = '#ffffff';
+          g.fillRect(0, 0, c.width, c.height);
+          g.drawImage(img, 0, 0);
+          c.toBlob((out) => (out ? resolve(out) : reject(new Error('toBlob failed'))), 'image/png', 1);
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function urlToImageBlob(url, filename = 'QR.png') {
+    if (url.startsWith('data:') || url.startsWith('blob:')) {
+      const res = await fetch(url);
+      return await res.blob();
+    }
+    try {
+      const parsed = new URL(url, window.location.href);
+      if (parsed.hostname === 'img.vietqr.io' || parsed.hostname === 'api.qrserver.com') {
+        const proxyUrl = `/api/download-qr?url=${encodeURIComponent(parsed.toString())}&filename=${encodeURIComponent(filename)}`;
+        const pRes = await fetch(proxyUrl);
+        if (pRes.ok) {
+          return await rasterizeBlobToPng(await pRes.blob());
+        }
+      }
+    } catch (_) {}
+    const res = await fetch(url, { mode: 'cors' });
+    return await rasterizeBlobToPng(await res.blob());
+  }
+
+  async function downloadBlobImage(url, filename) {
+    try {
+      const blob = await urlToImageBlob(url, filename);
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+    } catch (_) {
+      window.open(url, '_blank');
+    }
+  }
+
+  // ==================== 3. GIFT QR CARD RENDERER (600x780) ====================
+  function renderGiftQrCard(canvas, opts = {}) {
+    if (!canvas) return;
+    const g = canvas.getContext('2d');
+    const stops = opts.gradientStops || ['#450a0a', '#991b1b', '#2d0606'];
+    const bg = g.createLinearGradient(0, 0, 600, 780);
+    bg.addColorStop(0, stops[0]);
+    bg.addColorStop(0.55, stops[1]);
+    bg.addColorStop(1, stops[2]);
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 600, 780);
+
+    g.strokeStyle = '#fde047';
+    g.lineWidth = 4;
+    g.strokeRect(24, 24, 552, 732);
+
+    g.fillStyle = '#fef08a';
+    g.textAlign = 'center';
+    g.font = '800 28px "Cinzel", Georgia, serif';
+    g.fillText(opts.cardTitle || '✨ THIỆP QUÀ TẶNG 3D ✨', 300, 90);
+
+    g.fillStyle = '#ffe4e6';
+    let recSize = 40;
+    const recLine = `Gửi ${opts.receiver || 'Bạn Yêu Thương'}`;
+    do {
+      g.font = `700 ${recSize}px "Dancing Script", Georgia, cursive`;
+      if (g.measureText(recLine).width <= 500 || recSize <= 22) break;
+      recSize -= 2;
+    } while (recSize > 22);
+    g.fillText(recLine, 300, 148);
+
+    g.fillStyle = '#ffffff';
+    g.fillRect(145, 195, 310, 310);
+
+    const shareUrl = opts.shareUrl || window.location.href;
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=${encodeURIComponent(shareUrl)}`;
+    const qrImg = new Image();
+    qrImg.crossOrigin = 'anonymous';
+    qrImg.onload = () => {
+      g.drawImage(qrImg, 160, 210, 280, 280);
+    };
+    qrImg.src = qrUrl;
+
+    g.fillStyle = '#fde047';
+    g.font = '700 22px "Plus Jakarta Sans", sans-serif';
+    g.fillText(opts.scanLabel || 'Quét QR để Mở Quà 3D', 300, 565);
+
+    g.fillStyle = '#fef2f2';
+    let subSize = 18;
+    const subLine = `Từ: ${opts.sender || 'Người Thương'} • ${opts.occasion || ''}`.replace(/\s*•\s*$/, '');
+    do {
+      g.font = `500 ${subSize}px "Plus Jakarta Sans", sans-serif`;
+      if (g.measureText(subLine).width <= 510 || subSize <= 12) break;
+      subSize -= 1;
+    } while (subSize > 12);
+    g.fillText(subLine, 300, 610);
+
+    g.fillStyle = 'rgba(253, 224, 71, 0.78)';
+    g.font = '600 15px "Plus Jakarta Sans", sans-serif';
+    g.fillText(opts.footerHint || 'Chạm để mở thiệp & không gian kỷ niệm 3D', 300, 705);
+  }
+
+  // ==================== 4. UNIFIED MODAL (PLAN + TIP -> VIETQR -> SUCCESS / EDIT) ====================
+  function ensureModalInjected() {
+    if (modalInjected || document.getElementById('pqk-modal-payment')) {
+      modalInjected = true;
+      return;
+    }
+    const style = document.createElement('style');
+    style.textContent = `
+      #pqk-modal-payment {
+        position: fixed; inset: 0; z-index: 9995;
+        background: rgba(8, 4, 12, 0.86); backdrop-filter: blur(12px);
+        display: flex; align-items: center; justify-content: center;
+        padding: 12px; transition: opacity 0.22s ease;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #fffbeb;
+      }
+      #pqk-modal-payment.pqk-hidden { opacity: 0; pointer-events: none; display: none !important; }
+      .pqk-card {
+        position: relative; width: 100%; max-width: 465px; max-height: 94vh; overflow-y: auto;
+        border-radius: 22px; padding: 20px 18px;
+        background: linear-gradient(165deg, rgba(36, 14, 24, 0.98), rgba(16, 7, 14, 0.99));
+        border: 1.5px solid rgba(251, 191, 36, 0.45);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88); text-align: center;
+      }
+      .pqk-close {
+        position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
+        border-radius: 50%; border: 1px solid rgba(251, 191, 36, 0.35);
+        background: rgba(255, 255, 255, 0.08); color: #fef08a; font-size: 0.95rem; cursor: pointer;
+      }
+      .pqk-badge {
+        display: inline-block; padding: 4px 13px; border-radius: 999px;
+        background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.45);
+        color: #fde047; font-size: 0.74rem; font-weight: 700; margin-bottom: 6px;
+      }
+      .pqk-title { font-size: 1.14rem; font-weight: 800; color: #fef08a; margin: 0 0 4px; }
+      .pqk-sub { font-size: 0.79rem; color: #fde68a; opacity: 0.88; margin: 0 0 12px; line-height: 1.42; }
+
+      /* Plan Selector */
+      .pqk-plan-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; text-align: left; }
+      .pqk-plan-item {
+        position: relative; display: flex; align-items: flex-start; gap: 10px;
+        padding: 10px 12px; border-radius: 14px; cursor: pointer;
+        background: rgba(255, 255, 255, 0.04); border: 1.5px solid rgba(255, 255, 255, 0.13);
+        transition: all 0.18s ease; user-select: none;
+      }
+      .pqk-plan-item:hover { border-color: rgba(251, 191, 36, 0.45); background: rgba(255, 255, 255, 0.07); }
+      .pqk-plan-item.active {
+        background: rgba(225, 29, 72, 0.16);
+        border-color: #fb7185;
+        box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.35), 0 8px 20px rgba(225, 29, 72, 0.18);
+      }
+      .pqk-radio {
+        width: 18px; height: 18px; border-radius: 50%; margin-top: 2px; flex-shrink: 0;
+        border: 2px solid rgba(255, 255, 255, 0.4); display: flex; align-items: center; justify-content: center;
+      }
+      .pqk-plan-item.active .pqk-radio { border-color: #fb7185; background: #e11d48; }
+      .pqk-plan-item.active .pqk-radio::after {
+        content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff;
+      }
+      .pqk-plan-main { flex: 1; min-width: 0; }
+      .pqk-plan-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+      .pqk-plan-name { font-size: 0.88rem; font-weight: 800; color: #fff; }
+      .pqk-plan-price { font-size: 0.9rem; font-weight: 800; color: #fde047; white-space: nowrap; }
+      .pqk-plan-desc { font-size: 0.74rem; color: #cbd5e1; margin-top: 2px; line-height: 1.35; }
+      .pqk-pop-tag {
+        position: absolute; top: -8px; right: 12px;
+        background: linear-gradient(135deg, #f97316, #ea580c); color: #fff;
+        font-size: 0.66rem; font-weight: 800; padding: 2px 9px; border-radius: 999px;
+        box-shadow: 0 4px 10px rgba(234, 88, 12, 0.45); letter-spacing: 0.2px;
+      }
+
+      /* Tip Trà Đá 1 hàng ngang */
+      .pqk-tip-box {
+        border-radius: 14px; padding: 10px 11px; margin-bottom: 11px; text-align: left;
+        background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(251, 191, 36, 0.26);
+      }
+      .pqk-tip-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 6px;
+        font-size: 0.8rem; font-weight: 700; color: #fef08a; margin-bottom: 7px;
+      }
+      .pqk-tip-status { font-size: 0.72rem; font-weight: 600; color: #fda4af; }
+      .pqk-tip-row {
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+      }
+      .pqk-tip-chip {
+        height: 34px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.06); color: #fff; font-weight: 700; font-size: 0.78rem;
+        cursor: pointer; transition: all 0.16s ease; padding: 0 4px; white-space: nowrap;
+      }
+      .pqk-tip-chip:hover { border-color: rgba(251, 191, 36, 0.5); }
+      .pqk-tip-chip.active {
+        background: linear-gradient(135deg, #e11d48, #be123c);
+        border-color: #fda4af; color: #fff; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+      }
+
+      .pqk-note-box {
+        border-radius: 12px; padding: 8px 11px; margin-bottom: 12px; text-align: left;
+        background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(251, 113, 133, 0.25);
+        font-size: 0.74rem; color: #fecdd3; line-height: 1.42;
+      }
+      .pqk-sample-warn-card {
+        border-radius: 14px; padding: 12px 13px; margin: 10px 0 4px; text-align: left;
+        background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.45);
+        color: #fef3c7; font-size: 0.8rem; line-height: 1.5;
+      }
+      .pqk-plan-actions { display: flex; gap: 8px; }
+      .pqk-btn-cancel {
+        flex: 0 0 auto; padding: 11px 16px; border-radius: 999px; cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06);
+        color: #e2e8f0; font-weight: 700; font-size: 0.84rem;
+      }
+      .pqk-btn-pay-now {
+        flex: 1; padding: 11px 16px; border-radius: 999px; cursor: pointer;
+        border: 1px solid rgba(253, 224, 71, 0.75);
+        background: linear-gradient(135deg, #e11d48, #be123c 55%, #d97706);
+        color: #fff; font-weight: 800; font-size: 0.88rem;
+        box-shadow: 0 8px 22px rgba(225, 29, 72, 0.4);
+      }
+      .pqk-btn-pay-now:disabled { opacity: 0.65; cursor: wait; }
+
+      /* Waiting & Success */
+      .pqk-qr-wrap {
+        display: inline-block; padding: 10px; border-radius: 16px; background: #fff;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); margin: 4px auto 10px;
+      }
+      .pqk-qr-wrap img { width: 198px; height: 198px; display: block; object-fit: contain; }
+      .pqk-info-table {
+        border-radius: 14px; background: rgba(15, 6, 10, 0.7);
+        border: 1px solid rgba(251, 191, 36, 0.28); padding: 9px 13px;
+        margin-bottom: 10px; font-size: 0.8rem; text-align: left;
+      }
+      .pqk-info-row {
+        display: flex; justify-content: space-between; padding: 4px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06); gap: 8px;
+      }
+      .pqk-info-row:last-child { border-bottom: none; }
+      .pqk-btn-primary, .pqk-btn-secondary {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        padding: 10px 12px; border-radius: 999px; font-weight: 700; font-size: 0.81rem;
+        cursor: pointer; border: 1px solid rgba(251, 191, 36, 0.45); transition: all 0.2s ease;
+      }
+      .pqk-btn-primary {
+        background: linear-gradient(135deg, #b91c1c, #dc2626 55%, #d97706);
+        color: #fffbeb; border-color: rgba(253, 224, 71, 0.78);
+      }
+      .pqk-btn-secondary { background: rgba(255, 255, 255, 0.08); color: #fef08a; }
+      .pqk-btn-row { display: flex; gap: 8px; margin-bottom: 8px; }
+      .pqk-btn-row > * { flex: 1; }
+      .pqk-input {
+        width: 100%; padding: 9px 11px; border-radius: 11px; box-sizing: border-box;
+        border: 1px solid rgba(251, 191, 36, 0.35); background: rgba(15, 6, 10, 0.78);
+        color: #fffbeb; font-size: 0.79rem; text-align: center; margin-bottom: 8px;
+      }
+      .pqk-canvas-wrap {
+        margin: 0 auto 10px; max-width: 245px; border-radius: 15px; overflow: hidden;
+        border: 1.5px solid rgba(251, 191, 36, 0.5); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      }
+      .pqk-canvas-wrap canvas { width: 100%; height: auto; display: block; }
+
+      /* Post-purchase Edit Box */
+      .pqk-edit-link-box {
+        margin-top: 10px; padding: 10px 12px; border-radius: 14px; text-align: left;
+        background: rgba(16, 185, 129, 0.1); border: 1px dashed rgba(52, 211, 153, 0.5);
+      }
+      .pqk-edit-link-title { font-size: 0.8rem; font-weight: 800; color: #6ee7b7; margin-bottom: 3px; }
+      .pqk-edit-link-desc { font-size: 0.72rem; color: #d1fae5; opacity: 0.9; margin-bottom: 7px; line-height: 1.38; }
+
+      /* Floating Edit Mode Banner */
+      #pqk-edit-banner {
+        position: fixed; top: max(48px, calc(env(safe-area-inset-top) + 42px)); left: 50%;
+        transform: translateX(-50%); z-index: 9980;
+        display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+        padding: 6px 13px; border-radius: 999px;
+        background: rgba(6, 78, 59, 0.92); border: 1px solid rgba(110, 231, 183, 0.65);
+        color: #ecfdf5; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 0.75rem; font-weight: 700; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px); max-width: calc(100vw - 16px);
+      }
+      #pqk-edit-banner button {
+        padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(253, 224, 71, 0.7);
+        background: linear-gradient(135deg, #d97706, #b45309); color: #fff;
+        font-size: 0.71rem; font-weight: 800; cursor: pointer;
+      }
+
+      @media (max-width: 480px) {
+        .pqk-card { padding: 16px 13px; border-radius: 18px; }
+        .pqk-plan-item { padding: 8px 10px; gap: 8px; }
+        .pqk-plan-name { font-size: 0.83rem; }
+        .pqk-plan-price { font-size: 0.84rem; }
+        .pqk-plan-desc { font-size: 0.7rem; }
+        .pqk-tip-chip { height: 32px; font-size: 0.74rem; }
+        #pqk-edit-banner { font-size: 0.69rem; padding: 5px 10px; gap: 6px; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    const wrap = document.createElement('div');
+    wrap.id = 'pqk-modal-payment';
+    wrap.className = 'pqk-hidden';
+    wrap.innerHTML = `
+      <div class="pqk-card">
+        <button type="button" class="pqk-close" id="pqk-btn-close" aria-label="Đóng">✕</button>
+
+        <!-- BƯỚC 0 (TÙY CHỌN): CẢNH BÁO DÙNG ẢNH MẪU TRƯỚC KHI CHỌN GÓI THANH TOÁN -->
+        <div id="pqk-step-sample-warn" style="display:none;">
+          <div class="pqk-badge">🖼️ Nhắc Nhở Ảnh Kỷ Niệm</div>
+          <h3 class="pqk-title">Bạn chưa tải ảnh riêng</h3>
+          <p class="pqk-sub" id="pqk-sample-warn-text">
+            Hệ thống đang hiển thị ảnh mẫu minh họa. Hãy tải ảnh kỷ niệm của hai bạn để món quà ý nghĩa hơn nhé!
+          </p>
+          <div class="pqk-sample-warn-card">
+            💡 Nếu tiếp tục, thiệp của bạn sẽ hiển thị bằng <b>ảnh mẫu mặc định</b> (bạn vẫn có thể đổi ảnh sau mua tối đa 3 lần).
+          </div>
+          <div class="pqk-plan-actions" style="margin-top: 14px;">
+            <button type="button" class="pqk-btn-cancel" id="pqk-btn-continue-sample">Tiếp tục →</button>
+            <button type="button" class="pqk-btn-pay-now" id="pqk-btn-upload-own-photos">📸 Tải Ảnh Riêng Ngay</button>
+          </div>
+        </div>
+
+        <!-- BƯỚC 1: CHỌN GÓI THỜI HẠN & TIP TRÀ ĐÁ -->
+        <div id="pqk-step-plan" style="display:none;">
+          <div class="pqk-badge">🛒 Chọn gói sử dụng</div>
+          <h3 class="pqk-title" id="pqk-plan-modal-title">Món Quà 3D Cá Nhân Hóa</h3>
+          <p class="pqk-sub">Chọn thời hạn lưu giữ đường link & mã QR phù hợp với dịp tặng quà của bạn</p>
+
+          <div class="pqk-plan-list" id="pqk-plan-list"></div>
+
+          <div class="pqk-tip-box">
+            <div class="pqk-tip-header">
+              <span>🧊 Tip shop một cốc trà đá</span>
+              <span class="pqk-tip-status" id="pqk-tip-status">Chưa chọn (0đ)</span>
+            </div>
+            <div class="pqk-tip-row">
+              <button type="button" class="pqk-tip-chip" data-tip="5000">5k</button>
+              <button type="button" class="pqk-tip-chip" data-tip="10000">10k</button>
+              <button type="button" class="pqk-tip-chip" data-tip="20000">20k</button>
+              <button type="button" class="pqk-tip-chip" data-tip="50000">50k</button>
+            </div>
+          </div>
+
+          <div class="pqk-note-box">
+            ✨ Tặng kèm <b>Link tự chỉnh sửa nội dung & ảnh miễn phí 3 lần</b> ngay sau khi thanh toán (không cần đăng nhập).
+          </div>
+
+          <div class="pqk-plan-actions">
+            <button type="button" class="pqk-btn-cancel" id="pqk-btn-cancel-plan">Huỷ</button>
+            <button type="button" class="pqk-btn-pay-now" id="pqk-btn-confirm-plan">Thanh toán 39.000đ</button>
+          </div>
+        </div>
+
+        <!-- BƯỚC 2: QUÉT VIETQR -->
+        <div id="pqk-step-waiting" style="display:none;">
+          <div class="pqk-badge">📲 Thanh Toán Tự Động VietQR</div>
+          <h3 class="pqk-title" id="pqk-wait-title">Quét Mã Mở Khóa Thiệp VIP 3D</h3>
+          <p class="pqk-sub">Quét mã VietQR bằng bất kỳ App Ngân Hàng nào. Hệ thống tự động mở khóa ngay sau 3 giây khi nhận chuyển khoản!</p>
+          <div class="pqk-qr-wrap"><img id="pqk-vietqr-img" src="" alt="VietQR" /></div>
+          <button type="button" id="pqk-btn-download-vietqr" class="pqk-btn-secondary" style="width:100%; margin-bottom:10px;">📥 Tải Mã QR Chuyển Tiền</button>
+          <div class="pqk-info-table">
+            <div class="pqk-info-row"><span style="color:#d6c7b2;">Ngân hàng:</span><strong id="pqk-bank-name">MB</strong></div>
+            <div class="pqk-info-row"><span style="color:#d6c7b2;">Chủ tài khoản:</span><strong id="pqk-account-name">---</strong></div>
+            <div class="pqk-info-row"><span style="color:#d6c7b2;">Số tài khoản:</span><strong id="pqk-account-no">---</strong></div>
+            <div class="pqk-info-row"><span style="color:#d6c7b2;">Số tiền:</span><strong id="pqk-amount-text" style="color:#fde047;">39.000đ</strong></div>
+            <div class="pqk-info-row"><span style="color:#d6c7b2;">Nội dung CK (Bắt buộc):</span><strong id="pqk-memo-text" style="color:#fda4af;">---</strong></div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button type="button" id="pqk-btn-change-plan" class="pqk-btn-secondary" style="padding:9px 12px; font-size:0.75rem;">← Đổi gói</button>
+            <div style="flex:1; padding:9px; border-radius:12px; background:rgba(251,191,36,0.12); border:1px solid rgba(251,191,36,0.35); color:#fde047; font-size:0.78rem; font-weight:700;">
+              🔄 Đang chờ xác nhận tự động...
+            </div>
+          </div>
+        </div>
+
+        <!-- BƯỚC 3: THÀNH CÔNG (LINK QUÀ + THIỆP QR + LINK SỬA 3 LẦN) -->
+        <div id="pqk-step-success" style="display:none;">
+          <div style="font-size:1.85rem; margin-bottom:2px;" id="pqk-success-emoji">🎉</div>
+          <h3 class="pqk-title" style="color:#6ee7b7;" id="pqk-success-title">Thiệp 3D Đã Sẵn Sàng!</h3>
+          <p class="pqk-sub" id="pqk-success-sub">Tải tấm <b>Thiệp QR</b> bên dưới hoặc sao chép đường link gửi tặng người nhận nhé!</p>
+          <div class="pqk-canvas-wrap"><canvas id="pqk-gift-card-canvas" width="600" height="780"></canvas></div>
+          <input id="pqk-share-url" type="text" class="pqk-input" readonly />
+          <div class="pqk-btn-row">
+            <button type="button" id="pqk-btn-copy" class="pqk-btn-primary">📋 Copy Link Quà</button>
+            <button type="button" id="pqk-btn-download-card" class="pqk-btn-secondary">📥 Tải Thiệp QR</button>
+          </div>
+          <div class="pqk-btn-row">
+            <button type="button" id="pqk-btn-download-qr" class="pqk-btn-secondary" style="color:#fde047;">📥 Tải Ảnh QR</button>
+            <button type="button" id="pqk-btn-open-share" class="pqk-btn-primary">✨ Mở Xem Ngay</button>
+          </div>
+
+          <div class="pqk-edit-link-box" id="pqk-edit-link-box" style="display:none;">
+            <div class="pqk-edit-link-title" id="pqk-edit-link-title">✏️ Link tự chỉnh sửa & Mã bảo mật (Còn 3/3 lần)</div>
+            <div class="pqk-edit-link-desc">Lưu riêng link hoặc mã bảo mật này để tự sửa tên, lời chúc, đổi ảnh hoặc xóa thiệp khi cần (không gửi cho người nhận):</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(15,23,42,0.75);border:1px solid rgba(251,191,36,0.45);border-radius:10px;padding:8px 10px;margin-bottom:8px;">
+              <div style="text-align:left;min-width:0;">
+                <div style="font-size:0.7rem;color:#cbd5e1;">🔐 Mã bảo mật quản lý / xóa thiệp:</div>
+                <strong id="pqk-manage-pin" style="font-size:0.96rem;letter-spacing:0.12em;color:#fde047;font-family:monospace;"></strong>
+              </div>
+              <button type="button" id="pqk-btn-copy-pin" class="pqk-btn-secondary" style="width:auto;padding:6px 12px;font-size:0.74rem;border-color:rgba(251,191,36,0.55);color:#fef08a;flex-shrink:0;">📋 Copy Mã</button>
+            </div>
+            <input id="pqk-edit-url" type="text" class="pqk-input" readonly style="margin-bottom:7px; border-color:rgba(52,211,153,0.45); color:#a7f3d0;" />
+            <div class="pqk-btn-row" style="margin-bottom:0;">
+              <button type="button" id="pqk-btn-copy-edit" class="pqk-btn-secondary" style="border-color:rgba(52,211,153,0.5); color:#6ee7b7;">📋 Copy Link Sửa</button>
+              <button type="button" id="pqk-btn-open-edit" class="pqk-btn-secondary" style="border-color:rgba(251,191,36,0.5);">✏️ Sửa Nội Dung</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+    modalInjected = true;
+
+    const closeAll = () => {
+      if (pendingPlanResolver) {
+        const resolve = pendingPlanResolver;
+        pendingPlanResolver = null;
+        resolve(null);
+      }
+      if (activeConfig) clearPendingOrder(activeConfig.templateId);
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+      wrap.classList.add('pqk-hidden');
+    };
+
+    document.getElementById('pqk-btn-close').addEventListener('click', closeAll);
+    document.getElementById('pqk-btn-cancel-plan').addEventListener('click', closeAll);
+    document.getElementById('pqk-btn-upload-own-photos').addEventListener('click', () => {
+      const cb =
+        typeof activeSampleUploadCb === 'function'
+          ? activeSampleUploadCb
+          : activeConfig && typeof activeConfig.onUploadPhotos === 'function'
+            ? activeConfig.onUploadPhotos
+            : null;
+      closeAll();
+      if (cb) cb();
+    });
+    document.getElementById('pqk-btn-continue-sample').addEventListener('click', () => {
+      showOnlyModalStep('pqk-step-plan');
+      refreshPlanSelectorUI();
+    });
+
+    // Chuyển lại sang chọn gói nếu khách bấm "← Đổi gói" ở màn VietQR
+    document.getElementById('pqk-btn-change-plan').addEventListener('click', () => {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+      if (activeConfig) {
+        clearPendingOrder(activeConfig.templateId);
+        openPlanSelectorStep(activeConfig, null);
+      }
+    });
+
+    // Chọn mức Tip trà đá
+    wrap.querySelectorAll('.pqk-tip-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const mode = chip.getAttribute('data-tip');
+        selectedTipMode = selectedTipMode === mode ? 'none' : mode;
+        refreshPlanSelectorUI();
+      });
+    });
+
+    document.getElementById('pqk-btn-confirm-plan').addEventListener('click', async () => {
+      if (!activeConfig) return;
+      const btn = document.getElementById('pqk-btn-confirm-plan');
+      btn.disabled = true;
+      btn.textContent = '⏳ Đang tạo mã VietQR...';
+      try {
+        const snap = await submitOrderToServer(activeConfig, selectedPlanId, getSelectedTipAmount());
+        if (pendingPlanResolver) {
+          const resolve = pendingPlanResolver;
+          pendingPlanResolver = null;
+          resolve(snap);
+        }
+      } catch (err) {
+        alert(err.message || 'Không thể khởi tạo mã VietQR. Vui lòng thử lại!');
+      } finally {
+        btn.disabled = false;
+        refreshPlanSelectorUI();
+      }
+    });
+
+    document.getElementById('pqk-btn-download-vietqr').addEventListener('click', () => {
+      const src = document.getElementById('pqk-vietqr-img').src;
+      if (src) downloadBlobImage(src, `VietQR-${activeOrderCode || 'Gift'}.png`);
+    });
+
+    document.getElementById('pqk-btn-copy').addEventListener('click', async () => {
+      const btn = document.getElementById('pqk-btn-copy');
+      try {
+        await navigator.clipboard.writeText(document.getElementById('pqk-share-url').value);
+        btn.textContent = 'Đã chép ✓';
+        setTimeout(() => { btn.textContent = '📋 Copy Link Quà'; }, 2000);
+      } catch (_) {}
+    });
+
+    document.getElementById('pqk-btn-copy-pin').addEventListener('click', async () => {
+      const btn = document.getElementById('pqk-btn-copy-pin');
+      const pin = (document.getElementById('pqk-manage-pin').textContent || '').trim();
+      if (!pin) return;
+      try {
+        await navigator.clipboard.writeText(pin);
+        btn.textContent = 'Đã chép ✓';
+        setTimeout(() => { btn.textContent = '📋 Copy Mã'; }, 2000);
+      } catch (_) {}
+    });
+
+    document.getElementById('pqk-btn-copy-edit').addEventListener('click', async () => {
+      const btn = document.getElementById('pqk-btn-copy-edit');
+      try {
+        await navigator.clipboard.writeText(document.getElementById('pqk-edit-url').value);
+        btn.textContent = 'Đã chép Link Sửa ✓';
+        setTimeout(() => { btn.textContent = '📋 Copy Link Sửa'; }, 2200);
+      } catch (_) {}
+    });
+
+    document.getElementById('pqk-btn-open-edit').addEventListener('click', () => {
+      const u = document.getElementById('pqk-edit-url').value;
+      if (u) window.location.href = u;
+    });
+
+    document.getElementById('pqk-btn-download-card').addEventListener('click', async () => {
+      const c = document.getElementById('pqk-gift-card-canvas');
+      await downloadBlobImage(c.toDataURL('image/png'), `Thiep-QR-${activeOrderCode || 'VIP'}.png`);
+    });
+
+    document.getElementById('pqk-btn-download-qr').addEventListener('click', async () => {
+      const shareUrl = document.getElementById('pqk-share-url').value;
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=520x520&data=${encodeURIComponent(shareUrl)}`;
+      await downloadBlobImage(qrUrl, `QR-${activeOrderCode || 'VIP'}.png`);
+    });
+
+    const recheck = () => {
+      if (activeOrderCode && !wrap.classList.contains('pqk-hidden')) {
+        const waitEl = document.getElementById('pqk-step-waiting');
+        if (waitEl && waitEl.style.display !== 'none') {
+          checkActiveOrderOnce();
+        }
+      }
+    };
+    window.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') recheck(); });
+    window.addEventListener('focus', recheck);
+  }
+
+  function showOnlyModalStep(stepId) {
+    ['pqk-step-sample-warn', 'pqk-step-plan', 'pqk-step-waiting', 'pqk-step-success'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = id === stepId ? 'block' : 'none';
+    });
+  }
+
+  function refreshPlanSelectorUI() {
+    const listEl = document.getElementById('pqk-plan-list');
+    if (!listEl) return;
+
+    listEl.innerHTML = PLANS.map((p) => {
+      const price = currentBasePrice + p.addon;
+      const isAct = p.id === selectedPlanId;
+      return `
+        <div class="pqk-plan-item ${isAct ? 'active' : ''}" data-plan-id="${p.id}">
+          ${p.popular ? '<span class="pqk-pop-tag">Phổ biến</span>' : ''}
+          <div class="pqk-radio"></div>
+          <div class="pqk-plan-main">
+            <div class="pqk-plan-head">
+              <span class="pqk-plan-name">${p.title}</span>
+              <span class="pqk-plan-price">${formatVnd(price)}</span>
+            </div>
+            <div class="pqk-plan-desc">${p.desc}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.pqk-plan-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        selectedPlanId = item.getAttribute('data-plan-id') || '1m';
+        refreshPlanSelectorUI();
+      });
+    });
+
+    const modal = document.getElementById('pqk-modal-payment');
+    modal.querySelectorAll('.pqk-tip-chip').forEach((chip) => {
+      chip.classList.toggle('active', chip.getAttribute('data-tip') === selectedTipMode);
+    });
+
+    const tipAmt = getSelectedTipAmount();
+    const tipStatus = document.getElementById('pqk-tip-status');
+    tipStatus.textContent = tipAmt > 0 ? `+${formatVnd(tipAmt)} (Cảm ơn bạn ❤️)` : 'Không tip (0đ)';
+
+    const confirmBtn = document.getElementById('pqk-btn-confirm-plan');
+    if (confirmBtn && !confirmBtn.disabled) {
+      confirmBtn.textContent = `Thanh toán ${formatVnd(getSelectedTotalAmount())}`;
+    }
+  }
+
+  function resolveSamplePhotoGate(cfg) {
+    if (typeof cfg.usesSamplePhotos === 'boolean') {
+      return {
+        shouldWarn: Boolean(cfg.usesSamplePhotos && !cfg.hasCustomPhotos && !editSession.active),
+        notice: cfg.samplePhotoNotice || null,
+        onUpload: typeof cfg.onUploadPhotos === 'function' ? cfg.onUploadPhotos : null
+      };
+    }
+
+    if (editSession.active) {
+      return { shouldWarn: false, notice: null, onUpload: null };
+    }
+
+    const fileInput = document.querySelector(
+      '#modal-customize input[type="file"], #modal-creator input[type="file"], #modal-create-gift input[type="file"], form input[type="file"]'
+    );
+    if (!fileInput) {
+      return { shouldWarn: false, notice: null, onUpload: null };
+    }
+
+    const payload = (cfg && cfg.payload) || {};
+    const userDidUpload = Boolean(typeof window !== 'undefined' && window.__userUploadedPhoto);
+    const isUploadedUrl = (val) => {
+      if (typeof val !== 'string') return false;
+      const s = val.trim();
+      if (!s || s.includes('sample-photos')) return false;
+      if (/\/storage\/v1\/object\//i.test(s) || /supabase\.co\/storage\//i.test(s)) return true;
+      return userDidUpload && (/^data:image\//i.test(s) || /^blob:/i.test(s));
+    };
+    const isPlainPhotoObj = (item) =>
+      item && typeof item === 'object' && isUploadedUrl(item.url || item.dataUrl || item.src);
+
+    let hasOwn = false;
+    if (Array.isArray(payload.photos)) {
+      hasOwn = payload.photos.some((p) => isUploadedUrl(p) || isPlainPhotoObj(p));
+    }
+    if (!hasOwn) {
+      for (const k of ['photo', 'moonPhoto', 'framePhoto', 'photoDataUrl', 'image', 'coverPhoto']) {
+        if (isUploadedUrl(payload[k])) {
+          hasOwn = true;
+          break;
+        }
+      }
+    }
+
+    const defaultOnUpload = () => {
+      const custBtn =
+        document.getElementById('btn-open-customize') ||
+        document.getElementById('btn-customize') ||
+        document.getElementById('btn-open-creator') ||
+        document.getElementById('btn-open-creator-modal');
+      if (custBtn) custBtn.click();
+      setTimeout(() => {
+        const targetEl =
+          (fileInput.id && document.querySelector(`label[for="${fileInput.id}"]`)) ||
+          fileInput.closest('.form-group, .form-field, .photo-multi-box') ||
+          fileInput;
+        if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 90);
+    };
+
+    return {
+      shouldWarn: !hasOwn,
+      notice:
+        cfg.samplePhotoNotice ||
+        'Hệ thống đang dùng ảnh/họa tiết minh họa mặc định. Hãy tải ảnh kỷ niệm riêng của bạn để món quà ý nghĩa hơn nhé!',
+      onUpload: typeof cfg.onUploadPhotos === 'function' ? cfg.onUploadPhotos : defaultOnUpload
+    };
+  }
+
+  function openPlanSelectorStep(cfg, resolver) {
+    ensureModalInjected();
+    activeConfig = cfg;
+    if (resolver) pendingPlanResolver = resolver;
+    currentBasePrice = resolveTemplateBasePrice(cfg.templateId, cfg.defaultAmount);
+    document.getElementById('pqk-plan-modal-title').textContent =
+      cfg.occasion || cfg.cardTitle || 'VIP - Món Quà Kỷ Niệm, Tình Yêu, Sinh Nhật';
+
+    const gate = resolveSamplePhotoGate(cfg);
+    activeSampleUploadCb = gate.onUpload;
+
+    const warnText = document.getElementById('pqk-sample-warn-text');
+    const warnBtn = document.getElementById('pqk-btn-upload-own-photos');
+    if (gate.shouldWarn) {
+      if (warnText) {
+        warnText.innerHTML =
+          gate.notice ||
+          'Hệ thống đang hiển thị ảnh mẫu minh họa. Hãy tải ảnh kỷ niệm của hai bạn để món quà ý nghĩa hơn nhé!';
+      }
+      if (warnBtn) {
+        warnBtn.style.display = typeof gate.onUpload === 'function' ? 'inline-flex' : 'none';
+      }
+      showOnlyModalStep('pqk-step-sample-warn');
+    } else {
+      showOnlyModalStep('pqk-step-plan');
+      refreshPlanSelectorUI();
+    }
+    document.getElementById('pqk-modal-payment').classList.remove('pqk-hidden');
+  }
+
+  async function submitOrderToServer(opts, planId, tipAmount) {
+    const res = await fetch('/api/create-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        templateId: opts.templateId,
+        templateType: opts.templateType,
+        senderName: opts.senderName,
+        receiverName: opts.receiverName,
+        occasion: opts.occasion,
+        message: opts.message,
+        planId,
+        tipAmount,
+        payload: opts.payload || {}
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.orderCode || !data.qrUrl) {
+      throw new Error(data.error || 'Tạo đơn thất bại');
+    }
+
+    const enginePath = data.enginePath || window.location.pathname;
+    const orderSnap = {
+      ...data,
+      enginePath,
+      senderName: opts.senderName,
+      receiverName: opts.receiverName,
+      occasion: opts.occasion
+    };
+
+    savePendingOrder(opts.templateId, orderSnap);
+    saveGiftToLocalHistory({
+      orderCode: data.orderCode,
+      templateId: opts.templateId,
+      enginePath,
+      receiverName: opts.receiverName || 'Người Thương',
+      senderName: opts.senderName || 'Bạn',
+      occasion: opts.occasion || 'Món Quà 3D',
+      editToken: data.editToken || '',
+      editsRemaining: typeof data.editsRemaining === 'number' ? data.editsRemaining : 3,
+      status: 'PENDING'
+    });
+
+    showWaitingModal(orderSnap, opts);
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(checkActiveOrderOnce, 2800);
+    checkActiveOrderOnce();
+    return orderSnap;
+  }
+
+  function showWaitingModal(orderData, cfg) {
+    ensureModalInjected();
+    activeConfig = cfg;
+    activeOrderCode = orderData.orderCode;
+    activeEditToken = orderData.editToken || activeEditToken || '';
+    activeEnginePath = orderData.enginePath || window.location.pathname;
+
+    document.getElementById('pqk-wait-title').textContent = cfg.waitTitle || 'Quét Mã Mở Khóa Thiệp VIP 3D';
+    showOnlyModalStep('pqk-step-waiting');
+    document.getElementById('pqk-vietqr-img').src = orderData.qrUrl || '';
+    document.getElementById('pqk-bank-name').textContent = orderData.bankId || 'MB';
+    document.getElementById('pqk-account-name').textContent = orderData.accountName || '---';
+    document.getElementById('pqk-account-no').textContent = orderData.accountNo || '---';
+    document.getElementById('pqk-amount-text').textContent = formatVnd(orderData.amount || cfg.defaultAmount || 39000);
+    document.getElementById('pqk-memo-text').textContent = orderData.orderCode || '---';
+    document.getElementById('pqk-modal-payment').classList.remove('pqk-hidden');
+  }
+
+  function showSuccessStep(orderCode, customOptions = {}) {
+    ensureModalInjected();
+    const cfg = activeConfig || {};
+    if (cfg.templateId) clearPendingOrder(cfg.templateId);
+    if (pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+    }
+
+    showOnlyModalStep('pqk-step-success');
+    document.getElementById('pqk-success-emoji').textContent = customOptions.emoji || cfg.emoji || '🎉';
+    document.getElementById('pqk-success-title').textContent =
+      customOptions.title || cfg.successTitle || 'Thiệp 3D Đã Sẵn Sàng!';
+    document.getElementById('pqk-success-sub').innerHTML =
+      customOptions.subtitleHtml ||
+      'Tải tấm <b>Thiệp QR</b> bên dưới hoặc sao chép đường link gửi tặng người nhận nhé!';
+
+    // Link gửi khách nhận: giữ nguyên sạch sẽ (/q/LOVE...), KHÔNG hiển thị gói hay hạn dùng
+    const shareUrl = `${window.location.origin}/q/${encodeURIComponent(orderCode)}`;
+    document.getElementById('pqk-share-url').value = shareUrl;
+    document.getElementById('pqk-btn-open-share').onclick = () => {
+      window.location.href = shareUrl;
+    };
+
+    renderGiftQrCard(document.getElementById('pqk-gift-card-canvas'), {
+      shareUrl,
+      cardTitle: cfg.cardTitle,
+      receiver: cfg.receiverName,
+      sender: cfg.senderName,
+      occasion: cfg.occasion,
+      scanLabel: cfg.scanLabel,
+      footerHint: cfg.footerHint,
+      gradientStops: cfg.gradientStops
+    });
+
+    const editTokenToUse = customOptions.editToken || activeEditToken || '';
+    const editsLeft =
+      typeof customOptions.editsRemaining === 'number' ? customOptions.editsRemaining : 3;
+    const editBox = document.getElementById('pqk-edit-link-box');
+
+    if (editTokenToUse) {
+      const editUrl = buildEditUrl(orderCode, editTokenToUse, activeEnginePath || window.location.pathname);
+      document.getElementById('pqk-edit-link-title').textContent =
+        `✏️ Link tự chỉnh sửa & Mã bảo mật (Còn ${editsLeft}/3 lần)`;
+      document.getElementById('pqk-manage-pin').textContent = editTokenToUse;
+      document.getElementById('pqk-edit-url').value = editUrl;
+      editBox.style.display = 'block';
+
+      saveGiftToLocalHistory({
+        orderCode,
+        editToken: editTokenToUse,
+        editsRemaining: editsLeft,
+        enginePath: activeEnginePath || window.location.pathname,
+        receiverName: cfg.receiverName || '',
+        occasion: cfg.occasion || '',
+        status: 'PAID'
+      });
+    } else {
+      editBox.style.display = 'none';
+    }
+
+    document.getElementById('pqk-modal-payment').classList.remove('pqk-hidden');
+  }
+
+  async function checkActiveOrderOnce() {
+    if (!activeOrderCode) return;
+    try {
+      const res = await fetch(`/api/check-order?code=${encodeURIComponent(activeOrderCode)}`);
+      const data = await res.json();
+      if (res.ok && data && data.status === 'PAID') {
+        showSuccessStep(activeOrderCode, { editToken: activeEditToken, editsRemaining: 3 });
+      }
+    } catch (_) {}
+  }
+
+  // ==================== 5. POST-PURCHASE EDIT SESSION (?id=LOVE...&edit_token=...) ====================
+  function findCustomizeTriggerButton() {
+    const selectors = [
+      '#btn-open-customize',
+      '#btn-customize',
+      '#btn-open-creator',
+      '#btn-open-creator-modal',
+      '#btn-open-settings',
+      '#btn-edit',
+      '[data-action="customize"]',
+      '.dock-btn:not(.primary):not([id*="pay"]):not([id*="wish"]):not([id*="letter"])'
+    ];
+    for (const sel of selectors) {
+      const el = document.querySelector(sel);
+      if (el && /tùy chỉnh|sửa|tạo|ảnh|thông tin/i.test(el.textContent || '')) return el;
+    }
+    const allBtns = Array.from(document.querySelectorAll('button'));
+    return allBtns.find((b) => /tùy chỉnh|chỉnh sửa/i.test(b.textContent || '')) || null;
+  }
+
+  function restoreCreatorControlsForEdit() {
+    if (!editSession.active || !editSession.verified) return;
+    document.documentElement.classList.remove('viewer-mode');
+    if (document.body) document.body.classList.remove('viewer-mode');
+
+    document.querySelectorAll('.creator-only, [data-creator-only]').forEach((el) => {
+      const id = el.id || '';
+      const cls = el.className || '';
+      const isModal =
+        /modal/i.test(id) ||
+        (typeof cls === 'string' && /modal-backdrop|modal-overlay|creator-modal/.test(cls));
+      if (!isModal) {
+        if (el.style.display === 'none') el.style.removeProperty('display');
+        el.classList.remove('hidden');
+      }
+    });
+
+    // Cập nhật chữ trên nút thanh toán chính thành "Lưu Chỉnh Sửa"
+    const paySelectors = [
+      '#btn-open-payment',
+      '#btn-create-gift',
+      '#btn-pay',
+      '#btn-proceed-payment',
+      '#btn-proceed-pay',
+      '#btn-create-order',
+      '#btn-submit-creator',
+      '#btn-submit-modal',
+      '#btn-submit-order',
+      '.cta-create',
+      '.primary-cta'
+    ];
+    paySelectors.forEach((sel) => {
+      document.querySelectorAll(sel).forEach((btn) => {
+        if (btn.closest('#pqk-modal-payment')) return;
+        const isInsideCreatorModal = Boolean(btn.closest('.modal-backdrop, .modal-overlay, [id*="modal"]'));
+        btn.innerHTML = isInsideCreatorModal
+          ? `💾 Lưu Chỉnh Sửa (${editSession.editsRemaining}/${editSession.maxEdits})`
+          : `💾 Lưu Sửa (${editSession.editsRemaining}/${editSession.maxEdits})`;
+      });
+    });
+
+    mountOrUpdateEditBanner();
+  }
+
+  function mountOrUpdateEditBanner() {
+    if (!editSession.active || !editSession.verified || !document.body) return;
+    let banner = document.getElementById('pqk-edit-banner');
+    if (!banner) {
+      ensureModalInjected();
+      banner = document.createElement('div');
+      banner.id = 'pqk-edit-banner';
+      document.body.appendChild(banner);
+    }
+
+    const left = editSession.editsRemaining;
+    const max = editSession.maxEdits;
+    banner.innerHTML = `
+      <span>✏️ Sửa đơn <b>${editSession.orderCode}</b> • Còn <b>${left}/${max}</b> lần</span>
+      ${left > 0 ? '<button type="button" id="pqk-banner-open-form">🎨 Sửa ngay</button>' : ''}
+    `;
+
+    const openBtn = document.getElementById('pqk-banner-open-form');
+    if (openBtn) {
+      openBtn.onclick = () => {
+        const trigger =
+          findCustomizeTriggerButton() ||
+          document.querySelector('#btn-open-creator, #btn-open-creator-modal, #btn-open-customize, #btn-customize, #btn-open-settings');
+        if (trigger) trigger.click();
+      };
+    }
+  }
+
+  function showExpiredOverlay() {
+    if (document.getElementById('pqk-expired-overlay')) return;
+    const div = document.createElement('div');
+    div.id = 'pqk-expired-overlay';
+    div.style.cssText =
+      'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#3b0d16 0%,#140508 65%,#070204 100%);color:#fffbeb;font-family:"Plus Jakarta Sans",sans-serif;';
+    div.innerHTML = `
+      <div style="font-size:3.2rem;margin-bottom:12px;">⏳</div>
+      <h2 style="font-size:1.45rem;color:#fef08a;margin:0 0 10px;">Đường link món quà đã hết thời hạn lưu trữ</h2>
+      <p style="font-size:0.92rem;color:#fde68a;opacity:0.88;max-width:420px;margin:0 0 22px;line-height:1.55;">
+        Món quà 3D này đã kết thúc chu kỳ lưu giữ trực tuyến. Bạn có thể quay về trang chủ để tạo món quà mới nhé!
+      </p>
+      <a href="/" style="padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#b91c1c,#dc2626 55%,#d97706);border:1.5px solid #fde047;color:#fffbeb;text-decoration:none;font-weight:700;font-size:0.9rem;">✨ Về Kho Mẫu Quà Tặng 3D</a>
+    `;
+    (document.body || document.documentElement).appendChild(div);
+  }
+
+  async function bootstrapUrlOrderAndEditCheck() {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('preview') === '1') return;
+
+    const orderCode = (params.get('id') || '').trim().toUpperCase();
+    const editToken = (params.get('edit_token') || '').trim();
+    if (!orderCode) return;
+
+    try {
+      const qs = editToken
+        ? `?code=${encodeURIComponent(orderCode)}&edit_token=${encodeURIComponent(editToken)}`
+        : `?code=${encodeURIComponent(orderCode)}`;
+      const res = await fetch(`/api/check-order${qs}`);
+      const data = await res.json();
+
+      if (data && data.status === 'EXPIRED') {
+        if (document.body) showExpiredOverlay();
+        else window.addEventListener('DOMContentLoaded', showExpiredOverlay);
+        return;
+      }
+
+      if (editToken) {
+        if (res.ok && data && data.canEdit) {
+          editSession = {
+            active: true,
+            verified: true,
+            orderCode,
+            editToken,
+            editsRemaining: typeof data.editsRemaining === 'number' ? data.editsRemaining : 3,
+            maxEdits: data.maxEdits || 3
+          };
+          activeOrderCode = orderCode;
+          activeEditToken = editToken;
+          activeEnginePath = window.location.pathname;
+
+          const runRestore = () => {
+            restoreCreatorControlsForEdit();
+            setTimeout(restoreCreatorControlsForEdit, 400);
+            setTimeout(restoreCreatorControlsForEdit, 1100);
+            setTimeout(restoreCreatorControlsForEdit, 2400);
+          };
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', runRestore);
+          } else {
+            runRestore();
+          }
+        } else {
+          // Token sai -> khóa về chế độ người nhận
+          applyRecipientUI();
+        }
+      }
+    } catch (_) {}
+  }
+
+  async function saveOrderEditAndShowResult(opts) {
+    if (editSession.editsRemaining <= 0) {
+      alert(`Đơn ${editSession.orderCode} đã dùng hết ${editSession.maxEdits}/${editSession.maxEdits} lượt chỉnh sửa miễn phí.`);
+      return null;
+    }
+
+    const res = await fetch('/api/update-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        orderCode: editSession.orderCode,
+        editToken: editSession.editToken,
+        senderName: opts.senderName,
+        receiverName: opts.receiverName,
+        occasion: opts.occasion,
+        message: opts.message,
+        payload: opts.payload || {}
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || 'Không thể lưu chỉnh sửa.');
+    }
+
+    editSession.editsRemaining =
+      typeof data.editsRemaining === 'number' ? data.editsRemaining : Math.max(0, editSession.editsRemaining - 1);
+    activeConfig = opts;
+    restoreCreatorControlsForEdit();
+    setTimeout(restoreCreatorControlsForEdit, 80);
+
+    showSuccessStep(editSession.orderCode, {
+      emoji: '✅',
+      title: 'Đã Lưu Chỉnh Sửa Thành Công!',
+      subtitleHtml: `Link & Mã QR gửi người nhận <b>giữ nguyên không đổi</b> và đã cập nhật nội dung mới! (Còn <b>${editSession.editsRemaining}/${editSession.maxEdits}</b> lần sửa)`,
+      editToken: editSession.editToken,
+      editsRemaining: editSession.editsRemaining
+    });
+
+    return data;
+  }
+
+  // ==================== 6. PUBLIC ENTRY POINTS ====================
+  async function createOrderAndPay(opts = {}) {
+    if (editSession.active && editSession.verified) {
+      return await saveOrderEditAndShowResult(opts);
+    }
+
+    return await new Promise((resolve) => {
+      openPlanSelectorStep(opts, resolve);
+    });
+  }
+
+  function restorePendingIfAny(cfg = {}) {
+    if (editSession.active) return false;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('id') || params.get('preview') === '1') return false;
+
+    const snap = loadPendingOrder(cfg.templateId);
+    if (!snap || !snap.orderCode) return false;
+    showWaitingModal(snap, { ...cfg, ...snap });
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(checkActiveOrderOnce, 2800);
+    checkActiveOrderOnce();
+    return true;
+  }
+
+  // ==================== 7. SHARED PHOTO UPLOAD, COMPRESSION & INIT ====================
+  function compressCanvasSmart(canvas, quality = 0.78) {
+    if (!canvas || typeof canvas.toDataURL !== 'function') return '';
+    try {
+      const webpUrl = canvas.toDataURL('image/webp', quality);
+      if (typeof webpUrl === 'string' && webpUrl.startsWith('data:image/webp')) {
+        return webpUrl;
+      }
+    } catch (_) {}
+    return canvas.toDataURL('image/jpeg', quality);
+  }
+
+  if (!global.compressCanvasSmart) {
+    global.compressCanvasSmart = compressCanvasSmart;
+  }
+
+  function compressImageFile(file, maxSide = 720, quality = 0.78) {
+    return new Promise((resolve) => {
+      if (!file) return resolve('');
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          let tw = img.width;
+          let th = img.height;
+          const cap = Math.min(720, maxSide || 720);
+          if (tw > cap || th > cap) {
+            if (tw >= th) {
+              th = Math.round((th * cap) / tw);
+              tw = cap;
+            } else {
+              tw = Math.round((tw * cap) / th);
+              th = cap;
+            }
+          }
+          const cvs = document.createElement('canvas');
+          cvs.width = tw;
+          cvs.height = th;
+          cvs.getContext('2d').drawImage(img, 0, 0, tw, th);
+          resolve(compressCanvasSmart(cvs, quality));
+        };
+        img.onerror = () => resolve('');
+        img.src = ev.target.result;
+      };
+      reader.onerror = () => resolve('');
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function bindPhotoUploader(inputEl, opts = {}) {
+    if (!inputEl) return;
+    const maxCount = opts.maxCount || 6;
+    const maxSide = Math.min(720, opts.maxSide || 720);
+    const quality = typeof opts.quality === 'number' ? Math.min(0.8, opts.quality) : 0.78;
+
+    inputEl.addEventListener('change', (e) => {
+      const currentList = typeof opts.getList === 'function' ? opts.getList() : [];
+      const files = Array.from(e.target.files || []).slice(0, Math.max(0, maxCount - currentList.length));
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * ratio);
+            c.height = Math.round(img.height * ratio);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            const dataUrl = compressCanvasSmart(c, quality);
+            if (typeof opts.onPhotoReady === 'function') opts.onPhotoReady(dataUrl);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    });
+  }
+
+  function applyRecipientUI() {
+    const hasEditToken = /[?&]edit_token=([^&]+)/.test(window.location.search);
+    if (hasEditToken && editSession.verified) return;
+    if (document.documentElement) document.documentElement.classList.add('viewer-mode');
+    if (document.body) document.body.classList.add('viewer-mode');
+    document.querySelectorAll('.creator-only, [data-creator-only]').forEach((el) => {
+      el.style.display = 'none';
+    });
+  }
+
+  async function init(options = {}) {
+    const params = new URLSearchParams(window.location.search);
+    const tplId = params.get('tpl') || options.templateId || 'custom_template';
+    const orderId = params.get('id');
+    const editToken = (params.get('edit_token') || '').trim();
+
+    if (orderId) {
+      try {
+        const qs = editToken
+          ? `?code=${encodeURIComponent(orderId)}&edit_token=${encodeURIComponent(editToken)}`
+          : `?code=${encodeURIComponent(orderId)}`;
+        const res = await fetch(`/api/check-order${qs}`);
+        const data = await res.json();
+        if (data && data.status === 'EXPIRED') {
+          showExpiredOverlay();
+          return { mode: 'expired' };
+        }
+        if (res.ok && data.status === 'PAID' && data.order) {
+          if (editToken && data.canEdit) {
+            editSession = {
+              active: true,
+              verified: true,
+              orderCode: orderId.toUpperCase(),
+              editToken,
+              editsRemaining: typeof data.editsRemaining === 'number' ? data.editsRemaining : 3,
+              maxEdits: data.maxEdits || 3
+            };
+            activeOrderCode = orderId.toUpperCase();
+            activeEditToken = editToken;
+            activeEnginePath = window.location.pathname;
+            if (typeof options.onGiftLoaded === 'function') {
+              await options.onGiftLoaded(data.order);
+            }
+            restoreCreatorControlsForEdit();
+            return { mode: 'edit', order: data.order, editsRemaining: editSession.editsRemaining };
+          }
+
+          applyRecipientUI();
+          if (typeof options.onGiftLoaded === 'function') {
+            await options.onGiftLoaded(data.order);
+          }
+          return { mode: 'recipient', order: data.order };
+        }
+      } catch (err) {
+        console.warn('PaymentQrKit load order error:', err);
+      }
+    }
+
+    if (params.get('demo') === '1' && typeof options.onDemoMode === 'function') {
+      options.onDemoMode();
+      return { mode: 'demo' };
+    }
+
+    if (params.get('create') === '1' && typeof options.onCreateMode === 'function') {
+      options.onCreateMode();
+      return { mode: 'create' };
+    }
+
+    const isPreview = /[?&]preview=1(?:&|$)/.test(window.location.search);
+    if (!isPreview && options.restorePending !== false && tplId) {
+      restorePendingIfAny({
+        templateId: tplId,
+        emoji: options.emoji,
+        cardTitle: options.cardTitle,
+        gradientStops: options.gradientStops
+      });
+    }
+
+    return { mode: 'default' };
+  }
+
+  // Tự động kiểm tra chế độ hết hạn & chế độ ?edit_token=... ngay cả với các mẫu tự fetch /api/check-order
+  bootstrapUrlOrderAndEditCheck();
+
+  global.PaymentQrKit = {
+    PLANS,
+    init,
+    applyRecipientUI,
+    savePendingOrder,
+    loadPendingOrder,
+    clearPendingOrder,
+    rasterizeBlobToPng,
+    urlToImageBlob,
+    downloadBlobImage,
+    renderGiftQrCard,
+    createOrderAndPay,
+    restorePendingIfAny,
+    compressCanvasSmart,
+    compressImageFile,
+    bindPhotoUploader
+  };
+})(window);

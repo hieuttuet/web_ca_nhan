@@ -1,1 +1,614 @@
-function p1_0x1fe0(_0xf0a206,_0x4a5766){_0xf0a206=_0xf0a206-0x104;const _0x12b778=p1_0x12b7();let _0x1fe09f=_0x12b778[_0xf0a206];if(p1_0x1fe0['qByWMj']===undefined){var _0x3ed864=function(_0x247860){const _0x121300='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x5bc8d3='',_0x339e38='';for(let _0x2f6334=0x0,_0x3cc710,_0x2e50d4,_0x1435d4=0x0;_0x2e50d4=_0x247860['charAt'](_0x1435d4++);~_0x2e50d4&&(_0x3cc710=_0x2f6334%0x4?_0x3cc710*0x40+_0x2e50d4:_0x2e50d4,_0x2f6334++%0x4)?_0x5bc8d3+=String['fromCharCode'](0xff&_0x3cc710>>(-0x2*_0x2f6334&0x6)):0x0){_0x2e50d4=_0x121300['indexOf'](_0x2e50d4);}for(let _0x4fe627=0x0,_0x2ba7f9=_0x5bc8d3['length'];_0x4fe627<_0x2ba7f9;_0x4fe627++){_0x339e38+='%'+('00'+_0x5bc8d3['charCodeAt'](_0x4fe627)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x339e38);};p1_0x1fe0['WZPaMK']=_0x3ed864,p1_0x1fe0['HaCoLv']={},p1_0x1fe0['qByWMj']=!![];}const _0x2693ec=_0x12b778[0x0];p1_0x1fe0['uFxYRH']!==_0x2693ec&&(p1_0x1fe0['HaCoLv']={},p1_0x1fe0['uFxYRH']=_0x2693ec);const _0xa5ea10=p1_0x1fe0['HaCoLv'][_0xf0a206];return _0xa5ea10===undefined?(_0x1fe09f=p1_0x1fe0['WZPaMK'](_0x1fe09f),p1_0x1fe0['HaCoLv'][_0xf0a206]=_0x1fe09f):_0x1fe09f=_0xa5ea10,_0x1fe09f;}function p1_0x12b7(){const _0x33e11b=['y3jLyxrLrwXLBwvUDa','zgvZDgLUyxrPB24','zgL2','i2j0BI1ZDwjTAxqTy3jLyxrVCG','DhLWzq','i2j0BI1WCM9JzwvKlxbHEq','A2v5zg93BG','x3rPBwvY','lNrVCc1Iyxi','yxjPys1SywjLBa','l2zHDMLJB24UC3zN','y2XPy2S','DgvZDa','C3rVCfbYB3bHz2f0Aw9U','yNv0Dg9U','yNrUlw9Wzw4Ty3jLyxrVCI1TB2rHBa','A2v5q29Kzq','ywrKrxzLBNrmAxn0zw5LCG','BxvZAwncB3G','rJeY','yM9KEq','C2HHCMvKlxrPA3rVAY1TB2rLlxn0EwXL','DgfYz2v0','y2XHC3noyw1L','BgvUz3rO','lNrVCc1ODwqTz3jVDxaSic5ODwqTz3jVDxa','z2fPBG','CMvS','Bg9HzgLUzW','cIaGicaGicaGlNzUlwzPBguTCgLJA2vYihSkicaGicaGicaGigrPC3bSyxK6igLUBgLUzs1MBgv4oYbHBgLNBI1PDgvTCZOGy2vUDgvYoYbNyxa6ideWChG7igzSzxGTD3jHCdOGD3jHCdSkicaGicaGicaGihDPzhrOoIaXmdaLoYbWywrKAw5NoIa4ChGGmtfWEdSGyM9YzgvYlxjHzgL1CZOGmtbWEdSkicaGicaGicaGigjVCMrLCJOGmxb4igrHC2HLzcbYz2jHkdiYnsWGmJKSidCYlcaWlJq1ktSkicaGicaGicaGigjHy2TNCM91BMq6ihjNyMeOmJq0lca2mYWGotqSidaUmdGPoWOGicaGicaGicaGy3vYC29YoIbWB2LUDgvYoYbIB3GTC2L6Aw5NoIbIB3jKzxiTyM94oWOGicaGicaGicaGDhjHBNnPDgLVBJOGyM9YzgvYlwnVBg9YidaUmtHZigvHC2uSigjHy2TNCM91BMqGmc4XohmGzwfZztSkicaGicaGicb9cIaGicaGicaGlNzUlwzPBguTCgLJA2vYoMHVDMvYihSkicaGicaGicaGigjVCMrLCI1JB2XVCJOGCMDIysGYndqSidyZlca5ncWGmc44ktSkicaGicaGicaGigjHy2TNCM91BMq6ihjNyMeOmJq0lca2mYWGotqSidaUmtqPoWOGicaGicaGih0kicaGicaGicaUDM4TzMLSzs1IDg4TCgLSBcb7cIaGicaGicaGicbKAxnWBgf5oIbPBMXPBMuTzMXLEdSGywXPz24TAxrLBxm6ignLBNrLCJSGz2fWoIa2ChG7cIaGicaGicaGicbWywrKAw5NoIa2ChGGmtjWEdSGyM9YzgvYlxjHzgL1CZOGohb4oWOGicaGicaGicaGyMfJA2DYB3vUzdOGBgLUzwfYlwDYywrPzw50kdeZnwrLzYWGi2uXmwq0ocWGi2jLmtiZyYK7cIaGicaGicaGicbJB2XVCJOGi2zMzMzMzJSGzM9UDc1ZAxPLoIaWlJC4CMvToYbMB250lxDLAwDODdOGnZaWoYb3AgL0zs1ZCgfJztOGBM93CMfWoWOGicaGicaGih0kicaGicaGicaUDM4TzMLSzs1ZDgf0DxmGEWOGicaGicaGicaGzM9UDc1ZAxPLoIaWlJC4CMvToYbMB250lxDLAwDODdOGnJaWoYbVCgfJAxr5oIaWlJG4oWOGicaGicaGih0kicaGicaG','yNrUlwn1C3rVBwL6zq','Bxv0zwq','ChjVDg9JB2W','y3jLyxrLr2fPBG','i2j0BI1WCMv2Awv3lxrLDa','Aw1Hz2uVC3zNk3HTBa','DgfNtMfTzq','AxnnDxrLza','mtuYofHZD056uG','su5qvvq','oJOX','x19Wr3vHCMrszwfKEq','lNrVCc1ODwqTyMfY','ndGXodq1DMLPAhLW','zNvUy3rPB24','C2XPy2u','Bw9KywWTy3vZDg9TAxPL','Ahr0CdO','wZO6mv0','C3r5Bgu','z2v0rwXLBwvUDej5swq','y2fSBa','cIaGicaGicaGAhrTBc52Awv3zxiTBw9KzsaUy3jLyxrVCI1VBMX5laOGicaGicaGigjVzhKUDMLLD2vYlw1VzguGlMnYzwf0B3iTB25SEsWkicaGicaGicbODg1SlNzPzxDLCI1TB2rLifTKyxrHlwnYzwf0B3iTB25SEv0ScIaGicaGicaGyM9KEs52Awv3zxiTBw9KzsbBzgf0ys1JCMvHDg9Ylw9UBhLDihSkicaGicaGicaGigrPC3bSyxK6ig5VBMuGiwLTCg9YDgfUDdSkicaGicaGicaGig9WywnPDhK6idaGiwLTCg9YDgfUDdSkicaGicaGicaGihzPC2LIAwXPDhK6igHPzgrLBIaHAw1WB3j0yw50oWOGicaGicaGicaGCg9PBNrLCI1LDMvUDhm6ig5VBMuGiwLTCg9YDgfUDdSkicaGicaGicb9cIaGicaGia','yNrUlwvUDgvYlwDPzNq','CMvZB2X2zq','yxvKAw8SihzPzgvV','AhjLzG','Dg9vChbLCKnHC2u','odrIrxPqrhC','CMvTB3zL','pgrPDIbZDhLSzt0ICg9ZAxrPB246zML4zwq7Aw5Zzxq6mdT6lwLUzgv4oJiXndC0odm2ndC7yMfJA2DYB3vUzdOJmdCWntbJo2nVBg9YoInMogzHzMm7zgLZCgXHEtPMBgv4o2zSzxGTzgLYzwn0Aw9UoMnVBhvTBJTHBgLNBI1PDgvTCZPJzw50zxi7ANvZDgLMEs1JB250zw50oMnLBNrLCJTMB250lwzHBwLSEtPZExn0zw0TDwKSlwfWCgXLlxn5C3rLBsXZyw5ZlxnLCMLMo3rLEhqTywXPz246y2vUDgvYo3bHzgrPBMC6mJrWEci+pgrPDIbZDhLSzt0IzM9UDc1ZAxPLoJqWChG7BwfYz2LUlwjVDhrVBtOXmNb4iJ7WN5sspc9KAxy+pgGYihn0EwXLpsjTyxjNAw46mcaWidHWEdTMB250lxnPEMu6mJbWEdTMB250lxDLAwDODdO3mdaIpK7HU5LPigr1BMCGXjhgSog7O2mGyUg6O28GDUg7HYbI4BQJBIbXDxNHU4fUpc9OmJ48CcbZDhLSzt0IBwfYz2LUoJa7y29SB3i6iZK0ytnIodTMB250lxnPEMu6mtrWEdTTyxGTD2LKDgG6ndiWChG7BgLUzs1OzwLNAhq6ms41iJ5uCMfUzYbUW6b5igTOW7rUzYdeKCAW4BUJyYbWAmoPCcbJAog6OxKGDhldQM4GDmoQBIbTAEg7Gw4GAg/HURDJig3dTgKGDhlgSog7Nw5Nig5NB+g6OwKGDhv54BQ/BIbUW6b5lJWVCd48l2rPDJ4','y2XHC3nmAxn0','Bg9JywXOB3n0','re9nq29UDgvUDeXVywrLza','CxvLCNLtzwXLy3rVCG','mJq3mJKWtK5ksxHn','BgLUAW','DM9SDw1L','q2JHUR8GXjhHU5KGuxvHEsbuAwTuB2S','ywrK','i2j0BI1WCMv2Awv3ltnK','lMH1zc10B3aTCMLNAhq','Bg9JyxrPB24','AgvHza','B3bHy2L0Eq','ChjVDg90ExbL','lNrVCc1YAwDODc1NCM91Ca','mJK3svvvq3Lr','x2H1ze9YAwDuzxH0','Ahr0Chm6','zMLSzq','y29Uy2f0','y3vZDg9TAxPLlwzVCM0','A2v5','CMvZAxPL','mtu2ndGYnLfqD1DxAW','lNzLCMnLBc5HCha','Dg9mB3DLCKnHC2u','yNrUlw9Wzw4TCgf5BwvUDa','DgLRDg9RlwnSzwfUlw1Vzgu','x19JCMvHDg9YsgfZq3vZDg9TAxPLza','mJq0ndK4neDbt1rkEa','4PYOimsqW6mGAgNHU4DUigZHUQfPihrOyw5OimsrAEg7GxuGA2HP4BUdBG','C2HHCMvKlxzPzxDLCI1TB2rLlxn0EwXL','zMLSzxm','CgXHEq','B2jZzxj2zq','C2HHCMvKlxbYzxzPzxCTy2XLyw4TC3r5Bgu','DMLLD2vYlw1Vzgu','DMLZAwjPBgL0Eq','BM9KzvzHBhvL','mwjevezeuW','y2XVC2vZDa','C2HPzNrlzxK','AgLKzgvU','CMvHzhLtDgf0zq','sfrnte1LzgLHrwXLBwvUDa','zMXVyxrPBMCTzMfSBgjHy2S','XjddOYbJAog7Jw4G','Aw5KzxHpzG','DgL0Bgu','Aw5UzxjxAwr0Aa','zg9JDw1LBNrfBgvTzw50','C2HHCMvKlxrPA3rVAY10B2fZDa','vw5HDxrOB3jPEMvKigHVC3q','q2JgSgeGy2JHU41Uiog6O25Oig7dOg8','Dw5KzwzPBMvK','Aw5Uzxjive1m','lNrVCc1ODwqGysWGlNrVCc1ODwqGyNv0Dg9UoM5VDcGUAhvKlxjLz2LVBI1IDg4PlcaUDg9WlwH1zc1IyxiGysWGlNrVCc1ODwqTyMfYigj1DhrVBJPUB3qOlMH1zc1YzwDPB24TyNrUksWGlMH1zc10B3aTCMLNAhqGysWGlMH1zc10B3aTCMLNAhqGyNv0Dg9U','qxvKAw9oB2rL','zNjVBq','z2v0','yNrUlw9Wzw4Ty3jLyxrVCG','i2j0BI1WCM9JzwvKlxbHEw1LBNq','C2vHCMnO','i2j0BI1WCMv2Awv3lxnJzw5L','AxndB250zw50rwrPDgfIBgu','y29UDgfPBNm','ChjLDMvUDerLzMf1Bhq','yxbWzw5Kq2HPBgq','C2HHCMvKlxrPA3rVAY1IDg4','y2HPBgroB2rLCW','yNrUlxbHEq','Dgv4DenVBNrLBNq','i2j0BI1TB2rHBc1WyxK','ntCWnZqWDMTjzMXk','i2j0BI1WCMv2Awv3lxjPzgu','yNrUlxnRAxaTy2XPBwf4','DMfSDwu','y29UBMvJDa','Bw9KywWTy3jLyxrLlwDPzNq','CxvLCNLtzwXLy3rVCKfSBa','zM9YrwfJAa','y29UDgv4Da','Bw9KywWTy3jLyxrVCG','i2j0BI1WCMv2Awv3lwnYzwf0B3i','pc9IB2r5pG','nZDKr1vOtK4','mJbHwu5cseC','y3jLyxrVCI1MB3jT','DhjPBq','C3bSAxq','yNrUlxrPA3rVAY1TB2rL','q2JHUR8GXjhHU5KGuxvHEsbuAwTuB2SGkog6Qg4GBSo6DcbI4BQLBsdIGkiGugJdRw0GscK','lNrVCc1ODwqSic50B3aTAhvKlwjHCIWGlMH1zc10B3aTCMLNAhqSic50B3aTyMfY','x191C2vYvxbSB2fKzwrqAg90BW','zgLZCgXHEq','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Cc1ODwqGpIaUAhvKlxrVCc1YAwDODcWkicaGicaGicaUAhvKlxrVCc1YAwDODcb7cIaGicaGicaGicbKAxnWBgf5oIbMBgv4icfPBxbVCNrHBNq7cIaGicaGicaGicbMBgv4lwrPCMvJDgLVBJOGy29SDw1UicfPBxbVCNrHBNq7cIaGicaGicaGicbHBgLNBI1PDgvTCZOGzMXLEc1LBMqGiwLTCg9YDgfUDdSkicaGicaGicaGigDHCdOGnNb4icfPBxbVCNrHBNq7cIaGicaGicaGFqOGicaGicaGic50B3aTAhvKigeUAhvKlwj0BIWkicaGicaGicaUDg9WlwH1zcbHlMH1zc1WAwXSlaOGicaGicaGic50B3aTAhvKigeUBMf2lwj0BIWkicaGicaGicaUDg9WlwH1zcbHlNbPBgWTyNrUlaOGicaGicaGic50B3aTAhvKigeUAwnVBI1IDg4ScIaGicaGicaGlNrVCc1ODwqTyMfYigeUBMf2lwj0BIWkicaGicaGicaUDg9WlwH1zca+igj1DhrVBJPUB3qOlMH1zc1YzwDPB24TyNrUksWkicaGicaGicaUDg9WlwH1zc1NCM91Cca+igj1DhrVBJPUB3qOlMH1zc1YzwDPB24TyNrUksWkicaGicaGicaUDg9WlwH1zc1NCM91Cca+igeScIaGicaGicaGlMH1zc1NCM91Cca+igj1DhrVBJPUB3qOlMH1zc1YzwDPB24TyNrUksWkicaGicaGicaUAhvKlwDYB3vWid4GysWkicaGicaGicaUDg9WlwXLzNqTz3jVDxaGpIbHlaOGicaGicaGic50B3aTCMLNAhqTz3jVDxaGpIbIDxr0B246BM90kc5ODwqTCMvNAw9Ulwj0BIKScIaGicaGicaGlMH1zc10B3aTCMLNAhqGpIbIDxr0B24ScIaGicaGicaGlMH1zc10B3aTCMLNAhqGpIbHihSkicaGicaGicaGihDPzhrOoIaZnhb4icfPBxbVCNrHBNq7cIaGicaGicaGicbTAw4TD2LKDgG6idm0ChGGiwLTCg9YDgfUDdSkicaGicaGicaGig1HEc13Awr0AdOGmZrWEcaHAw1WB3j0yw50oWOGicaGicaGicaGAgvPz2H0oIaZnhb4icfPBxbVCNrHBNq7cIaGicaGicaGicbWywrKAw5NoIaWicfPBxbVCNrHBNq7cIaGicaGicaGicbIB3jKzxiTCMfKAxvZoIa5otLWEcaHAw1WB3j0yw50oWOGicaGicaGicaGywXPz24TAxrLBxm6ignLBNrLCIaHAw1WB3j0yw50oWOGicaGicaGicaGANvZDgLMEs1JB250zw50oIbJzw50zxiGiwLTCg9YDgfUDdSkicaGicaGicaGigDHCdOGmcaHAw1WB3j0yw50oWOGicaGicaGicaGzM9UDc1ZAxPLoIaWlJK1CMvTicfPBxbVCNrHBNq7cIaGicaGicaGicbSAw5LlwHLAwDODdOGmsaHAw1WB3j0yw50oWOGicaGicaGicaGBgv0DgvYlxnWywnPBMC6idaGiwLTCg9YDgfUDdSkicaGicaGicaGihDOAxrLlxnWywnLoIbUB3DYyxaGiwLTCg9YDgfUDdSkicaGicaGicaGig92zxjMBg93oIbOAwrKzw4GiwLTCg9YDgfUDdSkicaGicaGicaGigzSzxGTC2HYAw5RoIaWicfPBxbVCNrHBNq7cIaGicaGicaGFqOGicaGicaGic50B3aTAhvKigeGC3bHBJPUDgGTy2HPBgqOBISYksWkicaGicaGicaUDg9WlwH1zcbIDxr0B246BM90kc5ODwqTCMvNAw9Ulwj0BIKGC3bHBJPUDgGTy2HPBgqOBISYksWkicaGicaGicaUDg9WlwH1zc1IyxiGysbZCgfUoM50Ac1JAgLSzcHUkZiPlaOGicaGicaGic50B3aTAhvKlwjHCIbIDxr0B246BM90kc5ODwqTCMvNAw9Ulwj0BIKGC3bHBJPUDgGTy2HPBgqOBISYksWkicaGicaGicaUDg9WlwH1zcaUAhvKlwj0BI1SywjLBcWkicaGicaGicaUDg9WlwH1zcaUyNrUlwXHyMvSlaOGicaGicaGic50B3aTAhvKlwjHCIaUAhvKlwj0BI1SywjLBcWkicaGicaGicaUDg9WlwH1zc1IyxiGlMj0BI1SywjLBcb7cIaGicaGicaGicbKAxnWBgf5oIbUB25LicfPBxbVCNrHBNq7cIaGicaGicaGFqOGicaGicb9cGOGicaGicaVkIdHUQHUihrVW6bUiglHU5KGsfvel27dUNqGyUg6Pw0GA2HPiglHUQ10ienO4BQ/imsr4BUziff1yxKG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icaGicb9cGOGicaGicaUC2HHCMvKlxrPA3rVAY10B2fZDcb7cIaGicaGicaGCg9ZAxrPB246igzPEgvKoWOGicaGicaGihrVCdOGntzWEdSkicaGicaGicbSzwz0oIa1mcu7cIaGicaGicaGDhjHBNnMB3jToIb0CMfUC2XHDgvykc01mcuPihrYyw5ZBgf0zvKOltHWEcK7cIaGicaGicaGEI1PBMrLEdOGotK5otSkicaGicaGicbWywrKAw5NoIa3ChGGmtrWEdSkicaGicaGicbIB3jKzxiTCMfKAxvZoIa5otLWEdSkicaGicaGicbIywnRz3jVDw5KoIbYz2jHkdeYlca4lcaYmIWGmc44nIK7cIaGicaGicaGyM9YzgvYoIaXChGGC29SAwqGCMDIysGYntuSidi1nsWGmJu1lcaWlJe4ktSkicaGicaGicbJB2XVCJOGi2zLzJnJnZSkicaGicaGicbMB250lwzHBwLSEtOGj1bSDxmGsMfRyxj0ysbtyw5ZjYWGC3LZDgvTlxvPlcbZyw5ZlxnLCMLMoWOGicaGicaGigzVBNqTC2L6ztOGmc43nNjLBtSkicaGicaGicbMB250lxDLAwDODdOGnJaWoWOGicaGicaGihDOAxrLlxnWywnLoIbUB3DYyxa7cIaGicaGicaGCg9PBNrLCI1LDMvUDhm6ig5VBMu7cIaGicaGicaGB3bHy2L0EtOGmdSkicaGicaGicb0CMfUC2L0Aw9UoIbVCgfJAxr5idaUmJvZigvHC2uSihrYyw5ZzM9YBsaWlJi1CYbLyxnLoWOGicaGicb9cIaGicaGic5ZAgfYzwqTDgLRDg9RlxrVyxn0lNnOB3CGEWOGicaGicaGig9WywnPDhK6ide7cIaGicaGicaGDhjHBNnMB3jToIb0CMfUC2XHDgvykc01mcuPihrYyw5ZBgf0zvKOmcK7cIaGicaGih0kicaGia','y2HHBMDL','m3nIEgDiBq','yNrUlxnRAxaTy291BNrKB3DU','ugf5BwvUDffYs2L0','C291BMrfBMfIBgvK','C2HHCMvKlxzUlwzPBguTCgLJA2vYlxn0EwXL','AxnfzgL0tw9Kzq','C2v0','nJqWnZKYounYEvPlCW','Dg9Nz2XL','yNrUlxnRAxaTzMLUywXL'];p1_0x12b7=function(){return _0x33e11b;};return p1_0x12b7();}const p1_0x2e0e55=p1_0x1fe0;(function(_0x404ce0,_0x43080d){const _0x254e9d=p1_0x1fe0,_0x576041=_0x404ce0();while(!![]){try{const _0x3d4c22=parseInt(_0x254e9d(0x19f))/0x1*(-parseInt(_0x254e9d(0x18f))/0x2)+parseInt(_0x254e9d(0x130))/0x3*(-parseInt(_0x254e9d(0x195))/0x4)+parseInt(_0x254e9d(0x118))/0x5+parseInt(_0x254e9d(0x17b))/0x6*(parseInt(_0x254e9d(0x124))/0x7)+parseInt(_0x254e9d(0x160))/0x8*(-parseInt(_0x254e9d(0x187))/0x9)+parseInt(_0x254e9d(0x125))/0xa*(parseInt(_0x254e9d(0x137))/0xb)+parseInt(_0x254e9d(0x174))/0xc*(parseInt(_0x254e9d(0x165))/0xd);if(_0x3d4c22===_0x43080d)break;else _0x576041['push'](_0x576041['shift']());}catch(_0x2f9245){_0x576041['push'](_0x576041['shift']());}}}(p1_0x12b7,0x908d4),(!(function(){const _0x1d51a6=p1_0x1fe0;var _0x339e38=_0x1d51a6(0x105)!=typeof window?window['location']:null;if(_0x339e38){var _0x2f6334=(_0x339e38[_0x1d51a6(0x15a)]||'')[_0x1d51a6(0x191)](),_0x3cc710=(_0x339e38['hostname']||'')[_0x1d51a6(0x191)](),_0x2e50d4=[_0x1d51a6(0x190)],_0x1435d4=!0x1;if(_0x1d51a6(0x169)===_0x2f6334||_0x1d51a6(0x189)===_0x2f6334){if(-0x1!==[_0x1d51a6(0x178),'127.0.0.1',_0x1d51a6(0x162),_0x1d51a6(0x16a)][_0x1d51a6(0x1a7)](_0x3cc710))_0x1435d4=!0x0;else for(var _0x4fe627=0x0;_0x4fe627<_0x2e50d4[_0x1d51a6(0x152)];_0x4fe627++){var _0x2ba7f9=_0x2e50d4[_0x4fe627];if(_0x3cc710===_0x2ba7f9[_0x1d51a6(0x167)](0x1)||_0x3cc710[_0x1d51a6(0x152)]>_0x2ba7f9[_0x1d51a6(0x152)]&&_0x3cc710[_0x1d51a6(0x167)](_0x3cc710[_0x1d51a6(0x152)]-_0x2ba7f9[_0x1d51a6(0x152)])===_0x2ba7f9){_0x1435d4=!0x0;break;}}}if(!_0x1435d4){try{_0x1d51a6(0x166)==typeof window['stop']&&window['stop']();}catch(_0x19bb9f){}var _0x1e9a23=_0x1d51a6(0x176),_0xed9601=function(){const _0x5c127f=_0x1d51a6;try{document[_0x5c127f(0x14e)]?document[_0x5c127f(0x14e)][_0x5c127f(0x106)]=_0x1e9a23:document[_0x5c127f(0x1aa)]&&(document['documentElement'][_0x5c127f(0x106)]='<body>'+_0x1e9a23+_0x5c127f(0x123));}catch(_0x201d8b){}};throw _0xed9601(),_0x1d51a6(0x156)===document['readyState']&&document[_0x1d51a6(0x14b)]('DOMContentLoaded',_0xed9601),new Error(_0x1d51a6(0x1ac));}}}()),p1_0x2e0e55(0x105)==typeof window||window['__pGuardReady']||(window[p1_0x2e0e55(0x163)]=!0x0,document[p1_0x2e0e55(0x14b)]('contextmenu',function(_0x205951){const _0x32dfea=p1_0x2e0e55;var _0x5d6088=_0x205951[_0x32dfea(0x150)];_0x5d6088&&(_0x32dfea(0x161)===_0x5d6088[_0x32dfea(0x15e)]||'TEXTAREA'===_0x5d6088[_0x32dfea(0x15e)]||_0x5d6088[_0x32dfea(0x10f)])||_0x205951[_0x32dfea(0x111)]();}),document['addEventListener'](p1_0x2e0e55(0x140),function(_0x4ca439){const _0xcc69dc=p1_0x2e0e55;var _0x3a4dba=(_0x4ca439[_0xcc69dc(0x18d)]||'')[_0xcc69dc(0x173)](),_0x1b0f92=_0x4ca439['ctrlKey']||_0x4ca439['metaKey'];if(_0xcc69dc(0x14d)===_0x3a4dba||0x7b===_0x4ca439[_0xcc69dc(0x14a)]||_0x1b0f92&&_0x4ca439[_0xcc69dc(0x1a1)]&&('I'===_0x3a4dba||'J'===_0x3a4dba||'C'===_0x3a4dba)||_0x1b0f92&&('U'===_0x3a4dba||'S'===_0x3a4dba))return _0x4ca439[_0xcc69dc(0x111)](),_0x4ca439[_0xcc69dc(0x147)](),!0x1;},!0x0)),(function(){const _0x36d648=p1_0x2e0e55;if(_0x36d648(0x105)==typeof window||'undefined'==typeof document)return;const _0x1c0ab9=/[?&]preview=1(?:&|$)/[_0x36d648(0x146)](window['location'][_0x36d648(0x10d)]),_0x3d41e5=/[?&]edit_token=([^&]+)/[_0x36d648(0x146)](window['location'][_0x36d648(0x10d)]),_0x4151fa=/[?&]id=([^&]+)/['test'](window[_0x36d648(0x182)]['search'])&&!_0x3d41e5;if(_0x4151fa){if(document[_0x36d648(0x1aa)][_0x36d648(0x177)][_0x36d648(0x17f)](_0x36d648(0x19c)),document[_0x36d648(0x14e)]&&document[_0x36d648(0x14e)][_0x36d648(0x177)]['add'](_0x36d648(0x19c)),!document['getElementById'](_0x36d648(0x197))){const _0x5e2e15=document[_0x36d648(0x13a)](_0x36d648(0x16b));_0x5e2e15['id']=_0x36d648(0x197),_0x5e2e15[_0x36d648(0x116)]=_0x36d648(0x16e),document[_0x36d648(0x183)][_0x36d648(0x112)](_0x5e2e15);}_0x36d648(0x156)===document[_0x36d648(0x1a3)]&&document[_0x36d648(0x14b)](_0x36d648(0x179),()=>{const _0x358be0=_0x36d648;document[_0x358be0(0x14e)]&&document[_0x358be0(0x14e)]['classList'][_0x358be0(0x17f)](_0x358be0(0x19c));});}if(_0x1c0ab9){try{const _0x107db0=new WeakMap(),_0x3f21e0=window[_0x36d648(0x108)]&&window['AudioNode'][_0x36d648(0x185)][_0x36d648(0x11c)];_0x3f21e0&&(window['AudioNode'][_0x36d648(0x185)][_0x36d648(0x11c)]=function(_0x19c1d3,..._0x4bc7d8){const _0x5dd5f7=_0x36d648;try{if(_0x19c1d3&&_0x19c1d3[_0x5dd5f7(0x120)]&&_0x19c1d3===_0x19c1d3[_0x5dd5f7(0x120)][_0x5dd5f7(0x13b)]){let _0x5ebaaa=_0x107db0[_0x5dd5f7(0x10a)](_0x19c1d3[_0x5dd5f7(0x120)]);return _0x5ebaaa||(_0x5ebaaa=_0x19c1d3['context'][_0x5dd5f7(0x15b)](),_0x5ebaaa[_0x5dd5f7(0x154)][_0x5dd5f7(0x11b)]=0x0,_0x3f21e0[_0x5dd5f7(0x16d)](_0x5ebaaa,_0x19c1d3),_0x107db0[_0x5dd5f7(0x136)](_0x19c1d3['context'],_0x5ebaaa)),_0x3f21e0['call'](this,_0x5ebaaa,..._0x4bc7d8);}}catch(_0x59e5b6){}return _0x3f21e0[_0x5dd5f7(0x16d)](this,_0x19c1d3,..._0x4bc7d8);}),window[_0x36d648(0x1a4)]&&(window[_0x36d648(0x1a4)]['prototype'][_0x36d648(0x199)],window[_0x36d648(0x1a4)][_0x36d648(0x185)]['play']=function(){const _0x125189=_0x36d648;return this['muted']=!0x0,this[_0x125189(0x17d)]=0x0,Promise[_0x125189(0x170)]();});}catch(_0x2b4e9e){}if(!document[_0x36d648(0x16c)]('shared-preview-clean-style')){const _0x5394e2=document[_0x36d648(0x13a)]('style');_0x5394e2['id']=_0x36d648(0x19b),_0x5394e2[_0x36d648(0x116)]='\x0a\x20\x20\x20\x20\x20\x20\x20\x20header.top-hud,\x20.top-hud,\x20.top-hud-bar,\x20.top-hud-group,\x20.top-left-group,\x20.top-right-group,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.top-bar,\x20.hud-header,\x20.hud-top-right,\x20.top-center-stack,\x20.hud-region-switch,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.preset-bar,\x20.presets-bar,\x20.quick-presets-bar,\x20.quick-preset-bar,\x20.anniversary-presets-bar,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.galaxy-header,\x20.valentine-header,\x20.rose-header,\x20.silk-header,\x20#rose-header,\x20#garden-header,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.phase-pill-wrap,\x20#phase-pill,\x20.phase-pill,\x0a\x20\x20\x20\x20\x20\x20\x20\x20[class*=\x22-progress-row\x22],\x20#book-progress-row,\x20#puzzle-progress-row,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.bottom-dock,\x20.bottom-bar,\x20.bottom-hud,\x20.bottom-hud-stack,\x20.hud-bottom-bar,\x20.dock-wrap,\x20.controls-bar,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.hud-hint,\x20.hud-hint-bottom,\x20#hud-hint,\x20.hud-occasion-badge,\x20.hud-couple-names,\x20#hud-days,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.occasion-pill,\x20.hud-names,\x20.gesture-badge,\x20.bloom-status-pill,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.story-caption-pill,\x20.action-hint-pill,\x20.swipe-hint-pill,\x20.swipe-hint-wrap,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.sound-unlock-pill,\x20.sound-prompt-pill,\x20.bow-charge-wrap,\x20.stage-badge,\x20.stage-hint,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.gift-tap-banner,\x20.ingot-pointer,\x20.webcam-container,\x20.webcam-close-btn,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.intro-overlay,\x20.intro-story-overlay,\x20.intro-splash,\x20.modal-backdrop,\x20.spotlight-modal,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.photo-spotlight-overlay,\x20.memory-burst-overlay,\x20.ambient-controls,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.creator-modal,\x20.form-container,\x20#creator-panel,\x20.ui-panel,\x20.nav-btn,\x20.hud-btn,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.toast,\x20.toast-msg,\x20#toast-container,\x20.watermark-btn,\x20#btn-tiktok-mode,\x20.shared-tiktok-btn,\x0a\x20\x20\x20\x20\x20\x20\x20\x20.creator-only\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20display:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20opacity:\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20visibility:\x20hidden\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20pointer-events:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20html,\x20body\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20overflow:\x20hidden\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20',document['head'][_0x36d648(0x112)](_0x5394e2);}const _0xb8d9a4=()=>{const _0x29cb87=_0x36d648;document[_0x29cb87(0x11e)](_0x29cb87(0x171))[_0x29cb87(0x11f)](_0x1b6315=>{const _0x37185f=_0x29cb87;_0x1b6315[_0x37185f(0x159)]=!0x0,_0x1b6315['volume']=0x0;try{_0x1b6315['pause']();}catch(_0x51c7e8){}}),window[_0x29cb87(0x14c)]&&(window['musicBox'][_0x29cb87(0x15f)]=!0x0),void 0x0!==window['soundEnabled']&&(window[_0x29cb87(0x133)]=!0x1),setTimeout(()=>{const _0x550d65=_0x29cb87,_0x51311c=[_0x550d65(0x11a),'btn-enter-galaxy',_0x550d65(0x16f),_0x550d65(0x131),_0x550d65(0x139)];for(const _0xdbdf26 of _0x51311c){const _0x16003b=document['getElementById'](_0xdbdf26);if(_0x16003b){_0x16003b[_0x550d65(0x145)]();break;}}const _0x5daa92=document[_0x550d65(0x16c)]('btn-switch-light');_0x5daa92&&setTimeout(()=>_0x5daa92['click'](),0xb4);},0x118);};return void('loading'===document[_0x36d648(0x1a3)]?document[_0x36d648(0x14b)]('DOMContentLoaded',_0xb8d9a4):_0xb8d9a4());}if(!document[_0x36d648(0x17a)]('link[rel~=\x22icon\x22]')){const _0x5143c2=document[_0x36d648(0x13a)](_0x36d648(0x17c));_0x5143c2[_0x36d648(0x155)]='icon',_0x5143c2['type']=_0x36d648(0x15d),_0x5143c2[_0x36d648(0x172)]=_0x36d648(0x144),document[_0x36d648(0x183)][_0x36d648(0x112)](_0x5143c2);}const _0x131f88=_0x36d648(0x14f);if(!document['getElementById'](_0x131f88)){const _0x53616d=document['createElement'](_0x36d648(0x16b));_0x53616d['id']=_0x131f88,_0x53616d[_0x36d648(0x116)]=_0x36d648(0x12e),document[_0x36d648(0x183)][_0x36d648(0x112)](_0x53616d);}function _0x2b1c1f(){const _0x22619d=_0x36d648;document[_0x22619d(0x14e)][_0x22619d(0x177)][_0x22619d(0x138)](_0x22619d(0x193)),function(_0x1cb8d3){const _0x36853d=_0x22619d;let _0x26cef4=document[_0x36853d(0x16c)](_0x36853d(0x1ab));_0x26cef4||(_0x26cef4=document[_0x36853d(0x13a)](_0x36853d(0x13c)),_0x26cef4['id']=_0x36853d(0x1ab),_0x26cef4[_0x36853d(0x151)]='shared-tiktok-toast',document[_0x36853d(0x14e)][_0x36853d(0x112)](_0x26cef4)),_0x26cef4[_0x36853d(0x116)]=_0x1cb8d3,_0x26cef4['classList'][_0x36853d(0x17f)]('show'),clearTimeout(_0x26cef4[_0x36853d(0x141)]),_0x26cef4[_0x36853d(0x141)]=setTimeout(()=>_0x26cef4['classList'][_0x36853d(0x175)]('show'),0x898);}(document[_0x22619d(0x14e)][_0x22619d(0x177)][_0x22619d(0x110)](_0x22619d(0x193))?'📹\x20Chế\x20độ\x20Quay\x20TikTok:\x20Bật\x20(chạm\x20lại\x20📹\x20để\x20hiện\x20nút)':_0x22619d(0x196));}function _0x5a3f4a(){const _0x98200a=_0x36d648;if(_0x509011(),document[_0x98200a(0x16c)](_0x98200a(0x129)))return;const _0x26d745=document['createElement'](_0x98200a(0x148));_0x26d745[_0x98200a(0x13e)]='button',_0x26d745['id']='btn-tiktok-mode',_0x26d745[_0x98200a(0x151)]=_0x98200a(0x113),_0x26d745['title']=_0x98200a(0x12a),_0x26d745['setAttribute'](_0x98200a(0x143),_0x98200a(0x17e)),_0x26d745['textContent']='📹',_0x26d745[_0x98200a(0x14b)]('click',_0x5bb44e=>{const _0x512399=_0x98200a;_0x5bb44e[_0x512399(0x147)](),_0x2b1c1f();});const _0x19f50d=document['querySelectorAll'](_0x98200a(0x153)),_0x337ca6=(_0x19f50d['length']?_0x19f50d[_0x19f50d[_0x98200a(0x152)]-0x1]:null)||document[_0x98200a(0x17a)](_0x98200a(0x186))||document[_0x98200a(0x17a)](_0x98200a(0x181))||document[_0x98200a(0x17a)]('.top-hud')||document[_0x98200a(0x17a)](_0x98200a(0x164))||document[_0x98200a(0x17a)](_0x98200a(0x142));_0x337ca6?_0x337ca6[_0x98200a(0x112)](_0x26d745):(_0x26d745[_0x98200a(0x177)][_0x98200a(0x17f)](_0x98200a(0x1a5)),document['body'][_0x98200a(0x112)](_0x26d745)),_0x509011();}let _0x30af14=!0x1,_0x1d1876=!0x1;function _0x2b97f4(_0x5d08e2){const _0x6c18d3=_0x36d648,_0x13c74f=String(_0x5d08e2||'')[_0x6c18d3(0x127)]();return _0x13c74f&&_0x13c74f[_0x6c18d3(0x128)](/\s+/)[0x0]||'';}function _0x44c888(){const _0x16bd18=_0x36d648;if(!_0x30af14){_0x30af14=!0x0;try{const _0x6d93e1=window[_0x16bd18(0x1a9)]<=0x208;document[_0x16bd18(0x11e)](_0x16bd18(0x107))[_0x16bd18(0x11f)](_0x59bd98=>{const _0x487597=_0x16bd18;_0x487597(0x129)!==_0x59bd98['id']&&Array[_0x487597(0x109)](_0x59bd98[_0x487597(0x114)])['forEach'](_0x322f52=>{const _0x51692f=_0x487597;if(0x3!==_0x322f52['nodeType'])return;const _0x5b70c1=_0x322f52[_0x51692f(0x19e)]||'',_0x37b10a=_0x5b70c1[_0x51692f(0x127)]();if(_0x37b10a){if(_0x6d93e1){const _0x42e82d=_0x2b97f4(_0x37b10a);_0x42e82d&&_0x42e82d!==_0x37b10a&&(_0x322f52[_0x51692f(0x188)]||(_0x322f52['_hudOrigText']=_0x5b70c1),_0x59bd98[_0x51692f(0x1a8)]||(_0x59bd98[_0x51692f(0x1a8)]=_0x37b10a),_0x322f52[_0x51692f(0x19e)]=_0x42e82d);}else _0x322f52[_0x51692f(0x188)]&&_0x5b70c1===_0x2b97f4(_0x322f52[_0x51692f(0x188)])&&(_0x322f52[_0x51692f(0x19e)]=_0x322f52[_0x51692f(0x188)]);}});});}finally{_0x30af14=!0x1;}}}function _0x509011(){const _0x3a8d59=_0x36d648;if(_0x44c888(),_0x1d1876)return;_0x1d1876=!0x0,window[_0x3a8d59(0x14b)](_0x3a8d59(0x18e),_0x44c888);const _0x37cad5=document['querySelectorAll'](_0x3a8d59(0x12b));if(_0x37cad5[_0x3a8d59(0x152)]&&'undefined'!=typeof MutationObserver){const _0xa89fa3=new MutationObserver(()=>_0x44c888());_0x37cad5[_0x3a8d59(0x11f)](_0x2c0817=>{const _0x1d5641=_0x3a8d59;_0xa89fa3[_0x1d5641(0x19a)](_0x2c0817,{'childList':!0x0,'characterData':!0x0,'subtree':!0x0});});}}if(window[_0x36d648(0x14b)](_0x36d648(0x140),_0x3babdc=>{const _0x45bdc7=_0x36d648;_0x3babdc[_0x45bdc7(0x18d)]&&'h'===_0x3babdc[_0x45bdc7(0x18d)][_0x45bdc7(0x191)]()&&!/INPUT|TEXTAREA|SELECT/[_0x45bdc7(0x146)](_0x3babdc[_0x45bdc7(0x150)]&&_0x3babdc[_0x45bdc7(0x150)]['tagName']||'')&&_0x2b1c1f();}),document[_0x36d648(0x17a)]('.top-hud,\x20.top-hud-bar,\x20.hud-top-right,\x20.top-bar')&&_0x5a3f4a(),_0x36d648(0x156)===document[_0x36d648(0x1a3)]?document['addEventListener'](_0x36d648(0x179),_0x5a3f4a):_0x5a3f4a(),!_0x1c0ab9&&!_0x4151fa){if(void 0x0===window['__creatorHasCustomized']&&(window[_0x36d648(0x194)]=!0x1),void 0x0===window[_0x36d648(0x12c)]&&(window['__userUploadedPhoto']=!0x1),document[_0x36d648(0x14b)](_0x36d648(0x12f),_0x294cd8=>{const _0x3ab415=_0x36d648,_0x2e67b8=_0x294cd8['target'];if(_0x2e67b8&&_0x3ab415(0x161)===_0x2e67b8['tagName']&&_0x3ab415(0x18a)===_0x2e67b8[_0x3ab415(0x13e)]&&(_0x2e67b8['files']&&_0x2e67b8[_0x3ab415(0x198)][_0x3ab415(0x152)]>0x0&&(window[_0x3ab415(0x12c)]=!0x0),_0x2e67b8['id'])){const _0x71647b=document['querySelector']('.vn-file-status[data-for=\x22'[_0x3ab415(0x18b)](_0x2e67b8['id'],'\x22]'));_0x71647b&&(_0x71647b[_0x3ab415(0x116)]=_0x2e67b8[_0x3ab415(0x198)]&&_0x2e67b8[_0x3ab415(0x198)]['length']>0x0?_0x3ab415(0x1a6)[_0x3ab415(0x18b)](_0x2e67b8[_0x3ab415(0x198)]['length'],'\x20ảnh\x20✓'):_0x3ab415(0x104));}},!0x0),!document[_0x36d648(0x16c)](_0x36d648(0x134))){const _0x1f5b4c=document['createElement'](_0x36d648(0x16b));_0x1f5b4c['id']='shared-vn-file-picker-style',_0x1f5b4c[_0x36d648(0x116)]=_0x36d648(0x157),document[_0x36d648(0x183)][_0x36d648(0x112)](_0x1f5b4c);}const _0x30060c=[_0x36d648(0x122),'#btn-apply-custom',_0x36d648(0x180),_0x36d648(0x15c),_0x36d648(0x119),_0x36d648(0x10e),_0x36d648(0x13d),_0x36d648(0x117),_0x36d648(0x13f),_0x36d648(0x10c),'#btn-create-order']['join'](',\x20'),_0x4848da='#btn-open-payment,\x20#btn-pay,\x20#btn-create-gift',_0x106681=['btn-open-customize',_0x36d648(0x158),_0x36d648(0x10b),_0x36d648(0x149)];document['addEventListener'](_0x36d648(0x145),_0x47417d=>{const _0x27c2e0=_0x36d648,_0x46601a=_0x47417d[_0x27c2e0(0x150)]&&_0x47417d[_0x27c2e0(0x150)]['closest']?_0x47417d[_0x27c2e0(0x150)][_0x27c2e0(0x1a0)](_0x30060c):null;if(_0x46601a&&(window['__creatorHasCustomized']=!0x0,'btn-modal-pay'===_0x46601a['id'])){_0x47417d[_0x27c2e0(0x111)]();const _0x1f0b31=document['getElementById']('btn-apply-custom');_0x1f0b31&&_0x1f0b31[_0x27c2e0(0x145)](),setTimeout(()=>{const _0xe20b50=_0x27c2e0,_0x59f40b=document[_0xe20b50(0x16c)](_0xe20b50(0x115))||document[_0xe20b50(0x16c)](_0xe20b50(0x192))||document[_0xe20b50(0x16c)]('btn-create-gift');_0x59f40b&&_0x59f40b[_0xe20b50(0x145)]();},0x1e);}},!0x0),document[_0x36d648(0x14b)]('submit',_0x16156f=>{const _0x53cd69=_0x36d648,_0x284499=_0x16156f['target'];!_0x284499||_0x53cd69(0x18c)!==_0x284499['id']&&_0x53cd69(0x126)!==_0x284499['id']||(window[_0x53cd69(0x194)]=!0x0);},!0x0),document['addEventListener'](_0x36d648(0x145),_0x29f82a=>{const _0x26c476=_0x36d648,_0x42f216=_0x29f82a[_0x26c476(0x150)]&&_0x29f82a[_0x26c476(0x150)][_0x26c476(0x1a0)]?_0x29f82a[_0x26c476(0x150)]['closest'](_0x4848da):null;if(!_0x42f216)return;if(window[_0x26c476(0x132)]&&_0x26c476(0x166)==typeof window[_0x26c476(0x132)][_0x26c476(0x135)]&&window['PaymentQrKit']['isEditMode']()||window[_0x26c476(0x194)]||(function(){const _0x181d40=_0x26c476,_0x150575=document['getElementById'](_0x181d40(0x168))||document['getElementById'](_0x181d40(0x121))||document[_0x181d40(0x16c)](_0x181d40(0x11d));if(!_0x150575)return!0x1;const _0x2f5891=getComputedStyle(_0x150575);return'none'!==_0x2f5891[_0x181d40(0x12d)]&&_0x181d40(0x1a2)!==_0x2f5891[_0x181d40(0x19d)]&&'0'!==_0x2f5891[_0x181d40(0x184)];}()))return;const _0x4069ee=(function(){const _0x311d68=_0x26c476;for(const _0x2819b2 of _0x106681){const _0x3e2bf3=document[_0x311d68(0x16c)](_0x2819b2);if(_0x3e2bf3)return _0x3e2bf3;}return null;}());_0x4069ee&&_0x4069ee!==_0x42f216&&(_0x29f82a['preventDefault'](),_0x29f82a['stopImmediatePropagation'](),_0x4069ee[_0x26c476(0x145)]());},!0x0);}}())));
+/**
+ * shared/tiktok-mode.js
+ * Nút Chế độ Quay TikTok (#btn-tiktok-mode) dùng chung cho tất cả template.
+ * Bấm nút 📹 ở góc trên phải (hoặc phím H) để ẩn toàn bộ HUD/nút bấm khi quay video TikTok.
+ */
+(function () {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  const IS_PREVIEW = /[?&]preview=1(?:&|$)/.test(window.location.search);
+  const HAS_EDIT_TOKEN = /[?&]edit_token=([^&]+)/.test(window.location.search);
+  const IS_VIEWER = /[?&]id=([^&]+)/.test(window.location.search) && !HAS_EDIT_TOKEN;
+
+  if (IS_VIEWER) {
+    document.documentElement.classList.add('viewer-mode');
+    if (document.body) document.body.classList.add('viewer-mode');
+    if (!document.getElementById('shared-viewer-mode-style')) {
+      const vStyle = document.createElement('style');
+      vStyle.id = 'shared-viewer-mode-style';
+      vStyle.textContent = `
+        html.viewer-mode .creator-only,
+        body.viewer-mode .creator-only,
+        html.viewer-mode [data-creator-only],
+        body.viewer-mode [data-creator-only] {
+          display: none !important;
+          opacity: 0 !important;
+          visibility: hidden !important;
+          pointer-events: none !important;
+        }
+      `;
+      document.head.appendChild(vStyle);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        if (document.body) document.body.classList.add('viewer-mode');
+      });
+    }
+  }
+
+  // ==================== CHẾ ĐỘ ?preview=1 (LIVE CARD TRÊN TRANG CHỦ) ====================
+  if (IS_PREVIEW) {
+    // 1. Khóa hoàn toàn âm thanh Web Audio & <audio>/<video> khi xem thử ở card trang chủ
+    try {
+      const mutedMasters = new WeakMap();
+      const origConnect = window.AudioNode && window.AudioNode.prototype.connect;
+      if (origConnect) {
+        window.AudioNode.prototype.connect = function (dest, ...rest) {
+          try {
+            if (dest && dest.context && dest === dest.context.destination) {
+              let master = mutedMasters.get(dest.context);
+              if (!master) {
+                master = dest.context.createGain();
+                master.gain.value = 0;
+                origConnect.call(master, dest);
+                mutedMasters.set(dest.context, master);
+              }
+              return origConnect.call(this, master, ...rest);
+            }
+          } catch (e) {}
+          return origConnect.call(this, dest, ...rest);
+        };
+      }
+      if (window.HTMLMediaElement) {
+        const origPlay = window.HTMLMediaElement.prototype.play;
+        window.HTMLMediaElement.prototype.play = function () {
+          this.muted = true;
+          this.volume = 0;
+          return Promise.resolve();
+        };
+        void origPlay;
+      }
+    } catch (e) {}
+
+    // 2. Ẩn toàn bộ HUD, nút bấm, preset, phase-pill, bottom-dock & modal ngay từ frame đầu tiên
+    if (!document.getElementById('shared-preview-clean-style')) {
+      const pStyle = document.createElement('style');
+      pStyle.id = 'shared-preview-clean-style';
+      pStyle.textContent = `
+        header.top-hud, .top-hud, .top-hud-bar, .top-hud-group, .top-left-group, .top-right-group,
+        .top-bar, .hud-header, .hud-top-right, .top-center-stack, .hud-region-switch,
+        .preset-bar, .presets-bar, .quick-presets-bar, .quick-preset-bar, .anniversary-presets-bar,
+        .galaxy-header, .valentine-header, .rose-header, .silk-header, #rose-header, #garden-header,
+        .phase-pill-wrap, #phase-pill, .phase-pill,
+        [class*="-progress-row"], #book-progress-row, #puzzle-progress-row,
+        .bottom-dock, .bottom-bar, .bottom-hud, .bottom-hud-stack, .hud-bottom-bar, .dock-wrap, .controls-bar,
+        .hud-hint, .hud-hint-bottom, #hud-hint, .hud-occasion-badge, .hud-couple-names, #hud-days,
+        .occasion-pill, .hud-names, .gesture-badge, .bloom-status-pill,
+        .story-caption-pill, .action-hint-pill, .swipe-hint-pill, .swipe-hint-wrap,
+        .sound-unlock-pill, .sound-prompt-pill, .bow-charge-wrap, .stage-badge, .stage-hint,
+        .gift-tap-banner, .ingot-pointer, .webcam-container, .webcam-close-btn,
+        .intro-overlay, .intro-story-overlay, .intro-splash, .modal-backdrop, .spotlight-modal,
+        .photo-spotlight-overlay, .memory-burst-overlay, .ambient-controls,
+        .creator-modal, .form-container, #creator-panel, .ui-panel, .nav-btn, .hud-btn,
+        .toast, .toast-msg, #toast-container, .watermark-btn, #btn-tiktok-mode, .shared-tiktok-btn,
+        .creator-only {
+          display: none !important;
+          opacity: 0 !important;
+          visibility: hidden !important;
+          pointer-events: none !important;
+        }
+        html, body {
+          overflow: hidden !important;
+        }
+      `;
+      document.head.appendChild(pStyle);
+    }
+
+    // 3. Tự động kích hoạt cao trào 3D showcase nếu mẫu có nút vào/bỏ qua màn chờ
+    const runPreviewShowcase = () => {
+      document.querySelectorAll('audio, video').forEach((el) => {
+        el.muted = true;
+        el.volume = 0;
+        try { el.pause(); } catch (e) {}
+      });
+      if (window.musicBox) window.musicBox.isMuted = true;
+      if (window.soundEnabled !== undefined) window.soundEnabled = false;
+
+      setTimeout(() => {
+        const triggerIds = ['btn-skip-climax', 'btn-enter-galaxy', 'btn-enter-gift', 'btn-skip-countdown', 'btn-skip-finale'];
+        for (const id of triggerIds) {
+          const btn = document.getElementById(id);
+          if (btn) {
+            btn.click();
+            break;
+          }
+        }
+        // Riêng birthday-cake: bật đèn thổi nến để thấy bánh kem + pháo hoa
+        const switchLight = document.getElementById('btn-switch-light');
+        if (switchLight) {
+          setTimeout(() => switchLight.click(), 180);
+        }
+      }, 280);
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', runPreviewShowcase);
+    } else {
+      runPreviewShowcase();
+    }
+    return;
+  }
+
+  if (!document.querySelector('link[rel~="icon"]')) {
+    const fav = document.createElement('link');
+    fav.rel = 'icon';
+    fav.type = 'image/svg+xml';
+    fav.href = '/favicon.svg';
+    document.head.appendChild(fav);
+  }
+
+  const STYLE_ID = 'shared-tiktok-mode-style';
+  if (!document.getElementById(STYLE_ID)) {
+    const style = document.createElement('style');
+    style.id = STYLE_ID;
+    style.textContent = `
+      #btn-tiktok-mode.shared-tiktok-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        height: 34px;
+        padding: 0 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(15, 10, 24, 0.58);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: #fff;
+        font-size: 0.92rem;
+        line-height: 1;
+        cursor: pointer;
+        pointer-events: auto;
+        transition: opacity 0.25s ease, transform 0.2s ease, background 0.2s ease;
+        user-select: none;
+        flex-shrink: 0;
+      }
+      #btn-tiktok-mode.shared-tiktok-btn:hover {
+        background: rgba(255, 255, 255, 0.16);
+        transform: translateY(-1px);
+      }
+      #btn-tiktok-mode.shared-tiktok-btn.floating-fallback {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 9990;
+      }
+      @media (max-width: 520px) {
+        #btn-tiktok-mode.shared-tiktok-btn {
+          width: 34px !important;
+          min-width: 34px !important;
+          max-width: 34px !important;
+          height: 34px !important;
+          padding: 0 !important;
+          font-size: 0.95rem !important;
+        }
+        .top-hud,
+        .top-hud-bar,
+        .top-bar {
+          top: max(8px, env(safe-area-inset-top)) !important;
+          left: 8px !important;
+          right: 8px !important;
+          align-items: flex-start !important;
+          justify-content: space-between !important;
+        }
+        .top-hud > .top-hud-group:last-child:not(:first-child),
+        .top-hud > .hud-group:last-child:not(:first-child),
+        .top-hud > .top-right-group,
+        .top-hud-bar > .top-right-group,
+        .top-hud > .hud-top-right,
+        .hud-top-right {
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: flex-end !important;
+          gap: 6px !important;
+        }
+        .top-hud a.hud-btn,
+        .top-hud a.hud-pill,
+        .top-hud a.nav-btn,
+        .top-hud a.pill-btn,
+        .top-hud a.icon-btn,
+        .top-hud-bar a.nav-btn,
+        .top-hud > button:not(.hud-region-btn),
+        .top-hud-group > button:not(.hud-region-btn),
+        .top-hud-group > a,
+        .hud-group > button:not(.hud-region-btn),
+        .hud-group > a,
+        .top-left-group > a,
+        .top-right-group > button:not(.hud-region-btn),
+        .hud-top-right > button,
+        .hud-top-right > a {
+          width: 34px !important;
+          min-width: 34px !important;
+          max-width: 34px !important;
+          height: 34px !important;
+          padding: 0 !important;
+          border-radius: 999px !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: 0 !important;
+          font-size: 0.95rem !important;
+          line-height: 1 !important;
+          letter-spacing: 0 !important;
+          white-space: nowrap !important;
+          overflow: hidden !important;
+          flex-shrink: 0 !important;
+        }
+        .top-hud a span:nth-child(n+2),
+        .top-hud button:not(.hud-region-btn) span:nth-child(n+2),
+        .top-hud-bar a span:nth-child(n+2),
+        .top-hud-bar button:not(.hud-region-btn) span:nth-child(n+2),
+        .top-hud .hud-btn-label,
+        .top-hud .btn-label,
+        .top-hud-bar .hud-btn-label,
+        .top-hud-bar .btn-label {
+          display: none !important;
+        }
+      }
+
+      /* Ẩn toàn bộ HUD/nút bấm khi bật Chế độ Quay TikTok */
+      body.tiktok-clean-mode .top-hud > :not(.top-hud-group):not(.hud-group):not(.top-right-group):not(.hud-top-right):not(#btn-tiktok-mode),
+      body.tiktok-clean-mode .top-hud-group > :not(#btn-tiktok-mode),
+      body.tiktok-clean-mode .hud-group > :not(#btn-tiktok-mode),
+      body.tiktok-clean-mode .top-left-group,
+      body.tiktok-clean-mode .top-right-group > :not(#btn-tiktok-mode),
+      body.tiktok-clean-mode .top-bar > :not(#btn-tiktok-mode),
+      body.tiktok-clean-mode .hud-top-right > :not(#btn-tiktok-mode),
+      body.tiktok-clean-mode .bottom-dock,
+      body.tiktok-clean-mode .bottom-bar,
+      body.tiktok-clean-mode .dock-wrap,
+      body.tiktok-clean-mode .controls-bar,
+      body.tiktok-clean-mode .hud-bottom-bar,
+      body.tiktok-clean-mode .hud-header,
+      body.tiktok-clean-mode .hud-hint,
+      body.tiktok-clean-mode .preset-bar,
+      body.tiktok-clean-mode .quick-presets-bar,
+      body.tiktok-clean-mode .quick-preset-bar,
+      body.tiktok-clean-mode .action-hint-pill,
+      body.tiktok-clean-mode .story-caption-pill,
+      body.tiktok-clean-mode .swipe-hint-pill,
+      body.tiktok-clean-mode .gift-tap-banner,
+      body.tiktok-clean-mode .bow-charge-wrap,
+      body.tiktok-clean-mode #phase-pill,
+      body.tiktok-clean-mode #rose-header,
+      body.tiktok-clean-mode #garden-header,
+      body.tiktok-clean-mode .hud-region-switch,
+      body.tiktok-clean-mode .creator-only:not(#btn-tiktok-mode) {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transition: opacity 0.25s ease;
+      }
+
+      body.tiktok-clean-mode #btn-tiktok-mode {
+        opacity: 0.26 !important;
+        pointer-events: auto !important;
+      }
+      body.tiktok-clean-mode #btn-tiktok-mode:hover {
+        opacity: 1 !important;
+      }
+
+      .shared-tiktok-toast {
+        position: fixed;
+        top: 56px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-8px);
+        z-index: 9999;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: rgba(12, 8, 22, 0.86);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #fef3c7;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 0.76rem;
+        font-weight: 600;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+      .shared-tiktok-toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function showMiniToast(msg) {
+    let toast = document.getElementById('shared-tiktok-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'shared-tiktok-toast';
+      toast.className = 'shared-tiktok-toast';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  function toggleTikTokMode() {
+    document.body.classList.toggle('tiktok-clean-mode');
+    const isClean = document.body.classList.contains('tiktok-clean-mode');
+    showMiniToast(
+      isClean
+        ? '📹 Chế độ Quay TikTok: Bật (chạm lại 📹 để hiện nút)'
+        : '✨ Đã hiện lại thanh điều khiển'
+    );
+  }
+
+  function mountButton() {
+    initUnifiedMobileTopHud();
+    if (document.getElementById('btn-tiktok-mode')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'btn-tiktok-mode';
+    btn.className = 'shared-tiktok-btn';
+    btn.title = 'Chế độ Quay TikTok (Ẩn nút bấm • Phím H)';
+    btn.setAttribute('aria-label', 'Chế độ Quay TikTok');
+    btn.textContent = '📹';
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleTikTokMode();
+    });
+
+    const hudGroups = document.querySelectorAll('.top-hud-group, .hud-group');
+    const container =
+      (hudGroups.length ? hudGroups[hudGroups.length - 1] : null) ||
+      document.querySelector('.top-right-group') ||
+      document.querySelector('.hud-top-right') ||
+      document.querySelector('.top-hud') ||
+      document.querySelector('.top-hud-bar') ||
+      document.querySelector('.top-bar');
+
+    if (container) {
+      container.appendChild(btn);
+    } else {
+      btn.classList.add('floating-fallback');
+      document.body.appendChild(btn);
+    }
+    initUnifiedMobileTopHud();
+  }
+
+  let hudSyncing = false;
+  let hudObserverStarted = false;
+
+  function extractLeadingIcon(raw) {
+    const trimmed = String(raw || '').trim();
+    if (!trimmed) return '';
+    return trimmed.split(/\s+/)[0] || '';
+  }
+
+  function syncTopHudCompactLabels() {
+    if (hudSyncing) return;
+    hudSyncing = true;
+    try {
+      const isMobileCompact = window.innerWidth <= 520;
+      const buttons = document.querySelectorAll(
+        '.top-hud a, .top-hud button:not(.hud-region-btn), .top-hud-bar a, .top-hud-bar button:not(.hud-region-btn), .hud-top-right a, .hud-top-right button'
+      );
+      buttons.forEach((btn) => {
+        if (btn.id === 'btn-tiktok-mode') return;
+        Array.from(btn.childNodes).forEach((node) => {
+          if (node.nodeType !== 3) return;
+          const val = node.nodeValue || '';
+          const trimmed = val.trim();
+          if (!trimmed) return;
+          if (isMobileCompact) {
+            const icon = extractLeadingIcon(trimmed);
+            if (icon && icon !== trimmed) {
+              if (!node._hudOrigText) node._hudOrigText = val;
+              if (!btn.title) btn.title = trimmed;
+              node.nodeValue = icon;
+            }
+          } else if (node._hudOrigText && val === extractLeadingIcon(node._hudOrigText)) {
+            node.nodeValue = node._hudOrigText;
+          }
+        });
+      });
+    } finally {
+      hudSyncing = false;
+    }
+  }
+
+  function initUnifiedMobileTopHud() {
+    syncTopHudCompactLabels();
+    if (hudObserverStarted) return;
+    hudObserverStarted = true;
+    window.addEventListener('resize', syncTopHudCompactLabels);
+    const hudRoots = document.querySelectorAll('.top-hud, .top-hud-bar, .hud-top-right, .top-bar');
+    if (hudRoots.length && typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver(() => syncTopHudCompactLabels());
+      hudRoots.forEach((root) => {
+        obs.observe(root, { childList: true, characterData: true, subtree: true });
+      });
+    }
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key && e.key.toLowerCase() === 'h' && !/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '')) {
+      toggleTikTokMode();
+    }
+  });
+
+  if (document.querySelector('.top-hud, .top-hud-bar, .hud-top-right, .top-bar')) {
+    mountButton();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountButton);
+  } else {
+    mountButton();
+  }
+
+  // ==================== QUY CHUẨN LUỒNG TÙY CHỈNH → THANH TOÁN (38/38 TEMPLATES) ====================
+  if (!IS_PREVIEW && !IS_VIEWER) {
+    if (typeof window.__creatorHasCustomized === 'undefined') {
+      window.__creatorHasCustomized = false;
+    }
+    if (typeof window.__userUploadedPhoto === 'undefined') {
+      window.__userUploadedPhoto = false;
+    }
+
+    document.addEventListener(
+      'change',
+      (e) => {
+        const inp = e.target;
+        if (inp && inp.tagName === 'INPUT' && inp.type === 'file') {
+          if (inp.files && inp.files.length > 0) {
+            window.__userUploadedPhoto = true;
+          }
+          if (inp.id) {
+            const st = document.querySelector(`.vn-file-status[data-for="${inp.id}"]`);
+            if (st) {
+              st.textContent =
+                inp.files && inp.files.length > 0
+                  ? `Đã chọn ${inp.files.length} ảnh ✓`
+                  : 'Chưa chọn ảnh nào';
+            }
+          }
+        }
+      },
+      true
+    );
+
+    if (!document.getElementById('shared-vn-file-picker-style')) {
+      const fStyle = document.createElement('style');
+      fStyle.id = 'shared-vn-file-picker-style';
+      fStyle.textContent = `
+        .vn-file-picker {
+          display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+          width: 100%; padding: 8px 11px; border-radius: 10px;
+          border: 1px dashed rgba(225, 29, 72, 0.45);
+          background: rgba(244, 63, 94, 0.08);
+          cursor: pointer; box-sizing: border-box;
+          transition: border-color 0.18s ease, background 0.18s ease;
+        }
+        .vn-file-picker:hover {
+          border-color: rgba(244, 63, 94, 0.8);
+          background: rgba(244, 63, 94, 0.14);
+        }
+        .vn-file-btn-pill {
+          display: inline-flex; align-items: center; gap: 6px;
+          padding: 6px 12px; border-radius: 8px;
+          background: linear-gradient(135deg, #e11d48, #be123c);
+          color: #ffffff; font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+        }
+        .vn-file-status {
+          font-size: 0.78rem; font-weight: 600; opacity: 0.88;
+        }
+      `;
+      document.head.appendChild(fStyle);
+    }
+
+    const PREVIEW_AND_MODAL_PAY_SELECTOR = [
+      '#btn-preview-creator',
+      '#btn-apply-custom',
+      '#btn-preview-3d',
+      '#btn-preview-tet',
+      '#btn-preview-ride',
+      '#btn-preview-scene',
+      '#btn-submit-creator',
+      '#btn-modal-pay',
+      '#btn-proceed-pay',
+      '#btn-proceed-payment',
+      '#btn-create-order'
+    ].join(', ');
+
+    const DOCK_PAYMENT_TRIGGER_SELECTOR = '#btn-open-payment, #btn-pay, #btn-create-gift';
+
+    const CUSTOMIZE_MODAL_TRIGGERS = [
+      'btn-open-customize',
+      'btn-customize',
+      'btn-open-creator',
+      'btn-open-creator-modal'
+    ];
+
+    function findCustomizeTrigger() {
+      for (const id of CUSTOMIZE_MODAL_TRIGGERS) {
+        const el = document.getElementById(id);
+        if (el) return el;
+      }
+      return null;
+    }
+
+    function isAnyCustomizeModalOpen() {
+      const m =
+        document.getElementById('modal-customize') ||
+        document.getElementById('modal-creator') ||
+        document.getElementById('modal-create-gift');
+      if (!m) return false;
+      const cs = getComputedStyle(m);
+      return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0';
+    }
+
+    // 1. Đánh dấu đã tùy chỉnh / xem thử khi bấm các nút bên trong Modal
+    document.addEventListener(
+      'click',
+      (e) => {
+        const target = e.target && e.target.closest ? e.target.closest(PREVIEW_AND_MODAL_PAY_SELECTOR) : null;
+        if (!target) return;
+        window.__creatorHasCustomized = true;
+
+        // Nút ✨ Tạo Link & QR chuẩn ở chân Modal (cho 16 mẫu Họ 2): áp dụng form rồi kích hoạt thanh toán
+        if (target.id === 'btn-modal-pay') {
+          e.preventDefault();
+          const applyBtn = document.getElementById('btn-apply-custom');
+          if (applyBtn) applyBtn.click();
+          setTimeout(() => {
+            const payBtn =
+              document.getElementById('btn-pay') ||
+              document.getElementById('btn-open-payment') ||
+              document.getElementById('btn-create-gift');
+            if (payBtn) payBtn.click();
+          }, 30);
+        }
+      },
+      true
+    );
+
+    document.addEventListener(
+      'submit',
+      (e) => {
+        const form = e.target;
+        if (form && (form.id === 'customize-form' || form.id === 'creator-form')) {
+          window.__creatorHasCustomized = true;
+        }
+      },
+      true
+    );
+
+    // 2. Bấm nút ✨ Tạo Link & QR ở .bottom-dock khi chưa tùy chỉnh -> mở Modal Tùy Chỉnh trước
+    document.addEventListener(
+      'click',
+      (e) => {
+        const payTrigger =
+          e.target && e.target.closest ? e.target.closest(DOCK_PAYMENT_TRIGGER_SELECTOR) : null;
+        if (!payTrigger) return;
+        const isEditMode =
+          window.PaymentQrKit &&
+          typeof window.PaymentQrKit.isEditMode === 'function' &&
+          window.PaymentQrKit.isEditMode();
+        if (isEditMode || window.__creatorHasCustomized || isAnyCustomizeModalOpen()) {
+          return;
+        }
+        const custBtn = findCustomizeTrigger();
+        if (custBtn && custBtn !== payTrigger) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          custBtn.click();
+        }
+      },
+      true
+    );
+  }
+})();

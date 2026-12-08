@@ -56,8 +56,8 @@ export default function RefundPolicyPage() {
             <b>{LEGAL_INFO.hotline}</b>.
           </li>
           <li>
-            <b>Bước 2:</b> Bộ phận kỹ thuật kiểm tra đối soát giao dịch trong vòng <b>15 – 30 phút</b> (trong khung giờ
-            làm việc {LEGAL_INFO.supportHours} hàng ngày).
+            <b>Bước 2:</b> Bộ phận kỹ thuật kiểm tra đối soát giao dịch trong thời gian sớm nhất (trong khung giờ
+            làm việc {LEGAL_INFO.supportHours}).
           </li>
           <li>
             <b>Bước 3:</b> Nếu xác nhận đủ điều kiện hoàn tiền, Món Quà 3D sẽ chuyển hoàn 100% số tiền trực tiếp về tài

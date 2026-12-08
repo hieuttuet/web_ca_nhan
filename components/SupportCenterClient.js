@@ -280,7 +280,7 @@ export default function SupportCenterClient() {
   return (
     <LegalPageLayout
       title="Trung tâm Hỗ trợ & Tra cứu đơn hàng"
-      subtitle="Cam kết bảo vệ quyền lợi khách hàng 100% • Tiếp nhận đối soát và phản hồi trong 5 – 15 phút."
+      subtitle="Cam kết bảo vệ quyền lợi khách hàng 100% • Tiếp nhận đối soát và hỗ trợ xử lý theo giờ hành chính."
       activePath="/ho-tro"
       topNav={supportTopNav}
     >
@@ -616,7 +616,7 @@ export default function SupportCenterClient() {
                 </div>
                 <p style={{ margin: '8px 0 14px' }}>
                   Bộ phận CSKH đã ghi nhận yêu cầu và đang kiểm tra đối soát. Chúng tôi sẽ phản hồi qua Zalo/SĐT của
-                  bạn trong <b>5 – 15 phút</b>.
+                  bạn trong thời gian sớm nhất.
                 </p>
               </div>
               <button
@@ -776,7 +776,7 @@ export default function SupportCenterClient() {
             }}
           >
             <div>
-              • <b>Giờ trực hỗ trợ:</b> {LEGAL_INFO.supportHours} hàng ngày (kể cả Thứ 7, Chủ Nhật &amp; Lễ).
+              • <b>Giờ trực hỗ trợ:</b> {LEGAL_INFO.supportHours}.
             </div>
             <div>
               • <b>Hotline / Zalo CSKH:</b> <span style={{ color: '#fde047' }}>{LEGAL_INFO.hotline}</span>

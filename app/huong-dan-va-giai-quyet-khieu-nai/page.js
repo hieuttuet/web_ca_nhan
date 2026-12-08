@@ -48,7 +48,7 @@ export default function GuideAndComplaintsPage() {
                 website.
               </li>
               <li>
-                <b>Hotline / Zalo CSKH:</b> {LEGAL_INFO.hotline} (Trực hỗ trợ từ {LEGAL_INFO.supportHours} hàng ngày).
+                <b>Hotline / Zalo CSKH:</b> {LEGAL_INFO.hotline} (Trực hỗ trợ: {LEGAL_INFO.supportHours}).
               </li>
               <li>
                 <b>Email:</b> {LEGAL_INFO.email}.
@@ -57,8 +57,8 @@ export default function GuideAndComplaintsPage() {
           </li>
           <li>
             <b>Bước 2 – Xác minh và phản hồi:</b> Bộ phận CSKH tiếp nhận thông tin, đối soát mã đơn hàng (
-            <code>LOVE...</code>) và phản hồi phương án xử lý cho khách hàng trong vòng <b>5 – 15 phút</b> (tối đa không
-            quá 24 giờ).
+            <code>LOVE...</code>) và phản hồi phương án xử lý cho khách hàng trong thời gian sớm nhất (tối đa không
+            quá 24 giờ làm việc).
           </li>
           <li>
             <b>Bước 3 – Giải quyết dứt điểm:</b> Thực hiện mở khóa link thủ công, sửa lỗi kỹ thuật hoặc hoàn tiền 100%

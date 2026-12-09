@@ -1147,8 +1147,8 @@
 
     .footer-top-grid {
       display: grid;
-      grid-template-columns: 1.15fr 1.1fr 1.15fr 1.55fr;
-      gap: 28px;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 32px;
       align-items: start;
     }
 
@@ -1285,6 +1285,71 @@
     .footer-legal-meta b {
       color: #e2e8f0;
       font-weight: 600;
+    }
+
+    .footer-hkd-card {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .footer-hkd-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .footer-hkd-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(225, 29, 72, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fb7185;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .footer-hkd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .footer-hkd-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #64748b;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .footer-hkd-val {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    @media (max-width: 900px) {
+      .footer-hkd-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .footer-hkd-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .footer-bct-slot {
@@ -1965,6 +2030,7 @@
         <div>
           <h4 class="footer-col-title">Chính sách &amp; Quy định</h4>
           <ul class="footer-link-list">
+            <li><a href="/dieu-khoan-dich-vu" class="footer-link-btn">Điều khoản sử dụng dịch vụ</a></li>
             <li><a href="/chinh-sach-thanh-toan-giao-nhan" class="footer-link-btn">Chính sách thanh toán và giao nhận</a></li>
             <li><a href="/chinh-sach-doi-tra-hoan-tien" class="footer-link-btn">Chính sách đổi trả và hoàn tiền</a></li>
             <li><a href="/chinh-sach-bao-mat" class="footer-link-btn">Chính sách bảo mật thông tin cá nhân</a></li>
@@ -1982,23 +2048,46 @@
             <li style="font-size:0.8rem; color:#94a3b8; line-height:1.5;">Email: <strong style="color:#e2e8f0;">hotro.dieubatngo@gmail.com</strong></li>
           </ul>
         </div>
+      </div>
 
-        <!-- Cột 4: Thông tin đơn vị chủ quản -->
-        <div>
-          <h4 class="footer-col-title">Thông tin đơn vị chủ quản</h4>
-          <ul class="footer-legal-meta">
-            <li><strong>HỘ KINH DOANH [TÊN HỘ KINH DOANH]</strong></li>
-            <li>Mã số thuế / Mã số HKD: <b>[Điền số CCCD / Mã số thuế]</b></li>
-            <li>Giấy chứng nhận ĐKHKD số: <b>[Số giấy phép]</b> do UBND xã Sơn Đông, tỉnh Phú Thọ cấp ngày <b>[dd/mm/yyyy]</b></li>
-            <li>Địa chỉ trụ sở: <b>[Thôn/Xóm...], xã Sơn Đông, tỉnh Phú Thọ</b></li>
-            <li>Người đại diện: <b>[Họ và tên chủ hộ kinh doanh]</b></li>
-          </ul>
+      <!-- Khung ngang: Thông tin đơn vị chủ quản (Hộ kinh doanh) -->
+      <div class="footer-hkd-card">
+        <div class="footer-hkd-header">
+          <span class="footer-hkd-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          <div>
+            <div style="font-size:0.88rem; font-weight:700; color:#ffffff;">HỘ KINH DOANH MON QUA 3D</div>
+            <div style="font-size:0.74rem; color:#94a3b8;">Chủ sở hữu website Món Quà 3D• Người đại diện: Trần Trung Hiếu</div>
+          </div>
+        </div>
+
+        <div class="footer-hkd-grid">
+          <div>
+            <div class="footer-hkd-label">🪪 MÃ SỐ THUẾ</div>
+            <div class="footer-hkd-val">[Điền số CCCD / Mã số thuế]</div>
+          </div>
+          <div>
+            <div class="footer-hkd-label">📞 ĐIỆN THOẠI</div>
+            <div class="footer-hkd-val">0349561936</div>
+          </div>
+          <div>
+            <div class="footer-hkd-label">✉️ EMAIL</div>
+            <div class="footer-hkd-val">hotro.dieubatngo@gmail.com</div>
+          </div>
+          <div>
+            <div class="footer-hkd-label">📍 ĐỊA CHỈ</div>
+            <div class="footer-hkd-val">thôn Lam Hùng, xã Sơn Đông, tỉnh Phú Thọ</div>
+          </div>
         </div>
       </div>
 
       <!-- Thanh đáy: Bản quyền & Vị trí gắn logo Bộ Công Thương -->
       <div class="footer-bottom-bar">
-        <span class="footer-copyright">© 2026 Bản quyền thuộc về Hộ kinh doanh [Tên Hộ Kinh Doanh] (dieubatngo.vercel.app).</span>
+        <span class="footer-copyright">© 2026 Bản quyền thuộc về Hộ kinh doanh MON QUA 3D (dieubatngo.vercel.app).</span>
         <!-- Sau khi Bộ Công Thương duyệt hồ sơ, thay href bằng link chi tiết dạng http://online.gov.vn/Home/WebDetails/... và thay nội dung bên trong bằng thẻ <img> logo xanh BCT -->
         <a
           href="http://online.gov.vn/"

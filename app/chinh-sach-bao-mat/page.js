@@ -4,68 +4,29 @@ import { LEGAL_INFO } from '../../lib/legal-config';
 export const metadata = {
   title: 'Chính sách bảo mật thông tin cá nhân | Món Quà 3D',
   description:
-    'Chính sách thu thập, sử dụng, lưu trữ, bảo mật và công cụ tự xóa dữ liệu cá nhân của khách hàng trên Món Quà 3D.'
+    'Chính sách bảo mật thông tin cá nhân, cơ sở xử lý, lưu trữ, công cụ tự xóa dữ liệu và quyền riêng tư theo quy định pháp luật.'
 };
 
 export default function PrivacyPolicyPage() {
   return (
     <LegalPageLayout
       title="Chính sách bảo mật thông tin cá nhân"
-      subtitle={`Cam kết bảo vệ dữ liệu hình ảnh, lời chúc và thông tin liên hệ của khách hàng tại ${LEGAL_INFO.domain}`}
+      subtitle="Cập nhật lần cuối: 08/12/2026"
       activePath="/chinh-sach-bao-mat"
     >
-      <LegalSection heading="1. Mục đích và phạm vi thu thập thông tin">
-        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <li>Website Món Quà 3D hoạt động theo cơ chế mua nhanh không yêu cầu người dùng đăng ký tài khoản.</li>
-          <li>
-            Khi khách hàng sử dụng dịch vụ tạo quà và gửi yêu cầu hỗ trợ, hệ thống chỉ thu thập các thông tin cần thiết
-            bao gồm: Tên hiển thị, lời chúc, hình ảnh do khách hàng tự tải lên để khởi tạo thiệp 3D; số điện thoại/Zalo
-            hoặc email (khi khách hàng chủ động cung cấp để nhận hỗ trợ hoặc khiếu nại).
-          </li>
-          <li>
-            <b>Mục đích sử dụng:</b> Khởi tạo nội dung quà tặng 3D theo yêu cầu của khách hàng; đối soát giao dịch thanh
-            toán; hỗ trợ khôi phục đường link quà tặng và giải quyết khiếu nại phát sinh.
-          </li>
-        </ul>
-      </LegalSection>
-
-      <LegalSection heading="2. Phạm vi sử dụng thông tin">
-        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <li>
-            Thông tin và dữ liệu hình ảnh của khách hàng chỉ được sử dụng nội bộ cho mục đích vận hành dịch vụ trên
-            website <b>{LEGAL_INFO.domain}</b>.
-          </li>
-          <li>
-            Chúng tôi cam kết không bán, trao đổi hoặc chia sẻ thông tin cá nhân và hình ảnh của khách hàng cho bất kỳ
-            bên thứ ba nào vì mục đích thương mại, ngoại trừ trường hợp có yêu cầu bằng văn bản từ cơ quan nhà nước có
-            thẩm quyền theo quy định pháp luật.
-          </li>
-        </ul>
-      </LegalSection>
-
-      <LegalSection heading="3. Thời gian lưu trữ thông tin">
-        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <li>
-            Dữ liệu nội dung thiệp 3D (hình ảnh, tên, lời chúc) được lưu trữ trên máy chủ bảo mật trong suốt thời hạn
-            hiệu lực của đường dẫn quà tặng hoặc cho đến khi khách hàng thực hiện/gửi yêu cầu xóa dữ liệu.
-          </li>
-          <li>
-            Thông tin liên hệ phục vụ đối soát giao dịch và khiếu nại được lưu trữ tối thiểu 12 tháng để đảm bảo quyền
-            lợi hậu mãi cho khách hàng.
-          </li>
-        </ul>
-      </LegalSection>
-
-      <LegalSection heading="4. Địa chỉ của đơn vị thu thập và quản lý thông tin">
+      <LegalSection heading="1. Đơn vị thu thập và quản lý thông tin">
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
           <li>
             <b>Đơn vị chủ quản:</b> {LEGAL_INFO.hkdName}
           </li>
           <li>
-            <b>Mã số thuế / Mã số HKD:</b> {LEGAL_INFO.taxId}
+            <b>Mã số hộ kinh doanh / Mã số thuế:</b> [Điền Mã số HKD sau khi xã Sơn Đông cấp phép]
           </li>
           <li>
-            <b>Địa chỉ trụ sở:</b> {LEGAL_INFO.address}
+            <b>Địa chỉ trụ sở:</b> Thôn Lam Hùng, xã Sơn Đông, tỉnh Phú Thọ
+          </li>
+          <li>
+            <b>Người đại diện:</b> {LEGAL_INFO.representative}
           </li>
           <li>
             <b>Điện thoại / Zalo hỗ trợ:</b> {LEGAL_INFO.hotline}
@@ -76,36 +37,108 @@ export default function PrivacyPolicyPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection heading="5. Phương tiện và công cụ để người dùng tiếp cận, chỉnh sửa và xóa dữ liệu">
+      <LegalSection heading="2. Dữ liệu chúng tôi thu thập và mục đích sử dụng">
+        <p style={{ margin: 0 }}>
+          Website Món Quà 3D hoạt động theo cơ chế mua nhanh, không yêu cầu người dùng đăng ký tài khoản. Chúng tôi
+          chỉ thu thập các dữ liệu tối thiểu phục vụ việc cung cấp dịch vụ:
+        </p>
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <li>
-            Website không yêu cầu đăng ký tài khoản. Ngay sau khi thanh toán thành công, hệ thống cấp cho người mua{' '}
-            <b>Mã đơn hàng</b> (<code>LOVE...</code>) kèm <b>Mã bảo mật quản lý (PIN)</b> riêng biệt.
+            <b>Nội dung cá nhân hóa do bạn tải lên</b> (tên hiển thị, lời chúc, hình ảnh, lựa chọn nhạc nền): Để khởi tạo,
+            hiển thị và lưu trữ thiệp điện tử/quà tặng 3D theo yêu cầu của bạn.
           </li>
           <li>
-            Khách hàng có thể chủ động truy cập mục <b>&ldquo;Tra Cứu &amp; Tự Mở Khóa&rdquo;</b> ngay trên website,
-            nhập đồng thời Mã đơn hàng và Mã bảo mật để kiểm tra, chỉnh sửa nội dung hoặc thực hiện{' '}
-            <b>xóa vĩnh viễn toàn bộ hình ảnh, lời chúc</b> khỏi cơ sở dữ liệu ngay lập tức mà không cần chờ duyệt.
+            <b>Dữ liệu đơn hàng và thanh toán</b> (mã đơn hàng <code>LOVE...</code>, sản phẩm đã chọn, số tiền, trạng
+            thái giao dịch): Để tự động mở khóa đường dẫn quà tặng, hỗ trợ đối soát, giải quyết khiếu nại, hoàn tiền và
+            thực hiện nghĩa vụ kế toán, thuế. Chúng tôi không thu thập hay lưu trữ thông tin thẻ hoặc tài khoản ngân
+            hàng của bạn; giao dịch được xử lý qua hệ thống chuyển khoản ngân hàng VietQR.
           </li>
           <li>
-            Trường hợp làm mất mã bảo mật, khách hàng có thể gửi yêu cầu kèm ảnh chụp biên lai giao dịch qua mục{' '}
-            <b>Gửi Phiếu Khiếu Nại</b> trên website <b>{LEGAL_INFO.domain}</b>, Email <b>{LEGAL_INFO.email}</b> hoặc
-            Hotline/Zalo <b>{LEGAL_INFO.hotline}</b> để được kỹ thuật viên hỗ trợ xác minh và xóa dữ liệu trong vòng 24
-            giờ.
+            <b>Thông tin liên hệ</b> (Số điện thoại/Zalo, Email): Chỉ thu thập khi bạn chủ động cung cấp trong mục Gửi
+            phiếu khiếu nại để nhận phản hồi hỗ trợ kỹ thuật hoặc xử lý hoàn tiền.
+          </li>
+          <li>
+            <b>Dữ liệu kỹ thuật</b> (địa chỉ IP, loại trình duyệt, thiết bị, bộ nhớ đệm cục bộ): Để duy trì ổn định hệ
+            thống, bảo mật và ngăn chặn hành vi truy cập trái phép.
           </li>
         </ul>
       </LegalSection>
 
-      <LegalSection heading="6. Cam kết bảo mật thông tin cá nhân khách hàng">
+      <LegalSection heading="3. Cơ sở xử lý, phạm vi sử dụng và lưu trữ dữ liệu">
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <li>
-            Chúng tôi áp dụng các biện pháp kỹ thuật và mã hóa đường truyền (HTTPS) để bảo vệ dữ liệu hình ảnh và thông
-            tin giao dịch của khách hàng khỏi việc truy cập trái phép.
+            <b>Sự đồng ý tự nguyện:</b> Việc xử lý dữ liệu dựa trên sự tự nguyện đồng ý của bạn khi chủ động nhập nội
+            dung tạo quà và xác nhận thanh toán. Chúng tôi cam kết không bán, trao đổi hoặc chia sẻ dữ liệu và hình ảnh
+            của bạn cho bất kỳ bên thứ ba nào vì mục đích thương mại, trừ trường hợp có yêu cầu hợp pháp từ cơ quan nhà
+            nước có thẩm quyền.
           </li>
           <li>
-            Trong trường hợp máy chủ lưu trữ thông tin bị tấn công dẫn đến nguy cơ mất mát dữ liệu cá nhân của khách
-            hàng, Món Quà 3D có trách nhiệm thông báo vụ việc cho cơ quan chức năng điều tra xử lý kịp thời và thông báo
-            công khai trên website để khách hàng nắm bắt.
+            <b>Hạ tầng lưu trữ:</b> Dữ liệu website và nội dung quà tặng được lưu trữ trên hạ tầng điện toán đám mây
+            (Vercel và hệ thống lưu trữ đám mây liên kết) có đặt máy chủ tại nước ngoài. Bằng việc sử dụng dịch vụ, bạn
+            đồng ý việc dữ liệu được truyền tải và lưu trữ trên hạ tầng này; chúng tôi chỉ hợp tác với các nhà cung cấp
+            đáp ứng tiêu chuẩn bảo mật và tuân thủ quy định chuyển dữ liệu xuyên biên giới theo Luật Bảo vệ dữ liệu cá
+            nhân số 91/2025/QH15.
+          </li>
+          <li>
+            <b>Thời gian lưu trữ:</b> Nội dung thiệp 3D (hình ảnh, lời chúc) được lưu trữ theo đúng gói thời hạn bạn
+            lựa chọn khi thanh toán (30 ngày, 180 ngày, 365 ngày hoặc vĩnh viễn) hoặc cho đến khi bạn chủ động xóa dữ
+            liệu trên hệ thống. Dữ liệu giao dịch thanh toán và phiếu khiếu nại được lưu trữ tối thiểu 12 tháng (hoặc
+            theo thời hạn luật kế toán, thuế quy định).
+          </li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection heading="4. Quyền của bạn và công cụ tự quản lý, xóa dữ liệu">
+        <p style={{ margin: 0 }}>
+          Theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, bạn có quyền được biết, truy cập, chỉnh sửa, rút lại sự đồng
+          ý và yêu cầu xóa dữ liệu cá nhân của mình:
+        </p>
+        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <li>
+            <b>Công cụ tự xóa dữ liệu tức thì (24/7):</b> Ngay sau khi thanh toán thành công, hệ thống cấp cho bạn Mã
+            đơn hàng (<code>LOVE...</code>) kèm Mã bảo mật quản lý (PIN 8 ký tự). Bạn có thể truy cập mục{' '}
+            <b>&ldquo;Tra cứu đơn &amp; Quản lý/Xóa thiệp&rdquo;</b> trên website, nhập đồng thời hai mã này để xóa vĩnh
+            viễn toàn bộ hình ảnh và nội dung lời chúc khỏi cơ sở dữ liệu ngay lập tức.
+          </li>
+          <li>
+            <b>Yêu cầu hỗ trợ qua CSKH:</b> Trường hợp làm mất mã bảo mật hoặc cần hỗ trợ chỉnh sửa/xóa dữ liệu, bạn vui
+            lòng gửi yêu cầu kèm ảnh chụp biên lai giao dịch qua mục Gửi phiếu khiếu nại, email{' '}
+            <b>{LEGAL_INFO.email}</b> hoặc Zalo <b>{LEGAL_INFO.hotline}</b>. Thời hạn xử lý của chúng tôi tuân thủ Nghị
+            định 356/2025/NĐ-CP (xác nhận tiếp nhận trong 02 ngày làm việc; xử lý chỉnh sửa trong 10 ngày; hoàn tất xóa
+            dữ liệu tối đa không quá 20 ngày).
+          </li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection heading="5. Lưu ý về hình ảnh tải lên, dữ liệu nhạy cảm và quyền riêng tư của trẻ em">
+        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <li>
+            <b>Tính công khai của đường dẫn:</b> Sản phẩm thiệp 3D sau khi tạo có thể được xem bởi bất kỳ ai sở hữu
+            đường liên kết hoặc mã QR. Bạn vui lòng cân nhắc kỹ trước khi tải lên hình ảnh riêng tư hoặc chứa dữ liệu
+            nhạy cảm (sức khỏe, tôn giáo, thông tin định danh cá nhân) và đảm bảo đã có sự đồng ý của những người xuất
+            hiện trong ảnh.
+          </li>
+          <li>
+            <b>Quyền riêng tư của trẻ em:</b> Dịch vụ không hướng tới người dưới 16 tuổi tự ý giao dịch nếu không có sự
+            giám sát của cha, mẹ hoặc người giám hộ. Khi tải lên hình ảnh có trẻ em, người dùng phải có sự đồng ý của
+            cha, mẹ/người giám hộ và của chính trẻ em từ đủ 07 tuổi trở lên theo quy định pháp luật. Nếu phát hiện hình
+            ảnh của trẻ em bị đăng tải trái phép, phụ huynh vui lòng liên hệ <b>{LEGAL_INFO.email}</b> hoặc Zalo{' '}
+            <b>{LEGAL_INFO.hotline}</b> để chúng tôi gỡ bỏ và xóa dữ liệu trong vòng 72 giờ làm việc.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection heading="6. Cam kết bảo mật và thay đổi chính sách">
+        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <li>
+            Chúng tôi áp dụng giao thức mã hóa kết nối (HTTPS) và kiểm soát truy cập máy chủ chặt chẽ để bảo vệ dữ liệu
+            khỏi việc truy cập trái phép. Trường hợp xảy ra sự cố an ninh mạng gây lộ lọt dữ liệu cá nhân, chúng tôi có
+            trách nhiệm thông báo cho cơ quan chức năng trong vòng 72 giờ và thông báo kịp thời tới người dùng bị ảnh
+            hưởng.
+          </li>
+          <li>
+            Chính sách này có thể được cập nhật để phù hợp với quy định pháp luật mới; mọi thay đổi sẽ được công bố công
+            khai trên trang này kèm thời gian cập nhật tương ứng.
           </li>
         </ul>
       </LegalSection>

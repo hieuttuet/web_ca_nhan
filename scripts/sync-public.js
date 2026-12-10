@@ -95,7 +95,14 @@ function loadEnvDomainValues() {
     }
   }
 
-  const exactHosts = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
+  const exactHosts = new Set([
+    'localhost',
+    '127.0.0.1',
+    '::1',
+    '[::1]',
+    'dieubatngo.ap.vn',
+    'www.dieubatngo.ap.vn'
+  ]);
   const suffixHosts = new Set();
   if (!strict) {
     suffixHosts.add('.vercel.app');

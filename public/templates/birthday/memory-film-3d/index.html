@@ -1,1 +1,2105 @@
-<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /><title>Cuộn Băng Tuổi Mới 3D • Thư &amp; Bánh Sinh Nhật</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /> <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script> <script src="../../../shared/payment-qr-kit.js"></script> <link rel="stylesheet" href="./style.css" /></head><body> <div id="stage-bg"></div> <canvas id="webgl-canvas"></canvas> <div class="stage1-fade-curtain" id="stage1-fade-curtain"></div> <header class="top-hud"> <div class="top-hud-group"> <a href="../../../index.html" class="hud-btn creator-only" id="btn-home">← Trang chủ</a> </div> <div class="top-hud-group"> <button type="button" class="hud-btn" id="btn-replay">🔄 Xem Lại</button> <button type="button" class="hud-btn" id="btn-sound">🔇 Tắt Tiếng</button> </div> </header> <section class="story-stage active" id="stage-0"> <div class="collage-grid" id="collage-grid"></div> <div class="collage-vignette"></div> <div class="collage-hero-title"> <div class="hero-script-top">Happy</div> <div class="hero-script-main">Birthday</div> <div class="hero-script-sub" id="hero-subtitle">my bestfriend</div> </div> </section> <section class="story-stage stage-cake" id="stage-1"> <div class="cake-caption-block" id="cake-lighting-box"> <div class="cake-status-soft">đang thắp nến cho cậu...</div> </div> <div class="cake-caption-block hidden" id="cake-blow-box"> <div class="cake-title-main">Có một món quà nhỏ dành cho cậu...</div> <div class="cake-sub-hint" id="cake-blow-hint">Nhưng trước khi mở, hãy thổi vào micro để tắt nến nhé 🎂</div> <button type="button" class="hold-candle-btn" id="btn-hold-candle"> <div class="hold-candle-progress" id="hold-candle-progress"></div> <span id="btn-hold-candle-label">🎙️ Bật Micro &amp; Thổi nến</span> </button> </div> </section> <section class="story-stage stage-tape" id="stage-2"> <p class="tape-lead-text">Khoan đã... có một cuộn băng nhỏ gửi riêng cho cậu 📼</p> <div class="cassette-body" id="cassette-body"> <div class="cassette-label"> <div class="cassette-label-top" id="tape-top-label">BIRTHDAY TAPE • SIDE A</div> <div class="cassette-window"> <div class="tape-reel"></div> <button type="button" class="tape-play-btn" id="btn-tape-play" aria-label="Phát cuộn băng">▶</button> <div class="tape-reel"></div> </div> <div class="cassette-title" id="tape-card-title">Dành riêng cho Cậu</div> </div> </div> <p class="tape-bottom-hint">Nhấn nút ▶ trên máy để nghe lời nhắn nhé, nhớ bật loa lên 🔊</p> </section> <section class="story-stage stage-age" id="stage-3"> <div class="age-kicker">TUỔI MỚI</div> <div class="candles-pair"> <div class="num-candle-wrap"> <div class="num-flame" id="age-flame-1"></div> <div class="num-wick"></div> <div class="num-digit" id="age-digit-1">1</div> </div> <div class="num-candle-wrap pink"> <div class="num-flame" id="age-flame-2"></div> <div class="num-wick"></div> <div class="num-digit" id="age-digit-2">3</div> </div> </div> <div class="age-stats-wrap" id="age-stats-wrap"> <div class="age-headline" id="age-headline">22 tuổi rồi đó nha!</div> <div class="age-stat-line" id="age-days-line">• 8.035 ngày có mặt trên đời</div> <div class="age-stat-line" id="age-smiles-line">≈ khoảng 137.000 lần cười</div> <p class="age-quote" id="age-quote">Tuổi 22 — mong cậu vẫn là cậu, chỉ là vui hơn một chút thôi.</p> <button type="button" class="cream-pill-btn" id="btn-stage3-next">Xem quà tiếp →</button> </div> </section> <section class="story-stage stage-letter" id="stage-4"> <div class="letter-kicker">LÁ THƯ NHỎ</div> <div class="postcard-scene"> <div class="postcard-card" id="postcard-card"> <div class="postcard-face postcard-front" id="postcard-front"> <div class="washi-tape washi-left"></div> <div class="washi-tape washi-right"></div> <img class="postcard-front-img" id="postcard-front-img" alt="Ảnh kỷ niệm sinh nhật" /> <div class="front-photo-stamp"> <div class="hb">Happy Birthday</div> <div class="dt" id="postcard-front-date">20.12</div> </div> </div> <div class="postcard-face postcard-back"> <div class="postcard-back-inner"> <div class="postcard-lines-col"> <div class="postcard-letter-text" id="postcard-typed-text"></div> </div> <div class="postcard-meta-col"> <div class="postage-stamp-wrap" id="btn-open-stamp-album" title="Chạm xem ảnh to"> <img id="postcard-stamp-img" alt="Tem ảnh kỷ niệm" /> <div class="postmark-seal"> <span>CHỨNG NHẬN TUỔI MỚI</span> <strong id="seal-age-num">22</strong> <span>TUỔI</span> <span id="seal-date-str">20.12</span> </div> </div> <div class="postcard-to-box"> <div class="postcard-to-label">GỬI</div> <div class="postcard-to-name" id="postcard-to-name">Cậu</div> </div> </div> </div> </div> </div> </div> <p class="letter-sub-hint" id="letter-hint-text">Chạm vào tấm thiệp để lật mặt sau ↻</p> <div style="margin-top: 14px;" class="hidden" id="letter-next-wrap"> <button type="button" class="cream-pill-btn" id="btn-stage4-next">Vẫn còn nữa →</button> </div> </section> <section class="story-stage stage-finale" id="stage-5"> <p class="finale-lead" id="finale-lead-text">Một nửa ở chỗ tớ, một nửa ở chỗ cậu...<br />đặt tay lên để ghép lại nhé.</p> <div class="mystery-polaroid" id="mystery-polaroid"> <img id="mystery-polaroid-img" alt="Khoảnh khắc bí mật" /> <div class="mystery-caption" id="mystery-caption">Happy Birthday!</div> </div> <div class="split-heart-zone" id="split-heart-zone"> <svg class="heart-half heart-left" viewBox="0 0 50 90" aria-hidden="true"> <path d="M50 82 C44 76 6 52 6 26 C6 13 16 4 28 4 C38 4 46 10 50 18 L50 32 L44 46 L50 62 Z" fill="#f472b6" /> </svg> <svg class="heart-half heart-right" viewBox="50 0 50 90" aria-hidden="true"> <path d="M50 18 C54 10 62 4 72 4 C84 4 94 13 94 26 C94 52 56 76 50 82 L50 62 L44 46 L50 32 Z" fill="#f472b6" /> </svg> </div> <div class="finale-hold-hint" id="finale-hold-hint">👆 Đặt tay lên và giữ nhé</div> <div class="finale-album-strip hidden" id="finale-album-strip"></div> <div style="margin-top: 14px;" class="hidden" id="stage5-next-wrap"> <button type="button" class="cream-pill-btn" id="btn-stage5-next">Tiếp tục →</button> </div> </section> <section class="story-stage stage-wish" id="stage-6"> <div id="wish-form-wrap"> <div class="wish-kicker">ƯỚC MỘT ĐIỀU</div> <h2 class="wish-title">Nhắm mắt lại... rồi ước<br />một điều cho tuổi mới nhé</h2> <p class="wish-sub">Viết vào mảnh giấy này, tớ sẽ gấp nó thành một ngôi sao cho cậu.</p> <div class="wish-paper-preview" id="wish-paper-preview"> <div class="wish-paper-head">ĐIỀU ƯỚC TUỔI MỚI ✦</div> <div class="wish-paper-live" id="wish-paper-live">...</div> </div> <textarea id="wish-user-input" class="wish-input-box" maxlength="200" placeholder="Viết điều ước của cậu vào đây..."></textarea> <div class="wish-char-count"><span id="wish-char-num">0</span>/200</div> <button type="button" class="cream-pill-btn" id="btn-fold-star">Gấp thành ngôi sao ⭐</button> <div class="wish-skip-note" id="btn-wish-skip">Giữ điều ước trong lòng</div> </div> <div class="folded-star-hero hidden" id="folded-star-hero"> <svg class="glowing-paper-star" viewBox="0 0 100 100" aria-hidden="true"> <defs> <linearGradient id="paperStarGold" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse"> <stop offset="0%" stop-color="#fef08a" /> <stop offset="100%" stop-color="#f59e0b" /> </linearGradient> </defs> <path d="M50 8 L61 36 L91 38 L68 57 L75 87 L50 71 L25 87 L32 57 L9 38 L39 36 Z" fill="url(#paperStarGold)" stroke="#fffbeb" stroke-width="2" stroke-linejoin="round" /> </svg> </div> </section> <section class="story-stage stage-jar" id="stage-7"> <div class="jar-kicker">HŨ SAO ĐIỀU ƯỚC</div> <div class="forest-horizon" aria-hidden="true"> <svg viewBox="0 0 1200 260" preserveAspectRatio="none"> <path d="M0 260 L0 190 Q300 165 600 185 T1200 175 L1200 260 Z" fill="#0d1734" /> <g fill="#081026"> <polygon points="40,260 65,130 90,260" /> <polygon points="110,260 142,105 174,260" /> <polygon points="195,260 220,140 245,260" /> <polygon points="275,260 306,115 338,260" /> <polygon points="360,260 388,135 415,260" /> <polygon points="445,260 472,145 500,260" /> <polygon points="710,260 738,142 765,260" /> <polygon points="805,260 834,120 864,260" /> <polygon points="895,260 924,132 952,260" /> <polygon points="990,260 1022,110 1054,260" /> <polygon points="1085,260 1114,136 1142,260" /> <polygon points="1150,260 1178,125 1205,260" /> </g> </svg> </div> <div class="jar-sky-stage"> <div class="constellation-layer" id="constellation-layer"> <svg class="constellation-svg" viewBox="0 0 340 175"> <line class="constellation-line" x1="55" y1="35" x2="170" y2="55" /> <line class="constellation-line" x1="170" y1="55" x2="285" y2="68" /> <line class="constellation-line" x1="55" y1="35" x2="92" y2="132" /> <line class="constellation-line" x1="92" y1="132" x2="174" y2="118" /> <line class="constellation-line" x1="174" y1="118" x2="285" y2="68" /> <line class="constellation-line" x1="170" y1="55" x2="174" y2="118" /> <g transform="translate(55, 35)"> <g class="sky-star-node" data-star="w1"> <path d="M0 -11 L3 -3 L11 -3 L5 2 L7 10 L0 5 L-7 10 L-5 2 L-11 -3 L-3 -3 Z" fill="#fda4af" stroke="#fffbeb" stroke-width="1" /> </g> </g> <g transform="translate(170, 55)"> <g class="sky-star-node" data-star="final"> <path d="M0 -13 L3.5 -3.5 L13 -3.5 L6 2.5 L8.5 12 L0 6 L-8.5 12 L-6 2.5 L-13 -3.5 L-3.5 -3.5 Z" fill="#fb7185" stroke="#fffbeb" stroke-width="1.2" /> </g> </g> <g transform="translate(285, 68)"> <g class="sky-star-node" data-star="w2"> <path d="M0 -11 L3 -3 L11 -3 L5 2 L7 10 L0 5 L-7 10 L-5 2 L-11 -3 L-3 -3 Z" fill="#86efac" stroke="#fffbeb" stroke-width="1" /> </g> </g> <g transform="translate(92, 132)"> <g class="sky-star-node" data-star="w3"> <path d="M0 -11 L3 -3 L11 -3 L5 2 L7 10 L0 5 L-7 10 L-5 2 L-11 -3 L-3 -3 Z" fill="#c4b5fd" stroke="#fffbeb" stroke-width="1" /> </g> </g> <g transform="translate(174, 118)"> <g class="sky-star-node" data-star="user"> <path d="M0 -14 L4 -4 L14 -4 L6 3 L9 13 L0 7 L-9 13 L-6 3 L-14 -4 L-4 -4 Z" fill="#fde047" stroke="#fffbeb" stroke-width="1.2" /> </g> </g> </svg> </div> <div class="glass-jar-wrap"> <div class="jar-rim"></div> <div class="jar-twine"></div> <div class="jar-tag" id="jar-tag-text">gửi cậu ♡</div> <div class="jar-outline" id="jar-stars-container"> <div class="jar-mini-stars-pile" id="jar-mini-pile"></div> </div> </div> </div> <div class="jar-footer-text" id="jar-footer-text"> <div class="jar-headline" id="jar-headline">Ngôi sao của cậu đã nằm trong hũ rồi ✨</div> <div class="jar-sub" id="jar-sub">Trong hũ còn 3 ngôi sao tớ gấp sẵn cho cậu... mỗi ngôi sao là một điều tớ ước cho cậu.</div> <div class="jar-hint" id="jar-hint">Chạm vào từng ngôi sao để mở ra nhé ⭐</div> <div style="margin-top: 12px;" class="hidden" id="stage7-next-wrap"> <button type="button" class="cream-pill-btn" id="btn-stage7-next">Tiếp tục →</button> </div> </div> </section> <div class="star-note-backdrop" id="star-note-backdrop"> <div class="star-note-card"> <div class="star-note-kicker" id="star-note-kicker">ĐIỀU ƯỚC CỦA CẬU</div> <div class="star-note-body" id="star-note-body"></div> <div class="star-note-count" id="star-note-count"></div> <button type="button" class="cream-pill-btn" id="btn-close-star-note">Gấp lại ⭐</button> </div> </div> <section class="story-stage stage-ending" id="stage-8"> <div class="ending-quote" id="ending-quote">Cảm ơn cậu vì<br />đã được sinh ra.</div> <div class="ending-sign" id="ending-sign">— Tớ</div> <button type="button" class="cream-pill-btn hidden" id="btn-restart-story">Xem lại từ đầu</button> </section> <div class="bottom-dock"> <button type="button" class="dock-btn" id="btn-viewer-wish">💌 Tâm Thư</button> <button type="button" class="dock-btn creator-only" id="btn-customize">🎨 Tùy Chỉnh</button> <button type="button" class="dock-btn dock-btn-primary creator-only" id="btn-pay">✨ Tạo Link &amp; QR</button> </div> <div class="photo-spotlight-overlay" id="photo-spotlight-overlay"> <div class="spotlight-card"> <button type="button" class="modal-close" id="btn-close-spotlight">✕</button> <div id="spotlight-badge" style="font-size: 0.8rem; color: #fde68a; font-weight: 700;">🎞️ Ảnh Kỷ Niệm #1</div> <img id="spotlight-img" alt="Ảnh kỷ niệm phóng to" /> <div id="spotlight-caption" style="font-size: 0.88rem; color: #f3e8ff;"></div> <div class="spotlight-nav"> <button type="button" class="hud-btn" id="btn-spotlight-prev">❮ Trước</button> <button type="button" class="hud-btn" id="btn-spotlight-next">Tiếp ❯</button> </div> </div> </div> <div class="modal-backdrop" id="modal-wish-viewer"> <div class="modal-card"> <button type="button" class="modal-close" id="btn-close-wish">✕</button> <h3 class="modal-title" id="viewer-title">💌 Gửi Cậu</h3> <p class="modal-sub" id="viewer-meta">Từ Tớ • Happy Birthday</p> <div class="viewer-wish-box" id="viewer-wish-text"></div> <div class="photo-grid" id="viewer-photos-grid"></div> </div> </div> <div class="modal-backdrop" id="modal-customize"> <div class="modal-card"> <button type="button" class="modal-close" id="btn-close-customize">✕</button> <h3 class="modal-title">🎨 Tùy Chỉnh Cuộn Băng Tuổi Mới</h3> <p class="modal-sub">Thay tên, tuổi, ngày sinh thật, tâm thư &amp; tối đa 6 ảnh kỷ niệm.</p> <div class="field-group"> <label class="field-label">Chọn Nhanh Đối Tượng</label> <div class="chip-grid" id="modal-presets"> <button type="button" class="chip-btn active" data-preset="bestie">🫶 Bạn Thân</button> <button type="button" class="chip-btn" data-preset="lover">❤️ Người Yêu</button> <button type="button" class="chip-btn" data-preset="sister">🌸 Em / Chị Gái</button> <button type="button" class="chip-btn" data-preset="colleague">🎉 Đồng Nghiệp</button> </div> </div> <div class="field-row-2"> <div class="field-group"> <label class="field-label" for="input-subtitle">Danh hiệu mở đầu</label> <input type="text" id="input-subtitle" class="field-input" maxlength="40" value="my bestfriend" /> </div> <div class="field-group"> <label class="field-label" for="input-receiver">Tên người nhận</label> <input type="text" id="input-receiver" class="field-input" maxlength="40" value="Cậu" /> </div> </div> <div class="field-row-2"> <div class="field-group"> <label class="field-label" for="input-sender">Tên người gửi</label> <input type="text" id="input-sender" class="field-input" maxlength="40" value="Tớ" /> </div> <div class="field-group"> <label class="field-label" for="input-birthdate">Ngày sinh (DD/MM/YYYY)</label> <input type="text" id="input-birthdate" class="field-input" maxlength="10" placeholder="VD: 20/12/2004" value="20/12/2004" /> </div> </div> <div class="field-row-2"> <div class="field-group"> <label class="field-label" for="input-age">Số tuổi mới</label> <input type="number" id="input-age" class="field-input" min="1" max="99" value="22" /> </div> <div class="field-group"> <label class="field-label" for="input-cake-line">Chữ trên đĩa bánh</label> <input type="text" id="input-cake-line" class="field-input" maxlength="26" value="Happy Birthday" /> </div> </div> <div class="field-group"> <label class="field-label" for="input-wish">Lời chúc trên bưu thiếp ("Lá Thư Nhỏ")</label> <textarea rows="4" id="input-wish" class="field-textarea" maxlength="600"></textarea> </div> <div class="field-group"> <label class="field-label" for="input-jar-wishes">3 Điều Ước Gấp Sẵn Trong Hũ Sao (mỗi dòng 1 câu)</label> <textarea rows="4" id="input-jar-wishes" class="field-textarea" maxlength="420"></textarea> </div> <div class="field-group"> <label class="field-label" for="input-final-star">Ngôi Sao Cuối Cùng ("Điều tớ muốn nói nhất...")</label> <input type="text" id="input-final-star" class="field-input" maxlength="200" /> </div> <div class="field-group"> <label class="field-label" for="input-photos">Ảnh kỷ niệm (tối đa 6 ảnh, tự nén nhẹ 720px)</label> <input type="file" id="input-photos" accept="image/*" multiple / style="display:none;" /> <label for="input-photos" class="vn-file-picker"> <span class="vn-file-btn-pill">📸 Chọn Ảnh Từ Máy</span> <span class="vn-file-status" data-for="input-photos">Chưa chọn ảnh nào</span> </label> <div class="photo-grid" id="photo-preview-grid"></div> </div> <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;"> <button type="button" class="modal-primary-btn" id="btn-apply-custom" style="margin-top:0;flex:1;min-width:140px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.24);color:#fff;">👁️ Áp Dụng &amp; Xem Thử</button> <button type="button" class="modal-primary-btn" id="btn-modal-pay" style="margin-top:0;flex:1;min-width:140px;">✨ Tạo Link &amp; QR</button> </div> </div> </div> <script src="./_s0.min.js"></script> <script src="../../../shared/tiktok-mode.js"></script> </body></html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cuộn Băng Tuổi Mới 3D • Thư &amp; Bánh Sinh Nhật</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="../../../shared/payment-qr-kit.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="stage-bg"></div>
+  <canvas id="webgl-canvas"></canvas>
+  <div class="stage1-fade-curtain" id="stage1-fade-curtain"></div>
+
+  <!-- TOP HUD -->
+  <header class="top-hud">
+    <div class="top-hud-group">
+      <a href="../../../index.html" class="hud-btn creator-only" id="btn-home">← Trang chủ</a>
+    </div>
+    <div class="top-hud-group">
+      <button type="button" class="hud-btn" id="btn-replay">🔄 Xem Lại</button>
+      <button type="button" class="hud-btn" id="btn-sound">🔇 Tắt Tiếng</button>
+    </div>
+  </header>
+
+  <!-- STAGE 0: OPENING PHOTO COLLAGE -->
+  <section class="story-stage active" id="stage-0">
+    <div class="collage-grid" id="collage-grid"></div>
+    <div class="collage-vignette"></div>
+    <div class="collage-hero-title">
+      <div class="hero-script-top">Happy</div>
+      <div class="hero-script-main">Birthday</div>
+      <div class="hero-script-sub" id="hero-subtitle">my bestfriend</div>
+    </div>
+  </section>
+
+  <!-- STAGE 1: 3D CAKE CANDLE LIGHTING & BLOWING -->
+  <section class="story-stage stage-cake" id="stage-1">
+    <div class="cake-caption-block" id="cake-lighting-box">
+      <div class="cake-status-soft">đang thắp nến cho cậu...</div>
+    </div>
+
+    <div class="cake-caption-block hidden" id="cake-blow-box">
+      <div class="cake-title-main">Có một món quà nhỏ dành cho cậu...</div>
+      <div class="cake-sub-hint" id="cake-blow-hint">Nhưng trước khi mở, hãy thổi vào micro để tắt nến nhé 🎂</div>
+      <button type="button" class="hold-candle-btn" id="btn-hold-candle">
+        <div class="hold-candle-progress" id="hold-candle-progress"></div>
+        <span id="btn-hold-candle-label">🎙️ Bật Micro &amp; Thổi nến</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- STAGE 2: CASSETTE TAPE PLAYER -->
+  <section class="story-stage stage-tape" id="stage-2">
+    <p class="tape-lead-text">Khoan đã... có một cuộn băng nhỏ gửi riêng cho cậu 📼</p>
+    <div class="cassette-body" id="cassette-body">
+      <div class="cassette-label">
+        <div class="cassette-label-top" id="tape-top-label">BIRTHDAY TAPE • SIDE A</div>
+        <div class="cassette-window">
+          <div class="tape-reel"></div>
+          <button type="button" class="tape-play-btn" id="btn-tape-play" aria-label="Phát cuộn băng">▶</button>
+          <div class="tape-reel"></div>
+        </div>
+        <div class="cassette-title" id="tape-card-title">Dành riêng cho Cậu</div>
+      </div>
+    </div>
+    <p class="tape-bottom-hint">Nhấn nút ▶ trên máy để nghe lời nhắn nhé, nhớ bật loa lên 🔊</p>
+  </section>
+
+  <!-- STAGE 3: AGE COUNTER & STRIPED CANDLES -->
+  <section class="story-stage stage-age" id="stage-3">
+    <div class="age-kicker">TUỔI MỚI</div>
+    <div class="candles-pair">
+      <div class="num-candle-wrap">
+        <div class="num-flame" id="age-flame-1"></div>
+        <div class="num-wick"></div>
+        <div class="num-digit" id="age-digit-1">1</div>
+      </div>
+      <div class="num-candle-wrap pink">
+        <div class="num-flame" id="age-flame-2"></div>
+        <div class="num-wick"></div>
+        <div class="num-digit" id="age-digit-2">3</div>
+      </div>
+    </div>
+    <div class="age-stats-wrap" id="age-stats-wrap">
+      <div class="age-headline" id="age-headline">22 tuổi rồi đó nha!</div>
+      <div class="age-stat-line" id="age-days-line">• 8.035 ngày có mặt trên đời</div>
+      <div class="age-stat-line" id="age-smiles-line">≈ khoảng 137.000 lần cười</div>
+      <p class="age-quote" id="age-quote">Tuổi 22 — mong cậu vẫn là cậu, chỉ là vui hơn một chút thôi.</p>
+      <button type="button" class="cream-pill-btn" id="btn-stage3-next">Xem quà tiếp →</button>
+    </div>
+  </section>
+
+  <!-- STAGE 4: 3D FLIPPING POSTCARD ("LÁ THƯ NHỎ") -->
+  <section class="story-stage stage-letter" id="stage-4">
+    <div class="letter-kicker">LÁ THƯ NHỎ</div>
+    <div class="postcard-scene">
+      <div class="postcard-card" id="postcard-card">
+        <div class="postcard-face postcard-front" id="postcard-front">
+          <div class="washi-tape washi-left"></div>
+          <div class="washi-tape washi-right"></div>
+          <img class="postcard-front-img" id="postcard-front-img" alt="Ảnh kỷ niệm sinh nhật" />
+          <div class="front-photo-stamp">
+            <div class="hb">Happy Birthday</div>
+            <div class="dt" id="postcard-front-date">20.12</div>
+          </div>
+        </div>
+        <div class="postcard-face postcard-back">
+          <div class="postcard-back-inner">
+            <div class="postcard-lines-col">
+              <div class="postcard-letter-text" id="postcard-typed-text"></div>
+            </div>
+            <div class="postcard-meta-col">
+              <div class="postage-stamp-wrap" id="btn-open-stamp-album" title="Chạm xem ảnh to">
+                <img id="postcard-stamp-img" alt="Tem ảnh kỷ niệm" />
+                <div class="postmark-seal">
+                  <span>CHỨNG NHẬN TUỔI MỚI</span>
+                  <strong id="seal-age-num">22</strong>
+                  <span>TUỔI</span>
+                  <span id="seal-date-str">20.12</span>
+                </div>
+              </div>
+              <div class="postcard-to-box">
+                <div class="postcard-to-label">GỬI</div>
+                <div class="postcard-to-name" id="postcard-to-name">Cậu</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="letter-sub-hint" id="letter-hint-text">Chạm vào tấm thiệp để lật mặt sau ↻</p>
+    <div style="margin-top: 14px;" class="hidden" id="letter-next-wrap">
+      <button type="button" class="cream-pill-btn" id="btn-stage4-next">Vẫn còn nữa →</button>
+    </div>
+  </section>
+
+  <!-- STAGE 5: FINALE SPLIT HEART HOLD & REVEAL -->
+  <section class="story-stage stage-finale" id="stage-5">
+    <p class="finale-lead" id="finale-lead-text">Một nửa ở chỗ tớ, một nửa ở chỗ cậu...<br />đặt tay lên để ghép lại nhé.</p>
+    <div class="mystery-polaroid" id="mystery-polaroid">
+      <img id="mystery-polaroid-img" alt="Khoảnh khắc bí mật" />
+      <div class="mystery-caption" id="mystery-caption">Happy Birthday!</div>
+    </div>
+    <div class="split-heart-zone" id="split-heart-zone">
+      <svg class="heart-half heart-left" viewBox="0 0 50 90" aria-hidden="true">
+        <path d="M50 82 C44 76 6 52 6 26 C6 13 16 4 28 4 C38 4 46 10 50 18 L50 32 L44 46 L50 62 Z" fill="#f472b6" />
+      </svg>
+      <svg class="heart-half heart-right" viewBox="50 0 50 90" aria-hidden="true">
+        <path d="M50 18 C54 10 62 4 72 4 C84 4 94 13 94 26 C94 52 56 76 50 82 L50 62 L44 46 L50 32 Z" fill="#f472b6" />
+      </svg>
+    </div>
+    <div class="finale-hold-hint" id="finale-hold-hint">👆 Đặt tay lên và giữ nhé</div>
+    <div class="finale-album-strip hidden" id="finale-album-strip"></div>
+    <div style="margin-top: 14px;" class="hidden" id="stage5-next-wrap">
+      <button type="button" class="cream-pill-btn" id="btn-stage5-next">Tiếp tục →</button>
+    </div>
+  </section>
+
+  <!-- STAGE 6: MAKE A WISH & FOLD INTO STAR -->
+  <section class="story-stage stage-wish" id="stage-6">
+    <div id="wish-form-wrap">
+      <div class="wish-kicker">ƯỚC MỘT ĐIỀU</div>
+      <h2 class="wish-title">Nhắm mắt lại... rồi ước<br />một điều cho tuổi mới nhé</h2>
+      <p class="wish-sub">Viết vào mảnh giấy này, tớ sẽ gấp nó thành một ngôi sao cho cậu.</p>
+
+      <div class="wish-paper-preview" id="wish-paper-preview">
+        <div class="wish-paper-head">ĐIỀU ƯỚC TUỔI MỚI ✦</div>
+        <div class="wish-paper-live" id="wish-paper-live">...</div>
+      </div>
+
+      <textarea id="wish-user-input" class="wish-input-box" maxlength="200" placeholder="Viết điều ước của cậu vào đây..."></textarea>
+      <div class="wish-char-count"><span id="wish-char-num">0</span>/200</div>
+
+      <button type="button" class="cream-pill-btn" id="btn-fold-star">Gấp thành ngôi sao ⭐</button>
+      <div class="wish-skip-note" id="btn-wish-skip">Giữ điều ước trong lòng</div>
+    </div>
+
+    <div class="folded-star-hero hidden" id="folded-star-hero">
+      <svg class="glowing-paper-star" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="paperStarGold" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fef08a" />
+            <stop offset="100%" stop-color="#f59e0b" />
+          </linearGradient>
+        </defs>
+        <path d="M50 8 L61 36 L91 38 L68 57 L75 87 L50 71 L25 87 L32 57 L9 38 L39 36 Z" fill="url(#paperStarGold)" stroke="#fffbeb" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- STAGE 7: WISHING STAR JAR & CONSTELLATION -->
+  <section class="story-stage stage-jar" id="stage-7">
+    <div class="jar-kicker">HŨ SAO ĐIỀU ƯỚC</div>
+
+    <div class="forest-horizon" aria-hidden="true">
+      <svg viewBox="0 0 1200 260" preserveAspectRatio="none">
+        <path d="M0 260 L0 190 Q300 165 600 185 T1200 175 L1200 260 Z" fill="#0d1734" />
+        <g fill="#081026">
+          <polygon points="40,260 65,130 90,260" />
+          <polygon points="110,260 142,105 174,260" />
+          <polygon points="195,260 220,140 245,260" />
+          <polygon points="275,260 306,115 338,260" />
+          <polygon points="360,260 388,135 415,260" />
+          <polygon points="445,260 472,145 500,260" />
+          <polygon points="710,260 738,142 765,260" />
+          <polygon points="805,260 834,120 864,260" />
+          <polygon points="895,260 924,132 952,260" />
+          <polygon points="990,260 1022,110 1054,260" />
+          <polygon points="1085,260 1114,136 1142,260" />
+          <polygon points="1150,260 1178,125 1205,260" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="jar-sky-stage">
+      <!-- Constellation Reveal Layer (above jar) -->
+      <div class="constellation-layer" id="constellation-layer">
+        <svg class="constellation-svg" viewBox="0 0 340 175">
+          <line class="constellation-line" x1="55" y1="35" x2="170" y2="55" />
+          <line class="constellation-line" x1="170" y1="55" x2="285" y2="68" />
+          <line class="constellation-line" x1="55" y1="35" x2="92" y2="132" />
+          <line class="constellation-line" x1="92" y1="132" x2="174" y2="118" />
+          <line class="constellation-line" x1="174" y1="118" x2="285" y2="68" />
+          <line class="constellation-line" x1="170" y1="55" x2="174" y2="118" />
+
+          <g transform="translate(55, 35)">
+            <g class="sky-star-node" data-star="w1">
+              <path d="M0 -11 L3 -3 L11 -3 L5 2 L7 10 L0 5 L-7 10 L-5 2 L-11 -3 L-3 -3 Z" fill="#fda4af" stroke="#fffbeb" stroke-width="1" />
+            </g>
+          </g>
+          <g transform="translate(170, 55)">
+            <g class="sky-star-node" data-star="final">
+              <path d="M0 -13 L3.5 -3.5 L13 -3.5 L6 2.5 L8.5 12 L0 6 L-8.5 12 L-6 2.5 L-13 -3.5 L-3.5 -3.5 Z" fill="#fb7185" stroke="#fffbeb" stroke-width="1.2" />
+            </g>
+          </g>
+          <g transform="translate(285, 68)">
+            <g class="sky-star-node" data-star="w2">
+              <path d="M0 -11 L3 -3 L11 -3 L5 2 L7 10 L0 5 L-7 10 L-5 2 L-11 -3 L-3 -3 Z" fill="#86efac" stroke="#fffbeb" stroke-width="1" />
+            </g>
+          </g>
+          <g transform="translate(92, 132)">
+            <g class="sky-star-node" data-star="w3">
+              <path d="M0 -11 L3 -3 L11 -3 L5 2 L7 10 L0 5 L-7 10 L-5 2 L-11 -3 L-3 -3 Z" fill="#c4b5fd" stroke="#fffbeb" stroke-width="1" />
+            </g>
+          </g>
+          <g transform="translate(174, 118)">
+            <g class="sky-star-node" data-star="user">
+              <path d="M0 -14 L4 -4 L14 -4 L6 3 L9 13 L0 7 L-9 13 L-6 3 L-14 -4 L-4 -4 Z" fill="#fde047" stroke="#fffbeb" stroke-width="1.2" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Glass Star Jar -->
+      <div class="glass-jar-wrap">
+        <div class="jar-rim"></div>
+        <div class="jar-twine"></div>
+        <div class="jar-tag" id="jar-tag-text">gửi cậu ♡</div>
+        <div class="jar-outline" id="jar-stars-container">
+          <div class="jar-mini-stars-pile" id="jar-mini-pile"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="jar-footer-text" id="jar-footer-text">
+      <div class="jar-headline" id="jar-headline">Ngôi sao của cậu đã nằm trong hũ rồi ✨</div>
+      <div class="jar-sub" id="jar-sub">Trong hũ còn 3 ngôi sao tớ gấp sẵn cho cậu... mỗi ngôi sao là một điều tớ ước cho cậu.</div>
+      <div class="jar-hint" id="jar-hint">Chạm vào từng ngôi sao để mở ra nhé ⭐</div>
+      <div style="margin-top: 12px;" class="hidden" id="stage7-next-wrap">
+        <button type="button" class="cream-pill-btn" id="btn-stage7-next">Tiếp tục →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAR WISH MODAL INSIDE STAGE 7 -->
+  <div class="star-note-backdrop" id="star-note-backdrop">
+    <div class="star-note-card">
+      <div class="star-note-kicker" id="star-note-kicker">ĐIỀU ƯỚC CỦA CẬU</div>
+      <div class="star-note-body" id="star-note-body"></div>
+      <div class="star-note-count" id="star-note-count"></div>
+      <button type="button" class="cream-pill-btn" id="btn-close-star-note">Gấp lại ⭐</button>
+    </div>
+  </div>
+
+  <!-- STAGE 8: QUIET EMOTIONAL ENDING -->
+  <section class="story-stage stage-ending" id="stage-8">
+    <div class="ending-quote" id="ending-quote">Cảm ơn cậu vì<br />đã được sinh ra.</div>
+    <div class="ending-sign" id="ending-sign">— Tớ</div>
+    <button type="button" class="cream-pill-btn hidden" id="btn-restart-story">Xem lại từ đầu</button>
+  </section>
+
+  <!-- BOTTOM DOCK -->
+  <div class="bottom-dock">
+    <button type="button" class="dock-btn" id="btn-viewer-wish">💌 Tâm Thư</button>
+    <button type="button" class="dock-btn creator-only" id="btn-customize">🎨 Tùy Chỉnh</button>
+    <button type="button" class="dock-btn dock-btn-primary creator-only" id="btn-pay">✨ Tạo Link &amp; QR</button>
+  </div>
+
+  <!-- PHOTO SPOTLIGHT MODAL -->
+  <div class="photo-spotlight-overlay" id="photo-spotlight-overlay">
+    <div class="spotlight-card">
+      <button type="button" class="modal-close" id="btn-close-spotlight">✕</button>
+      <div id="spotlight-badge" style="font-size: 0.8rem; color: #fde68a; font-weight: 700;">🎞️ Ảnh Kỷ Niệm #1</div>
+      <img id="spotlight-img" alt="Ảnh kỷ niệm phóng to" />
+      <div id="spotlight-caption" style="font-size: 0.88rem; color: #f3e8ff;"></div>
+      <div class="spotlight-nav">
+        <button type="button" class="hud-btn" id="btn-spotlight-prev">❮ Trước</button>
+        <button type="button" class="hud-btn" id="btn-spotlight-next">Tiếp ❯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEWER WISH & ALBUM MODAL -->
+  <div class="modal-backdrop" id="modal-wish-viewer">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="btn-close-wish">✕</button>
+      <h3 class="modal-title" id="viewer-title">💌 Gửi Cậu</h3>
+      <p class="modal-sub" id="viewer-meta">Từ Tớ • Happy Birthday</p>
+      <div class="viewer-wish-box" id="viewer-wish-text"></div>
+      <div class="photo-grid" id="viewer-photos-grid"></div>
+    </div>
+  </div>
+
+  <!-- CREATOR CUSTOMIZE MODAL -->
+  <div class="modal-backdrop" id="modal-customize">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="btn-close-customize">✕</button>
+      <h3 class="modal-title">🎨 Tùy Chỉnh Cuộn Băng Tuổi Mới</h3>
+      <p class="modal-sub">Thay tên, tuổi, ngày sinh thật, tâm thư &amp; tối đa 6 ảnh kỷ niệm.</p>
+
+      <div class="field-group">
+        <label class="field-label">Chọn Nhanh Đối Tượng</label>
+        <div class="chip-grid" id="modal-presets">
+          <button type="button" class="chip-btn active" data-preset="bestie">🫶 Bạn Thân</button>
+          <button type="button" class="chip-btn" data-preset="lover">❤️ Người Yêu</button>
+          <button type="button" class="chip-btn" data-preset="sister">🌸 Em / Chị Gái</button>
+          <button type="button" class="chip-btn" data-preset="colleague">🎉 Đồng Nghiệp</button>
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label" for="input-subtitle">Danh hiệu mở đầu</label>
+          <input type="text" id="input-subtitle" class="field-input" maxlength="40" value="my bestfriend" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="input-receiver">Tên người nhận</label>
+          <input type="text" id="input-receiver" class="field-input" maxlength="40" value="Cậu" />
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label" for="input-sender">Tên người gửi</label>
+          <input type="text" id="input-sender" class="field-input" maxlength="40" value="Tớ" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="input-birthdate">Ngày sinh (DD/MM/YYYY)</label>
+          <input type="text" id="input-birthdate" class="field-input" maxlength="10" placeholder="VD: 20/12/2004" value="20/12/2004" />
+        </div>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group">
+          <label class="field-label" for="input-age">Số tuổi mới</label>
+          <input type="number" id="input-age" class="field-input" min="1" max="99" value="22" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="input-cake-line">Chữ trên đĩa bánh</label>
+          <input type="text" id="input-cake-line" class="field-input" maxlength="26" value="Happy Birthday" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="input-wish">Lời chúc trên bưu thiếp ("Lá Thư Nhỏ")</label>
+        <textarea rows="4" id="input-wish" class="field-textarea" maxlength="600"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="input-jar-wishes">3 Điều Ước Gấp Sẵn Trong Hũ Sao (mỗi dòng 1 câu)</label>
+        <textarea rows="4" id="input-jar-wishes" class="field-textarea" maxlength="420"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="input-final-star">Ngôi Sao Cuối Cùng ("Điều tớ muốn nói nhất...")</label>
+        <input type="text" id="input-final-star" class="field-input" maxlength="200" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="input-photos">Ảnh kỷ niệm (tối đa 6 ảnh, tự nén nhẹ 720px)</label>
+        <input type="file" id="input-photos" accept="image/*" multiple / style="display:none;" />
+        <label for="input-photos" class="vn-file-picker">
+          <span class="vn-file-btn-pill">📸 Chọn Ảnh Từ Máy</span>
+          <span class="vn-file-status" data-for="input-photos">Chưa chọn ảnh nào</span>
+        </label>
+        <div class="photo-grid" id="photo-preview-grid"></div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button type="button" class="modal-primary-btn" id="btn-apply-custom" style="margin-top:0;flex:1;min-width:140px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.24);color:#fff;">👁️ Áp Dụng &amp; Xem Thử</button>
+        <button type="button" class="modal-primary-btn" id="btn-modal-pay" style="margin-top:0;flex:1;min-width:140px;">✨ Tạo Link &amp; QR</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ==================== 1. PRESETS & STATE ====================
+      const PRESETS = {
+        bestie: {
+          subtitle: 'my bestfriend',
+          receiver: 'Cậu',
+          sender: 'Tớ',
+          age: 22,
+          birthDate: '20/12/2004',
+          cakeLine: 'Happy Birthday',
+          wish: 'Tớ không giỏi nói mấy lời hoa mỹ, nên viết đơn giản thôi: chúc mừng sinh nhật cậu nhé.\n\nNăm vừa rồi chắc chẳng dễ dàng gì, vậy mà cậu vẫn đi tới được hôm nay — giỏi hơn cậu nghĩ nhiều đấy.\n\nTớ chỉ mong cậu ăn ngon ngủ đủ, bớt lo một chút, và nhớ là luôn có người ở đây khi cậu cần.',
+          jarWishes: [
+            'Mong cậu luôn được yêu thương nhiều như cách cậu yêu thương mọi người.',
+            'Mong mỗi sáng thức dậy, cậu đều có một lý do để mỉm cười.',
+            'Mong tuổi mới cậu bớt lo nghĩ, ngủ thật ngon, ăn thật nhiều.'
+          ],
+          finalStarWish: 'Cảm ơn cậu vì đã luôn ở đây. Tuổi mới, dù có chuyện gì, tớ vẫn sẽ ở cạnh cậu như thế.'
+        },
+        lover: {
+          subtitle: 'my everything',
+          receiver: 'Em Yêu',
+          sender: 'Anh',
+          age: 22,
+          birthDate: '14/02/2004',
+          cakeLine: 'Happy Birthday',
+          wish: 'Chúc mừng sinh nhật cô gái khiến mọi ngày bình thường của anh trở nên đặc biệt nhất.\n\nCảm ơn em vì đã luôn ở bên, kiên nhẫn và dịu dàng cùng anh đi qua biết bao kỷ niệm.\n\nTuổi mới chỉ mong em luôn khỏe mạnh, cười thật tươi và để anh tiếp tục nắm tay em thật lâu nhé!',
+          jarWishes: [
+            'Mong em luôn được cưng chiều và bình yên trong từng khoảnh khắc.',
+            'Mong mọi điều em ấp ủ trong tuổi mới đều nở hoa rực rỡ.',
+            'Mong mỗi khi em mệt mỏi, luôn có vòng tay anh ở ngay bên cạnh.'
+          ],
+          finalStarWish: 'Cảm ơn em vì đã xuất hiện trong cuộc đời anh. Sinh nhật vui vẻ nhé, cô gái của anh!'
+        },
+        sister: {
+          subtitle: 'công chúa nhỏ',
+          receiver: 'Bảo Ngọc',
+          sender: 'Gia Đình',
+          age: 20,
+          birthDate: '08/08/2006',
+          cakeLine: 'Happy Birthday',
+          wish: 'Chúc mừng sinh nhật cô gái đáng yêu của nhà mình!\n\nTuổi mới bước thêm một chặng đường thật rực rỡ, tự tin tỏa sáng với mọi ước mơ em ấp ủ.\n\nDù bận rộn thế nào cũng nhớ giữ gìn sức khỏe nhé, cả nhà luôn tự hào về em.',
+          jarWishes: [
+            'Mong em luôn rạng rỡ, mạnh mẽ và giữ được nụ cười trong veo.',
+            'Mong tuổi mới mọi hành trình em đi đều gặp người tốt và may mắn.',
+            'Mong em ăn ngon ngủ kỹ, lúc nào cũng thấy ấm áp vì có gia đình phía sau.'
+          ],
+          finalStarWish: 'Dù em đi bao xa, nhà vẫn luôn là nơi sáng đèn chờ em trở về!'
+        },
+        colleague: {
+          subtitle: 'great teammate',
+          receiver: 'Minh Anh',
+          sender: 'Team Của Bạn',
+          age: 25,
+          birthDate: '15/10/2001',
+          cakeLine: 'Happy Birthday',
+          wish: 'Chúc mừng sinh nhật đồng đội xịn nhất team!\n\nCảm ơn bạn vì nguồn năng lượng tích cực, sự nhiệt huyết và những ngày chạy deadline cùng nhau.\n\nChúc bạn tuổi mới công việc hanh thông, ví luôn đầy, niềm vui ngập tràn mỗi ngày!',
+          jarWishes: [
+            'Chúc bạn tuổi mới thăng tiến vù vù, mọi dự án đều mượt như ý.',
+            'Mong mỗi ngày đi làm của bạn đều tràn tiếng cười và cà phê ngon.',
+            'Chúc bạn luôn dồi dào sức khỏe để cân hết mọi mục tiêu lớn!'
+          ],
+          finalStarWish: 'Cảm ơn vì đã luôn đồng hành hết mình — chúc mừng sinh nhật rực rỡ nhé!'
+        }
+      };
+
+      const appState = {
+        templateId: 'birthday_memory_film_3d',
+        preset: 'bestie',
+        subtitle: PRESETS.bestie.subtitle,
+        receiver: PRESETS.bestie.receiver,
+        sender: PRESETS.bestie.sender,
+        age: PRESETS.bestie.age,
+        birthDate: PRESETS.bestie.birthDate,
+        cakeLine: PRESETS.bestie.cakeLine,
+        wish: PRESETS.bestie.wish,
+        jarWishes: [...PRESETS.bestie.jarWishes],
+        finalStarWish: PRESETS.bestie.finalStarWish,
+        userStarWish: '',
+        photos: [],
+        stage: 0,
+        isViewerMode: false,
+        isPreview: false,
+        cakeLit: false,
+        cakeBlown: false,
+        tapeStarted: false,
+        letterFlipped: false,
+        letterTypedDone: false,
+        heartUnited: false,
+        openedJarStars: new Set(),
+        constellationShown: false,
+        activeSpotlightIdx: 0
+      };
+
+      // ==================== 2. ARTISTIC PLACEHOLDER PHOTOS ====================
+      function makePlaceholderPhoto(idx) {
+        const c = document.createElement('canvas');
+        c.width = 640;
+        c.height = 480;
+        const g = c.getContext('2d');
+        const pals = [
+          ['#2c1b28', '#834b5c', '#f5cba7'],
+          ['#1d2438', '#4c5b80', '#fde68a'],
+          ['#32231b', '#8d5b44', '#f7d8b5'],
+          ['#221a2d', '#6e4c7d', '#fbcfe8'],
+          ['#1f2c27', '#4e7564', '#fef3c7'],
+          ['#341c24', '#9a4158', '#fde68a']
+        ];
+        const p = pals[idx % pals.length];
+        const bg = g.createLinearGradient(0, 0, 640, 480);
+        bg.addColorStop(0, p[0]);
+        bg.addColorStop(0.58, p[1]);
+        bg.addColorStop(1, p[2]);
+        g.fillStyle = bg;
+        g.fillRect(0, 0, 640, 480);
+
+        for (let i = 0; i < 12; i++) {
+          g.beginPath();
+          g.arc((i * 113 + idx * 71) % 640, (i * 89 + idx * 43) % 480, 26 + (i % 4) * 18, 0, Math.PI * 2);
+          g.fillStyle = 'rgba(255,255,255,0.11)';
+          g.fill();
+        }
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.font = '700 84px serif';
+        g.fillStyle = '#fffbeb';
+        g.fillText(['🎂', '📸', '🎞️', '🕯️', '🎈', '💌'][idx % 6], 320, 200);
+        g.font = '700 26px "Plus Jakarta Sans", sans-serif';
+        g.fillStyle = 'rgba(255,251,235,0.92)';
+        g.fillText(`Khoảnh Khắc #${idx + 1}`, 320, 300);
+        return c.toDataURL('image/png');
+      }
+
+      const defaultPhotoUrls = Array.from({ length: 6 }, (_, i) => makePlaceholderPhoto(i));
+
+      function getGalleryUrls() {
+        const out = [];
+        for (let i = 0; i < 6; i++) {
+          const item = appState.photos[i];
+          const url = item ? (typeof item === 'string' ? item : item.url) : defaultPhotoUrls[i];
+          out.push(url);
+        }
+        return out;
+      }
+
+      // ==================== 3. WEB AUDIO SYNTH (CASSETTE BIRTHDAY LOFI) ====================
+      const AudioEngine = (() => {
+        let ctx = null;
+        let master = null;
+        let isPlaying = false;
+        let melodyTimer = null;
+        let noteIdx = 0;
+
+        const MELODY = [
+          [261.63, 0.35], [261.63, 0.25], [293.66, 0.55], [261.63, 0.55], [349.23, 0.55], [329.63, 1.0],
+          [261.63, 0.35], [261.63, 0.25], [293.66, 0.55], [261.63, 0.55], [392.0, 0.55], [349.23, 1.0],
+          [261.63, 0.35], [261.63, 0.25], [523.25, 0.55], [440.0, 0.55], [349.23, 0.55], [329.63, 0.55], [293.66, 0.85],
+          [466.16, 0.35], [466.16, 0.25], [440.0, 0.55], [349.23, 0.55], [392.0, 0.55], [349.23, 1.1]
+        ];
+
+        function ensureCtx() {
+          if (appState.isPreview) return false;
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return false;
+            ctx = new AC();
+            master = ctx.createGain();
+            master.gain.value = 0.0;
+            master.connect(ctx.destination);
+          }
+          return true;
+        }
+
+        function playTone(freq, dur) {
+          if (!ctx || !isPlaying) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const tri = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          tri.type = 'triangle';
+          osc.frequency.value = freq;
+          tri.frequency.value = freq * 1.002;
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.11, now + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + dur * 1.35);
+          osc.connect(g);
+          tri.connect(g);
+          g.connect(master);
+          osc.start(now);
+          tri.start(now);
+          osc.stop(now + dur * 1.4);
+          tri.stop(now + dur * 1.4);
+        }
+
+        function scheduleNext() {
+          if (!isPlaying) return;
+          const [freq, dur] = MELODY[noteIdx % MELODY.length];
+          playTone(freq, dur);
+          noteIdx += 1;
+          melodyTimer = setTimeout(scheduleNext, dur * 820);
+        }
+
+        function start() {
+          if (!ensureCtx()) return;
+          if (ctx.state === 'suspended') ctx.resume();
+          if (isPlaying) return;
+          isPlaying = true;
+          master.gain.cancelScheduledValues(ctx.currentTime);
+          master.gain.linearRampToValueAtTime(0.75, ctx.currentTime + 0.4);
+          scheduleNext();
+          updateBtn();
+        }
+
+        function stop() {
+          isPlaying = false;
+          if (melodyTimer) {
+            clearTimeout(melodyTimer);
+            melodyTimer = null;
+          }
+          if (ctx && master) {
+            master.gain.cancelScheduledValues(ctx.currentTime);
+            master.gain.linearRampToValueAtTime(0.0, ctx.currentTime + 0.25);
+          }
+          updateBtn();
+        }
+
+        function toggle() {
+          if (isPlaying) stop();
+          else start();
+        }
+
+        function playChime() {
+          if (!ensureCtx()) return;
+          if (ctx.state === 'suspended') ctx.resume();
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            const t = ctx.currentTime + idx * 0.08;
+            osc.type = 'sine';
+            osc.frequency.value = f;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.09, t + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.0005, t + 1.1);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 1.15);
+          });
+        }
+
+        function updateBtn() {
+          const btn = document.getElementById('btn-sound');
+          if (btn) btn.textContent = isPlaying ? '🔊 Âm Thanh' : '🔇 Tắt Tiếng';
+        }
+
+        return { start, stop, toggle, playChime };
+      })();
+
+      // ==================== 4. THREE.JS 3D CAKE + PARTY + FIREWORKS STAGE ====================
+      const canvas = document.getElementById('webgl-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputEncoding = THREE.sRGBEncoding;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 2.55, 6.2);
+      camera.lookAt(0, 0.25, 0);
+
+      const ambientLight = new THREE.AmbientLight(0xfff1e6, 0.68);
+      scene.add(ambientLight);
+
+      const candleLight = new THREE.PointLight(0xff9e3b, 0.0, 12);
+      candleLight.position.set(0, 1.35, 0.25);
+      scene.add(candleLight);
+
+      const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.55);
+      rimLight.position.set(-4, 5, -3);
+      scene.add(rimLight);
+
+      const cakeWorldGroup = new THREE.Group();
+      scene.add(cakeWorldGroup);
+
+      // 4A. Cake Plate with "Happy Birthday" Text (toneMapped: false)
+      const plateCanvas = document.createElement('canvas');
+      plateCanvas.width = 768;
+      plateCanvas.height = 768;
+      const plateCtx = plateCanvas.getContext('2d');
+      const plateTex = new THREE.CanvasTexture(plateCanvas);
+      plateTex.encoding = THREE.sRGBEncoding;
+
+      function rebuildPlateTexture() {
+        const c = plateCtx;
+        c.fillStyle = '#f8fafc';
+        c.fillRect(0, 0, 768, 768);
+        c.strokeStyle = 'rgba(203, 213, 225, 0.7)';
+        c.lineWidth = 14;
+        c.strokeRect(14, 14, 740, 740);
+
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillStyle = '#292524';
+        c.font = '700 64px "Dancing Script", cursive';
+        c.fillText(appState.cakeLine || 'Happy Birthday', 384, 706, 680);
+        plateTex.needsUpdate = true;
+      }
+
+      const plateMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(3.0, 0.11, 3.0),
+        [
+          new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35 }),
+          new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35 }),
+          new THREE.MeshBasicMaterial({ map: plateTex, toneMapped: false }),
+          new THREE.MeshStandardMaterial({ color: 0xcbd5e1 }),
+          new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35 }),
+          new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35 })
+        ]
+      );
+      plateMesh.position.y = -0.35;
+      cakeWorldGroup.add(plateMesh);
+
+      // 4B. Cute Doodle Cake Top Texture + Frosted Cylinder
+      const cakeTopCanvas = document.createElement('canvas');
+      cakeTopCanvas.width = 512;
+      cakeTopCanvas.height = 512;
+      const cTopCtx = cakeTopCanvas.getContext('2d');
+      cTopCtx.fillStyle = '#fffdf9';
+      cTopCtx.fillRect(0, 0, 512, 512);
+
+      // Cute party doodles on cake top (matching friendly minimalist party vibe)
+      cTopCtx.strokeStyle = '#1c1917';
+      cTopCtx.lineWidth = 5;
+      cTopCtx.lineCap = 'round';
+      const charCenters = [
+        [256, 256, '#f472b6'], [165, 220, '#38bdf8'], [345, 220, '#fbbf24'],
+        [185, 325, '#fb7185'], [325, 325, '#4ade80'], [256, 155, '#a78bfa']
+      ];
+      charCenters.forEach(([cx, cy, accent], i) => {
+        cTopCtx.fillStyle = '#fff';
+        cTopCtx.beginPath();
+        cTopCtx.ellipse(cx, cy + 28, 34, 44, 0, 0, Math.PI * 2);
+        cTopCtx.fill();
+        cTopCtx.stroke();
+        cTopCtx.fillStyle = accent;
+        cTopCtx.beginPath();
+        cTopCtx.arc(cx, cy - 10, 18, Math.PI, 0);
+        cTopCtx.fill();
+        cTopCtx.stroke();
+        cTopCtx.fillStyle = '#1c1917';
+        cTopCtx.beginPath();
+        cTopCtx.arc(cx - 8, cy + 14, 3.2, 0, Math.PI * 2);
+        cTopCtx.arc(cx + 8, cy + 14, 3.2, 0, Math.PI * 2);
+        cTopCtx.fill();
+        if (i === 0) {
+          cTopCtx.fillStyle = '#ef4444';
+          cTopCtx.beginPath();
+          cTopCtx.arc(cx, cy + 28, 5, 0, Math.PI * 2);
+          cTopCtx.fill();
+        }
+      });
+      cTopCtx.fillStyle = '#292524';
+      cTopCtx.font = '700 28px "Dancing Script", cursive';
+      cTopCtx.textAlign = 'center';
+      cTopCtx.save();
+      cTopCtx.translate(115, 165);
+      cTopCtx.rotate(-0.62);
+      cTopCtx.fillText('Quẩy Lên!', 0, 0);
+      cTopCtx.restore();
+
+      const cakeTopTex = new THREE.CanvasTexture(cakeTopCanvas);
+      cakeTopTex.encoding = THREE.sRGBEncoding;
+
+      const cakeSideMat = new THREE.MeshStandardMaterial({ color: 0xfef3e7, roughness: 0.65 });
+      const cakeTopMat = new THREE.MeshBasicMaterial({ map: cakeTopTex, toneMapped: false });
+      const cakeCylinder = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.06, 1.08, 0.78, 48),
+        [cakeSideMat, cakeTopMat, cakeSideMat]
+      );
+      cakeCylinder.position.y = 0.08;
+      cakeWorldGroup.add(cakeCylinder);
+
+      // 4C. Striped Candle + Matchstick + Glow Flame
+      const candleCanvas = document.createElement('canvas');
+      candleCanvas.width = 128;
+      candleCanvas.height = 256;
+      const cc = candleCanvas.getContext('2d');
+      cc.fillStyle = '#ffffff';
+      cc.fillRect(0, 0, 128, 256);
+      cc.fillStyle = '#f472b6';
+      for (let y = -128; y < 384; y += 34) {
+        cc.beginPath();
+        cc.moveTo(0, y);
+        cc.lineTo(128, y + 64);
+        cc.lineTo(128, y + 80);
+        cc.lineTo(0, y + 16);
+        cc.closePath();
+        cc.fill();
+      }
+      const candleTex = new THREE.CanvasTexture(candleCanvas);
+      candleTex.encoding = THREE.sRGBEncoding;
+
+      const candleStick = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.042, 0.045, 0.52, 18),
+        new THREE.MeshStandardMaterial({ map: candleTex, roughness: 0.4 })
+      );
+      candleStick.position.set(0, 0.72, 0.05);
+      cakeWorldGroup.add(candleStick);
+
+      // Glow Sprite Texture
+      function makeGlowTex(inner, mid) {
+        const c = document.createElement('canvas');
+        c.width = 128;
+        c.height = 128;
+        const g = c.getContext('2d');
+        const gr = g.createRadialGradient(64, 64, 2, 64, 64, 64);
+        gr.addColorStop(0, inner);
+        gr.addColorStop(0.35, mid);
+        gr.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 128, 128);
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      const flameGroup = new THREE.Group();
+      flameGroup.position.set(0, 1.06, 0.05);
+      cakeWorldGroup.add(flameGroup);
+
+      const flameCore = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: makeGlowTex('rgba(255,255,255,1)', 'rgba(251,191,36,0.92)'),
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      flameCore.scale.set(0.26, 0.42, 1);
+      flameGroup.add(flameCore);
+
+      const flameHalo = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: makeGlowTex('rgba(255,220,130,0.65)', 'rgba(245,158,11,0.22)'),
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      flameHalo.scale.set(1.25, 1.25, 1);
+      flameGroup.add(flameHalo);
+      flameGroup.scale.setScalar(0.001);
+
+      // Matchstick 3D for lighting sequence
+      const matchGroup = new THREE.Group();
+      const matchWood = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.015, 0.015, 0.55, 8),
+        new THREE.MeshBasicMaterial({ color: 0xd9b382 })
+      );
+      matchWood.rotation.z = Math.PI * 0.32;
+      matchGroup.add(matchWood);
+      const matchTipFlame = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: makeGlowTex('rgba(255,255,255,1)', 'rgba(251,146,60,0.9)'),
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      matchTipFlame.position.set(-0.22, 0.14, 0);
+      matchTipFlame.scale.set(0.32, 0.32, 1);
+      matchGroup.add(matchTipFlame);
+      matchGroup.position.set(1.4, 1.4, 0.25);
+      matchGroup.visible = false;
+      cakeWorldGroup.add(matchGroup);
+
+      // 4D. Colorful 3D Party Props (Patterned Party Hats, Ribbon Gift Boxes, Glossy Balloons & Bunting)
+      const partyPropsGroup = new THREE.Group();
+      scene.add(partyPropsGroup);
+      const partyProps = [];
+
+      function makePartyHatTexture(baseHex, stripeHex, dotHex) {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const g = c.getContext('2d');
+        g.fillStyle = baseHex;
+        g.fillRect(0, 0, 256, 256);
+        g.fillStyle = stripeHex;
+        for (let x = -128; x < 384; x += 48) {
+          g.beginPath();
+          g.moveTo(x, 0);
+          g.lineTo(x + 22, 0);
+          g.lineTo(x + 110, 256);
+          g.lineTo(x + 88, 256);
+          g.closePath();
+          g.fill();
+        }
+        g.fillStyle = dotHex;
+        for (let r = 0; r < 6; r++) {
+          for (let col = 0; col < 6; col++) {
+            g.beginPath();
+            g.arc(22 + col * 42, 24 + r * 42, 7, 0, Math.PI * 2);
+            g.fill();
+          }
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function createColorfulGiftBox(boxCol, ribbonCol) {
+        const g = new THREE.Group();
+        const box = new THREE.Mesh(
+          new THREE.BoxGeometry(0.42, 0.36, 0.42),
+          new THREE.MeshPhongMaterial({ color: boxCol, shininess: 45 })
+        );
+        g.add(box);
+        const lid = new THREE.Mesh(
+          new THREE.BoxGeometry(0.46, 0.09, 0.46),
+          new THREE.MeshPhongMaterial({ color: boxCol, shininess: 55 })
+        );
+        lid.position.y = 0.19;
+        g.add(lid);
+        const ribMat = new THREE.MeshPhongMaterial({ color: ribbonCol, shininess: 75 });
+        const rib1 = new THREE.Mesh(new THREE.BoxGeometry(0.47, 0.47, 0.08), ribMat);
+        rib1.position.y = 0.02;
+        const rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.47, 0.47), ribMat);
+        rib2.position.y = 0.02;
+        g.add(rib1, rib2);
+        const bow1 = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.025, 10, 20), ribMat);
+        bow1.position.set(-0.07, 0.27, 0);
+        bow1.rotation.y = 0.4;
+        const bow2 = bow1.clone();
+        bow2.position.x = 0.07;
+        bow2.rotation.y = -0.4;
+        g.add(bow1, bow2);
+        return g;
+      }
+
+      function createColorfulPartyHat(baseHex, stripeHex, dotHex, pomCol) {
+        const g = new THREE.Group();
+        const cone = new THREE.Mesh(
+          new THREE.ConeGeometry(0.22, 0.46, 24),
+          new THREE.MeshPhongMaterial({ map: makePartyHatTexture(baseHex, stripeHex, dotHex), shininess: 40 })
+        );
+        g.add(cone);
+        const pom = new THREE.Mesh(
+          new THREE.SphereGeometry(0.065, 14, 12),
+          new THREE.MeshStandardMaterial({ color: pomCol, roughness: 0.7 })
+        );
+        pom.position.y = 0.25;
+        g.add(pom);
+        const rim = new THREE.Mesh(
+          new THREE.TorusGeometry(0.22, 0.03, 10, 24),
+          new THREE.MeshStandardMaterial({ color: pomCol, roughness: 0.5 })
+        );
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = -0.22;
+        g.add(rim);
+        return g;
+      }
+
+      function createGlossyBalloon(col, scale = 1.0) {
+        const g = new THREE.Group();
+        const mat = new THREE.MeshPhongMaterial({
+          color: col,
+          shininess: 110,
+          specular: 0xffffff,
+          transparent: true,
+          opacity: 0.92
+        });
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.29 * scale, 24, 20), mat);
+        body.scale.set(0.95, 1.15, 0.95);
+        g.add(body);
+        const knot = new THREE.Mesh(new THREE.ConeGeometry(0.05 * scale, 0.07 * scale, 10), mat);
+        knot.position.y = -0.34 * scale;
+        g.add(knot);
+        const stringCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, -0.36 * scale, 0),
+          new THREE.Vector3(0.06, -0.68 * scale, 0.04),
+          new THREE.Vector3(-0.05, -0.98 * scale, 0)
+        ]);
+        const strMesh = new THREE.Mesh(
+          new THREE.TubeGeometry(stringCurve, 12, 0.008, 6, false),
+          new THREE.MeshBasicMaterial({ color: 0xfef3c7, transparent: true, opacity: 0.65 })
+        );
+        g.add(strMesh);
+        return g;
+      }
+
+      const propSpecs = [
+        { builder: () => createColorfulPartyHat('#ec4899', '#fde047', '#ffffff', '#fffbeb'), x: -2.45, y: -1.05, z: 0.25, rotZ: 0.28 },
+        { builder: () => createColorfulGiftBox('#38bdf8', '#f472b6'), x: 2.38, y: -1.12, z: 0.3, rotZ: -0.16 },
+        { builder: () => createColorfulPartyHat('#8b5cf6', '#34d399', '#fef08a', '#f472b6'), x: -2.95, y: 1.48, z: -0.55, rotZ: -0.22 },
+        { builder: () => createColorfulGiftBox('#fb7185', '#fde047'), x: 2.82, y: 1.42, z: -0.5, rotZ: 0.2 },
+        { builder: () => createGlossyBalloon(0xff4da6, 1.05), x: -3.25, y: 2.05, z: -1.05, rotZ: 0.1 },
+        { builder: () => createGlossyBalloon(0xfbbf24, 0.85), x: -2.65, y: 2.28, z: -1.25, rotZ: -0.1 },
+        { builder: () => createGlossyBalloon(0x34d399, 1.0), x: 3.22, y: 1.98, z: -1.0, rotZ: -0.08 },
+        { builder: () => createGlossyBalloon(0xa855f7, 0.85), x: 2.68, y: 2.24, z: -1.25, rotZ: 0.12 }
+      ];
+      propSpecs.forEach((sp, i) => {
+        const mesh = sp.builder();
+        mesh.position.set(sp.x, sp.y, sp.z);
+        mesh.rotation.z = sp.rotZ;
+        mesh.userData = { baseY: sp.y, phase: i * 1.15 };
+        partyPropsGroup.add(mesh);
+        partyProps.push(mesh);
+      });
+
+      // Top Fairy Lights String + Colorful Bunting Flags
+      const fairyCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-4.5, 2.55, -0.5),
+        new THREE.Vector3(-1.8, 2.22, -0.5),
+        new THREE.Vector3(0, 2.08, -0.5),
+        new THREE.Vector3(1.8, 2.22, -0.5),
+        new THREE.Vector3(4.5, 2.55, -0.5)
+      ]);
+      const fairyWire = new THREE.Mesh(
+        new THREE.TubeGeometry(fairyCurve, 32, 0.008, 6, false),
+        new THREE.MeshBasicMaterial({ color: 0x57534e, transparent: true, opacity: 0.7 })
+      );
+      partyPropsGroup.add(fairyWire);
+      const buntingCols = [0xf472b6, 0xfbbf24, 0x34d399, 0x38bdf8, 0xc084fc, 0xfb7185];
+      for (let i = 1; i <= 15; i++) {
+        const t = i / 16;
+        const pt = fairyCurve.getPoint(t);
+        const flag = new THREE.Mesh(
+          new THREE.ConeGeometry(0.11, 0.24, 3),
+          new THREE.MeshBasicMaterial({ color: buntingCols[i % buntingCols.length], transparent: true, opacity: 0.82 })
+        );
+        flag.position.set(pt.x, pt.y - 0.13, pt.z);
+        flag.rotation.x = Math.PI;
+        partyPropsGroup.add(flag);
+      }
+      const bulbTex = makeGlowTex('rgba(255,250,220,1)', 'rgba(251,191,36,0.65)');
+      for (let i = 0; i <= 16; i++) {
+        const pt = fairyCurve.getPoint(i / 16);
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: bulbTex,
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        }));
+        sp.position.copy(pt);
+        sp.scale.set(0.22, 0.22, 1);
+        partyPropsGroup.add(sp);
+      }
+
+      // 4E. Starfield & Finale Celebration Burst Particles
+      const STAR_COUNT = 320;
+      const starPos = new Float32Array(STAR_COUNT * 3);
+      const starCol = new Float32Array(STAR_COUNT * 3);
+      const starVel = new Float32Array(STAR_COUNT * 3);
+      for (let i = 0; i < STAR_COUNT; i++) {
+        starPos[i * 3] = (Math.random() - 0.5) * 14;
+        starPos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+        starPos[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1;
+        const c = new THREE.Color().setHSL(0.08 + Math.random() * 0.85, 0.75, 0.75);
+        starCol[i * 3] = c.r;
+        starCol[i * 3 + 1] = c.g;
+        starCol[i * 3 + 2] = c.b;
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+      starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+      const starPoints = new THREE.Points(starGeo, new THREE.PointsMaterial({
+        size: 0.16,
+        map: bulbTex,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.78,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        sizeAttenuation: true
+      }));
+      scene.add(starPoints);
+
+      let burstActive = 0;
+      function triggerCelebrationBurst() {
+        burstActive = 1.0;
+        const attr = starGeo.getAttribute('position');
+        for (let i = 0; i < STAR_COUNT; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 1.5 + Math.random() * 4.2;
+          starVel[i * 3] = Math.cos(ang) * spd;
+          starVel[i * 3 + 1] = Math.sin(ang) * spd + 1.2;
+          starVel[i * 3 + 2] = (Math.random() - 0.5) * 2.5;
+          attr.setXYZ(i, (Math.random() - 0.5) * 0.4, 0.1, 0.2);
+        }
+        attr.needsUpdate = true;
+      }
+
+      // ==================== 5. STAGE FLOW CONTROLLERS ====================
+      let timers = [];
+      function clearAllTimers() {
+        timers.forEach((t) => clearTimeout(t));
+        timers = [];
+      }
+
+      function setBgMode(modeClass) {
+        const bg = document.getElementById('stage-bg');
+        bg.className = modeClass || '';
+      }
+
+      function showOnlyStage(stageIdx) {
+        appState.stage = stageIdx;
+        for (let i = 0; i <= 8; i++) {
+          const el = document.getElementById(`stage-${i}`);
+          if (el) el.classList.toggle('active', i === stageIdx);
+        }
+        const showCake = stageIdx === 1;
+        cakeWorldGroup.visible = showCake;
+        partyPropsGroup.visible = showCake;
+        canvas.classList.toggle('interactive', stageIdx === 1);
+      }
+
+      function renderCollageStage0() {
+        const grid = document.getElementById('collage-grid');
+        grid.innerHTML = '';
+        const urls = getGalleryUrls();
+        const tilesOrder = [0, 1, 2, 3, 4, 5, 0, 2];
+        tilesOrder.forEach((uIdx, i) => {
+          const tile = document.createElement('div');
+          tile.className = 'collage-tile';
+          const img = document.createElement('img');
+          img.src = urls[uIdx];
+          img.alt = 'Kỷ niệm';
+          tile.appendChild(img);
+          grid.appendChild(tile);
+          timers.push(setTimeout(() => tile.classList.add('revealed'), 40 + i * 130));
+        });
+      }
+
+      function enterStage0() {
+        clearAllTimers();
+        setBgMode('mode-dark');
+        showOnlyStage(0);
+        renderCollageStage0();
+      }
+
+      function enterStage1Cake(skipLighting = false) {
+        clearAllTimers();
+        stopMicrophone();
+        document.getElementById('stage1-fade-curtain')?.classList.remove('darkening');
+        ambientLight.intensity = 0.68;
+        setBgMode('mode-dark');
+        showOnlyStage(1);
+        appState.cakeLit = skipLighting;
+        appState.cakeBlown = false;
+        blowProgress = 0;
+        if (holdBar) holdBar.style.width = '0%';
+        const lightBox = document.getElementById('cake-lighting-box');
+        const blowBox = document.getElementById('cake-blow-box');
+
+        if (skipLighting) {
+          matchGroup.visible = false;
+          flameGroup.scale.setScalar(1.0);
+          candleLight.intensity = 2.0;
+          lightBox.classList.add('hidden');
+          if (!appState.isPreview) blowBox.classList.remove('hidden');
+          else blowBox.classList.add('hidden');
+          return;
+        }
+
+        lightBox.classList.remove('hidden');
+        blowBox.classList.add('hidden');
+        matchGroup.visible = true;
+        matchGroup.position.set(1.3, 1.35, 0.25);
+        flameGroup.scale.setScalar(0.001);
+        candleLight.intensity = 0.2;
+
+        timers.push(setTimeout(() => {
+          appState.cakeLit = true;
+          flameGroup.scale.setScalar(1.0);
+          candleLight.intensity = 2.1;
+          AudioEngine.playChime();
+        }, 1250));
+
+        timers.push(setTimeout(() => {
+          matchGroup.visible = false;
+          lightBox.classList.add('hidden');
+          blowBox.classList.remove('hidden');
+        }, 1900));
+      }
+
+      // Mic blow + Hold fallback candle interaction + dark fade transition
+      let blowHoldTimer = null;
+      let blowProgress = 0;
+      let micStream = null;
+      let micCtx = null;
+      let micRaf = null;
+      let micActive = false;
+      const holdCandleBtn = document.getElementById('btn-hold-candle');
+      const holdBar = document.getElementById('hold-candle-progress');
+      const blowHintEl = document.getElementById('cake-blow-hint');
+      const blowBtnLabel = document.getElementById('btn-hold-candle-label');
+
+      function stopMicrophone() {
+        micActive = false;
+        if (micRaf) {
+          cancelAnimationFrame(micRaf);
+          micRaf = null;
+        }
+        if (micStream) {
+          micStream.getTracks().forEach((tr) => tr.stop());
+          micStream = null;
+        }
+        if (micCtx) {
+          try { micCtx.close(); } catch (_) {}
+          micCtx = null;
+        }
+      }
+
+      function applyBlowProgress(val) {
+        blowProgress = Math.max(0, Math.min(1, val));
+        if (holdBar) holdBar.style.width = `${Math.round(blowProgress * 100)}%`;
+        flameGroup.scale.setScalar(Math.max(0.12, 1.0 - blowProgress * 0.88));
+        flameGroup.rotation.z = Math.sin(Date.now() * 0.03) * blowProgress * 0.45;
+        candleLight.intensity = Math.max(0.08, 2.1 * (1 - blowProgress));
+        if (blowProgress >= 1) {
+          finishCandleBlow();
+        }
+      }
+
+      function finishCandleBlow() {
+        stopBlowHold(true);
+        if (appState.cakeBlown) return;
+        appState.cakeBlown = true;
+        stopMicrophone();
+        flameGroup.scale.setScalar(0.001);
+        flameGroup.rotation.z = 0;
+        candleLight.intensity = 0;
+        ambientLight.intensity = 0.06;
+        triggerCelebrationBurst();
+        AudioEngine.playChime();
+        // Màn hình tối dần hoàn toàn sau khi nến tắt rồi mới mở sang cuộn băng
+        timers.push(setTimeout(() => {
+          document.getElementById('stage1-fade-curtain')?.classList.add('darkening');
+        }, 280));
+        timers.push(setTimeout(() => {
+          document.getElementById('stage1-fade-curtain')?.classList.remove('darkening');
+          ambientLight.intensity = 0.68;
+          enterStage2Tape();
+        }, 1350));
+      }
+
+      async function startMicrophoneBlow() {
+        if (micActive || appState.stage !== 1 || !appState.cakeLit || appState.cakeBlown) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (blowHintEl) blowHintEl.textContent = 'Trình duyệt không hỗ trợ micro — nhấn giữ nút để thổi tắt nến nhé 🎂';
+          if (blowBtnLabel) blowBtnLabel.textContent = '👆 Nhấn & giữ để thổi nến';
+          return;
+        }
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const AC = window.AudioContext || window.webkitAudioContext;
+          micCtx = new AC();
+          const source = micCtx.createMediaStreamSource(micStream);
+          const analyser = micCtx.createAnalyser();
+          analyser.fftSize = 256;
+          source.connect(analyser);
+          const dataArr = new Uint8Array(analyser.frequencyBinCount);
+          micActive = true;
+          if (blowHintEl) blowHintEl.textContent = '🌬️ Micro đã bật! Hãy thổi mạnh vào micro để tắt nến nhé';
+          if (blowBtnLabel) blowBtnLabel.textContent = '🌬️ Đang nghe lực thổi... (hoặc giữ)';
+
+          function sampleMic() {
+            if (!micActive || appState.stage !== 1 || appState.cakeBlown) return;
+            analyser.getByteFrequencyData(dataArr);
+            let sum = 0;
+            for (let i = 0; i < 32; i++) sum += dataArr[i];
+            const avg = sum / 32;
+            if (avg > 38) {
+              applyBlowProgress(blowProgress + Math.min(0.085, (avg - 34) * 0.0018));
+            } else if (!blowHoldTimer && blowProgress > 0) {
+              applyBlowProgress(Math.max(0, blowProgress - 0.015));
+            }
+            if (!appState.cakeBlown) {
+              micRaf = requestAnimationFrame(sampleMic);
+            }
+          }
+          sampleMic();
+        } catch (_) {
+          if (blowHintEl) blowHintEl.textContent = 'Chưa bật được micro — nhấn giữ nút để thổi tắt nến nhé 🎂';
+          if (blowBtnLabel) blowBtnLabel.textContent = '👆 Nhấn & giữ để thổi nến';
+        }
+      }
+
+      function startBlowHold(e) {
+        if (appState.stage !== 1 || !appState.cakeLit || appState.cakeBlown) return;
+        e.preventDefault();
+        if (!micActive) startMicrophoneBlow();
+        if (blowHoldTimer) return;
+        blowHoldTimer = setInterval(() => {
+          applyBlowProgress(blowProgress + 0.055);
+        }, 55);
+      }
+
+      function stopBlowHold(completed = false) {
+        if (blowHoldTimer) {
+          clearInterval(blowHoldTimer);
+          blowHoldTimer = null;
+        }
+        if (!completed && !appState.cakeBlown && !micActive) {
+          blowProgress = 0;
+          if (holdBar) holdBar.style.width = '0%';
+          if (appState.cakeLit) {
+            flameGroup.scale.setScalar(1.0);
+            flameGroup.rotation.z = 0;
+            candleLight.intensity = 2.1;
+          }
+        }
+      }
+
+      holdCandleBtn.addEventListener('pointerdown', startBlowHold);
+      window.addEventListener('pointerup', () => stopBlowHold(false));
+      window.addEventListener('pointercancel', () => stopBlowHold(false));
+
+      function enterStage2Tape() {
+        clearAllTimers();
+        setBgMode('mode-tape');
+        showOnlyStage(2);
+        appState.tapeStarted = false;
+        document.getElementById('cassette-body').classList.remove('playing');
+      }
+
+      document.getElementById('btn-tape-play').addEventListener('click', () => {
+        if (appState.tapeStarted) return;
+        appState.tapeStarted = true;
+        document.getElementById('cassette-body').classList.add('playing');
+        AudioEngine.start();
+        timers.push(setTimeout(enterStage3Age, 2200));
+      });
+
+      function formatBirthShort(dateStr) {
+        const m = String(dateStr || '').trim().match(/^(\d{1,2})[\/.-](\d{1,2})/);
+        if (!m) return '20.12';
+        return `${m[1].padStart(2, '0')}.${m[2].padStart(2, '0')}`;
+      }
+
+      function enterStage3Age() {
+        clearAllTimers();
+        setBgMode('mode-cream');
+        showOnlyStage(3);
+        const targetAge = Math.max(1, Math.min(99, Number(appState.age) || 22));
+        let currentAge = Math.max(1, targetAge - 9);
+        const d1 = document.getElementById('age-digit-1');
+        const d2 = document.getElementById('age-digit-2');
+        const f1 = document.getElementById('age-flame-1');
+        const f2 = document.getElementById('age-flame-2');
+        const stats = document.getElementById('age-stats-wrap');
+
+        f1.classList.remove('lit');
+        f2.classList.remove('lit');
+        stats.classList.remove('visible');
+
+        const days = targetAge * 365 + Math.floor(targetAge / 4);
+        const smiles = Math.round(targetAge * 6227);
+        document.getElementById('age-headline').textContent = `${targetAge} tuổi rồi đó nha!`;
+        document.getElementById('age-days-line').textContent = `• ${days.toLocaleString('vi-VN')} ngày có mặt trên đời`;
+        document.getElementById('age-smiles-line').textContent = `≈ khoảng ${smiles.toLocaleString('vi-VN')} lần cười`;
+        document.getElementById('age-quote').textContent = `Tuổi ${targetAge} — mong ${appState.receiver.toLowerCase()} vẫn là chính mình, chỉ là vui hơn một chút thôi.`;
+
+        function stepAge() {
+          const s = String(currentAge).padStart(2, '0');
+          d1.textContent = s[0];
+          d2.textContent = s[1];
+          if (currentAge < targetAge) {
+            currentAge += 1;
+            timers.push(setTimeout(stepAge, 145));
+          } else {
+            f1.classList.add('lit');
+            f2.classList.add('lit');
+            AudioEngine.playChime();
+            timers.push(setTimeout(() => stats.classList.add('visible'), 420));
+          }
+        }
+        stepAge();
+      }
+
+      function enterStage4Letter() {
+        clearAllTimers();
+        setBgMode('mode-peach');
+        showOnlyStage(4);
+        appState.letterFlipped = false;
+        appState.letterTypedDone = false;
+        const card = document.getElementById('postcard-card');
+        card.classList.remove('flipped');
+        document.getElementById('postcard-typed-text').textContent = '';
+        document.getElementById('letter-hint-text').textContent = 'Chạm vào tấm thiệp để lật mặt sau ↻';
+        document.getElementById('letter-next-wrap').classList.add('hidden');
+      }
+
+      document.getElementById('postcard-card').addEventListener('click', (e) => {
+        if (e.target.closest('#btn-open-stamp-album')) return;
+        if (appState.letterFlipped) return;
+        appState.letterFlipped = true;
+        document.getElementById('postcard-card').classList.add('flipped');
+        document.getElementById('letter-hint-text').textContent = 'Đang viết tay lời nhắn gửi cậu...';
+
+        const fullLetter = `${appState.wish}\n— ${appState.sender}`;
+        const box = document.getElementById('postcard-typed-text');
+        let idx = 0;
+        function typeChar() {
+          if (!appState.letterFlipped) return;
+          box.textContent = fullLetter.slice(0, idx);
+          if (idx < fullLetter.length) {
+            idx += 1;
+            timers.push(setTimeout(typeChar, 22));
+          } else {
+            appState.letterTypedDone = true;
+            document.getElementById('letter-hint-text').textContent = 'Chạm vào con tem để xem ảnh to ✦';
+            document.getElementById('letter-next-wrap').classList.remove('hidden');
+          }
+        }
+        timers.push(setTimeout(typeChar, 450));
+      });
+
+      function enterStage5Finale() {
+        clearAllTimers();
+        setBgMode('mode-finale');
+        showOnlyStage(5);
+        appState.heartUnited = false;
+        heartCharge = 0;
+        const leftHalf = heartZone.querySelector('.heart-left');
+        const rightHalf = heartZone.querySelector('.heart-right');
+        const polaroidImg = document.getElementById('mystery-polaroid-img');
+        if (leftHalf) leftHalf.style.transform = '';
+        if (rightHalf) rightHalf.style.transform = '';
+        if (polaroidImg) polaroidImg.style.filter = '';
+        document.getElementById('mystery-polaroid').classList.remove('unlocked');
+        document.getElementById('split-heart-zone').classList.remove('united');
+        document.getElementById('finale-hold-hint').textContent = '👆 Đặt tay lên và giữ lâu để ghép lại nhé';
+        document.getElementById('finale-album-strip').classList.add('hidden');
+        document.getElementById('stage5-next-wrap').classList.add('hidden');
+      }
+
+      let heartHoldTimer = null;
+      let heartCharge = 0;
+      const heartZone = document.getElementById('split-heart-zone');
+
+      function applyHeartChargeVisual(charge) {
+        const leftHalf = heartZone.querySelector('.heart-left');
+        const rightHalf = heartZone.querySelector('.heart-right');
+        const polaroidImg = document.getElementById('mystery-polaroid-img');
+        const tx = 20 * (1 - charge);
+        const rot = 10 * (1 - charge);
+        const sc = 1 + 0.16 * charge;
+        if (leftHalf) {
+          leftHalf.style.transform = `translateX(${(-tx + charge).toFixed(2)}px) rotate(${(-rot).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        }
+        if (rightHalf) {
+          rightHalf.style.transform = `translateX(${(tx - charge).toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        }
+        if (polaroidImg && !appState.heartUnited) {
+          polaroidImg.style.filter = `blur(${(18 * (1 - charge * 0.5)).toFixed(1)}px) brightness(${(0.65 + charge * 0.2).toFixed(2)})`;
+        }
+      }
+
+      function startHeartHold(e) {
+        if (appState.stage !== 5 || appState.heartUnited) return;
+        e.preventDefault();
+        if (heartHoldTimer) return;
+        document.getElementById('finale-hold-hint').textContent = '✨ Tiếp tục giữ nhé...';
+        heartHoldTimer = setInterval(() => {
+          heartCharge = Math.min(1, heartCharge + 0.035);
+          applyHeartChargeVisual(heartCharge);
+          if (heartCharge >= 1) {
+            completeHeartUnite();
+          }
+        }, 50);
+      }
+
+      function stopHeartHold() {
+        if (heartHoldTimer) {
+          clearInterval(heartHoldTimer);
+          heartHoldTimer = null;
+        }
+        if (!appState.heartUnited && heartCharge > 0) {
+          // Bỏ tay ra khi chưa ghép xong -> trái tim bung bật lại như lúc đầu!
+          const wasClose = heartCharge > 0.2;
+          heartCharge = 0;
+          const leftHalf = heartZone.querySelector('.heart-left');
+          const rightHalf = heartZone.querySelector('.heart-right');
+          const polaroidImg = document.getElementById('mystery-polaroid-img');
+          if (leftHalf) leftHalf.style.transform = '';
+          if (rightHalf) rightHalf.style.transform = '';
+          if (polaroidImg) polaroidImg.style.filter = '';
+          if (wasClose && appState.stage === 5) {
+            document.getElementById('finale-hold-hint').textContent = '💔 Suýt xong rồi! Đặt tay giữ lâu hơn chút nữa nhé';
+          }
+        }
+      }
+
+      function completeHeartUnite() {
+        stopHeartHold();
+        if (appState.heartUnited) return;
+        appState.heartUnited = true;
+        heartCharge = 1;
+        const leftHalf = heartZone.querySelector('.heart-left');
+        const rightHalf = heartZone.querySelector('.heart-right');
+        const polaroidImg = document.getElementById('mystery-polaroid-img');
+        if (leftHalf) leftHalf.style.transform = '';
+        if (rightHalf) rightHalf.style.transform = '';
+        if (polaroidImg) polaroidImg.style.filter = '';
+        heartZone.classList.add('united');
+        document.getElementById('mystery-polaroid').classList.add('unlocked');
+        document.getElementById('finale-hold-hint').textContent = `💖 Chúc mừng sinh nhật ${appState.receiver}! Chạm vào từng ảnh để xem lớn`;
+        document.getElementById('finale-album-strip').classList.remove('hidden');
+        document.getElementById('stage5-next-wrap').classList.remove('hidden');
+        triggerCelebrationBurst();
+        AudioEngine.playChime();
+      }
+
+      heartZone.addEventListener('pointerdown', startHeartHold);
+      window.addEventListener('pointerup', stopHeartHold);
+      window.addEventListener('pointercancel', stopHeartHold);
+
+      // ==================== STAGE 6: WISH NOTE -> FOLD TO STAR ====================
+      function enterStage6Wish() {
+        clearAllTimers();
+        setBgMode('mode-wish');
+        showOnlyStage(6);
+        document.getElementById('wish-form-wrap').classList.remove('hidden');
+        document.getElementById('wish-paper-preview').classList.remove('folding');
+        document.getElementById('folded-star-hero').classList.add('hidden');
+        const inp = document.getElementById('wish-user-input');
+        inp.value = appState.userStarWish || '';
+        document.getElementById('wish-paper-live').textContent = inp.value.trim() || '...';
+        document.getElementById('wish-char-num').textContent = String(inp.value.length);
+      }
+
+      document.getElementById('wish-user-input').addEventListener('input', (e) => {
+        const val = e.target.value;
+        appState.userStarWish = val;
+        document.getElementById('wish-paper-live').textContent = val.trim() || '...';
+        document.getElementById('wish-char-num').textContent = String(val.length);
+      });
+
+      function foldWishToStar(skipText = false) {
+        if (!skipText) {
+          appState.userStarWish = document.getElementById('wish-user-input').value.trim();
+        }
+        document.getElementById('wish-paper-preview').classList.add('folding');
+        AudioEngine.playChime();
+        timers.push(setTimeout(() => {
+          document.getElementById('wish-form-wrap').classList.add('hidden');
+          document.getElementById('folded-star-hero').classList.remove('hidden');
+        }, 420));
+        timers.push(setTimeout(enterStage7Jar, 1750));
+      }
+
+      document.getElementById('btn-fold-star').addEventListener('click', () => foldWishToStar(false));
+      document.getElementById('btn-wish-skip').addEventListener('click', () => foldWishToStar(true));
+
+      // ==================== STAGE 7: WISHING STAR JAR & CONSTELLATION ====================
+      const JAR_STAR_PATH = 'M50 8 L61 36 L91 38 L68 57 L75 87 L50 71 L25 87 L32 57 L9 38 L39 36 Z';
+      let currentOpenStarKey = '';
+
+      function formatBirthMonthText(dateStr) {
+        const m = String(dateStr || '').trim().match(/^(\d{1,2})[\/.-](\d{1,2})/);
+        if (!m) return '20 THÁNG 12';
+        return `${parseInt(m[1], 10)} THÁNG ${parseInt(m[2], 10)}`;
+      }
+
+      function populateMiniPile() {
+        const pile = document.getElementById('jar-mini-pile');
+        pile.innerHTML = '';
+        const cols = ['#fde68a', '#fda4af', '#93c5fd', '#86efac', '#d8b4fe', '#fdba74'];
+        for (let i = 0; i < 20; i++) {
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 100 100');
+          svg.style.position = 'absolute';
+          svg.style.width = `${15 + (i % 4) * 2}px`;
+          svg.style.height = `${15 + (i % 4) * 2}px`;
+          svg.style.left = `${(i * 19) % 116}px`;
+          svg.style.bottom = `${(i * 11) % 24}px`;
+          svg.style.opacity = '0.72';
+          svg.style.transform = `rotate(${(i * 37) % 360}deg)`;
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', JAR_STAR_PATH);
+          path.setAttribute('fill', cols[i % cols.length]);
+          svg.appendChild(path);
+          pile.appendChild(svg);
+        }
+      }
+
+      function renderJarStars() {
+        const container = document.getElementById('jar-stars-container');
+        container.querySelectorAll('.jar-star-btn').forEach((el) => el.remove());
+
+        const starsSpec = [
+          {
+            key: 'user',
+            color: '#fde047',
+            left: '28px',
+            top: '54px',
+            kicker: `ĐIỀU ƯỚC CỦA ${appState.receiver.toUpperCase()}`,
+            text: appState.userStarWish || 'Một điều ước bí mật được giữ dịu dàng trong tim.',
+            count: ''
+          },
+          {
+            key: 'w1',
+            color: '#fda4af',
+            left: '16px',
+            top: '112px',
+            kicker: `${appState.sender.toUpperCase()} ƯỚC CHO ${appState.receiver.toUpperCase()}...`,
+            text: appState.jarWishes[0] || PRESETS.bestie.jarWishes[0],
+            count: '★ 1/3'
+          },
+          {
+            key: 'w2',
+            color: '#86efac',
+            left: '60px',
+            top: '116px',
+            kicker: `${appState.sender.toUpperCase()} ƯỚC CHO ${appState.receiver.toUpperCase()}...`,
+            text: appState.jarWishes[1] || PRESETS.bestie.jarWishes[1],
+            count: '★ 2/3'
+          },
+          {
+            key: 'w3',
+            color: '#c4b5fd',
+            left: '104px',
+            top: '110px',
+            kicker: `${appState.sender.toUpperCase()} ƯỚC CHO ${appState.receiver.toUpperCase()}...`,
+            text: appState.jarWishes[2] || PRESETS.bestie.jarWishes[2],
+            count: '★ 3/3'
+          }
+        ];
+
+        const allThreeOpened = ['w1', 'w2', 'w3'].every((k) => appState.openedJarStars.has(k));
+        if (allThreeOpened && !appState.constellationShown) {
+          starsSpec.push({
+            key: 'final',
+            color: '#fb7185',
+            left: '86px',
+            top: '56px',
+            kicker: `ĐIỀU ${appState.sender.toUpperCase()} MUỐN NÓI NHẤT...`,
+            text: appState.finalStarWish || PRESETS.bestie.finalStarWish,
+            count: ''
+          });
+        }
+
+        starsSpec.forEach((st, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'jar-star-btn';
+          if (appState.openedJarStars.has(st.key)) btn.classList.add('flew-away');
+          btn.style.left = st.left;
+          btn.style.top = st.top;
+          btn.style.color = st.color;
+          btn.style.animationDelay = `${idx * 0.4}s`;
+          btn.setAttribute('aria-label', st.kicker);
+          btn.innerHTML = `<svg viewBox="0 0 100 100"><path d="${JAR_STAR_PATH}" fill="${st.color}" stroke="#fffbeb" stroke-width="2" stroke-linejoin="round"/></svg>`;
+          btn.addEventListener('click', () => openJarStarNote(st));
+          container.appendChild(btn);
+        });
+      }
+
+      function openJarStarNote(st) {
+        currentOpenStarKey = st.key;
+        document.getElementById('star-note-kicker').textContent = st.kicker;
+        document.getElementById('star-note-body').textContent = st.text;
+        document.getElementById('star-note-count').textContent = st.count || '';
+        document.getElementById('star-note-backdrop').classList.add('open');
+        AudioEngine.playChime();
+      }
+
+      function syncSkyStars() {
+        document.querySelectorAll('#constellation-layer .sky-star-node').forEach((node) => {
+          const key = node.getAttribute('data-star');
+          node.classList.toggle('arrived', appState.openedJarStars.has(key));
+        });
+      }
+
+      function closeJarStarNote() {
+        document.getElementById('star-note-backdrop').classList.remove('open');
+        if (currentOpenStarKey) {
+          appState.openedJarStars.add(currentOpenStarKey);
+        }
+
+        renderJarStars();
+        syncSkyStars();
+
+        const openedSenderCount = ['w1', 'w2', 'w3'].filter((k) => appState.openedJarStars.has(k)).length;
+        const allStarsOpened = ['user', 'w1', 'w2', 'w3', 'final'].every((k) => appState.openedJarStars.has(k));
+
+        if (allStarsOpened && !appState.constellationShown) {
+          // Ngôi sao cuối vừa bay lên bầu trời -> đợi 750ms rồi mới vẽ nét nối chòm sao!
+          timers.push(setTimeout(revealConstellationInSky, 750));
+          return;
+        }
+
+        if (openedSenderCount === 3 && !appState.openedJarStars.has('final')) {
+          document.getElementById('jar-headline').textContent = 'Còn một ngôi sao cuối cùng... ✨';
+          document.getElementById('jar-sub').textContent = `Ngôi sao ${appState.sender.toLowerCase()} để dành đến cuối, chạm vào ngôi sao hồng trong hũ nhé.`;
+          document.getElementById('jar-hint').textContent = 'Đã mở 3/3 ngôi sao ✦';
+        } else if (openedSenderCount === 3 && appState.openedJarStars.has('final') && !appState.openedJarStars.has('user')) {
+          document.getElementById('jar-headline').textContent = `Còn ngôi sao của ${appState.receiver.toLowerCase()} nữa ⭐`;
+          document.getElementById('jar-sub').textContent = 'Chạm mở nốt ngôi sao vàng trong hũ để tất cả các ngôi sao cùng bay lên kết thành chòm sao nhé!';
+          document.getElementById('jar-hint').textContent = 'Chạm vào ngôi sao vàng trong hũ ⭐';
+        } else if (openedSenderCount > 0 && !appState.constellationShown) {
+          document.getElementById('jar-hint').textContent = `Đã đưa ${appState.openedJarStars.size} ngôi sao lên bầu trời • Mở tiếp các ngôi sao trong hũ nhé ⭐`;
+        }
+      }
+
+      function revealConstellationInSky() {
+        appState.constellationShown = true;
+        document.getElementById('constellation-layer').classList.add('connected');
+        triggerCelebrationBurst();
+        AudioEngine.playChime();
+        const bDayText = formatBirthMonthText(appState.birthDate);
+        document.getElementById('jar-headline').textContent = `Sinh nhật vui vẻ, ${appState.receiver} ✨`;
+        document.getElementById('jar-sub').textContent = `✦ CHÒM SAO CỦA ${appState.receiver.toUpperCase()} • ${bDayText} ✦ — Từ nay trên trời có một chòm sao của riêng ${appState.receiver.toLowerCase()}: điều ước ở giữa, những điều ${appState.sender.toLowerCase()} ước cho ${appState.receiver.toLowerCase()} ở quanh.`;
+        document.getElementById('jar-hint').textContent = '';
+        document.getElementById('stage7-next-wrap').classList.remove('hidden');
+      }
+
+      document.getElementById('btn-close-star-note').addEventListener('click', closeJarStarNote);
+
+      function enterStage7Jar() {
+        clearAllTimers();
+        setBgMode('mode-jar');
+        showOnlyStage(7);
+        appState.openedJarStars = new Set();
+        appState.constellationShown = false;
+        document.getElementById('constellation-layer').classList.remove('connected');
+        syncSkyStars();
+        document.getElementById('stage7-next-wrap').classList.add('hidden');
+        document.getElementById('jar-tag-text').textContent = `gửi ${appState.receiver.toLowerCase()} ♡`;
+        document.getElementById('jar-headline').textContent = `Ngôi sao của ${appState.receiver.toLowerCase()} đã nằm trong hũ rồi ✨`;
+        document.getElementById('jar-sub').textContent = `Trong hũ còn 3 ngôi sao ${appState.sender.toLowerCase()} gấp sẵn... mỗi ngôi sao là một điều ước dành cho ${appState.receiver.toLowerCase()}.`;
+        document.getElementById('jar-hint').textContent = 'Chạm vào từng ngôi sao để mở ra nhé ⭐';
+        populateMiniPile();
+        renderJarStars();
+      }
+
+      // ==================== STAGE 8: QUIET EMOTIONAL ENDING ====================
+      function enterStage8Ending() {
+        clearAllTimers();
+        setBgMode('mode-ending');
+        showOnlyStage(8);
+        document.getElementById('ending-quote').innerHTML = `Cảm ơn ${appState.receiver.toLowerCase()} vì<br />đã được sinh ra.`;
+        const sign = document.getElementById('ending-sign');
+        const restartBtn = document.getElementById('btn-restart-story');
+        sign.textContent = `— ${appState.sender}`;
+        sign.classList.remove('visible');
+        restartBtn.classList.add('hidden');
+
+        timers.push(setTimeout(() => {
+          sign.classList.add('visible');
+          restartBtn.classList.remove('hidden');
+          if (!appState.isViewerMode && !appState.isPreview) {
+            document.getElementById('btn-pay')?.classList.add('climax-glow');
+          }
+        }, 900));
+      }
+
+      // ==================== 6. SYNC UI, SPOTLIGHT & CUSTOMIZE MODAL ====================
+      function syncAllTextAndMedia() {
+        const urls = getGalleryUrls();
+        const shortDate = formatBirthShort(appState.birthDate);
+        document.getElementById('hero-subtitle').textContent = appState.subtitle || 'my bestfriend';
+        document.getElementById('tape-top-label').textContent = `BIRTHDAY TAPE • ${appState.age} TUỔI`;
+        document.getElementById('tape-card-title').textContent = `Dành riêng cho ${appState.receiver}`;
+        document.getElementById('postcard-front-img').src = urls[0];
+        document.getElementById('postcard-front-date').textContent = shortDate;
+        document.getElementById('postcard-stamp-img').src = urls[1];
+        document.getElementById('seal-age-num').textContent = String(appState.age || 22);
+        document.getElementById('seal-date-str').textContent = shortDate;
+        document.getElementById('postcard-to-name').textContent = appState.receiver;
+        document.getElementById('mystery-polaroid-img').src = urls[2];
+        document.getElementById('mystery-caption').textContent = `Chúc mừng sinh nhật ${appState.receiver}!`;
+        document.getElementById('finale-lead-text').innerHTML = `Một nửa ở chỗ ${appState.sender.toLowerCase()}, một nửa ở chỗ ${appState.receiver.toLowerCase()}...<br />đặt tay lên để ghép lại nhé.`;
+
+        const strip = document.getElementById('finale-album-strip');
+        strip.innerHTML = '';
+        urls.forEach((u, idx) => {
+          const im = document.createElement('img');
+          im.src = u;
+          im.className = 'finale-mini-thumb';
+          im.alt = `Ảnh ${idx + 1}`;
+          im.onclick = () => openPhotoSpotlight(idx);
+          strip.appendChild(im);
+        });
+
+        rebuildPlateTexture();
+        if (appState.stage === 0) renderCollageStage0();
+      }
+
+      function openPhotoSpotlight(idx) {
+        const urls = getGalleryUrls();
+        const safe = ((idx % urls.length) + urls.length) % urls.length;
+        appState.activeSpotlightIdx = safe;
+        document.getElementById('spotlight-badge').textContent = `🎞️ Ảnh Kỷ Niệm #${safe + 1} / ${urls.length}`;
+        document.getElementById('spotlight-img').src = urls[safe];
+        document.getElementById('spotlight-caption').textContent = `Gửi ${appState.receiver} • Tuổi ${appState.age} (${formatBirthShort(appState.birthDate)})`;
+        document.getElementById('photo-spotlight-overlay').classList.add('open');
+      }
+
+      function syncModalInputs() {
+        document.getElementById('input-subtitle').value = appState.subtitle;
+        document.getElementById('input-receiver').value = appState.receiver;
+        document.getElementById('input-sender').value = appState.sender;
+        document.getElementById('input-birthdate').value = appState.birthDate;
+        document.getElementById('input-age').value = appState.age;
+        document.getElementById('input-cake-line').value = appState.cakeLine;
+        document.getElementById('input-wish').value = appState.wish;
+        document.getElementById('input-jar-wishes').value = (appState.jarWishes || []).join('\n');
+        document.getElementById('input-final-star').value = appState.finalStarWish || '';
+        document.querySelectorAll('#modal-presets .chip-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.preset === appState.preset);
+        });
+        renderCreatorThumbs();
+      }
+
+      function renderCreatorThumbs() {
+        const grid = document.getElementById('photo-preview-grid');
+        grid.innerHTML = '';
+        appState.photos.forEach((p, idx) => {
+          const div = document.createElement('div');
+          div.className = 'photo-thumb';
+          const img = document.createElement('img');
+          img.src = typeof p === 'string' ? p : p.url;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.textContent = '✕';
+          del.onclick = () => {
+            appState.photos.splice(idx, 1);
+            renderCreatorThumbs();
+          };
+          div.appendChild(img);
+          div.appendChild(del);
+          grid.appendChild(div);
+        });
+      }
+
+      // Bindings
+      document.getElementById('stage-0').addEventListener('click', () => {
+        if (appState.stage === 0) enterStage1Cake(false);
+      });
+      document.getElementById('btn-stage3-next').addEventListener('click', enterStage4Letter);
+      document.getElementById('btn-stage4-next').addEventListener('click', enterStage5Finale);
+      document.getElementById('btn-stage5-next').addEventListener('click', enterStage6Wish);
+      document.getElementById('btn-stage7-next').addEventListener('click', enterStage8Ending);
+      document.getElementById('btn-restart-story').addEventListener('click', () => {
+        document.getElementById('btn-pay')?.classList.remove('climax-glow');
+        enterStage0();
+      });
+      document.getElementById('btn-open-stamp-album').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPhotoSpotlight(1);
+      });
+      document.getElementById('mystery-polaroid').addEventListener('click', () => {
+        if (appState.heartUnited) openPhotoSpotlight(2);
+      });
+      document.getElementById('btn-close-spotlight').addEventListener('click', () => document.getElementById('photo-spotlight-overlay').classList.remove('open'));
+      document.getElementById('btn-spotlight-prev').addEventListener('click', () => openPhotoSpotlight(appState.activeSpotlightIdx - 1));
+      document.getElementById('btn-spotlight-next').addEventListener('click', () => openPhotoSpotlight(appState.activeSpotlightIdx + 1));
+
+      document.getElementById('btn-sound').addEventListener('click', () => AudioEngine.toggle());
+      document.getElementById('btn-replay').addEventListener('click', () => {
+        document.getElementById('btn-pay')?.classList.remove('climax-glow');
+        enterStage0();
+      });
+
+      document.getElementById('btn-viewer-wish').addEventListener('click', () => {
+        document.getElementById('viewer-title').textContent = `💌 Gửi ${appState.receiver} • Tuổi ${appState.age}`;
+        document.getElementById('viewer-meta').textContent = `Từ ${appState.sender} • Sinh nhật ${appState.birthDate}`;
+        document.getElementById('viewer-wish-text').textContent = appState.wish;
+        const grid = document.getElementById('viewer-photos-grid');
+        grid.innerHTML = '';
+        getGalleryUrls().forEach((u, idx) => {
+          const img = document.createElement('img');
+          img.src = u;
+          img.style.width = '100%';
+          img.style.aspectRatio = '4/3';
+          img.style.objectFit = 'cover';
+          img.style.borderRadius = '10px';
+          img.style.cursor = 'pointer';
+          img.onclick = () => openPhotoSpotlight(idx);
+          grid.appendChild(img);
+        });
+        document.getElementById('modal-wish-viewer').classList.add('open');
+      });
+      document.getElementById('btn-close-wish').addEventListener('click', () => document.getElementById('modal-wish-viewer').classList.remove('open'));
+
+      document.getElementById('btn-customize').addEventListener('click', () => {
+        syncModalInputs();
+        document.getElementById('modal-customize').classList.add('open');
+      });
+      document.getElementById('btn-close-customize').addEventListener('click', () => document.getElementById('modal-customize').classList.remove('open'));
+
+      document.querySelectorAll('#modal-presets .chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          appState.preset = btn.dataset.preset;
+          appState.subtitle = p.subtitle;
+          appState.receiver = p.receiver;
+          appState.sender = p.sender;
+          appState.age = p.age;
+          appState.birthDate = p.birthDate;
+          appState.cakeLine = p.cakeLine;
+          appState.wish = p.wish;
+          appState.jarWishes = [...p.jarWishes];
+          appState.finalStarWish = p.finalStarWish;
+          syncModalInputs();
+        });
+      });
+
+      PaymentQrKit.bindPhotoUploader(document.getElementById('input-photos'), {
+        maxCount: 6,
+        maxSide: 720,
+        quality: 0.78,
+        getList: () => appState.photos,
+        onPhotoReady: (dataUrl) => {
+          appState.photos.push({ url: dataUrl });
+          renderCreatorThumbs();
+        }
+      });
+
+      document.getElementById('btn-apply-custom').addEventListener('click', () => {
+        appState.subtitle = document.getElementById('input-subtitle').value.trim() || appState.subtitle;
+        appState.receiver = document.getElementById('input-receiver').value.trim() || appState.receiver;
+        appState.sender = document.getElementById('input-sender').value.trim() || appState.sender;
+        appState.birthDate = document.getElementById('input-birthdate').value.trim() || appState.birthDate;
+        appState.age = Math.max(1, Math.min(99, Number(document.getElementById('input-age').value) || 22));
+        appState.cakeLine = document.getElementById('input-cake-line').value.trim() || 'Happy Birthday';
+        appState.wish = document.getElementById('input-wish').value.trim() || appState.wish;
+        const rawJar = document.getElementById('input-jar-wishes').value.split('\n').map((s) => s.trim()).filter(Boolean);
+        if (rawJar.length > 0) appState.jarWishes = rawJar.slice(0, 3);
+        const rawFinal = document.getElementById('input-final-star').value.trim();
+        if (rawFinal) appState.finalStarWish = rawFinal;
+        syncAllTextAndMedia();
+        document.getElementById('modal-customize').classList.remove('open');
+        enterStage7Jar();
+      });
+
+      function getPaymentConfig() {
+        return {
+          templateId: appState.templateId,
+          templateType: 'birthday_memory_film_3d',
+          emoji: '📼',
+          defaultAmount: 39000,
+          waitTitle: 'Quét Mã Mở Khóa Cuộn Băng Tuổi Mới 3D',
+          successTitle: 'Quà Sinh Nhật Cuộn Băng 3D Đã Sẵn Sàng!',
+          cardTitle: '📼 CUỘN BĂNG TUỔI MỚI 3D • HAPPY BIRTHDAY',
+          scanLabel: 'Quét QR để Thổi Nến, Nghe Băng, Mở Thư & Hũ Sao Điều Ước',
+          footerHint: '9 chương tương tác: Ảnh -> Bánh -> Băng -> Tuổi -> Thư -> Ghép Tim -> Hũ Sao -> Chòm Sao',
+          gradientStops: ['#1b0b2e', '#9d174d', '#f59e0b'],
+          senderName: appState.sender,
+          receiverName: appState.receiver,
+          occasion: `Happy Birthday • Tuổi ${appState.age}`,
+          message: appState.wish,
+          payload: {
+            preset: appState.preset,
+            subtitle: appState.subtitle,
+            age: appState.age,
+            birthDate: appState.birthDate,
+            cakeLine: appState.cakeLine,
+            jarWishes: appState.jarWishes,
+            finalStarWish: appState.finalStarWish,
+            photos: appState.photos
+          }
+        };
+      }
+
+      document.getElementById('btn-pay').addEventListener('click', async () => {
+        const btn = document.getElementById('btn-pay');
+        btn.disabled = true;
+        const old = btn.textContent;
+        btn.textContent = '⏳ Đang tạo...';
+        try {
+          await PaymentQrKit.createOrderAndPay(getPaymentConfig());
+        } catch (err) {
+          alert('Có lỗi khi tạo đơn: ' + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = old;
+        }
+      });
+
+      // ==================== 7. RESPONSIVE CAMERA & LOOP ====================
+      function updateResponsive() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const aspect = w / Math.max(1, h);
+        const mobile = w < 768 || aspect < 0.85;
+        camera.aspect = aspect;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+        camera.position.z = mobile ? (aspect < 0.56 ? 8.2 : 7.4) : 6.2;
+        cakeWorldGroup.scale.setScalar(mobile ? 0.86 : 1.0);
+        partyPropsGroup.scale.set(mobile && aspect < 0.56 ? 0.52 : (mobile ? 0.72 : 1.0), mobile ? 0.92 : 1.0, 1.0);
+      }
+      window.addEventListener('resize', updateResponsive);
+
+      const clock = new THREE.Clock();
+      let elapsed = 0;
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        elapsed += dt;
+
+        // Cake & match animation
+        if (cakeWorldGroup.visible) {
+          cakeWorldGroup.rotation.y = Math.sin(elapsed * 0.45) * 0.14;
+          if (matchGroup.visible) {
+            matchGroup.position.x += (0.28 - matchGroup.position.x) * Math.min(1, dt * 3.2);
+            matchGroup.position.y += (1.06 - matchGroup.position.y) * Math.min(1, dt * 3.2);
+          }
+          if (appState.cakeLit && !appState.cakeBlown) {
+            const flick = 0.94 + Math.sin(elapsed * 18) * 0.06;
+            flameCore.scale.set(0.26 * flick, 0.42 * flick, 1);
+            flameHalo.scale.set(1.25 * flick, 1.25 * flick, 1);
+            candleLight.intensity = 1.9 + Math.sin(elapsed * 14) * 0.25;
+          }
+          partyProps.forEach((m) => {
+            m.position.y = m.userData.baseY + Math.sin(elapsed * 1.1 + m.userData.phase) * 0.12;
+            m.rotation.y += dt * 0.35;
+          });
+        }
+
+        // Starfield & celebration burst
+        const sAttr = starGeo.getAttribute('position');
+        if (burstActive > 0.02) {
+          burstActive = Math.max(0, burstActive - dt * 0.45);
+          for (let i = 0; i < STAR_COUNT; i++) {
+            const x = sAttr.getX(i) + starVel[i * 3] * dt;
+            const y = sAttr.getY(i) + starVel[i * 3 + 1] * dt;
+            const z = sAttr.getZ(i) + starVel[i * 3 + 2] * dt;
+            starVel[i * 3 + 1] -= 2.4 * dt;
+            sAttr.setXYZ(i, x, y, z);
+          }
+          sAttr.needsUpdate = true;
+        } else {
+          for (let i = 0; i < STAR_COUNT; i++) {
+            let y = sAttr.getY(i) + dt * 0.16;
+            if (y > 4.6) y = -4.6;
+            sAttr.setY(i, y);
+          }
+          sAttr.needsUpdate = true;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      // ==================== 8. INIT & VIEWER (?id=) / PREVIEW (?preview=1) ====================
+      async function init() {
+        updateResponsive();
+        syncAllTextAndMedia();
+        animate();
+
+        const params = new URLSearchParams(window.location.search);
+        appState.isPreview = params.get('preview') === '1';
+        if (appState.isPreview) {
+          enterStage1Cake(true);
+          return;
+        }
+
+        const orderId = params.get('id');
+        if (orderId) {
+          appState.isViewerMode = true;
+          document.querySelectorAll('.creator-only').forEach((el) => el.classList.add('hidden'));
+          try {
+            const res = await fetch(`/api/check-order?code=${encodeURIComponent(orderId)}`);
+            const data = await res.json();
+            if (data && data.order) {
+              const o = data.order;
+              appState.sender = o.sender_name || o.sender || appState.sender;
+              appState.receiver = o.receiver_name || o.receiver || appState.receiver;
+              appState.wish = o.message || appState.wish;
+              const p = o.payload || o.customData || {};
+              if (p.subtitle) appState.subtitle = p.subtitle;
+              if (p.age) appState.age = Number(p.age) || appState.age;
+              if (p.birthDate) appState.birthDate = p.birthDate;
+              if (p.cakeLine) appState.cakeLine = p.cakeLine;
+              if (Array.isArray(p.jarWishes) && p.jarWishes.length > 0) appState.jarWishes = p.jarWishes;
+              if (p.finalStarWish) appState.finalStarWish = p.finalStarWish;
+              if (Array.isArray(p.photos)) appState.photos = p.photos;
+              syncAllTextAndMedia();
+            }
+          } catch (_) {}
+        } else {
+          PaymentQrKit.restorePendingIfAny(getPaymentConfig());
+        }
+
+        enterStage0();
+      }
+
+      init();
+    })();
+  </script>
+  <script src="../../../shared/tiktok-mode.js"></script>
+</body>
+</html>

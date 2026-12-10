@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
             <b>Đơn vị chủ quản:</b> {LEGAL_INFO.hkdName}
           </li>
           <li>
-            <b>Mã số hộ kinh doanh / Mã số thuế:</b> [Điền Mã số HKD sau khi xã Sơn Đông cấp phép]
+            <b>Mã số hộ kinh doanh / Mã số thuế:</b> {LEGAL_INFO.taxId}
           </li>
           <li>
             <b>Địa chỉ trụ sở:</b> Thôn Lam Hùng, xã Sơn Đông, tỉnh Phú Thọ

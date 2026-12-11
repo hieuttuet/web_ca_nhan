@@ -1,0 +1,37 @@
+---
+paths:
+  - "templates/**"
+  - "shared/**"
+  - "templates-catalog.js"
+  - "index.html"
+---
+
+# Quy tắc Template quà tặng
+
+Nguồn chuẩn chi tiết (đọc khi tạo hoặc sửa template):
+- Phần **Tiêu Chuẩn** trong `README.md` (§1–§4). Code có trích dẫn kiểu “README §4.3”, nên **không đánh số lại** các mục này.
+- `.agents/rules/3d-visual.md`: render/camera/hiệu năng, ánh sáng, hạt, HUD, `PaymentQrKit`, quy tắc thực chiến (§10) và form tùy chỉnh (§11).
+- Template tham chiếu: `templates/holiday/christmas-tree-3d`, `templates/anniversary/love-tree-3d`, `templates/holiday/tet-fireworks`.
+
+## Cấu trúc bắt buộc
+- Nạp `../../../shared/payment-qr-kit.js` và `../../../shared/tiktok-mode.js`. Three.js nạp từ `https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js`.
+- Khởi tạo bằng `PaymentQrKit.init({ templateId, onGiftLoaded, onDemoMode, onCreateMode })`. Tạo đơn **chỉ** qua `PaymentQrKit.createOrderAndPay({...})`. Không gọi `/api/create-order` trực tiếp, không dùng `gift-sdk.js` / `GiftSDK`.
+- `templateId` trong template = `id` trong `templates-catalog.js`. Tên biến trạng thái có thể là `appState` hoặc `state` tùy template.
+- Mọi nút, link, modal chỉ dành cho người mua phải có class **`creator-only`**.
+- Dùng ID chuẩn để `PaymentQrKit` tự xử lý chế độ sửa sau mua: mở form `#btn-customize` / `#btn-open-customize` / `#btn-open-creator`; lưu/thanh toán `#btn-pay` / `#btn-open-payment` / `#btn-create-order` / `#btn-submit-creator`. Mỗi lần mở form phải đồng bộ ngược state lên các ô nhập (`syncModalInputsFromState()`).
+- Phải hoạt động đúng ở 4 chế độ URL: bình thường, `?id=…` (người nhận, ẩn `.creator-only`), `?id=…&edit_token=…` (sửa, form có sẵn dữ liệu cũ), `?preview=1` (ẩn HUD, tắt tiếng).
+
+## HUD & âm thanh
+- `.top-hud`: bên trái `← Trang chủ` (`creator-only`). Bên phải là các nút phụ, nút loa `🔊`/`🔇` (không dùng `🎵`) và nút `📹`. Trên mobile các nút bên phải xếp thành cột dọc, chỉ hiện icon.
+- `.bottom-dock`: một hàng ngang gồm `💌 Tâm Thư`, `🎨 Tùy Chỉnh` và **duy nhất một** CTA `✨ Tạo Link & QR`.
+- Âm thanh bật sẵn khi mở demo (nếu bị chặn autoplay thì hiện pill gợi ý, mở khóa ở lần `pointerdown` đầu tiên). **Tự tắt tiếng khi mở Studio/form tùy chỉnh.**
+- Nút chuyển ảnh chỉ hiện mũi tên (giữ `aria-label`). `<textarea>` tâm thư dùng `rows="4"`–`"5"`, `min-height` ~110px.
+
+## Khi thêm / đổi giá template
+1. Copy một template tham chiếu cùng thể loại, hoặc `_starter-template`. Lưu ý starter đang dùng đường dẫn tuyệt đối `/shared/...` và chưa có HUD chuẩn, nên phải sửa sang đường dẫn tương đối `../../../`.
+2. Thêm mục vào mảng `*_TEMPLATES` đúng sự kiện trong `templates-catalog.js` (`id`, `category`, `title`, `subtitle`, `badge`, `price` chẵn nghìn, `oldPrice`, `engineUrl`, `features`, `preset`, `previewEmoji`, `previewGradient`, `isHot`/`hotRank`, `salesCount`).
+3. **Đồng bộ giá trong `CATALOG_BASE_PRICES` ở `shared/payment-qr-kit.js`.** Bảng này chép lại giá từ catalog để hiển thị phía client. Server luôn tính theo catalog, nên nếu hai nơi lệch nhau, số tiền khách thấy sẽ khác số tiền trong mã QR.
+4. Chạy `node scripts/sync-public.js` rồi kiểm tra theo checklist trong `coding-style.md`.
+
+## Mâu thuẫn đã biết giữa các tài liệu
+- Breakpoint mobile và kích thước nút HUD: README §1.1 ghi `<= 768px`, nút `38px`; `3d-visual.md` §7/§10 ghi `<= 520px`, nút `34px`. Khi sửa một template, giữ theo giá trị template đó đang dùng. Khi tạo template mới, hỏi người dùng nên theo chuẩn nào nếu chưa có quyết định.

@@ -1,12 +1,127 @@
-# Tiêu Chuẩn Thiết Kế & Phát Triển Template Mới
+# Web Cá Nhân Hóa — Quà Tặng Số 3D
+
+Website bán **thiệp/quà tặng số cá nhân hóa** (tỏ tình, kỷ niệm, sinh nhật, Valentine, 8/3 & 20/10, 19/11, Lễ Tết & Noel). Khách chọn mẫu, nhập tên – lời chúc – ảnh, thanh toán qua **VietQR**, hệ thống tự xác nhận qua webhook **SePay** và trả về một đường link riêng để gửi người nhận.
+
+- **Framework**: Next.js 14 (App Router), chỉ dùng cho API, trang chính sách, trang admin và route chia sẻ.
+- **Giao diện mẫu**: mỗi template là một file HTML tĩnh độc lập (Canvas / Three.js / CSS 3D).
+- **Dữ liệu**: Supabase (PostgreSQL), gọi qua REST bằng service role key, không dùng SDK.
+- **Triển khai**: Vercel (kèm cron dọn đơn chờ hằng ngày).
+
+## Bắt Đầu Nhanh
+
+Yêu cầu: Node.js 18+.
+
+```bash
+npm install
+# Tạo file .env.local theo bảng "Biến Môi Trường" bên dưới
+npm run dev        # http://localhost:3000
+```
+
+| Lệnh | Việc làm |
+|---|---|
+| `npm run dev` | Đồng bộ nguồn vào `public/` (bản gốc, chưa mã hóa) rồi chạy `next dev` ở cổng 3000 |
+| `npm run build` | Đồng bộ + **bảo vệ** `public/` (minify, obfuscate, domain lock) rồi `next build` |
+| `npm start` | Chạy bản build production ở cổng 3000 |
+| `node scripts/sync-public.js --protect --verbose` | Chạy riêng bước bảo vệ để kiểm tra kết quả |
+
+Không có Supabase vẫn xem được trang chủ và các template; chỉ các API tạo/kiểm tra đơn sẽ lỗi.
+
+## Cấu Trúc Thư Mục
+
+```
+index.html               Trang chủ (catalog, tạo thiệp, thanh toán): file nguồn
+templates-catalog.js     Danh mục sự kiện & mẫu: id, giá, engineUrl, preset… (dùng chung client + server)
+templates/<sự-kiện>/<mẫu>/index.html   Từng template quà tặng (+ assets/, models/ nếu có)
+templates/_starter-template/           Khung mẫu để bắt đầu template mới
+shared/                  Script dùng chung: payment-qr-kit.js (VietQR), tiktok-mode.js, ảnh mẫu
+public/                  ⚠️ Sinh tự động từ các mục trên, KHÔNG sửa trực tiếp
+app/
+  route.js               Phục vụ trang chủ (/)
+  api/…                  API đơn hàng, thanh toán, đánh giá, khiếu nại, admin
+  q/[orderCode]/         Link chia sẻ quà theo mã đơn (kèm OG preview)
+  hieuadmin/             Trang quản trị
+  ho-tro/, chinh-sach-*/, dieu-khoan-dich-vu/, …   Trung tâm hỗ trợ & trang pháp lý
+components/, lib/        Layout trang pháp lý, auth admin, tiện ích đơn hàng, cấu hình pháp lý
+scripts/sync-public.js   Đồng bộ + bảo vệ mã nguồn vào public/
+supabase_schema.sql      Schema DB: orders, complaints, reviews, feature_ideas
+```
+
+**Quy tắc quan trọng:** luôn sửa file nguồn trong `templates/`, `shared/`, `index.html`, `templates-catalog.js`. Các mục `public/templates`, `public/shared`, `public/home.html`, `public/templates-catalog.js` bị ghi đè mỗi lần chạy `dev`/`build`.
+
+## Luồng Đơn Hàng
+
+1. Khách tùy chỉnh template → `POST /api/create-order` tạo đơn chờ thanh toán. Giá lấy từ `templates-catalog.js` theo `templateId` (dự phòng `PRICE_VND`), trả về `qrUrl` VietQR.
+2. Khách chuyển khoản → SePay gọi `POST /api/sepay-webhook` (xác thực bằng `SEPAY_API_KEY`) → đơn chuyển `PAID`.
+3. Trang thanh toán poll `GET /api/check-order?code=…`, và kiểm tra lại ngay khi người dùng quay về tab.
+4. Người nhận mở `/q/<ORDER_CODE>` hoặc `templates/…/index.html?id=<ORDER_CODE>` để xem quà.
+5. Cron Vercel `GET /api/cleanup-pending` (03:00 UTC hằng ngày, xác thực bằng `CRON_SECRET`) dọn đơn chờ quá hạn.
+
+API khác: `update-order`, `delete-order`, `download-qr` (proxy tải ảnh QR cùng origin), `og` (ảnh preview), `reviews`, `ideas`, `submit-complaint`, và nhóm `admin/*` (header `x-admin-key`).
+
+## Biến Môi Trường
+
+Khai báo trong `.env.local` khi chạy local và trong **Vercel → Settings → Environment Variables** khi deploy. Không commit file `.env*` (đã có trong `.gitignore`).
+
+| Biến | Bắt buộc | Ý nghĩa |
+|---|---|---|
+| `BANK_ID`, `ACCOUNT_NO`, `ACCOUNT_NAME` | ✅ | Tài khoản ngân hàng nhận tiền, dùng để tạo mã VietQR |
+| `PRICE_VND` | | Giá mặc định khi template không khai báo `price` (mặc định 29000) |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | ✅ | Kết nối Supabase (chỉ dùng phía server) |
+| `SEPAY_API_KEY` | ✅ | Xác thực webhook SePay; cũng là mật khẩu admin nếu không đặt `ADMIN_PASSWORD` |
+| `ADMIN_PASSWORD` | | Mật khẩu riêng cho trang/API admin |
+| `CRON_SECRET` | ✅ (prod) | Bảo vệ endpoint cron dọn đơn |
+| `ALLOWED_DOMAINS`, `NEXT_PUBLIC_SITE_URL`, `SITE_URL` | | Tên miền thêm vào danh sách domain lock khi build (phân tách bằng dấu phẩy, hỗ trợ `*.domain`) |
+| `STRICT_DOMAIN_LOCK=1` | | Không cho chạy trên `*.vercel.app`, chỉ domain chính thức |
+
+> ⚠️ Nếu không đặt cả `ADMIN_PASSWORD` lẫn `SEPAY_API_KEY`, các API admin sẽ **không yêu cầu mật khẩu**. Luôn đặt ít nhất một trong hai biến này trên production.
+
+## Cài Đặt Supabase
+
+1. Tạo project Supabase → **SQL Editor** → chạy toàn bộ `supabase_schema.sql`.
+2. Lấy `Project URL` và key `service_role` trong **Project Settings → API**, điền vào biến môi trường.
+
+## Bảo Vệ Mã Nguồn Khi Build
+
+`npm run build` (hoặc cờ `--protect` / `SYNC_PROTECT=1`) xử lý các file trong `public/`:
+
+- tách `<script>` inline ra file `_s<N>.min.js`, xóa comment, minify HTML/CSS;
+- chạy Terser rồi obfuscate toàn bộ JS;
+- chèn **domain lock**: chỉ chạy trên localhost, domain chính thức, domain trong biến môi trường và `*.vercel.app` (trừ khi bật strict);
+- chặn F12 / Ctrl+U / chuột phải ở trang chủ.
+
+Lỗi chỉ xuất hiện trên production thường đến từ bước này: tái hiện ở local bằng `npm run build && npm start`.
+
+## Thêm Template Mới
+
+1. Copy `templates/_starter-template/` sang `templates/<sự-kiện>/<ten-mau>/`.
+2. Đặt `appState.templateId` trong `index.html` của mẫu.
+3. Thêm một mục vào mảng sự kiện tương ứng trong `templates-catalog.js`, với **`id` trùng khớp** `templateId` cùng `title`, `subtitle`, `price`, `oldPrice`, `engineUrl`, `features`, `preset`, `previewEmoji`, `previewGradient`…
+4. Tuân thủ toàn bộ phần **Tiêu Chuẩn** bên dưới (layout PC/mobile, âm thanh, VietQR, nội dung trung tính).
+5. Kiểm tra catalog load được:
+   ```bash
+   node -e "require('./templates-catalog.js'); console.log(globalThis.TEMPLATES_CATALOG.length)"
+   ```
+   rồi chạy `npm run dev` và thử cả trên màn hình điện thoại.
+
+Quy chuẩn hiệu ứng 3D chi tiết: [.agents/rules/3d-visual.md](.agents/rules/3d-visual.md).
+
+## Triển Khai (Vercel)
+
+Kết nối repo với Vercel, điền biến môi trường rồi deploy; `vercel.json` đã cấu hình lệnh build và cron. Trên SePay, trỏ webhook về `https://<domain>/api/sepay-webhook` với API Key trùng `SEPAY_API_KEY`.
+
+---
+
+## Tiêu Chuẩn Thiết Kế & Phát Triển Template Mới
+
+> Một số template tham chiếu trực tiếp số mục trong phần này (ví dụ “README §4.3”), vì vậy hãy giữ nguyên cách đánh số khi chỉnh sửa.
 
 Tài liệu quy chuẩn bắt buộc áp dụng cho mọi template quà tặng cá nhân hóa trong dự án (`templates/<category>/<template-name>/index.html`) nhằm đảm bảo giao diện tinh gọn, trải nghiệm mượt trên cả **PC** và **Điện thoại**, nội dung tự nhiên cho mọi đối tượng người dùng.
 
 ---
 
-## 1. Bố Trí Vị Trí Button & Hiển Thị Text Trên PC vs Điện Thoại
+### 1. Bố Trí Vị Trí Button & Hiển Thị Text Trên PC vs Điện Thoại
 
-### 1.1. Cụm HUD Góc Trên Bên Phải (`.top-right-group`)
+#### 1.1. Cụm HUD Góc Trên Bên Phải (`.top-right-group`)
 - **Trên PC (`> 768px`)**:
   - Sắp xếp **theo chiều ngang** (`flex-direction: row; align-items: center; gap: 8px;`).
   - Hiển thị đầy đủ **icon + text** ngắn gọn (ví dụ: `🔄 Xem Lại`, `🔊 Âm Thanh`).
@@ -16,13 +131,13 @@ Tài liệu quy chuẩn bắt buộc áp dụng cho mọi template quà tặng c
   - Các nút chức năng phụ bên phải (**Loa / Âm thanh**, **Xem lại / Refresh**, chuyển chế độ phụ) **chỉ hiển thị icon**, **ẩn toàn bộ text nhãn** (`.hud-btn-label { display: none; }`) với kích thước nút tròn/vuông gọn (`width: 38px; height: 38px; padding: 0; justify-content: center;`) để không che mất sân khấu chính.
   - Mọi pill thông báo phụ (ví dụ: nút gợi ý bật âm thanh) phải tính `top` đủ thấp để không đè lên hàng nút xếp dọc.
 
-### 1.2. Cụm Dock Ở Dưới & Hướng Dẫn Tương Tác
+#### 1.2. Cụm Dock Ở Dưới & Hướng Dẫn Tương Tác
 - Nút chính ở dưới (`.bottom-dock`) dùng pill kính mờ độ tương phản cao (`--glass-bg` tối + viền sáng) để luôn đọc rõ ngay cả khi nền dưới là tuyết trắng hoặc hiệu ứng sáng.
 - Các dòng gợi ý tương tác (nếu có) đặt **phía trên** `.bottom-dock`, căn khoảng cách an toàn trên cả PC và Mobile, **tuyệt đối không để đè lên nút bấm**.
 
 ---
 
-## 2. Lược Bỏ Text Không Cần Thiết (Đặc Biệt Trên Điện Thoại)
+### 2. Lược Bỏ Text Không Cần Thiết (Đặc Biệt Trên Điện Thoại)
 
 - **Nút chuyển ảnh / điều hướng slide trong Gallery**:
   - **Chỉ hiện mũi tên** (`‹` / `›` hoặc icon mũi tên), **không hiện text** `"Ảnh Trước"`, `"Ảnh Sau"`.
@@ -36,7 +151,7 @@ Tài liệu quy chuẩn bắt buộc áp dụng cho mọi template quà tặng c
 
 ---
 
-## 3. Nội Dung Tâm Thư, Lời Chúc & Nhãn Trung Tính 100%
+### 3. Nội Dung Tâm Thư, Lời Chúc & Nhãn Trung Tính 100%
 
 Toàn bộ văn bản mặc định trong template phải dùng **danh xưng trung tính, tự nhiên**, phù hợp cho mọi trường hợp (nữ gửi nam, nam gửi nữ, bạn bè, người thân):
 
@@ -53,7 +168,7 @@ Toàn bộ văn bản mặc định trong template phải dùng **danh xưng tru
 
 ---
 
-## 4. Quy Chuẩn Kỹ Thuật Chung Khi Đăng Ký, Âm Thanh & Thanh Toán Template
+### 4. Quy Chuẩn Kỹ Thuật Chung Khi Đăng Ký, Âm Thanh & Thanh Toán Template
 
 1. **Dropdown `<select>` trên giao diện tối**: Luôn khai báo `color-scheme: dark;` và đặt `option { background: #0f172a; color: #f8fafc; }` để không bị chữ trắng trên nền trắng khi mở dropdown trên PC Windows/Chrome.
 2. **Khi mở file demo, âm thanh luôn được bật mặc định**:

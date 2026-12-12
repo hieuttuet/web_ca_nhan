@@ -78,6 +78,14 @@
     </div>
   </div>
 
+  <!-- Thanh tiến trình 5 màn -->
+  <div id="story-progress-row" class="story-progress-row hidden" aria-hidden="true">
+    <div class="story-dots">
+      <span class="story-dot"></span><span class="story-dot"></span><span class="story-dot"></span><span class="story-dot"></span><span class="story-dot"></span>
+    </div>
+    <span id="story-step-label" class="story-step-label"></span>
+  </div>
+
   <!-- 3D Photo Frame Zoom HUD -->
   <div id="frame-zoom-hud" class="frame-zoom-hud hidden">
     <button type="button" id="btn-frame-prev" class="hud-btn" style="padding:6px 11px;">‹ Ảnh trước</button>
@@ -91,7 +99,7 @@
       ⏳ Đang tải mô hình 3D (GLB)...
     </div>
     <div id="magic-hint-pill" class="magic-hint-pill">
-      ❄️ Chạm quả cầu hoặc lắc điện thoại để khởi động phép thuật...
+      <span class="hint-hand" aria-hidden="true">👆</span><span id="magic-hint-text">Chạm quả cầu hoặc lắc điện thoại để đánh thức phép thuật</span>
     </div>
   </div>
 
@@ -118,36 +126,73 @@
     </div>
   </div>
 
-  <!-- GIFT LETTER & MEMORY PHOTO MODAL -->
-  <div id="modal-gift" class="modal-backdrop hidden">
-    <div class="gift-card-shell">
-      <button type="button" class="modal-close-corner" id="btn-close-gift" aria-label="Đóng">✕</button>
-      <div class="gift-badge">✨ Phép Thuật Đêm Giáng Sinh ✨</div>
-      <div id="gift-card-title" class="gift-heading">Gửi Minh Khuê Yêu Thương</div>
-
-      <div class="gift-wish-box">
-        <div id="gift-wish-display" class="gift-wish-text">
-          Chúc bạn một mùa Giáng Sinh ấm áp, an lành và một năm mới ngập tràn niềm vui, hạnh phúc bên những người thân yêu!
-        </div>
-        <div id="gift-sign-display" class="gift-sign">Thương gửi, Minh Khang ♥</div>
+  <!-- MÀN 1: THƯ MỜI MỞ QUÀ -->
+  <div id="story-intro" class="story-intro intro-story-overlay">
+    <div class="story-intro-snow" aria-hidden="true"></div>
+    <div class="story-intro-inner">
+      <p class="story-intro-kicker">Một món quà Giáng Sinh dành cho</p>
+      <h1 id="story-intro-name" class="story-intro-name"></h1>
+      <div class="story-envelope" aria-hidden="true">
+        <div class="env-back"></div>
+        <div class="env-card"><span class="env-card-top">❄ ✦ ❄</span><span class="env-card-text">Merry Christmas</span></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal">❄</div>
       </div>
+      <p id="story-intro-from" class="story-intro-from hidden"></p>
+      <button type="button" id="btn-story-open" class="story-open-btn" disabled>⏳ Đang chuẩn bị quà…</button>
+      <p class="story-intro-tip">🔊 Bật âm thanh để trọn vẹn khoảnh khắc</p>
+    </div>
+  </div>
+  <div id="story-flash" class="story-flash" aria-hidden="true"></div>
 
-      <div id="gift-photo-box" class="gift-photo-box hidden">
-        <img id="gift-photo-img" src="" alt="Ảnh kỷ niệm Giáng Sinh" />
-        <div id="gift-photo-nav" class="gift-photo-nav hidden">
-          <button type="button" id="btn-gift-prev" class="gift-photo-arrow" aria-label="Ảnh trước">‹</button>
-          <span id="gift-photo-counter">Ảnh 1 / 1</span>
-          <button type="button" id="btn-gift-next" class="gift-photo-arrow" aria-label="Ảnh sau">›</button>
+  <!-- MÀN 4: LÁ THƯ GIẤY (lời chúc + ảnh kỷ niệm) -->
+  <div id="modal-gift" class="modal-backdrop letter-backdrop hidden">
+    <div class="letter-stage">
+      <div class="letter-seal" aria-hidden="true">❄</div>
+      <button type="button" class="modal-close-corner letter-close" id="btn-close-gift" aria-label="Đóng">✕</button>
+      <div class="letter-paper">
+        <div id="letter-page-wish" class="letter-page is-active">
+          <div class="letter-kicker">Phép Thuật Đêm Giáng Sinh</div>
+          <div id="gift-card-title" class="letter-heading">Gửi Bạn Yêu Thương</div>
+          <div class="letter-divider" aria-hidden="true">❄ ✦ ❄</div>
+          <div id="gift-wish-display" class="letter-wish"></div>
+          <div id="gift-sign-display" class="letter-sign">Thương gửi ♥</div>
+        </div>
+        <div id="letter-page-photos" class="letter-page">
+          <div class="letter-kicker">Kỷ Niệm Gửi Kèm</div>
+          <div class="letter-heading letter-heading-sm">Những khoảnh khắc của chúng mình</div>
+          <div id="gift-photo-box" class="polaroid-stack hidden">
+            <div id="gift-polaroid" class="polaroid">
+              <span class="polaroid-tape" aria-hidden="true"></span>
+              <img id="gift-photo-img" src="" alt="Ảnh kỷ niệm Giáng Sinh" />
+              <div class="polaroid-caption">Merry Christmas ❄</div>
+            </div>
+            <div id="gift-photo-nav" class="gift-photo-nav hidden">
+              <button type="button" id="btn-gift-prev" class="gift-photo-arrow" aria-label="Ảnh trước">‹</button>
+              <span id="gift-photo-counter">Ảnh 1 / 1</span>
+              <button type="button" id="btn-gift-next" class="gift-photo-arrow" aria-label="Ảnh sau">›</button>
+            </div>
+          </div>
+        </div>
+        <div id="letter-pager" class="letter-pager hidden">
+          <div class="letter-dots" aria-hidden="true"><span class="active"></span><span></span></div>
+          <button type="button" id="btn-letter-flip" class="letter-flip-btn">📷 Ảnh kỷ niệm ›</button>
         </div>
       </div>
-
-      <button type="button" class="btn-primary-dock" style="width:100%;" id="btn-back-to-globe">
-        🔮 Ngắm Quả Cầu Tuyết 3D
-      </button>
+      <button type="button" class="btn-primary-dock letter-back-btn" id="btn-back-to-globe">❄️ Quay lại quả cầu</button>
       <a id="gift-remake-cta" class="gift-remake-cta hidden" href="index.html?create=1">
         🎁 Bạn cũng muốn tặng ai đó? Tạo quả cầu của riêng bạn →
       </a>
     </div>
+  </div>
+
+  <!-- MÀN 5: LỜI CHÚC CUỐI -->
+  <div id="finale-star" class="finale-star" aria-hidden="true"></div>
+  <div id="finale-title" class="finale-title hidden" aria-live="polite">
+    <div class="finale-kicker">✨ Merry Christmas ✨</div>
+    <div id="finale-name" class="finale-name">Giáng Sinh an lành!</div>
+    <div id="finale-from" class="finale-from"></div>
   </div>
 
   <!-- CREATOR STUDIO MODAL -->
@@ -1598,9 +1643,9 @@
       scene.add(fwPoints);
       let fwLife = 0;
 
-      function launchMagicCelebration() {
+      function launchMagicCelebration(customCenters, speedScale = 1) {
         fwLife = 1.0;
-        const centers = [
+        const centers = customCenters || [
           new THREE.Vector3(-2.6, 2.0, 0.4),
           new THREE.Vector3(2.6, 2.2, 0.4),
           new THREE.Vector3(0.0, 2.9, -0.3)
@@ -1612,7 +1657,7 @@
           fwPos[i * 3 + 2] = c.z;
           const th = Math.random() * Math.PI * 2;
           const ph = Math.acos(2 * Math.random() - 1);
-          const spd = 1.2 + Math.random() * 2.2;
+          const spd = (1.2 + Math.random() * 2.2) * speedScale;
           fwVel[i].set(
             spd * Math.sin(ph) * Math.cos(th),
             spd * Math.sin(ph) * Math.sin(th),
@@ -1699,7 +1744,7 @@
       let perfTime = 0;
       let perfChecked = false;
       function monitorPerformance(rawDt) {
-        if (perfChecked || document.hidden || clock.elapsedTime < 1.5) return;
+        if (perfChecked || storyIntroOpen || document.hidden || clock.elapsedTime < 1.5) return;
         perfFrames++;
         perfTime += rawDt;
         if (perfTime < 3) return;
@@ -1715,11 +1760,316 @@
       updateResponsiveLayout();
       window.addEventListener('resize', updateResponsiveLayout);
 
+      // =========================================================================
+      // 6B. KỊCH BẢN 5 MÀN: Thư mời → Đánh thức → Mở quà → Lá thư → Lời chúc cuối
+      // =========================================================================
+      const storyParams = new URLSearchParams(window.location.search);
+      const IS_PREVIEW = /[?&]preview=1(?:&|$)/.test(window.location.search);
+      // Không hiện thư mời khi xem thử thu nhỏ, đang tạo quà hoặc đang sửa quà sau mua
+      const SKIP_STORY_INTRO = IS_PREVIEW || storyParams.get('create') === '1' || !!storyParams.get('edit_token');
+      const STORY_STEPS = ['Thư mời', 'Đánh thức quả cầu', 'Mở hộp quà', 'Đọc thư', 'Lời chúc cuối'];
+      let storyStep = 0;
+      let storyIntroOpen = !SKIP_STORY_INTRO;
+      let finaleShown = false;
+      let letterFromGift = false;
+      let giftBurstDone = false;
+      let autoMagicTimer = null;
+      let finaleTimer = null;
+
+      // Camera kể chuyện: lùi xa lúc thư mời, tiến lại khi lắc cầu, lướt tới hộp quà khi mở
+      let camDolly = storyIntroOpen ? 4.2 : 0;
+      let camDollyTarget = camDolly;
+      let camDollyRate = 6;
+      const CAM_FOCUS_HOME = new THREE.Vector3(0, 0.15, 0);
+      const camFocus = CAM_FOCUS_HOME.clone();
+      const camFocusTarget = CAM_FOCUS_HOME.clone();
+      const giftWorldPos = new THREE.Vector3();
+      const letterFrom = new THREE.Vector3();
+      const letterTo = new THREE.Vector3();
+
+      if (storyIntroOpen) {
+        document.querySelectorAll('.fairy-bulb').forEach((b) => b.classList.add('is-off'));
+      } else {
+        document.getElementById('story-intro').classList.add('hidden');
+      }
+
+      function setStoryStep(n) {
+        storyStep = n;
+        const row = document.getElementById('story-progress-row');
+        if (!row) return;
+        row.classList.toggle('hidden', n <= 0 || IS_PREVIEW);
+        row.querySelectorAll('.story-dot').forEach((d, i) => {
+          d.classList.toggle('done', i < n - 1);
+          d.classList.toggle('active', i === n - 1);
+        });
+        if (n > 0) document.getElementById('story-step-label').textContent = `${n}/5 · ${STORY_STEPS[n - 1]}`;
+      }
+
+      function vibrate(pattern) {
+        try {
+          if (navigator.vibrate) navigator.vibrate(pattern);
+        } catch (e) {}
+      }
+
+      function restartAnimation(el, cls) {
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      }
+
+      // Cột sáng vàng bốc lên từ lòng hộp quà
+      function createBeamTexture() {
+        const c = document.createElement('canvas');
+        c.width = 8;
+        c.height = 128;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 0, 128);
+        g.addColorStop(0, 'rgba(255, 251, 235, 0)');
+        g.addColorStop(0.55, 'rgba(254, 240, 138, 0.45)');
+        g.addColorStop(1, 'rgba(255, 251, 235, 1)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 8, 128);
+        return new THREE.CanvasTexture(c);
+      }
+      const giftBeamGeo = new THREE.CylinderGeometry(0.42, 0.17, 1.9, 24, 1, true);
+      giftBeamGeo.translate(0, 0.95, 0);
+      const giftBeamMat = new THREE.MeshBasicMaterial({
+        map: createBeamTexture(),
+        color: 0xfde68a,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      const giftBeam = new THREE.Mesh(giftBeamGeo, giftBeamMat);
+      giftBeam.position.y = 0.12;
+      giftBoxGroup.add(giftBeam);
+
+      // Lá thư 3D bay ra khỏi hộp quà
+      function createEnvelopeTexture(name) {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 344;
+        const ctx = c.getContext('2d');
+        const body = ctx.createLinearGradient(0, 0, 0, 344);
+        body.addColorStop(0, '#fffaf0');
+        body.addColorStop(1, '#f1deb5');
+        ctx.fillStyle = body;
+        ctx.fillRect(6, 6, 500, 332);
+        ctx.strokeStyle = 'rgba(180, 83, 9, 0.55)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(20, 20, 472, 304);
+        ctx.fillStyle = '#b91c1c';
+        ctx.beginPath();
+        ctx.moveTo(6, 6);
+        ctx.lineTo(506, 6);
+        ctx.lineTo(256, 188);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        const seal = ctx.createRadialGradient(244, 176, 4, 256, 188, 40);
+        seal.addColorStop(0, '#fde68a');
+        seal.addColorStop(0.6, '#d97706');
+        seal.addColorStop(1, '#92400e');
+        ctx.fillStyle = seal;
+        ctx.beginPath();
+        ctx.arc(256, 188, 38, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#7c2d12';
+        ctx.font = 'bold 38px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('❄', 256, 190);
+        const label = name ? `Gửi ${name}` : 'Gửi bạn';
+        fitCanvasFont(ctx, label, '700', 50, '"Dancing Script", cursive', 430, 24);
+        ctx.fillStyle = '#991b1b';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(label, 256, 292);
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+      const flyLetterMat = new THREE.MeshBasicMaterial({
+        transparent: true,
+        opacity: 0,
+        side: THREE.DoubleSide,
+        depthTest: false,
+        depthWrite: false,
+        toneMapped: false
+      });
+      const flyLetter = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.42), flyLetterMat);
+      flyLetter.renderOrder = 999;
+      flyLetter.visible = false;
+      scene.add(flyLetter);
+
+      function resetGiftSequenceVisuals() {
+        giftOpenProgress = 0;
+        giftBurstDone = false;
+        giftLidPivot.rotation.x = 0;
+        giftLidPivot.position.y = 0.17;
+        giftBoxGroup.rotation.z = 0;
+        giftBoxGroup.position.y = giftBaseY;
+        flyLetter.visible = false;
+        flyLetterMat.opacity = 0;
+      }
+
+      // Màn 3: hộp quà rung → nắp bung → cột sáng → lá thư bay tới trước mắt → lóe sáng mở thư
+      function updateGiftOpeningSequence(T, t) {
+        giftBoxGroup.rotation.z = T < 0.8 ? Math.sin(T * 42) * 0.075 * (1 - T / 0.8) : 0;
+
+        const lidP = THREE.MathUtils.clamp((T - 0.75) / 0.5, 0, 1);
+        const lidE = 1 - Math.pow(1 - lidP, 3);
+        giftLidPivot.rotation.x = -lidE * 2.2;
+        giftLidPivot.position.y = 0.17 + Math.sin(lidP * Math.PI) * 0.32;
+        giftBoxGroup.position.y = giftBaseY + Math.sin(THREE.MathUtils.clamp(T / 1.3, 0, 1) * Math.PI) * 0.12;
+        giftOpenProgress = lidE;
+
+        if (T >= 0.8 && !giftBurstDone) {
+          giftBurstDone = true;
+          giftBoxGroup.getWorldPosition(giftWorldPos);
+          launchMagicCelebration([giftWorldPos.clone().add(new THREE.Vector3(0, 0.35, 0))], 0.55);
+          audio.playSleighBells();
+          vibrate(60);
+        }
+
+        const beamP = THREE.MathUtils.clamp((T - 0.8) / 0.5, 0, 1);
+        giftBeamMat.opacity = beamP * (0.36 + 0.1 * Math.sin(t * 10));
+        giftBeam.scale.set(1, 0.15 + beamP * 0.85, 1);
+
+        const letP = THREE.MathUtils.clamp((T - 1.05) / 1.25, 0, 1);
+        if (letP > 0) {
+          const e = letP * letP * (3 - 2 * letP);
+          giftBoxGroup.getWorldPosition(letterFrom);
+          letterFrom.y += 0.3;
+          camera.getWorldDirection(letterTo);
+          letterTo.multiplyScalar(1.7).add(camera.position);
+          flyLetter.position.lerpVectors(letterFrom, letterTo, e);
+          flyLetter.position.y += Math.sin(letP * Math.PI) * 0.75;
+          flyLetter.quaternion.copy(camera.quaternion);
+          flyLetter.rotateZ((1 - e) * Math.PI * 2);
+          flyLetter.scale.setScalar(0.35 + e * 0.75);
+          flyLetterMat.opacity = Math.min(1, letP * 5);
+          flyLetter.visible = true;
+        }
+
+        if (T >= 2.35) {
+          restartAnimation(document.getElementById('story-flash'), 'is-on');
+          flyLetter.visible = false;
+          globePhase = 'revealed';
+          openGiftModal();
+        }
+      }
+
+      // Màn 1: thư mời
+      function prepareStoryIntro() {
+        const nameEl = document.getElementById('story-intro-name');
+        const fromEl = document.getElementById('story-intro-from');
+        const btn = document.getElementById('btn-story-open');
+        nameEl.textContent = appState.receiver || 'Bạn';
+        fromEl.textContent = appState.sender ? `Từ ${appState.sender}, gửi kèm tất cả yêu thương ♥` : '';
+        fromEl.classList.toggle('hidden', !appState.sender);
+        btn.disabled = false;
+        btn.textContent = '🎁 Mở Quà';
+      }
+
+      function hideStoryIntro() {
+        storyIntroOpen = false;
+        document.getElementById('story-intro').classList.add('hidden');
+        document.querySelectorAll('.fairy-bulb.is-off').forEach((b) => b.classList.remove('is-off'));
+        camDolly = 0;
+        camDollyTarget = 0;
+      }
+
+      function scheduleAutoMagic(delayMs) {
+        clearTimeout(autoMagicTimer);
+        autoMagicTimer = setTimeout(() => {
+          const modalOpen = !document.getElementById('modal-creator').classList.contains('hidden');
+          if (globePhase === 'intro' && !storyIntroOpen && !modalOpen) triggerMagicGlobe();
+        }, delayMs);
+      }
+
+      function openStoryEnvelope() {
+        if (!storyIntroOpen) return;
+        storyIntroOpen = false;
+        audio.tryAutoStart();
+        audio.playSleighBells();
+        requestGyroIfNeeded();
+        vibrate(30);
+        const el = document.getElementById('story-intro');
+        el.classList.add('is-open');
+        setTimeout(() => el.classList.add('is-leaving'), 1000);
+        setTimeout(() => el.classList.add('hidden'), 2200);
+        // Dây đèn bật sáng lần lượt, camera từ từ tiến lại gần quả cầu
+        document.querySelectorAll('.fairy-bulb.is-off').forEach((b, i) => {
+          setTimeout(() => b.classList.remove('is-off'), 700 + i * 90);
+        });
+        setTimeout(() => {
+          camDollyRate = 1.3;
+          camDollyTarget = 0;
+        }, 800);
+        setTimeout(() => { camDollyRate = 6; }, 4200);
+        setStoryStep(2);
+        setTimeout(() => document.getElementById('magic-hint-wrap').classList.remove('hidden'), 1800);
+        // Người xem chưa thao tác: tự khởi động phép thuật
+        scheduleAutoMagic(appState.isViewerMode ? 7500 : 4800);
+      }
+      document.getElementById('btn-story-open').addEventListener('click', openStoryEnvelope);
+
+      // Màn 5: lời chúc cuối
+      function startFinale() {
+        if (finaleShown || !document.getElementById('modal-gift').classList.contains('hidden')) return;
+        finaleShown = true;
+        setStoryStep(5);
+        document.getElementById('gift-tap-banner').classList.add('hidden');
+        document.getElementById('magic-hint-wrap').classList.add('hidden');
+        camDollyRate = 1.1;
+        camDollyTarget = 0.7;
+        launchMagicCelebration();
+        setTimeout(() => launchMagicCelebration(), 1400);
+        audio.playMagicChime();
+        vibrate([30, 60, 30]);
+        document.getElementById('finale-name').textContent = appState.receiver
+          ? `Giáng Sinh an lành, ${appState.receiver}!`
+          : 'Giáng Sinh an lành!';
+        document.getElementById('finale-from').textContent = appState.sender
+          ? `Món quà nhỏ từ ${appState.sender} ♥`
+          : 'Chúc bạn một mùa lễ thật ấm áp ♥';
+        document.getElementById('finale-title').classList.remove('hidden');
+        restartAnimation(document.getElementById('finale-star'), 'run');
+        // Lời chúc tự mờ đi, camera trở về vị trí cũ
+        clearTimeout(finaleTimer);
+        finaleTimer = setTimeout(() => {
+          hideFinale();
+          if (!photoHintShown && (appState.framePhoto || hasGiftPhotos())) {
+            photoHintShown = true;
+            showMagicHint('📷 Chạm vào khung ảnh trong quả cầu để ngắm ảnh rõ hơn', 4500);
+          }
+        }, 7000);
+      }
+
+      function hideFinale() {
+        clearTimeout(finaleTimer);
+        document.getElementById('finale-title').classList.add('hidden');
+        camDollyRate = 2.5;
+        camDollyTarget = 0;
+      }
+
+
       function triggerMagicGlobe() {
+        if (storyIntroOpen) return;
         audio.tryAutoStart();
         if (globePhase === 'intro' || globePhase === 'revealed') {
           globePhase = 'swirl';
           phaseTimer = 0;
+          clearTimeout(autoMagicTimer);
+          hideFinale();
+          resetGiftSequenceVisuals();
+          setStoryStep(2);
+          vibrate([40, 30, 70]);
+          camDollyTarget = -0.55;
           shakeEnergy = 1.0;
           giftReady = false;
           giftOpenProgress = 0;
@@ -1744,6 +2094,13 @@
       }
 
       function resetToIntro() {
+        hideFinale();
+        finaleShown = false;
+        letterFromGift = false;
+        resetGiftSequenceVisuals();
+        camFocusTarget.copy(CAM_FOCUS_HOME);
+        camDollyTarget = 0;
+        if (!IS_PREVIEW) setStoryStep(2);
         globePhase = 'intro';
         phaseTimer = 0;
         shakeEnergy = 0;
@@ -1760,10 +2117,24 @@
 
       function open3DGiftBox() {
         if (!giftReady || globePhase === 'opening_gift') return;
+        if (!document.getElementById('modal-gift').classList.contains('hidden')) return;
         globePhase = 'opening_gift';
         phaseTimer = 0;
+        letterFromGift = true;
+        hideFinale();
+        if (photoZoomMode) setPhotoZoom(false);
+        resetGiftSequenceVisuals();
+        audio.tryAutoStart();
         audio.playMagicChime();
+        vibrate([20, 40, 20]);
         document.getElementById('gift-tap-banner').classList.add('hidden');
+        // Camera lướt về phía hộp quà
+        giftBoxGroup.getWorldPosition(giftWorldPos);
+        camFocusTarget.set(giftWorldPos.x * 0.6, THREE.MathUtils.lerp(0.15, giftWorldPos.y, 0.55), giftWorldPos.z * 0.35);
+        camDollyTarget = -1.8;
+        if (flyLetterMat.map) flyLetterMat.map.dispose();
+        flyLetterMat.map = createEnvelopeTexture(appState.receiver);
+        flyLetterMat.needsUpdate = true;
       }
 
       // Nâng cấp 3: Dynamic Atmosphere Switcher (Classic Warm / Cyber Ice / Golden Star)
@@ -2071,7 +2442,12 @@
         shakeEnergy *= 0.93;
         orbitRotY += (targetOrbitY - orbitRotY) * 0.1;
         orbitRotX += (targetOrbitX - orbitRotX) * 0.1;
-        camera.position.z += (targetCamZ - camera.position.z) * 0.1;
+        camDolly += (camDollyTarget - camDolly) * Math.min(1, dt * camDollyRate);
+        camera.position.z += (targetCamZ + camDolly - camera.position.z) * 0.1;
+        camFocus.lerp(camFocusTarget, Math.min(1, dt * 3.2));
+        camera.position.x += (camFocus.x * 0.45 - camera.position.x) * 0.08;
+        camera.position.y += (0.85 + camDolly * 0.18 + (camFocus.y - 0.15) * 0.3 - camera.position.y) * 0.08;
+        camera.lookAt(camFocus);
         glassShaderUniforms.uTime.value = t;
         auroraUniforms.uTime.value = t;
         pondUniforms.uTime.value = t;
@@ -2091,7 +2467,7 @@
 
         // Idea 5A: Spin Music-Box Wind-Up Key
         if (audio.enabled || globePhase !== 'intro') {
-          windUpKeyGroup.rotation.x += dt * 2.2;
+          windUpKeyGroup.rotation.x += dt * (globePhase === 'swirl' ? 9.5 : 2.2);
         }
 
         // Idea 3: Spiral Stardust Ribbons & Mini Fireworks
@@ -2173,16 +2549,14 @@
           globePhase = 'revealed';
           phaseTimer = 0;
           giftReady = true;
+          camDollyTarget = 0;
+          setStoryStep(3);
           document.getElementById('gift-tap-banner').classList.remove('hidden');
         } else if (globePhase === 'opening_gift') {
-          giftOpenProgress = Math.min(1, giftOpenProgress + dt * 2.2);
-          giftLidPivot.rotation.x = -giftOpenProgress * 2.1;
-          giftBoxGroup.position.y = giftBaseY + Math.sin(giftOpenProgress * Math.PI) * 0.22;
-          if (giftOpenProgress >= 1 && document.getElementById('modal-gift').classList.contains('hidden')) {
-            openGiftModal();
-            globePhase = 'revealed';
-          }
+          updateGiftOpeningSequence(phaseTimer, t);
         }
+        // Cột sáng mờ dần khi không còn mở quà
+        if (globePhase !== 'opening_gift' && giftBeamMat.opacity > 0.001) giftBeamMat.opacity *= 0.9;
 
         // Glow pulse on miniature 3D gift when ready
         if (giftReady) {
@@ -2277,6 +2651,9 @@
         snowGeo.attributes.position.needsUpdate = true;
         snowGeo.attributes.color.needsUpdate = true;
 
+        // Thư mời đang che kín màn hình: chưa cần vẽ 3D (nhẹ máy, thư mời mượt hơn)
+        if (storyIntroOpen) return;
+
         // Two-pass real-time refraction render
         glassSphere.visible = false;
         renderer.setRenderTarget(refractRT);
@@ -2292,16 +2669,28 @@
       // =========================================================================
       let photoHintShown = false;
       function closeModal(id) {
-        document.getElementById(id).classList.add('hidden');
+        const el = document.getElementById(id);
+        const wasOpen = !el.classList.contains('hidden');
+        el.classList.add('hidden');
         if (id === 'modal-creator') restoreAudioAfterStudio();
-        if (id === 'modal-gift') {
-          if (!photoHintShown && (appState.framePhoto || (appState.photos && appState.photos.length))) {
+        if (id === 'modal-gift' && wasOpen) {
+          resetGiftSequenceVisuals();
+          camFocusTarget.copy(CAM_FOCUS_HOME);
+          camDollyTarget = 0;
+          if (letterFromGift && !finaleShown) {
+            // Đọc thư xong lần đầu → màn lời chúc cuối
+            setTimeout(startFinale, 450);
+            return;
+          }
+          if (finaleShown) {
+            setStoryStep(5);
+          } else if (giftReady) {
+            setStoryStep(3);
+          }
+          if (!photoHintShown && (appState.framePhoto || hasGiftPhotos())) {
             photoHintShown = true;
             setTimeout(() => showMagicHint('📷 Chạm vào khung ảnh trong quả cầu để ngắm ảnh rõ hơn', 4500), 600);
           }
-          giftOpenProgress = 0;
-          giftLidPivot.rotation.x = 0;
-          giftBoxGroup.position.y = giftBaseY;
         }
       }
 
@@ -2328,7 +2717,7 @@
       }
 
       // Hiện lời chúc dần từng chữ (~3 giây). Tôn trọng cài đặt giảm chuyển động của máy.
-      function revealWishText(el, text) {
+      function revealWishText(el, text, baseDelay = 0) {
         el.textContent = '';
         const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduceMotion || !text) {
@@ -2347,21 +2736,38 @@
           }
           const span = document.createElement('span');
           span.className = 'wish-word';
-          span.style.animationDelay = `${Math.round(idx * step)}ms`;
+          span.style.animationDelay = `${Math.round(baseDelay + idx * step)}ms`;
           span.textContent = p;
           el.appendChild(span);
           idx++;
         });
-        return Math.round(idx * step);
+        return Math.round(baseDelay + idx * step);
       }
 
       let giftOpenedOnce = false;
+      let letterPage = 0;
+      function hasGiftPhotos() {
+        return Array.isArray(appState.photos) && appState.photos.length > 0;
+      }
+
+      function setLetterPage(n) {
+        letterPage = Math.max(0, Math.min(hasGiftPhotos() ? 1 : 0, n));
+        document.getElementById('letter-page-wish').classList.toggle('is-active', letterPage === 0);
+        document.getElementById('letter-page-photos').classList.toggle('is-active', letterPage === 1);
+        document.querySelectorAll('#letter-pager .letter-dots span').forEach((d, i) => d.classList.toggle('active', i === letterPage));
+        document.getElementById('btn-letter-flip').textContent = letterPage === 0 ? '📷 Ảnh kỷ niệm ›' : '‹ Quay lại lá thư';
+        document.querySelector('#modal-gift .letter-paper').scrollTop = 0;
+      }
+      document.getElementById('btn-letter-flip').addEventListener('click', () => setLetterPage(letterPage === 0 ? 1 : 0));
+
       function openGiftModal() {
         giftOpenedOnce = true;
+        setStoryStep(4);
         document.getElementById('gift-card-title').textContent = appState.receiver
           ? `Gửi ${appState.receiver} Yêu Thương`
           : 'Gửi Bạn Yêu Thương';
-        const wishDuration = revealWishText(document.getElementById('gift-wish-display'), appState.wish || '');
+        // Chờ giấy mở ra (~0,65 giây) rồi mới hiện chữ
+        const wishDuration = revealWishText(document.getElementById('gift-wish-display'), appState.wish || '', 650);
         const signEl = document.getElementById('gift-sign-display');
         signEl.textContent = appState.sender ? `Thương gửi, ${appState.sender} ♥` : 'Thương gửi ♥';
         signEl.classList.remove('wish-sign-reveal');
@@ -2370,16 +2776,20 @@
         signEl.classList.add('wish-sign-reveal');
         appState.currentGiftPhotoIdx = 0;
         renderGiftPhoto();
+        document.getElementById('letter-pager').classList.toggle('hidden', !hasGiftPhotos());
+        setLetterPage(0);
         document.getElementById('modal-gift').classList.remove('hidden');
       }
 
       document.getElementById('btn-gift-prev').addEventListener('click', () => {
         appState.currentGiftPhotoIdx--;
         renderGiftPhoto();
+        restartAnimation(document.getElementById('gift-polaroid'), 'swap');
       });
       document.getElementById('btn-gift-next').addEventListener('click', () => {
         appState.currentGiftPhotoIdx++;
         renderGiftPhoto();
+        restartAnimation(document.getElementById('gift-polaroid'), 'swap');
       });
       document.getElementById('btn-close-gift').addEventListener('click', () => closeModal('modal-gift'));
       document.getElementById('btn-back-to-globe').addEventListener('click', () => closeModal('modal-gift'));
@@ -2389,14 +2799,17 @@
       function showMagicHint(text, ms) {
         const wrap = document.getElementById('magic-hint-wrap');
         const pill = document.getElementById('magic-hint-pill');
-        if (!wrap || !pill) return;
-        if (!hintTimer) pill.dataset.defaultText = pill.textContent;
+        const label = document.getElementById('magic-hint-text');
+        if (!wrap || !pill || !label) return;
+        if (!hintTimer) pill.dataset.defaultText = label.textContent;
         clearTimeout(hintTimer);
-        pill.textContent = text;
+        label.textContent = text;
+        pill.classList.add('no-hand');
         wrap.classList.remove('hidden');
         hintTimer = setTimeout(() => {
           hintTimer = null;
-          pill.textContent = pill.dataset.defaultText || pill.textContent;
+          label.textContent = pill.dataset.defaultText || label.textContent;
+          pill.classList.remove('no-hand');
           if (globePhase !== 'intro') wrap.classList.add('hidden');
         }, ms);
       }
@@ -2604,7 +3017,7 @@
 
       function autoPlayMagicIfIdle(delayMs) {
         setTimeout(() => {
-          if (globePhase === 'intro' && !userInteracted) triggerMagicGlobe();
+          if (globePhase === 'intro' && !userInteracted && !storyIntroOpen) triggerMagicGlobe();
         }, delayMs);
       }
 
@@ -2628,9 +3041,9 @@
         if (result.mode === 'recipient' || result.mode === 'edit') {
           appState.isViewerMode = result.mode === 'recipient';
           // Lời mời cá nhân hóa cho người nhận
-          document.getElementById('magic-hint-pill').textContent = appState.receiver
-            ? `❄️ ${appState.receiver} ơi, chạm vào quả cầu hoặc lắc điện thoại nhé...`
-            : '❄️ Chạm vào quả cầu hoặc lắc điện thoại nhé...';
+          document.getElementById('magic-hint-text').textContent = appState.receiver
+            ? `${appState.receiver} ơi, chạm vào quả cầu hoặc lắc điện thoại nhé!`
+            : 'Chạm vào quả cầu hoặc lắc điện thoại nhé!';
           // Lời mời tặng lại chỉ dành cho người nhận
           if (appState.isViewerMode) document.getElementById('gift-remake-cta').classList.remove('hidden');
           // Người nhận chưa biết thao tác: sau 7 giây tự khởi động phép thuật
@@ -2638,6 +3051,14 @@
         } else if (result.mode === 'default') {
           // Demo trên trang chủ / card xem thử: chạy ngay hiệu ứng tuyết tụ chữ để thu hút
           autoPlayMagicIfIdle(isPreview ? 900 : 1600);
+        }
+
+        // Màn 1 (thư mời) chỉ dành cho người nhận và bản xem thử đầy đủ
+        if (storyIntroOpen && ['recipient', 'default', 'demo'].includes(result.mode)) {
+          prepareStoryIntro();
+        } else {
+          if (storyIntroOpen) hideStoryIntro();
+          if (!IS_PREVIEW && result.mode !== 'expired') setStoryStep(2);
         }
       }
       init();

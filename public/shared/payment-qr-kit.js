@@ -433,6 +433,22 @@
         background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.45);
         color: #fef3c7; font-size: 0.8rem; line-height: 1.5;
       }
+      /* Đồng ý điều khoản trước khi thanh toán */
+      .pqk-terms {
+        display: flex; align-items: flex-start; gap: 9px; margin-bottom: 12px; padding: 9px 11px;
+        border-radius: 12px; text-align: left; cursor: pointer;
+        background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.16);
+        font-size: 0.76rem; color: #e2e8f0; line-height: 1.45;
+      }
+      .pqk-terms input {
+        flex: 0 0 auto; width: 18px; height: 18px; margin: 1px 0 0; cursor: pointer;
+        accent-color: #e11d48;
+      }
+      .pqk-terms a { color: #fde047; font-weight: 700; text-decoration: underline; }
+      .pqk-terms-hint {
+        flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
+        font-size: 0.74rem; color: #94a3b8; line-height: 1.35;
+      }
       .pqk-plan-actions { display: flex; gap: 8px; }
       .pqk-btn-cancel {
         flex: 0 0 auto; padding: 11px 16px; border-radius: 999px; cursor: pointer;
@@ -572,9 +588,20 @@
             ✨ Tặng kèm <b>Link tự chỉnh sửa nội dung & ảnh miễn phí 3 lần</b> ngay sau khi thanh toán (không cần đăng nhập).
           </div>
 
+          <label class="pqk-terms" for="pqk-terms-check">
+            <input type="checkbox" id="pqk-terms-check" />
+            <span>
+              Tôi đã đọc và đồng ý với
+              <a href="/dieu-khoan-dich-vu" target="_blank" rel="noopener">Điều khoản dịch vụ</a>,
+              <a href="/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách bảo mật</a> và
+              <a href="/chinh-sach-doi-tra-hoan-tien" target="_blank" rel="noopener">Chính sách hoàn tiền</a>.
+            </span>
+          </label>
+
           <div class="pqk-plan-actions">
             <button type="button" class="pqk-btn-cancel" id="pqk-btn-cancel-plan">Huỷ</button>
-            <button type="button" class="pqk-btn-pay-now" id="pqk-btn-confirm-plan">Thanh toán 39.000đ</button>
+            <div class="pqk-terms-hint" id="pqk-terms-hint">Tick ô đồng ý để hiện nút thanh toán</div>
+            <button type="button" class="pqk-btn-pay-now" id="pqk-btn-confirm-plan" style="display:none;">Thanh toán 39.000đ</button>
           </div>
         </div>
 
@@ -690,8 +717,10 @@
       });
     });
 
+    document.getElementById('pqk-terms-check').addEventListener('change', syncTermsConsentUI);
+
     document.getElementById('pqk-btn-confirm-plan').addEventListener('click', async () => {
-      if (!activeConfig) return;
+      if (!activeConfig || !isTermsAccepted()) return;
       const btn = document.getElementById('pqk-btn-confirm-plan');
       btn.disabled = true;
       btn.textContent = '⏳ Đang tạo mã VietQR...';
@@ -777,6 +806,27 @@
       const el = document.getElementById(id);
       if (el) el.style.display = id === stepId ? 'block' : 'none';
     });
+  }
+
+  function isTermsAccepted() {
+    const check = document.getElementById('pqk-terms-check');
+    return Boolean(check && check.checked);
+  }
+
+  // Chỉ hiện nút thanh toán khi khách đã tick đồng ý điều khoản
+  function syncTermsConsentUI() {
+    const accepted = isTermsAccepted();
+    const confirmBtn = document.getElementById('pqk-btn-confirm-plan');
+    const hint = document.getElementById('pqk-terms-hint');
+    if (confirmBtn) confirmBtn.style.display = accepted ? '' : 'none';
+    if (hint) hint.style.display = accepted ? 'none' : '';
+  }
+
+  // Mỗi lần mở bước chọn gói đều bỏ tick, bắt khách xác nhận lại (không ghi nhớ)
+  function resetTermsConsent() {
+    const check = document.getElementById('pqk-terms-check');
+    if (check) check.checked = false;
+    syncTermsConsentUI();
   }
 
   function refreshPlanSelectorUI() {
@@ -903,6 +953,8 @@
     document.getElementById('pqk-plan-modal-title').textContent =
       cfg.occasion || cfg.cardTitle || 'VIP - Món Quà Kỷ Niệm, Tình Yêu, Sinh Nhật';
 
+    resetTermsConsent();
+
     const gate = resolveSamplePhotoGate(cfg);
     activeSampleUploadCb = gate.onUpload;
 
@@ -938,6 +990,7 @@
         message: opts.message,
         planId,
         tipAmount,
+        termsAccepted: isTermsAccepted(),
         payload: opts.payload || {}
       })
     });

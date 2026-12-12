@@ -60,8 +60,22 @@ export async function GET(req) {
     };
 
     const listBaseUrl = `${supabaseUrl}/rest/v1/orders?order=created_at.desc&limit=${pageSize}&offset=${offset}${filterQuery}`;
+    const termsSelect = `${richSelect},terms_accepted_at,terms_version`;
+
+    // Ưu tiên lấy cả cột đồng ý điều khoản; DB chưa có 2 cột này thì dùng bộ cột cũ
+    let firstListRes = await fetch(`${listBaseUrl}&select=${termsSelect}`, {
+      headers: headersCount,
+      cache: 'no-store'
+    });
+    if (!firstListRes.ok) {
+      const termsErr = await firstListRes.text().catch(() => '');
+      if (isMissingColumnSchemaError(firstListRes.status, termsErr)) {
+        firstListRes = await fetch(`${listBaseUrl}&select=${richSelect}`, { headers: headersCount, cache: 'no-store' });
+      }
+    }
+
     let [listRes, paidStatsRes] = await Promise.all([
-      fetch(`${listBaseUrl}&select=${richSelect}`, { headers: headersCount, cache: 'no-store' }),
+      Promise.resolve(firstListRes),
       fetch(`${supabaseUrl}/rest/v1/orders?select=amount,plan_id,tip_amount,base_amount,payload&status=eq.PAID`, {
         headers: headersPlain,
         cache: 'no-store'
@@ -134,7 +148,9 @@ export async function GET(req) {
             tip_amount: typeof row?.tip_amount === 'number' ? row.tip_amount : meta?.tipAmount || 0,
             expires_at: row?.expires_at || meta?.expiresAt || null,
             storage_cleaned_at: row?.storage_cleaned_at || null,
-            edits_remaining: typeof meta?.editsRemaining === 'number' ? meta.editsRemaining : null
+            edits_remaining: typeof meta?.editsRemaining === 'number' ? meta.editsRemaining : null,
+            terms_accepted_at: row?.terms_accepted_at || meta?.termsAcceptedAt || null,
+            terms_version: row?.terms_version || meta?.termsVersion || null
           };
         })
       : [];

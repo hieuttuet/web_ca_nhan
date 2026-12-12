@@ -22,6 +22,8 @@ create table if not exists public.orders (
   paid_at timestamptz,                      -- Thời điểm thanh toán thành công
   expires_at timestamptz,                   -- Hạn dùng (tính từ paid_at + duration_days; NULL nếu vĩnh viễn)
   storage_cleaned_at timestamptz,           -- Thời điểm đã dọn ảnh Storage khi quá hạn grace period
+  terms_accepted_at timestamptz,            -- Thời điểm khách tick đồng ý điều khoản (giờ server, bằng chứng đối soát)
+  terms_version text,                       -- Phiên bản điều khoản đã đồng ý (TERMS_VERSION trong lib/legal-config.js)
   created_at timestamptz default now()
 );
 
@@ -32,7 +34,9 @@ alter table public.orders
   add column if not exists base_amount integer,
   add column if not exists tip_amount integer not null default 0,
   add column if not exists expires_at timestamptz,
-  add column if not exists storage_cleaned_at timestamptz;
+  add column if not exists storage_cleaned_at timestamptz,
+  add column if not exists terms_accepted_at timestamptz,
+  add column if not exists terms_version text;
 
 -- Tạo index tra cứu đơn hàng, dọn ảnh hết hạn và thống kê doanh thu cực nhanh
 create index if not exists idx_orders_order_code on public.orders (order_code);

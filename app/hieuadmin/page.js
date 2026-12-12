@@ -686,6 +686,19 @@ export default function HieuAdminDashboardPage() {
                           <div style={{ fontSize: '0.72rem', color: '#a8a29e', fontWeight: 400 }}>
                             {ord.created_at ? new Date(ord.created_at).toLocaleString('vi-VN') : ''}
                           </div>
+                          {ord.terms_accepted_at ? (
+                            <div
+                              style={{ fontSize: '0.7rem', color: '#6ee7b7', fontWeight: 600, marginTop: 3 }}
+                              title="Thời điểm khách tick đồng ý Điều khoản, Chính sách bảo mật & hoàn tiền (giờ server)"
+                            >
+                              ✅ Đồng ý ĐK: {new Date(ord.terms_accepted_at).toLocaleString('vi-VN')}
+                              {ord.terms_version ? ` • v${ord.terms_version}` : ''}
+                            </div>
+                          ) : (
+                            <div style={{ fontSize: '0.7rem', color: '#a8a29e', fontWeight: 400, marginTop: 3 }}>
+                              Chưa ghi nhận đồng ý ĐK (đơn cũ)
+                            </div>
+                          )}
                         </td>
                         <td style={{ padding: '11px 14px', color: '#fde68a' }}>{ord.template_type}</td>
                         <td style={{ padding: '11px 14px' }}>

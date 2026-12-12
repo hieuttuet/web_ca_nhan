@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import '../../../templates-catalog.js';
 import { cleanupExpiredPendingOrders } from '../../../lib/cleanup-pending';
+import { TERMS_VERSION } from '../../../lib/legal-config';
 import {
   DEFAULT_EDITS_LIMIT,
   generateEditToken,
@@ -23,8 +24,19 @@ export async function POST(req) {
       message = '',
       planId = '1m',
       tipAmount = 0,
+      termsAccepted = false,
       payload = {}
     } = body || {};
+
+    if (termsAccepted !== true) {
+      return NextResponse.json(
+        {
+          error:
+            'Vui lòng tick đồng ý Điều khoản dịch vụ, Chính sách bảo mật và Chính sách hoàn tiền trước khi thanh toán (nếu không thấy ô đồng ý, hãy tải lại trang).'
+        },
+        { status: 400 }
+      );
+    }
 
     const bankId = process.env.BANK_ID || 'MB';
     const accountNo = process.env.ACCOUNT_NO || '';
@@ -65,6 +77,8 @@ export async function POST(req) {
 
     const editToken = generateEditToken();
     const uploadedPayload = await uploadPayloadImages(payload, orderCode, supabaseUrl, supabaseKey);
+    // Bằng chứng khách đã đồng ý điều khoản trước khi thanh toán (giờ server)
+    const termsAcceptedAt = new Date().toISOString();
 
     const finalPayload = {
       ...uploadedPayload,
@@ -78,7 +92,10 @@ export async function POST(req) {
         tipAmount: cleanTip,
         expiresAt: null,
         editTokenHash: hashEditToken(editToken),
-        editsRemaining: DEFAULT_EDITS_LIMIT
+        editsRemaining: DEFAULT_EDITS_LIMIT,
+        // Bản dự phòng của cột terms_accepted_at / terms_version
+        termsAcceptedAt,
+        termsVersion: TERMS_VERSION
       }
     };
 
@@ -101,31 +118,32 @@ export async function POST(req) {
       Prefer: 'return=representation'
     };
 
-    let response = await fetch(`${supabaseUrl}/rest/v1/orders`, {
-      method: 'POST',
-      headers: insertHeaders,
-      body: JSON.stringify({
-        ...baseOrderRow,
-        plan_id: selectedPlan.id,
-        duration_days: selectedPlan.durationDays,
-        base_amount: baseAmount,
-        tip_amount: cleanTip
-      })
-    });
+    const planOrderRow = {
+      ...baseOrderRow,
+      plan_id: selectedPlan.id,
+      duration_days: selectedPlan.durationDays,
+      base_amount: baseAmount,
+      tip_amount: cleanTip
+    };
 
-    if (!response.ok) {
+    // Thử ghi đầy đủ cột trước; DB chưa chạy migration mới thì lùi dần về bộ cột cũ hơn
+    const insertCandidates = [
+      { ...planOrderRow, terms_accepted_at: termsAcceptedAt, terms_version: TERMS_VERSION },
+      planOrderRow,
+      baseOrderRow
+    ];
+
+    for (let i = 0; i < insertCandidates.length; i += 1) {
+      const response = await fetch(`${supabaseUrl}/rest/v1/orders`, {
+        method: 'POST',
+        headers: insertHeaders,
+        body: JSON.stringify(insertCandidates[i])
+      });
+      if (response.ok) break;
+
       const errText = await response.text();
-      if (isMissingColumnSchemaError(response.status, errText)) {
-        response = await fetch(`${supabaseUrl}/rest/v1/orders`, {
-          method: 'POST',
-          headers: insertHeaders,
-          body: JSON.stringify(baseOrderRow)
-        });
-        if (!response.ok) {
-          const fallbackErr = await response.text();
-          return NextResponse.json({ error: 'Lỗi lưu đơn hàng Supabase: ' + fallbackErr }, { status: 500 });
-        }
-      } else {
+      const canFallback = i < insertCandidates.length - 1 && isMissingColumnSchemaError(response.status, errText);
+      if (!canFallback) {
         return NextResponse.json({ error: 'Lỗi lưu đơn hàng Supabase: ' + errText }, { status: 500 });
       }
     }

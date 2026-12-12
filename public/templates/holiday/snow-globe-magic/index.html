@@ -103,8 +103,11 @@
   <!-- BOTTOM DOCK -->
   <div class="bottom-dock">
     <div class="dock-btn-row">
-      <button type="button" id="btn-shake-globe" class="btn-secondary-dock">
-        🔮 Lắc Cầu
+      <button type="button" id="btn-open-letter" class="btn-secondary-dock dock-compact" aria-label="Mở tâm thư">
+        💌<span class="dock-label">Tâm Thư</span>
+      </button>
+      <button type="button" id="btn-shake-globe" class="btn-secondary-dock dock-compact" aria-label="Lắc quả cầu">
+        🔮<span class="dock-label">Lắc Cầu</span>
       </button>
       <button type="button" id="btn-open-customize" class="btn-secondary-dock creator-only">
         🎨 Tùy Chỉnh
@@ -280,7 +283,10 @@
         }
 
         tryAutoStart() {
+          // Không tự bật lại nếu người xem đã chủ động tắt tiếng hoặc đang mở Studio
+          if (this.userMuted || this.studioMuted) return;
           if (!this.enabled) this.setEnabled(true);
+          else this.ensureCtx();
         }
 
         startWinterWind() {
@@ -437,8 +443,24 @@
 
       const audio = new SnowGlobeAudio();
       document.getElementById('btn-audio').addEventListener('click', () => {
+        audio.userMuted = audio.enabled;
+        audio.studioMuted = false;
         audio.setEnabled(!audio.enabled);
       });
+
+      // Tự tắt tiếng khi mở Studio, bật lại khi đóng (nếu trước đó đang bật)
+      let audioWasOnBeforeStudio = false;
+      function muteForStudio() {
+        if (audio.studioMuted) return;
+        audioWasOnBeforeStudio = audio.enabled;
+        audio.studioMuted = true;
+        if (audio.enabled) audio.setEnabled(false);
+      }
+      function restoreAudioAfterStudio() {
+        if (!audio.studioMuted) return;
+        audio.studioMuted = false;
+        if (audioWasOnBeforeStudio && !audio.userMuted) audio.setEnabled(true);
+      }
 
       // =========================================================================
       // 3. THREE.JS 3D MAGICAL SNOW GLOBE SCENE
@@ -512,6 +534,38 @@
         return new THREE.CanvasTexture(c);
       }
 
+      // Cinzel không có bộ ký tự tiếng Việt: chữ có dấu chuyển sang Plus Jakarta Sans để không lẫn font
+      function headingFamily(str) {
+        return /^[\x20-\x7E]*$/.test(str || '')
+          ? '"Cinzel", Georgia, serif'
+          : '"Plus Jakarta Sans", "Segoe UI", sans-serif';
+      }
+
+      // Giảm cỡ chữ cho tới khi vừa maxWidth, trả về chuỗi font đã gán cho ctx
+      function fitCanvasFont(ctx, str, weight, startSize, family, maxWidth, minSize) {
+        let size = startSize;
+        ctx.font = `${weight} ${size}px ${family}`;
+        while (size > (minSize || 18) && ctx.measureText(str).width > maxWidth) {
+          size -= 2;
+          ctx.font = `${weight} ${size}px ${family}`;
+        }
+        return ctx.font;
+      }
+
+      // Chia chữ thành 2 dòng cân đối theo số ký tự
+      function splitGlobeLines(text) {
+        const clean = (text || 'Merry Christmas').trim();
+        const words = clean.split(/\s+/);
+        if (clean.length <= 14 || words.length < 2) return [clean, ''];
+        let best = 1;
+        let bestDiff = Infinity;
+        for (let k = 1; k < words.length; k++) {
+          const diff = Math.abs(words.slice(0, k).join(' ').length - words.slice(k).join(' ').length);
+          if (diff < bestDiff) { bestDiff = diff; best = k; }
+        }
+        return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+      }
+
       function createBrassPlaqueTexture(label) {
         const c = document.createElement('canvas');
         c.width = 512;
@@ -527,10 +581,11 @@
         ctx.lineWidth = 4;
         ctx.strokeRect(8, 8, 496, 112);
         ctx.fillStyle = '#3b1506';
-        ctx.font = 'bold 34px "Cinzel", Georgia, serif';
+        const plaqueText = label || 'MAGICAL SNOW GLOBE';
+        fitCanvasFont(ctx, plaqueText, 'bold', 38, headingFamily(plaqueText), 460, 18);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(label || 'MAGICAL SNOW GLOBE', 256, 66);
+        ctx.fillText(plaqueText, 256, 64);
         const tex = new THREE.CanvasTexture(c);
         tex.encoding = THREE.sRGBEncoding;
         return tex;
@@ -1275,15 +1330,7 @@
       function renderCrispGlobeTextTexture(text) {
         const ctx = globeTextCanvas.getContext('2d');
         ctx.clearRect(0, 0, globeTextCanvas.width, globeTextCanvas.height);
-        const clean = (text || 'Merry Christmas').trim();
-        const words = clean.split(/\s+/);
-        let line1 = clean;
-        let line2 = '';
-        if (clean.length > 14 && words.length >= 3) {
-          const mid = Math.ceil(words.length / 2);
-          line1 = words.slice(0, mid).join(' ');
-          line2 = words.slice(mid).join(' ');
-        }
+        const [line1, line2] = splitGlobeLines(text);
 
         const isIce = appState.vibe === 'cyber_ice';
         const mainColor = isIce ? '#e0f2fe' : '#fef08a';
@@ -1293,8 +1340,9 @@
         ctx.textBaseline = 'middle';
         ctx.lineJoin = 'round';
 
-        const drawCrispLine = (str, y, fontStr) => {
-          ctx.font = fontStr;
+        // Chừa lề cho viền 10px + glow, chữ dài tự co theo measureText
+        const drawCrispLine = (str, y, weight, size, family) => {
+          fitCanvasFont(ctx, str, weight, size, family, 940, 30);
           ctx.shadowColor = glowColor;
           ctx.shadowBlur = 18;
           ctx.strokeStyle = 'rgba(20, 6, 6, 0.85)';
@@ -1305,10 +1353,10 @@
         };
 
         if (line2) {
-          drawCrispLine(line1, 145, '700 66px "Cinzel", Georgia, serif');
-          drawCrispLine(line2, 275, '700 94px "Dancing Script", Georgia, serif');
+          drawCrispLine(line1, 140, '700', 70, headingFamily(line1));
+          drawCrispLine(line2, 272, '700', 96, '"Dancing Script", Georgia, serif');
         } else {
-          drawCrispLine(line1, 210, '700 84px "Cinzel", Georgia, serif');
+          drawCrispLine(line1, 210, '700', 88, headingFamily(line1));
         }
         globeTextTex.needsUpdate = true;
       }
@@ -1325,23 +1373,16 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        const clean = (text || 'Merry Christmas').trim();
-        const words = clean.split(/\s+/);
-        let line1 = clean;
-        let line2 = '';
-        if (clean.length > 14 && words.length >= 3) {
-          const mid = Math.ceil(words.length / 2);
-          line1 = words.slice(0, mid).join(' ');
-          line2 = words.slice(mid).join(' ');
-        }
+        const [line1, line2] = splitGlobeLines(text);
 
+        // Cùng tỉ lệ bố cục với texture chữ nét (1024x420 -> 768x320)
         if (line2) {
-          ctx.font = '700 50px "Cinzel", Georgia, serif';
-          ctx.fillText(line1, 384, 110);
-          ctx.font = 'bold 72px "Dancing Script", Georgia, serif';
-          ctx.fillText(line2, 384, 210);
+          fitCanvasFont(ctx, line1, '700', 53, headingFamily(line1), 705, 22);
+          ctx.fillText(line1, 384, 107);
+          fitCanvasFont(ctx, line2, '700', 73, '"Dancing Script", Georgia, serif', 705, 22);
+          ctx.fillText(line2, 384, 207);
         } else {
-          ctx.font = '700 64px "Cinzel", Georgia, serif';
+          fitCanvasFont(ctx, line1, '700', 66, headingFamily(line1), 705, 22);
           ctx.fillText(line1, 384, 160);
         }
 
@@ -1361,6 +1402,21 @@
         }
       }
       buildTextTargets(appState.globeText);
+
+      // Vẽ lại chữ & biển tên khi webfont tải xong (lần đầu canvas có thể vẽ bằng font dự phòng)
+      function refreshAllTextTextures() {
+        buildTextTargets(appState.globeText);
+        plaqueMat.map = createBrassPlaqueTexture(appState.receiver);
+        plaqueMat.needsUpdate = true;
+      }
+      // Font chỉ dùng trên canvas sẽ không tự tải, nên phải gọi fonts.load (kèm ký tự có dấu để tải đúng subset tiếng Việt)
+      if (document.fonts && document.fonts.load) {
+        Promise.all([
+          document.fonts.load('700 40px "Cinzel"', 'Merry'),
+          document.fonts.load('700 40px "Dancing Script"', 'Giáng Sinh ơ ư ệ'),
+          document.fonts.load('700 40px "Plus Jakarta Sans"', 'Giáng Sinh ơ ư ệ')
+        ]).then(refreshAllTextTextures).catch(() => {});
+      }
 
       function randomPointInGlobe() {
         const u = Math.random();
@@ -2168,6 +2224,7 @@
       // =========================================================================
       function closeModal(id) {
         document.getElementById(id).classList.add('hidden');
+        if (id === 'modal-creator') restoreAudioAfterStudio();
         if (id === 'modal-gift') {
           giftOpenProgress = 0;
           giftLidPivot.rotation.x = 0;
@@ -2217,11 +2274,33 @@
       document.getElementById('btn-close-gift').addEventListener('click', () => closeModal('modal-gift'));
       document.getElementById('btn-back-to-globe').addEventListener('click', () => closeModal('modal-gift'));
 
-      function openCreatorModalSynced() {
+      document.getElementById('btn-open-letter').addEventListener('click', () => {
+        audio.tryAutoStart();
+        openGiftModal();
+      });
+
+      // Đồng bộ ngược toàn bộ state lên form (cần cho chế độ sửa sau mua ?edit_token=)
+      function syncModalInputsFromState() {
         document.getElementById('input-sender').value = appState.sender;
         document.getElementById('input-receiver').value = appState.receiver;
         document.getElementById('input-globe-text').value = appState.globeText;
         document.getElementById('input-wish').value = appState.wish;
+        document.querySelectorAll('#vibe-chips .chip-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.vibe === appState.vibe);
+        });
+        const framePreview = document.getElementById('frame-photo-preview');
+        if (appState.framePhoto) {
+          document.getElementById('frame-photo-preview-img').src = appState.framePhoto;
+          framePreview.style.display = 'flex';
+        } else {
+          framePreview.style.display = 'none';
+        }
+        renderCreatorPhotoThumbs();
+      }
+
+      function openCreatorModalSynced() {
+        syncModalInputsFromState();
+        muteForStudio();
         document.getElementById('modal-creator').classList.remove('hidden');
       }
 
@@ -2335,12 +2414,17 @@
       document.getElementById('btn-preview-creator')?.addEventListener('click', () => {
         syncCreatorInputsToState();
         closeModal('modal-creator');
+        // Chạy lại phép thuật ngay để người mua thấy tuyết tụ thành chữ & tên của chính họ
+        resetToIntro();
+        setTimeout(triggerMagicGlobe, 450);
       });
 
       document.getElementById('btn-create-order').addEventListener('click', async () => {
         syncCreatorInputsToState();
 
         const btn = document.getElementById('btn-create-order');
+        // Giữ nhãn hiện tại (PaymentQrKit đổi thành "Lưu Chỉnh Sửa" ở chế độ sửa sau mua)
+        const originalLabel = btn.innerHTML;
         btn.disabled = true;
         btn.textContent = '⏳ Đang tạo mã VietQR...';
 
@@ -2351,44 +2435,68 @@
           alert('Có lỗi khi tạo đơn: ' + err.message);
         } finally {
           btn.disabled = false;
-          btn.textContent = '💳 Tạo Link Quả Cầu Tuyết Ngay (39.000đ)';
+          btn.innerHTML = originalLabel;
         }
       });
 
-      // Hydrate Viewer Mode (?id=...)
+      // Nạp dữ liệu đơn hàng vào state (dùng cho cả người nhận ?id= và sửa sau mua ?edit_token=)
+      function hydrateFromOrder(o) {
+        if (!o) return;
+        appState.sender = o.sender_name || appState.sender;
+        appState.receiver = o.receiver_name || appState.receiver;
+        appState.wish = o.message || appState.wish;
+        const p = o.payload || {};
+        appState.globeText = p.globeText || o.occasion || `Merry Christmas ${appState.receiver}`;
+        if (p.vibe) applyAtmosphere(p.vibe);
+        else if (p.glowTheme) appState.glowTheme = p.glowTheme;
+        if (Array.isArray(p.photos)) appState.photos = p.photos;
+        if (p.framePhoto) {
+          appState.framePhoto = p.framePhoto;
+          updateFramePhotoTexture(p.framePhoto);
+        } else if (appState.photos.length > 0) {
+          const firstUrl = typeof appState.photos[0] === 'string' ? appState.photos[0] : appState.photos[0].url;
+          updateFramePhotoTexture(firstUrl);
+        }
+        refreshAllTextTextures();
+      }
+
+      // Theo dõi tương tác để biết khi nào nên tự chạy phép thuật
+      let userInteracted = false;
+      window.addEventListener('pointerdown', () => { userInteracted = true; }, { once: true });
+
+      function autoPlayMagicIfIdle(delayMs) {
+        setTimeout(() => {
+          if (globePhase === 'intro' && !userInteracted) triggerMagicGlobe();
+        }, delayMs);
+      }
+
       async function init() {
-        const params = new URLSearchParams(window.location.search);
-        const orderId = params.get('id');
-        if (orderId) {
-          appState.isViewerMode = true;
-          document.querySelectorAll('.creator-only').forEach((el) => el.classList.add('hidden'));
-          try {
-            const res = await fetch(`/api/check-order?code=${encodeURIComponent(orderId)}`);
-            const data = await res.json();
-            if (data && data.order) {
-              const o = data.order;
-              appState.sender = o.sender_name || o.sender || appState.sender;
-              appState.receiver = o.receiver_name || o.receiver || appState.receiver;
-              appState.wish = o.message || appState.wish;
-              const p = o.payload || o.customData || {};
-              appState.globeText = p.globeText || o.occasion || `Merry Christmas ${appState.receiver}`;
-              if (p.vibe) applyAtmosphere(p.vibe);
-              else if (p.glowTheme) appState.glowTheme = p.glowTheme;
-              if (Array.isArray(p.photos)) appState.photos = p.photos;
-              if (p.framePhoto) {
-                appState.framePhoto = p.framePhoto;
-                updateFramePhotoTexture(p.framePhoto);
-              } else if (appState.photos.length > 0) {
-                const firstUrl = typeof appState.photos[0] === 'string' ? appState.photos[0] : appState.photos[0].url;
-                updateFramePhotoTexture(firstUrl);
-              }
-              buildTextTargets(appState.globeText);
-              plaqueMat.map = createBrassPlaqueTexture(appState.receiver);
-              plaqueMat.needsUpdate = true;
-            }
-          } catch (_) {}
-        } else {
-          PaymentQrKit.restorePendingIfAny(getPaymentKitConfig());
+        const isPreview = /[?&]preview=1(?:&|$)/.test(window.location.search);
+        let result = { mode: 'default' };
+        try {
+          result = await PaymentQrKit.init({
+            templateId: appState.templateId,
+            emoji: '🔮',
+            cardTitle: '🔮 QUẢ CẦU TUYẾT MA THUẬT ❄️',
+            gradientStops: ['#2c100c', '#6b1414', '#180706'],
+            onGiftLoaded: hydrateFromOrder,
+            onDemoMode: () => autoPlayMagicIfIdle(1200),
+            onCreateMode: () => openCreatorModalSynced()
+          }) || result;
+        } catch (err) {
+          console.warn('Không tải được dữ liệu quà:', err);
+        }
+
+        if (result.mode === 'recipient' || result.mode === 'edit') {
+          appState.isViewerMode = result.mode === 'recipient';
+          // Lời mời cá nhân hóa cho người nhận
+          document.getElementById('magic-hint-pill').textContent =
+            `❄️ ${appState.receiver} ơi, chạm vào quả cầu hoặc lắc điện thoại nhé...`;
+          // Người nhận chưa biết thao tác: sau 7 giây tự khởi động phép thuật
+          autoPlayMagicIfIdle(7000);
+        } else if (result.mode === 'default') {
+          // Demo trên trang chủ / card xem thử: chạy ngay hiệu ứng tuyết tụ chữ để thu hút
+          autoPlayMagicIfIdle(isPreview ? 900 : 1600);
         }
       }
       init();

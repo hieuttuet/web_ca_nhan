@@ -781,14 +781,14 @@ const HOLIDAY_TEMPLATES = [
     category: 'holiday',
     salesCount: 'Mới ra mắt',
     title: 'Quả Cầu Tuyết Ma Thuật • Tuyết Tụ Chữ 3D',
-    subtitle: 'Quả cầu thủy tinh 3D trên bệ gỗ sồi ấm áp, lắc hoặc chạm để bão tuyết cuộn trào tụ thành lời chúc & mở quà kỷ niệm 3D',
+    subtitle: 'Lắc nhẹ điện thoại, bão tuyết trong quả cầu thủy tinh cuộn lên rồi tụ thành tên người ấy. Mở hộp quà dưới chân cầu để đọc thư & xem ảnh kỷ niệm',
     badge: '🔮 Noel Ma Thuật',
     price: 39000,
     oldPrice: 69000,
     engineUrl: 'templates/holiday/snow-globe-magic/index.html',
     previewGradient: 'linear-gradient(135deg, #1b0f0a 0%, #3b1c12 48%, #0f2942 100%)',
     previewEmoji: '🔮',
-    features: ['Quả cầu tuyết 3D + Nhà gỗ khói bay', 'Tuyết cuộn tụ chữ + Lắc máy', 'Mở quà 3D xem thư & ảnh + Nhạc'],
+    features: ['Tuyết tụ thành tên & lời chúc riêng', 'Ảnh của bạn trong khung gỗ 3D + 6 ảnh trong hộp quà', 'Lắc điện thoại • Nhạc Noel • 3 không khí'],
     preset: {
       occasion: 'Merry Christmas',
       theme: 'warm_gold'

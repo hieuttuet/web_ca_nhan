@@ -243,6 +243,24 @@
       }
     }
 
+    /* Màn hẹp (≤ 420px): chữ nằm dưới số để thanh 3 bước không tràn ngang */
+    @media (max-width: 420px) {
+      .steps-stepper {
+        align-items: flex-start;
+        gap: 0;
+      }
+      .step-node {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.7rem;
+        text-align: center;
+      }
+      .step-line {
+        min-width: 16px;
+        margin: 12px 4px 0;
+      }
+    }
+
     /* ==================== 2. FILTER MENU (UNDERLINE TABS) ==================== */
     .category-nav-bar-container {
       position: sticky;
@@ -591,6 +609,7 @@
     }
 
     .tpl-price-inline {
+      margin-left: auto;
       display: flex;
       align-items: baseline;
       gap: 6px;
@@ -1857,7 +1876,7 @@
   <div class="container">
     <!-- 1. HERO HEADER -->
     <header class="hero">
-      <div class="hero-live-stat-wrap">
+      <div class="hero-live-stat-wrap" id="hero-live-stat-wrap" style="display: none;">
         <div class="hero-live-stat">
           <span class="live-dot"></span>
           <span>3.840+ món quà đã được tạo & gửi trao</span>
@@ -1910,7 +1929,7 @@
     <!-- 4. ĐÁNH GIÁ TỪ KHÁCH HÀNG & ĐÓNG GÓP Ý TƯỞNG -->
     <section class="reviews-section" id="reviews-section">
       <h2 class="section-title">Cảm Nhận Từ Người Nhận Quà 💬</h2>
-      <div class="reviews-summary-pill" id="reviews-summary-pill">★ 5.0 / 5.0 • 3 đánh giá nổi bật</div>
+      <div class="reviews-summary-pill" id="reviews-summary-pill">Cảm nhận từ khách hàng</div>
 
       <div class="reviews-carousel-wrap">
         <button type="button" class="reviews-nav-btn reviews-nav-prev hidden" id="reviews-prev-btn" aria-label="Trang trước">❮</button>
@@ -2012,7 +2031,7 @@
                 <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
               </svg>
             </a>
-            <a href="https://zalo.me" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Zalo CSKH">
+            <a href="https://zalo.me/0349561936" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Zalo CSKH">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
@@ -2250,7 +2269,7 @@
           <p style="font-size: 0.84rem; color: #94a3b8; line-height: 1.5; margin-bottom: 18px;">
             Nếu bạn đang cần quà gấp trong ngày kỷ niệm hoặc gặp sự cố khẩn cấp, vui lòng liên hệ trực tiếp với chúng tôi qua Zalo:
           </p>
-          <a href="https://zalo.me" target="_blank" class="btn-support-zalo" style="justify-content: center; font-size: 0.92rem; padding: 12px 28px;">
+          <a href="https://zalo.me/0349561936" target="_blank" rel="noopener noreferrer" class="btn-support-zalo" style="justify-content: center; font-size: 0.92rem; padding: 12px 28px;">
             <span>💬 Mở Chat Zalo CSKH Tức Thì</span>
           </a>
         </div>
@@ -2258,8 +2277,8 @@
         <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 14px; padding: 14px; font-size: 0.82rem; color: #cbd5e1; line-height: 1.6;">
           <div style="font-weight: 700; color: #34d399; margin-bottom: 4px;">🤝 Cam Kết Quyền Lợi Khách Hàng:</div>
           <div>• <b>Thời gian trực:</b> 8h00 – 17h30 (Thứ 2 – Thứ 7, giờ hành chính).</div>
-          <div>• <b>Xử lý đơn chưa mở khóa:</b> Mở khóa thủ công trong vòng 5 phút sau khi nhận được bill.</div>
-          <div>• <b>Chính sách hoàn tiền:</b> Hoàn tiền 100% không phiền hà nếu phát sinh lỗi kỹ thuật hệ thống.</div>
+          <div>• <b>Xử lý đơn chưa mở khóa:</b> Mở khóa thủ công trong giờ trực, thường trong khoảng 30 phút sau khi nhận được biên lai. Ngoài giờ trực, xử lý muộn nhất trong 01 ngày làm việc.</div>
+          <div>• <b>Chính sách hoàn tiền:</b> Hoàn tiền 100% nếu lỗi kỹ thuật từ hệ thống khiến quà không hoạt động, trong 01 – 03 ngày làm việc. Xem chi tiết tại <a href="/chinh-sach-doi-tra-hoan-tien" target="_blank" rel="noopener" style="color: #34d399; text-decoration: underline;">Chính sách đổi trả &amp; hoàn tiền</a>.</div>
         </div>
       </div>
 
@@ -2267,6 +2286,18 @@
   </div>
 
   <script>
+    // Tạm ẩn các số liệu chưa lấy từ dữ liệu thật: thông báo "vừa tạo quà", "3.840+ món quà",
+    // sao ★ 4.9 trên thẻ mẫu và 3 đánh giá mẫu. Đổi thành true để hiện lại.
+    const SHOW_MARKETING_STATS = false;
+
+    // Mẫu theo mùa luôn đứng đầu "Mẫu Hot Trend" (theo đúng thứ tự). Đổi danh sách khi sang mùa lễ khác.
+    const SEASONAL_HOT_IDS = ['christmas_tree_3d', 'snow_globe_magic', 'reindeer_sleigh_magic'];
+
+    if (SHOW_MARKETING_STATS) {
+      const heroStatWrap = document.getElementById('hero-live-stat-wrap');
+      if (heroStatWrap) heroStatWrap.style.display = '';
+    }
+
     const CATEGORY_STORAGE_KEY = 'web_ca_nhan_hoa_selected_cat';
 
     function isValidCategory(catId) {
@@ -2498,12 +2529,16 @@
       grid.innerHTML = '';
 
       let list = (window.TEMPLATES_CATALOG || []).filter((item) => {
-        if (selectedCategory === 'hot') return item.isHot === true;
+        if (selectedCategory === 'hot') return item.isHot === true || SEASONAL_HOT_IDS.includes(item.id);
         if (selectedCategory === 'all') return true;
         return item.category === selectedCategory;
       });
       if (selectedCategory === 'hot') {
-        list = list.slice().sort((a, b) => (a.hotRank || 999) - (b.hotRank || 999)).slice(0, 9);
+        const seasonalRank = (item) => {
+          const idx = SEASONAL_HOT_IDS.indexOf(item.id);
+          return idx === -1 ? 1000 + (item.hotRank || 999) : idx;
+        };
+        list = list.slice().sort((a, b) => seasonalRank(a) - seasonalRank(b)).slice(0, 9);
       }
 
       const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
@@ -2555,7 +2590,7 @@
 
           <div class="tpl-body">
             <div class="tpl-header-meta">
-              <span class="tpl-rating-compact"><b>★ 4.9</b> (${salesText})</span>
+              ${SHOW_MARKETING_STATS ? `<span class="tpl-rating-compact"><b>★ 4.9</b> (${salesText})</span>` : ''}
               <div class="tpl-price-inline">
                 ${oldPriceFormatted ? `<span class="tpl-price-old">${oldPriceFormatted}</span>` : ''}
                 <span class="tpl-price-current">${priceFormatted}</span>
@@ -2638,6 +2673,7 @@
 
     let buyerIdx = 0;
     function startLiveBuyerTicker() {
+      if (!SHOW_MARKETING_STATS) return;
       const toast = document.getElementById('live-buyer-toast');
       const titleEl = document.getElementById('live-buyer-title');
       const detailEl = document.getElementById('live-buyer-detail');
@@ -3043,7 +3079,7 @@
               <div style="margin-top:6px;">Bộ phận CSKH đã ghi nhận yêu cầu và đang kiểm tra đối soát với ngân hàng. Chúng tôi sẽ liên hệ phản hồi qua Zalo/SĐT của bạn trong thời gian sớm nhất!</div>
             </div>
             <div class="lookup-actions-row">
-              <a href="https://zalo.me" target="_blank" class="btn-lookup-action primary">
+              <a href="https://zalo.me/0349561936" target="_blank" rel="noopener noreferrer" class="btn-lookup-action primary">
                 <span>💬 Chat Zalo Khẩn Cấp</span>
               </a>
               <button type="button" class="btn-lookup-action" onclick="resetComplaintForm()">
@@ -3121,7 +3157,8 @@
     }
 
     /* ==================== COMMUNITY: USER REVIEWS & FEATURE IDEAS ==================== */
-    const SEED_REVIEWS = [
+    // Đánh giá mẫu chỉ hiện khi bật SHOW_MARKETING_STATS.
+    const SEED_REVIEWS_SAMPLE = [
       {
         author_name: 'Thảo My • Hà Nội',
         template_title: 'Dải Ngân Hà Kỷ Niệm 3D',
@@ -3141,6 +3178,7 @@
         comment: 'Pháo hoa bắn lên ghép tên hai đứa cực kỳ lãng mạn. Chuyển khoản xong đúng 3 giây có ngay thiệp QR tải về in kẹp vào bó hoa.'
       }
     ];
+    const SEED_REVIEWS = SHOW_MARKETING_STATS ? SEED_REVIEWS_SAMPLE : [];
 
     const LOCAL_REVIEWS_KEY = 'webqua_user_reviews_v1';
     const LOCAL_IDEAS_KEY = 'webqua_user_ideas_v1';
@@ -3239,6 +3277,19 @@
 
       const latestUser = Array.isArray(userItems) ? userItems : [];
       const allForSummary = latestUser.length ? [...latestUser, ...SEED_REVIEWS] : SEED_REVIEWS;
+      if (!allForSummary.length) {
+        if (summary) summary.textContent = 'Chưa có cảm nhận nào';
+        totalReviewsSlides = 1;
+        const emptyEl = document.createElement('div');
+        emptyEl.className = 'reviews-slide';
+        emptyEl.style.cssText = 'display: flex; justify-content: center; align-items: center; min-height: 90px; padding: 0 16px; color: #94a3b8; font-size: 0.9rem; text-align: center;';
+        emptyEl.textContent = 'Bạn đã tặng quà? Gửi cảm nhận ở khung bên dưới để mọi người cùng xem nhé 💌';
+        track.appendChild(emptyEl);
+        if (prevBtn) prevBtn.classList.add('hidden');
+        if (nextBtn) nextBtn.classList.add('hidden');
+        if (dotsWrap) { dotsWrap.innerHTML = ''; dotsWrap.classList.add('hidden'); }
+        return;
+      }
       const avg = (allForSummary.reduce((acc, r) => acc + Math.max(1, Math.min(5, Number(r.rating) || 5)), 0) / allForSummary.length).toFixed(1);
       if (summary) {
         summary.textContent = `★ ${avg} / 5.0 • ${allForSummary.length} cảm nhận từ người dùng`;
@@ -3246,7 +3297,7 @@
 
       // Slide 1: 3 cảm nhận mặc định | Các slide tiếp theo: tối đa 10 cảm nhận gần nhất từ người dùng (nếu có)
       const recentUser = latestUser.slice(0, 10);
-      const slides = [SEED_REVIEWS.slice(0, 3)];
+      const slides = SEED_REVIEWS.length ? [SEED_REVIEWS.slice(0, 3)] : [];
       for (let i = 0; i < recentUser.length; i += 3) {
         slides.push(recentUser.slice(i, i + 3));
       }

@@ -445,6 +445,35 @@
         accent-color: #e11d48;
       }
       .pqk-terms a { color: #fde047; font-weight: 700; text-decoration: underline; }
+      /* Khung nổi xem chính sách ngay trong trang (không rời trang thiệp) */
+      #pqk-policy-overlay {
+        position: fixed; inset: 0; z-index: 9996; display: flex; align-items: center; justify-content: center;
+        padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+        background: rgba(5, 2, 12, 0.78); backdrop-filter: blur(6px);
+      }
+      #pqk-policy-overlay[hidden] { display: none !important; }
+      .pqk-policy-box {
+        width: 100%; max-width: 760px; height: 100%; max-height: 900px;
+        display: flex; flex-direction: column; overflow: hidden; border-radius: 18px;
+        background: #070312; border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      }
+      .pqk-policy-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        padding: 9px 10px 9px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      }
+      .pqk-policy-title {
+        flex: 1; min-width: 0; font-size: 0.86rem; font-weight: 800; color: #fef08a;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .pqk-policy-newtab { font-size: 0.72rem; color: #94a3b8; white-space: nowrap; }
+      .pqk-policy-close {
+        flex: 0 0 auto; padding: 7px 13px; border-radius: 999px; cursor: pointer;
+        border: 1px solid rgba(253, 224, 71, 0.6); background: rgba(255, 255, 255, 0.08);
+        color: #fff; font-weight: 800; font-size: 0.8rem;
+      }
+      .pqk-policy-frame { flex: 1; width: 100%; border: 0; background: #070312; }
       .pqk-terms-hint {
         flex: 1; display: flex; align-items: center; justify-content: center; text-align: center;
         font-size: 0.74rem; color: #94a3b8; line-height: 1.35;
@@ -663,7 +692,52 @@
       </div>
     `;
     document.body.appendChild(wrap);
+
+    const policyOverlay = document.createElement('div');
+    policyOverlay.id = 'pqk-policy-overlay';
+    policyOverlay.hidden = true;
+    policyOverlay.setAttribute('role', 'dialog');
+    policyOverlay.setAttribute('aria-modal', 'true');
+    policyOverlay.innerHTML = `
+      <div class="pqk-policy-box">
+        <div class="pqk-policy-head">
+          <span class="pqk-policy-title" id="pqk-policy-title">Chính sách</span>
+          <a class="pqk-policy-newtab" id="pqk-policy-newtab" href="#" target="_blank" rel="noopener">Mở tab mới ↗</a>
+          <button type="button" class="pqk-policy-close" id="pqk-policy-close">✕ Đóng</button>
+        </div>
+        <iframe class="pqk-policy-frame" id="pqk-policy-frame" title="Nội dung chính sách"></iframe>
+      </div>
+    `;
+    document.body.appendChild(policyOverlay);
     modalInjected = true;
+
+    const closePolicyOverlay = () => {
+      policyOverlay.hidden = true;
+      document.getElementById('pqk-policy-frame').src = 'about:blank';
+    };
+    document.getElementById('pqk-policy-close').addEventListener('click', closePolicyOverlay);
+    policyOverlay.addEventListener('click', (e) => {
+      if (e.target === policyOverlay) closePolicyOverlay();
+    });
+
+    // Mở 3 link chính sách trong khung nổi để khách không rời trang (trình duyệt trong app
+    // TikTok/Facebook/Zalo có thể bỏ qua target="_blank" và làm mất dữ liệu đã nhập).
+    // Lỗi bất ngờ thì để link chạy mặc định (mở tab mới).
+    wrap.querySelectorAll('.pqk-terms a').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        try {
+          const href = link.getAttribute('href');
+          const frame = document.getElementById('pqk-policy-frame');
+          const newTab = document.getElementById('pqk-policy-newtab');
+          frame.src = `${href}${href.includes('?') ? '&' : '?'}embed=1`;
+          newTab.href = href;
+          document.getElementById('pqk-policy-title').textContent = link.textContent.trim();
+          policyOverlay.hidden = false;
+          e.preventDefault();
+          e.stopPropagation();
+        } catch (_) {}
+      });
+    });
 
     const closeAll = () => {
       if (pendingPlanResolver) {

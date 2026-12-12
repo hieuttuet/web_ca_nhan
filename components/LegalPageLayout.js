@@ -1,6 +1,15 @@
 import Link from 'next/link';
 import { LEGAL_INFO, POLICY_LINKS } from '../lib/legal-config';
 
+// Chế độ nhúng (?embed=1): dùng khi trang được mở trong khung nổi ở bước thanh toán.
+// Ẩn thanh menu, danh mục chính sách và chân trang; trang mở trực tiếp vẫn hiển thị đầy đủ.
+// Xử lý bằng script + CSS để các trang chính sách vẫn được render tĩnh.
+const EMBED_SCRIPT =
+  "if(/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add('legal-embed');";
+const EMBED_STYLE =
+  'html.legal-embed .legal-embed-hide{display:none !important}' +
+  'html.legal-embed .legal-embed-main{padding:12px 10px 24px !important}';
+
 export default function LegalPageLayout({ title, subtitle, activePath, topNav, children }) {
   return (
     <div
@@ -12,7 +21,10 @@ export default function LegalPageLayout({ title, subtitle, activePath, topNav, c
         fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
       }}
     >
+      <script dangerouslySetInnerHTML={{ __html: EMBED_SCRIPT }} />
+      <style dangerouslySetInnerHTML={{ __html: EMBED_STYLE }} />
       <header
+        className="legal-embed-hide"
         style={{
           position: 'sticky',
           top: 0,
@@ -81,8 +93,9 @@ export default function LegalPageLayout({ title, subtitle, activePath, topNav, c
         </div>
       </header>
 
-      <main style={{ maxWidth: '960px', margin: '0 auto', padding: '32px 20px 64px' }}>
+      <main className="legal-embed-main" style={{ maxWidth: '960px', margin: '0 auto', padding: '32px 20px 64px' }}>
         <nav
+          className="legal-embed-hide"
           aria-label={topNav ? 'Chức năng hỗ trợ' : 'Danh mục chính sách'}
           style={{
             display: 'flex',
@@ -154,6 +167,7 @@ export default function LegalPageLayout({ title, subtitle, activePath, topNav, c
         </article>
 
         <footer
+          className="legal-embed-hide"
           style={{
             marginTop: '32px',
             paddingTop: '20px',

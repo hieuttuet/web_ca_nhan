@@ -170,3 +170,29 @@ create policy "Allow public submit feature ideas"
 
 
 
+
+-- ==========================================
+-- MIGRATION MỘT LẦN: ĐỔI ĐỊA CHỈ ẢNH SUPABASE -> /img/...
+-- Chỉ chạy SAU KHI bản code có rewrite `/img/:path*` (next.config.mjs) đã chạy trên Vercel.
+-- Chạy lại nhiều lần vẫn an toàn (lần sau không còn dòng nào khớp).
+-- ==========================================
+-- Xem trước số dòng sẽ đổi:
+-- select count(*) from public.orders where payload::text like '%/storage/v1/object/public/gift-photos/%';
+-- select count(*) from public.complaints where evidence_url like '%/storage/v1/object/public/gift-photos/%';
+
+update public.orders
+set payload = regexp_replace(
+  payload::text,
+  'https?://[^"/]+/storage/v1/object/public/gift-photos/',
+  '/img/',
+  'g'
+)::jsonb
+where payload::text like '%/storage/v1/object/public/gift-photos/%';
+
+update public.complaints
+set evidence_url = regexp_replace(
+  evidence_url,
+  '^https?://[^/]+/storage/v1/object/public/gift-photos/',
+  '/img/'
+)
+where evidence_url like '%/storage/v1/object/public/gift-photos/%';

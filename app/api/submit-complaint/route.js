@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { buildImagePath } from '../../../lib/order-utils';
 
 export async function POST(req) {
   try {
@@ -56,7 +57,7 @@ export async function POST(req) {
           });
 
           if (uploadRes.ok) {
-            evidenceUrl = `${supabaseUrl}/storage/v1/object/public/gift-photos/${filePath}`;
+            evidenceUrl = buildImagePath(filePath);
           }
         }
       } catch (uploadErr) {

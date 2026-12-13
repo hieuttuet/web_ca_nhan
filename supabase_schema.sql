@@ -167,6 +167,55 @@ create policy "Allow public submit feature ideas"
   for insert
   with check (true);
 
+-- ============================================================================
+-- PHỄU BÁN HÀNG (FUNNEL EVENTS): thống kê ẩn danh, không lưu IP / tên / nội dung quà
+-- Bước: home_view → view → customize → checkout → order; số đơn đã trả lấy từ bảng orders.
+-- gift_view = người nhận mở quà. Ghi qua POST /api/track, đọc qua GET /api/admin/funnel.
+-- ============================================================================
+create table if not exists public.funnel_events (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  event text not null,                      -- home_view | view | customize | checkout | order | gift_view
+  template_id text not null default '',     -- id trong templates-catalog.js ('' với home_view)
+  session_id text not null,                 -- mã phiên ngẫu nhiên theo tab (sessionStorage)
+  source text not null default 'direct',    -- tiktok | facebook | zalo | search | direct | other
+  device text not null default 'mobile'     -- mobile | desktop
+);
+
+create index if not exists idx_funnel_events_created_at on public.funnel_events (created_at desc);
+
+-- Chỉ server (service role) đọc/ghi
+alter table public.funnel_events enable row level security;
+
+-- Gom số phiên duy nhất theo mẫu / bước / nguồn / thiết bị trong khoảng thời gian
+create or replace function public.funnel_summary(p_since timestamptz, p_until timestamptz)
+returns table (template_id text, event text, source text, device text, sessions bigint)
+language sql stable
+set search_path = public
+as $$
+  select e.template_id, e.event, e.source, e.device, count(distinct e.session_id)::bigint
+  from public.funnel_events e
+  where e.created_at >= p_since and e.created_at < p_until
+  group by 1, 2, 3, 4;
+$$;
+
+-- Đơn đã thanh toán và doanh thu theo mẫu (tính theo thời điểm thanh toán)
+create or replace function public.funnel_paid_orders(p_since timestamptz, p_until timestamptz)
+returns table (template_id text, paid bigint, revenue bigint)
+language sql stable
+set search_path = public
+as $$
+  select o.template_type, count(*)::bigint, coalesce(sum(o.amount), 0)::bigint
+  from public.orders o
+  where o.status = 'PAID' and o.paid_at >= p_since and o.paid_at < p_until
+  group by 1;
+$$;
+
+revoke execute on function public.funnel_summary(timestamptz, timestamptz) from public, anon, authenticated;
+revoke execute on function public.funnel_paid_orders(timestamptz, timestamptz) from public, anon, authenticated;
+grant execute on function public.funnel_summary(timestamptz, timestamptz) to service_role;
+grant execute on function public.funnel_paid_orders(timestamptz, timestamptz) to service_role;
+
 
 
 
@@ -179,7 +228,7 @@ create policy "Allow public submit feature ideas"
 -- Xem trước số dòng sẽ đổi:
 -- select count(*) from public.orders where payload::text like '%/storage/v1/object/public/gift-photos/%';
 -- select count(*) from public.complaints where evidence_url like '%/storage/v1/object/public/gift-photos/%';
-
+x`
 update public.orders
 set payload = regexp_replace(
   payload::text,

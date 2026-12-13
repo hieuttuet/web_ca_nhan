@@ -16,6 +16,23 @@ function isAuthorized(req) {
   return false;
 }
 
+// Xóa sự kiện phễu bán hàng cũ hơn 180 ngày (bỏ qua lỗi nếu chưa tạo bảng)
+async function cleanupOldFunnelEvents(retentionDays = 180) {
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !supabaseKey) return false;
+  const cutoff = new Date(Date.now() - retentionDays * 24 * 60 * 60 * 1000).toISOString();
+  try {
+    const res = await fetch(`${supabaseUrl}/rest/v1/funnel_events?created_at=lt.${encodeURIComponent(cutoff)}`, {
+      method: 'DELETE',
+      headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}`, Prefer: 'return=minimal' }
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 async function handleCleanup(req, defaultDays = 5, defaultGraceDays = 7) {
   if (!isAuthorized(req)) {
     return NextResponse.json(
@@ -41,6 +58,7 @@ async function handleCleanup(req, defaultDays = 5, defaultGraceDays = 7) {
     const paidResult = includePaid
       ? await cleanupExpiredPaidPhotos({ graceDays, limit: 100 })
       : { cleanedOrders: 0, deletedFiles: 0, skipped: true, graceDays };
+    const funnelCleaned = await cleanupOldFunnelEvents();
 
     return NextResponse.json({
       success: true,
@@ -52,7 +70,8 @@ async function handleCleanup(req, defaultDays = 5, defaultGraceDays = 7) {
       days: pendingResult.days,
       graceDays: paidResult.graceDays,
       paidCleanupSkipped: Boolean(paidResult.skipped),
-      paidCleanupReason: paidResult.reason || null
+      paidCleanupReason: paidResult.reason || null,
+      funnelEventsCleaned: funnelCleaned
     });
   } catch (err) {
     return NextResponse.json({ error: err.message || 'Cleanup failed' }, { status: 500 });

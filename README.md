@@ -33,8 +33,8 @@ index.html               Trang chủ (catalog, tạo thiệp, thanh toán): file
 templates-catalog.js     Danh mục sự kiện & mẫu: id, giá, engineUrl, preset… (dùng chung client + server)
 templates/<sự-kiện>/<mẫu>/index.html   Từng template quà tặng (+ assets/, models/ nếu có)
 templates/_starter-template/           Khung mẫu để bắt đầu template mới
-shared/                  Script dùng chung: payment-qr-kit.js (VietQR), tiktok-mode.js, ảnh mẫu
-public/                  ⚠️ Sinh tự động từ các mục trên, KHÔNG sửa trực tiếp
+shared/                  Script dùng chung: payment-qr-kit.js (VietQR), audio-policy-kit.js (âm thanh), tiktok-mode.js, ảnh mẫu
+public/                  ⚠️ Sinh tự động từ các mục trên, KHÔNG sửa trực tiếp, không commit (đã .gitignore)
 app/
   route.js               Phục vụ trang chủ (/)
   api/…                  API đơn hàng, thanh toán, đánh giá, khiếu nại, admin
@@ -55,6 +55,8 @@ supabase_schema.sql      Schema DB: orders, complaints, reviews, feature_ideas
 3. Trang thanh toán poll `GET /api/check-order?code=…`, và kiểm tra lại ngay khi người dùng quay về tab.
 4. Người nhận mở `/q/<ORDER_CODE>` hoặc `templates/…/index.html?id=<ORDER_CODE>` để xem quà.
 5. Cron Vercel `GET /api/cleanup-pending` (03:00 UTC hằng ngày, xác thực bằng `CRON_SECRET`) dọn đơn chờ quá hạn.
+
+Phễu bán hàng: `shared/funnel-track.js` (trang chủ nạp trực tiếp, template được `payment-qr-kit.js` tự nạp) gửi sự kiện ẩn danh `home_view → view → customize → checkout → order` và `gift_view` tới `POST /api/track` → bảng `funnel_events`. Trang admin tab **📈 Phễu bán hàng** đọc qua `GET /api/admin/funnel?days=` (số đơn đã trả lấy từ bảng `orders`). Không ghi khi `?preview=1` hoặc `?edit_token=`; cron dọn sự kiện cũ hơn 180 ngày.
 
 API khác: `update-order`, `delete-order`, `download-qr` (proxy tải ảnh QR cùng origin), `og` (ảnh preview), `reviews`, `ideas`, `submit-complaint`, và nhóm `admin/*` (header `x-admin-key`).
 
@@ -173,10 +175,10 @@ Toàn bộ văn bản mặc định trong template phải dùng **danh xưng tru
 1. **Dropdown `<select>` trên giao diện tối**: Luôn khai báo `color-scheme: dark;` và đặt `option { background: #0f172a; color: #f8fafc; }` để không bị chữ trắng trên nền trắng khi mở dropdown trên PC Windows/Chrome.
 2. **Khi mở file demo, âm thanh luôn được bật mặc định**:
    - Khởi tạo trình phát âm thanh ở trạng thái bật (`enabled = true`, nút loa hiển thị `🔊` / `active`), tự động kích hoạt ngay khi mở trang nếu trình duyệt cho phép.
-   - Nếu trình duyệt chặn autoplay ban đầu, hiển thị pill gợi ý nhỏ không che giao diện (`#sound-unlock-pill`) và tự động mở khóa phát âm thanh ngay ở lần chạm/click đầu tiên (`pointerdown`) vào màn hình.
+   - Nếu trình duyệt chặn autoplay ban đầu: `shared/audio-policy-kit.js` tự hiện pill `🔊 Chạm để bật âm thanh` và tự mở khóa (resume `AudioContext`, phát lại `<audio>` bị chặn) ở lần chạm đầu tiên. Template không cần tự viết pill; nếu đã có `#sound-unlock-pill` riêng thì kit nhường.
 3. **Tự động tắt âm thanh khi mở Studio tạo thiệp**:
-   - Khi người dùng bấm nút **Tạo Thiệp** (`#btn-open-creator`), **bắt buộc tự động tắt âm thanh** (`audioEngine.mute(true)` / cập nhật nút loa sang trạng thái tắt `🔇`) để không làm phiền trong lúc nhập lời chúc và tải ảnh.
-   - Khi người dùng bấm bật lại nút loa, nhạc nền có thể phát tiếp bình thường.
+   - `shared/audio-policy-kit.js` tự làm: khi bấm nút mở form chuẩn (`#btn-customize`, `#btn-open-customize`, `#btn-open-creator`, `#btn-open-creator-modal`, `#btn-open-settings`) kit hạ van âm lượng tổng về 0, đóng form thì trả lại. Nút loa của template giữ nguyên trạng thái, template không gọi `mute` riêng.
+   - Template mở form bằng nút khác ID chuẩn thì gọi `AudioPolicyKit.studioOpened()` / `AudioPolicyKit.studioClosed()`.
 4. **Giữ nguyên trang chờ xác nhận VietQR khi chuyển sang App Ngân Hàng**:
    - Khi tạo đơn `/api/create-order` thành công, lưu snapshot đơn chờ vào cả `sessionStorage` và `localStorage` (kèm `savedAt`, hiệu lực ~45 phút).
    - Lắng nghe `visibilitychange` (khi `document.visibilityState === 'visible'`) và `focus` để **gọi kiểm tra ngay `/api/check-order?code=...`** khi người dùng từ app ngân hàng quay lại tab, không để trễ nhịp polling.

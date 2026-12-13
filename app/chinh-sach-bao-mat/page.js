@@ -59,7 +59,9 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             <b>Dữ liệu kỹ thuật</b> (địa chỉ IP, loại trình duyệt, thiết bị, bộ nhớ đệm cục bộ): Để duy trì ổn định hệ
-            thống, bảo mật và ngăn chặn hành vi truy cập trái phép.
+            thống, bảo mật và ngăn chặn hành vi truy cập trái phép. Ngoài ra, chúng tôi ghi nhận thống kê ẩn danh về lượt xem
+            và các bước tạo quà (mã phiên ngẫu nhiên, nguồn truy cập, loại thiết bị; không kèm IP, tên hay nội dung quà) để
+            cải thiện sản phẩm. Dữ liệu này được tự động xóa sau 180 ngày.
           </li>
         </ul>
       </LegalSection>

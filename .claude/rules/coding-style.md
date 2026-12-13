@@ -27,6 +27,6 @@
 ## Kiểm tra trước khi báo xong
 - JS: `node --check <file.js>`. Với script inline trong HTML, tách ra rồi kiểm tra bằng `new Function` / `vm.Script`.
 - Catalog: `node -e "require('./templates-catalog.js'); console.log(globalThis.TEMPLATES_CATALOG.length)"`.
-- Thay đổi phía Next.js hoặc pipeline: `npm run build`, sau đó `node scripts/sync-public.js` để `public/` trở lại bản chưa mã hóa.
+- Thay đổi phía Next.js hoặc pipeline: `npm run build` (hoặc `npx next build` nếu không cần bước mã hóa).
 - Thay đổi giao diện: xem trên trình duyệt ở Desktop (1280×800) và Mobile (390×844). Báo rõ nếu chưa kiểm tra được trên trình duyệt.
-- Commit chỉ khi người dùng yêu cầu. Commit kèm cả nguồn lẫn bản sao `public/` tương ứng. Không commit `.env*`.
+- Commit chỉ khi người dùng yêu cầu. Chỉ commit file nguồn (bản sao trong `public/` đã bị git bỏ qua). Không commit `.env*`.

@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/audio-policy-kit.js"></script>
   <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
@@ -3305,31 +3306,11 @@
         if (!files.length) return;
         const remain = Math.max(0, 6 - appState.photos.length);
         files.slice(0, remain).forEach((file) => {
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            const img = new Image();
-            img.onload = () => {
-              const maxDim = 720;
-              let w = img.width;
-              let h = img.height;
-              if (w > maxDim || h > maxDim) {
-                const r = Math.min(maxDim / w, maxDim / h);
-                w = Math.round(w * r);
-                h = Math.round(h * r);
-              }
-              const cv = document.createElement('canvas');
-              cv.width = w;
-              cv.height = h;
-              cv.getContext('2d').drawImage(img, 0, 0, w, h);
-              appState.photos.push({
-                url: (typeof compressCanvasSmart === 'function' ? compressCanvasSmart(cv, 0.78) : (function(w){ return w.indexOf('data:image/webp') === 0 ? w : cv.toDataURL('image/jpeg', 0.78); })(cv.toDataURL('image/webp', 0.78))),
-                caption: 'Lộc Xuân 2027'
-              });
-              renderUploadThumbs();
-            };
-            img.src = ev.target.result;
-          };
-          reader.readAsDataURL(file);
+          PaymentQrKit.compressImageFile(file, 720, 0.78).then((dataUrl) => {
+            if (!dataUrl) return;
+            appState.photos.push({ url: dataUrl, caption: 'Lộc Xuân 2027' });
+            renderUploadThumbs();
+          });
         });
         e.target.value = '';
       });
@@ -3526,7 +3507,6 @@
 
         if (orderId) {
           appState.isViewerMode = true;
-          document.querySelectorAll('.creator-only').forEach((el) => el.classList.add('hidden'));
           try {
             const res = await fetch(`/api/check-order?code=${encodeURIComponent(orderId)}`);
             const data = await res.json();

@@ -10,13 +10,14 @@ Tài liệu này quy định chuẩn kỹ thuật đồ họa 2D/3D, ánh sáng,
 - **Chuẩn Cảnh Đêm Tự Nhiên, Cây Hoa, Mặt Nước & Trăng Tròn 3D**: `templates/anniversary/love-tree-3d/index.html` (*Cây Tình Yêu 3D & Ánh Trăng*)
 - **Chuẩn Canvas Hiệu Ứng Ánh Sáng & Vật Lý**: `templates/holiday/tet-fireworks/index.html` (*Pháo Hoa Đêm Giao Thừa*)
 - **100% Vanilla HTML/CSS/JS**: Không sử dụng bundler (Vite/Webpack) hay framework SPA. Mỗi template nằm trong thư mục riêng (`templates/<category>/<slug>/`), **tách CSS ra file `./style.css`** (`<link rel="stylesheet" href="./style.css" />`) để `index.html` gọn nhẹ, dễ bảo trì và chạy trực tiếp được cả trên `file://` lẫn Next.js App Router (qua `scripts/sync-public.js` khi chạy `npm run dev` / `npm run build`).
-- **2 Script Dùng Chung Bắt Buộc** ở mỗi template:
+- **Script Dùng Chung Bắt Buộc** ở mỗi template:
   - `<script src="../../../shared/payment-qr-kit.js"></script>` (**`PaymentQrKit`**): Bộ SDK duy nhất phụ trách chọn gói + tip trà đá, tạo đơn VietQR, thiệp QR, upload/nén ảnh, tải đơn `?id=`, và chỉnh sửa sau mua `?edit_token=`. **Cấm** dùng `gift-sdk.js` / `GiftSDK` cũ hoặc tự viết modal `/api/create-order` riêng trong template.
+  - `<script src="../../../shared/audio-policy-kit.js"></script>` (**`AudioPolicyKit`**, nạp ngay sau `payment-qr-kit.js`, trước script của template): pill mở khóa autoplay và tự tắt tiếng khi mở Studio cho mọi âm thanh Web Audio / `<audio>`. Template không tự viết lại hai việc này.
   - `<script src="../../../shared/tiktok-mode.js"></script>`: Tự gắn nút `📹` quay TikTok (`#btn-tiktok-mode`), tự khóa âm thanh + ẩn HUD khi chạy Live Card `?preview=1`, và tự ẩn toàn bộ `.creator-only` ở chế độ Người Nhận (`?id=` không kèm `edit_token`).
 - **3D Engine**: Sử dụng **Three.js (`r128`)** qua CDN (`https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js`).
 - **2D / Hiệu ứng ánh sáng cao tốc**: Sử dụng **Dual-Canvas Stage** (`trails-canvas` + `main-canvas`) cho các hiệu ứng hạt/tia sáng có đuôi chuyển động mượt.
 - **AI / Cảm biến (tùy chọn)**: `@mediapipe/hands` cho điều khiển cử chỉ tay hoặc `DeviceMotionEvent` / `DeviceOrientationEvent` cho lắc và nghiêng điện thoại.
-- **Đăng ký Catalog**: Mọi template mới bắt buộc khai báo vào `templates-catalog.js` (id duy nhất, `price` chẵn nghìn, `engineUrl`, `preset`) và chạy `npm run build` để đồng bộ sang `public/`.
+- **Đăng ký Catalog**: Mọi template mới bắt buộc khai báo vào `templates-catalog.js` (id duy nhất, `price` chẵn nghìn, `engineUrl`, `preset`) rồi chạy `npm run dev` (tự đồng bộ sang `public/`, thư mục này không nằm trong git).
 - **Bảo Mật Source Tự Động Lúc Build (`scripts/sync-public.js`)**:
   - **Không bao giờ sửa/obfuscate file source gốc** trong `templates/`, `shared/`, `index.html`, `templates-catalog.js`. Khi chạy `npm run dev` (`predev`), `scripts/sync-public.js` chỉ copy nguyên bản để code/debug dễ đọc.
   - Khi chạy `npm run build` (`prebuild`) hoặc `node scripts/sync-public.js --protect`, script tự động bảo vệ **duy nhất thư mục `public/`** (và `/` ở production phục vụ `public/home.html`):

@@ -918,26 +918,6 @@ function renderPhotoUploaderGrid() {
   document.getElementById('photo-count-label').textContent = `${appState.photos.length}/8 ảnh`;
 }
 
-function compressUploadedImage(file, maxSize = 720, quality = 0.78) {
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onload = () => {
-        const c = document.createElement('canvas');
-        const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
-        c.width = Math.round(img.width * scale);
-        c.height = Math.round(img.height * scale);
-        const ctx = c.getContext('2d');
-        ctx.drawImage(img, 0, 0, c.width, c.height);
-        resolve((typeof compressCanvasSmart === 'function' ? compressCanvasSmart(c, 0.78) : (function(w){ return w.indexOf('data:image/webp') === 0 ? w : c.toDataURL('image/jpeg', 0.78); })(c.toDataURL('image/webp', 0.78))));
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
 function openLoveLetterModal() {
   document.getElementById('modal-letter').classList.remove('hidden');
 }
@@ -1198,7 +1178,8 @@ window.addEventListener('DOMContentLoaded', async () => {
     showToast('⏳ Đang tối ưu ảnh lên Ngân Hà 3D...');
     for (const file of files) {
       if (appState.photos.length >= 8) break;
-      const compressedDataUrl = await compressUploadedImage(file, 720, 0.78);
+      const compressedDataUrl = await PaymentQrKit.compressImageFile(file, 720, 0.78);
+      if (!compressedDataUrl) continue;
       appState.photos.push({
         url: compressedDataUrl,
         caption: `${appState.receiver} ❤️ ${appState.sender}`

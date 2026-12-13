@@ -17,9 +17,10 @@
 | `templates/<sự-kiện>/<slug>/` | Một template: `index.html` + `style.css` (+ `assets/`, `models/` `.glb`). Sự kiện: `confess`, `anniversary`, `birthday`, `valentine`, `women`, `mensday`, `holiday` |
 | `templates/_starter-template/` | Khung tối thiểu (xem lưu ý trong `templates.md`) |
 | `shared/payment-qr-kit.js` | SDK `PaymentQrKit`: gói, tip, VietQR, đơn chờ, thiệp QR, upload/nén ảnh, chế độ người nhận và sửa sau mua |
+| `shared/audio-policy-kit.js` | `AudioPolicyKit`: chen van âm lượng tổng vào mọi Web Audio/`<audio>`, pill mở khóa autoplay, tự tắt tiếng khi mở Studio |
 | `shared/tiktok-mode.js` | Nút quay TikTok `📹`, chế độ `?preview=1`, ẩn `.creator-only` ở chế độ người nhận |
 | `shared/sample-photos/` | Ảnh mẫu |
-| `public/` | **Bản sao sinh tự động** của `templates/`, `shared/`, `templates-catalog.js`, `index.html` (→ `home.html`) |
+| `public/` | **Bản sao sinh tự động** của `templates/`, `shared/`, `templates-catalog.js`, `index.html` (→ `home.html`), không nằm trong git. Chỉ `public/favicon.svg` là file thật |
 | `app/api/` | API: `create-order`, `check-order`, `update-order`, `delete-order`, `sepay-webhook`, `cleanup-pending`, `download-qr`, `og` (edge), `reviews`, `ideas`, `submit-complaint`, `admin/{orders,complaints,reviews}` |
 | `app/q/[orderCode]/` | Trang chia sẻ quà (OG metadata), dẫn tới template kèm `?id=` |
 | `app/hieuadmin/` | Trang admin (client component) |
@@ -29,10 +30,10 @@
 | `supabase_schema.sql` | Bảng `orders`, `complaints`, `reviews`, `feature_ideas` |
 | `.agents/rules/3d-visual.md` | Quy chuẩn đồ họa 3D, HUD và PaymentQrKit chi tiết |
 
-## Thư mục `public/` (rất dễ sai)
+## Thư mục `public/`
 - `npm run dev` (predev) và `node scripts/sync-public.js` **xóa rồi copy lại** `public/templates`, `public/shared`, `public/templates-catalog.js`, `public/home.html` ở dạng nguyên bản.
 - `npm run build` (prebuild), cờ `--protect` hoặc `SYNC_PROTECT=1` làm thêm các bước: tách `<script>` inline ra `_s<N>.min.js`, xóa comment, minify, obfuscate JS, chèn domain lock và chặn F12.
-- `public/` **được commit vào git ở dạng chưa mã hóa**. Sau khi chạy `npm run build` ở local, phải chạy `node scripts/sync-public.js` trước khi commit.
+- Các bản sao trong `public/` nằm trong `.gitignore` (từ 12/2026): Vercel tự sinh lại khi chạy `npm run build`. Sau `npm run build` ở local, chạy `node scripts/sync-public.js` nếu muốn test tĩnh bằng bản chưa mã hóa; không cần làm gì trước khi commit.
 - Không bao giờ sửa tay file trong 4 mục trên của `public/`. `public/favicon.svg` thì là file thật.
 
 ## Luồng đơn hàng

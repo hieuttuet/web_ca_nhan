@@ -12,6 +12,25 @@
   'use strict';
 
   const ORDER_TTL_MS = 45 * 60 * 1000;
+
+  // Phễu bán hàng: nạp shared/funnel-track.js cạnh file này; sự kiện gửi sớm được xếp hàng trong __ftq
+  const KIT_SCRIPT_SRC = (document.currentScript && document.currentScript.src) || '';
+  function trackFunnel(event) {
+    try {
+      if (global.FunnelTrack) global.FunnelTrack.track(event);
+      else (global.__ftq = global.__ftq || []).push(event);
+    } catch (e) {}
+  }
+  (function loadFunnelTracker() {
+    if (global.FunnelTrack || !KIT_SCRIPT_SRC || document.querySelector('script[data-funnel-track]')) return;
+    try {
+      const el = document.createElement('script');
+      el.src = KIT_SCRIPT_SRC.replace(/[^/]*$/, 'funnel-track.js');
+      el.async = true;
+      el.setAttribute('data-funnel-track', '1');
+      (document.head || document.documentElement).appendChild(el);
+    } catch (e) {}
+  })();
   const MY_GIFTS_STORAGE_KEY = 'my_created_gifts_v1';
 
   const CATALOG_BASE_PRICES = {
@@ -1029,6 +1048,8 @@
 
     resetTermsConsent();
 
+    trackFunnel('checkout');
+
     const gate = resolveSamplePhotoGate(cfg);
     activeSampleUploadCb = gate.onUpload;
 
@@ -1072,6 +1093,8 @@
     if (!res.ok || !data.orderCode || !data.qrUrl) {
       throw new Error(data.error || 'Tạo đơn thất bại');
     }
+
+    trackFunnel('order');
 
     const enginePath = data.enginePath || window.location.pathname;
     const orderSnap = {
@@ -1402,7 +1425,21 @@
   }
 
   // ==================== 6. PUBLIC ENTRY POINTS ====================
-  async function createOrderAndPay(opts = {}) {
+  // Đổi tên trường kiểu cũ (sender/receiver/customData) sang tên chuẩn để không mất dữ liệu đơn.
+  function normalizeOrderOptions(opts) {
+    const out = { ...opts };
+    const legacy = [];
+    if (out.senderName === undefined && out.sender !== undefined) { out.senderName = out.sender; legacy.push('sender'); }
+    if (out.receiverName === undefined && out.receiver !== undefined) { out.receiverName = out.receiver; legacy.push('receiver'); }
+    if (out.payload === undefined && out.customData !== undefined) { out.payload = out.customData; legacy.push('customData'); }
+    if (legacy.length) {
+      console.warn('[PaymentQrKit] createOrderAndPay nhận trường cũ: ' + legacy.join(', ') + '. Hãy dùng senderName / receiverName / payload.');
+    }
+    return out;
+  }
+
+  async function createOrderAndPay(rawOpts = {}) {
+    const opts = normalizeOrderOptions(rawOpts);
     if (editSession.active && editSession.verified) {
       return await saveOrderEditAndShowResult(opts);
     }

@@ -11,6 +11,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../templates-catalog.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/audio-policy-kit.js"></script>
   <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
@@ -2197,34 +2198,11 @@
         const slice = files.slice(0, remaining);
         for (const file of slice) {
           await new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-              const rawImg = new Image();
-              rawImg.onload = () => {
-                const maxSide = 720;
-                let tw = rawImg.width;
-                let th = rawImg.height;
-                if (tw > maxSide || th > maxSide) {
-                  if (tw >= th) {
-                    th = Math.round((th * maxSide) / tw);
-                    tw = maxSide;
-                  } else {
-                    tw = Math.round((tw * maxSide) / th);
-                    th = maxSide;
-                  }
-                }
-                const cvs = document.createElement('canvas');
-                cvs.width = tw;
-                cvs.height = th;
-                cvs.getContext('2d').drawImage(rawImg, 0, 0, tw, th);
-                state.photos.push((typeof compressCanvasSmart === 'function' ? compressCanvasSmart(cvs, 0.78) : (function(w){ return w.indexOf('data:image/webp') === 0 ? w : cvs.toDataURL('image/jpeg', 0.78); })(cvs.toDataURL('image/webp', 0.78))));
-                resolve();
-              };
-              rawImg.onerror = () => resolve();
-              rawImg.src = ev.target.result;
-            };
-            reader.onerror = () => resolve();
-            reader.readAsDataURL(file);
+            PaymentQrKit.compressImageFile(file, 720, 0.78).then((dataUrl) => {
+              if (!dataUrl) { resolve(); return; }
+              state.photos.push(dataUrl);
+              resolve();
+            });
           });
         }
         e.target.value = '';

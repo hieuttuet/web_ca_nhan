@@ -10,6 +10,7 @@
 
   <script src="../../../templates-catalog.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/audio-policy-kit.js"></script>
   <script src="../../../shared/sample-photo-kit.js"></script>
 
   <link rel="stylesheet" href="./style.css" />
@@ -2569,24 +2570,6 @@
       document.getElementById('photo-count-badge').textContent = `${appState.photos.length}/8 ảnh`;
     }
 
-    function compressUploadedImage(file, maxSize = 720, quality = 0.78) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const c = document.createElement('canvas');
-            const scale = Math.min(maxSize / img.width, maxSize / img.height, 1);
-            c.width = Math.round(img.width * scale);
-            c.height = Math.round(img.height * scale);
-            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            resolve((typeof compressCanvasSmart === 'function' ? compressCanvasSmart(c, 0.78) : (function(w){ return w.indexOf('data:image/webp') === 0 ? w : c.toDataURL('image/jpeg', 0.78); })(c.toDataURL('image/webp', 0.78))));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
 
     function applyCreatorFormChanges() {
       appState.sender = document.getElementById('in-sender').value.trim() || 'Bảo Nam';
@@ -2879,7 +2862,6 @@
             if (ord.payload && Array.isArray(ord.payload.photos) && ord.payload.photos.length > 0) {
               appState.photos = ord.payload.photos;
             }
-            document.querySelectorAll('.creator-only').forEach((el) => el.style.display = 'none');
             replayMagicRide();
           }
         } catch (e) {}
@@ -2994,7 +2976,8 @@
         showToast('⏳ Đang tối ưu ảnh kỷ niệm...');
         for (const f of files) {
           if (appState.photos.length >= 8) break;
-          const compressed = await compressUploadedImage(f, 720, 0.78);
+          const compressed = await PaymentQrKit.compressImageFile(f, 720, 0.78);
+          if (!compressed) continue;
           appState.photos.push({
             url: compressed,
             caption: `${appState.receiver} ❤️ ${appState.sender}`

@@ -15,6 +15,37 @@ const IDEA_STATUS_LABELS = {
   DONE: 'Đã ra mắt'
 };
 
+const FUNNEL_STEPS = [
+  { key: 'home_view', label: 'Vào trang chủ' },
+  { key: 'view', label: 'Xem mẫu' },
+  { key: 'customize', label: 'Mở tùy chỉnh' },
+  { key: 'checkout', label: 'Bấm Tạo QR' },
+  { key: 'order', label: 'Tạo đơn' },
+  { key: 'paid', label: 'Đã thanh toán' }
+];
+
+const FUNNEL_RANGES = [
+  { days: 1, label: 'Hôm nay' },
+  { days: 7, label: '7 ngày' },
+  { days: 30, label: '30 ngày' },
+  { days: 90, label: '90 ngày' }
+];
+
+const SOURCE_LABELS = {
+  tiktok: 'TikTok',
+  facebook: 'Facebook / Messenger',
+  zalo: 'Zalo',
+  search: 'Google / tìm kiếm',
+  direct: 'Gõ link / không rõ',
+  other: 'Khác'
+};
+
+function formatPercent(part, whole) {
+  if (!whole) return '–';
+  const v = (part / whole) * 100;
+  return `${v >= 10 ? v.toFixed(0) : v.toFixed(1)}%`;
+}
+
 const btnBase = {
   padding: '6px 11px',
   borderRadius: 8,
@@ -63,6 +94,12 @@ export default function HieuAdminDashboardPage() {
   // Tab 4: Feature Ideas
   const [ideas, setIdeas] = useState([]);
   const [loadingIdeas, setLoadingIdeas] = useState(false);
+
+  // Phễu bán hàng
+  const [funnel, setFunnel] = useState(null);
+  const [funnelDays, setFunnelDays] = useState(7);
+  const [loadingFunnel, setLoadingFunnel] = useState(false);
+  const [funnelError, setFunnelError] = useState('');
 
   async function loadOrders({
     nextPage = page,
@@ -153,11 +190,34 @@ export default function HieuAdminDashboardPage() {
     }
   }
 
+  async function loadFunnel(nextKey = adminKey, nextDays = funnelDays) {
+    setLoadingFunnel(true);
+    setFunnelError('');
+    try {
+      const res = await fetch(`/api/admin/funnel?days=${nextDays}`, {
+        headers: { 'x-admin-key': nextKey }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Không thể tải thống kê phễu.');
+      setFunnel(data);
+    } catch (err) {
+      setFunnelError(err.message);
+    } finally {
+      setLoadingFunnel(false);
+    }
+  }
+
+  function changeFunnelRange(days) {
+    setFunnelDays(days);
+    loadFunnel(adminKey, days);
+  }
+
   function loadAllSections(nextKey = adminKey) {
     loadOrders({ nextPage: 1, nextKey });
     loadComplaints(nextKey, complaintFilter);
     loadReviews(nextKey);
     loadIdeas(nextKey);
+    loadFunnel(nextKey);
   }
 
   useEffect(() => {
@@ -333,6 +393,7 @@ export default function HieuAdminDashboardPage() {
 
   const tabs = [
     { id: 'orders', label: '📦 Đơn hàng', count: totalCount },
+    { id: 'funnel', label: '📈 Phễu bán hàng', count: funnel ? funnel.totals.paid : 0 },
     { id: 'complaints', label: '🛡️ Khiếu nại', count: pendingComplaintsCount || complaints.length, highlight: pendingComplaintsCount > 0 },
     { id: 'reviews', label: '⭐ Cảm nhận', count: reviews.length },
     { id: 'ideas', label: '💡 Ý tưởng đóng góp', count: ideas.length }
@@ -1057,6 +1118,151 @@ export default function HieuAdminDashboardPage() {
                 </tbody>
               </table>
             </div>
+          </div>
+        )}
+
+        {/* ==================== TAB: PHỄU BÁN HÀNG ==================== */}
+        {activeTab === 'funnel' && (
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {FUNNEL_RANGES.map((r) => (
+                  <button
+                    key={r.days}
+                    type="button"
+                    onClick={() => changeFunnelRange(r.days)}
+                    style={{
+                      ...btnBase,
+                      border: funnelDays === r.days ? '1.5px solid #fde047' : '1px solid rgba(251,191,36,0.3)',
+                      background: funnelDays === r.days ? 'rgba(251,191,36,0.22)' : 'rgba(255,255,255,0.04)',
+                      color: '#fef08a'
+                    }}
+                  >
+                    {r.label}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => loadFunnel(adminKey, funnelDays)}
+                style={{ padding: '9px 16px', borderRadius: 12, border: '1px solid #fde047', background: 'rgba(251,191,36,0.16)', color: '#fef08a', fontWeight: 700, cursor: 'pointer' }}
+              >
+                🔄 Làm mới
+              </button>
+            </div>
+
+            {funnelError && (
+              <div style={{ padding: 12, borderRadius: 12, background: 'rgba(239,68,68,0.18)', border: '1px solid #ef4444', color: '#fca5a5', marginBottom: 14 }}>
+                ⚠️ {funnelError}
+              </div>
+            )}
+
+            {loadingFunnel && !funnel ? (
+              <div style={{ padding: 24, textAlign: 'center', color: '#fde68a' }}>⏳ Đang tải thống kê...</div>
+            ) : funnel ? (
+              <>
+                {/* Các bước phễu tổng */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 10, marginBottom: 8 }}>
+                  {FUNNEL_STEPS.map((step, i) => {
+                    const value = funnel.totals[step.key] || 0;
+                    const prev = i > 0 ? funnel.totals[FUNNEL_STEPS[i - 1].key] || 0 : 0;
+                    return (
+                      <div key={step.key} style={{ padding: '12px 14px', borderRadius: 14, border: '1px solid rgba(251,191,36,0.28)', background: 'rgba(20,9,12,0.85)' }}>
+                        <div style={{ fontSize: '0.74rem', color: '#a8a29e' }}>{i + 1}. {step.label}</div>
+                        <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#fef08a', margin: '2px 0' }}>{value.toLocaleString('vi-VN')}</div>
+                        <div style={{ fontSize: '0.74rem', color: '#fde68a' }}>
+                          {i === 0 ? ' ' : `${formatPercent(value, prev)} so với bước trước`}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div style={{ fontSize: '0.8rem', color: '#a8a29e', marginBottom: 18 }}>
+                  Doanh thu: <strong style={{ color: '#86efac' }}>{(funnel.totals.revenue || 0).toLocaleString('vi-VN')}đ</strong>
+                  {' · '}Chốt đơn / xem mẫu: <strong style={{ color: '#fef08a' }}>{formatPercent(funnel.totals.paid, funnel.totals.view)}</strong>
+                  {' · '}Người nhận mở quà: <strong style={{ color: '#fef08a' }}>{(funnel.totals.gift_view || 0).toLocaleString('vi-VN')}</strong>
+                  {' · '}Số liệu tính theo phiên truy cập, không tính lượt quay TikTok và lượt người mua sửa quà.
+                </div>
+
+                {/* Theo từng mẫu */}
+                <div style={{ overflowX: 'auto', borderRadius: 16, border: '1px solid rgba(251,191,36,0.28)', background: 'rgba(20,9,12,0.85)', marginBottom: 18 }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem' }}>
+                    <thead>
+                      <tr style={{ borderBottom: '1px solid rgba(251,191,36,0.25)', color: '#fde047', textAlign: 'right' }}>
+                        <th style={{ padding: '11px 12px', textAlign: 'left' }}>Mẫu</th>
+                        <th style={{ padding: '11px 12px' }}>Xem</th>
+                        <th style={{ padding: '11px 12px' }}>Tùy chỉnh</th>
+                        <th style={{ padding: '11px 12px' }}>Bấm QR</th>
+                        <th style={{ padding: '11px 12px' }}>Tạo đơn</th>
+                        <th style={{ padding: '11px 12px' }}>Đã trả</th>
+                        <th style={{ padding: '11px 12px' }}>Doanh thu</th>
+                        <th style={{ padding: '11px 12px' }}>Chốt</th>
+                        <th style={{ padding: '11px 12px' }}>Người nhận mở</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {funnel.templates.length === 0 ? (
+                        <tr><td colSpan={9} style={{ padding: 24, textAlign: 'center', color: '#fde68a' }}>Chưa có dữ liệu trong khoảng này.</td></tr>
+                      ) : (
+                        funnel.templates.map((t) => (
+                          <tr key={t.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', textAlign: 'right', color: '#e5e7eb' }}>
+                            <td style={{ padding: '9px 12px', textAlign: 'left' }}>
+                              <div style={{ color: '#fef08a', fontWeight: 600 }}>{t.title}</div>
+                              <div style={{ fontSize: '0.7rem', color: '#a8a29e' }}>{t.id}</div>
+                            </td>
+                            <td style={{ padding: '9px 12px' }}>{t.view}</td>
+                            <td style={{ padding: '9px 12px' }}>{t.customize}</td>
+                            <td style={{ padding: '9px 12px' }}>{t.checkout}</td>
+                            <td style={{ padding: '9px 12px' }}>{t.order}</td>
+                            <td style={{ padding: '9px 12px', color: '#86efac', fontWeight: 700 }}>{t.paid}</td>
+                            <td style={{ padding: '9px 12px' }}>{t.revenue.toLocaleString('vi-VN')}đ</td>
+                            <td style={{ padding: '9px 12px', color: '#fef08a', fontWeight: 700 }}>{formatPercent(t.paid, t.view)}</td>
+                            <td style={{ padding: '9px 12px' }}>{t.gift_view}</td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Theo nguồn truy cập và thiết bị */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 14 }}>
+                  {[
+                    { title: 'Nguồn truy cập', rows: funnel.sources, label: (k) => SOURCE_LABELS[k] || k },
+                    { title: 'Thiết bị', rows: funnel.devices, label: (k) => (k === 'desktop' ? 'Máy tính' : 'Điện thoại') }
+                  ].map((group) => (
+                    <div key={group.title} style={{ overflowX: 'auto', borderRadius: 16, border: '1px solid rgba(251,191,36,0.28)', background: 'rgba(20,9,12,0.85)' }}>
+                      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem' }}>
+                        <thead>
+                          <tr style={{ borderBottom: '1px solid rgba(251,191,36,0.25)', color: '#fde047', textAlign: 'right' }}>
+                            <th style={{ padding: '10px 12px', textAlign: 'left' }}>{group.title}</th>
+                            <th style={{ padding: '10px 12px' }}>Trang chủ</th>
+                            <th style={{ padding: '10px 12px' }}>Xem mẫu</th>
+                            <th style={{ padding: '10px 12px' }}>Bấm QR</th>
+                            <th style={{ padding: '10px 12px' }}>Tạo đơn</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {group.rows.length === 0 ? (
+                            <tr><td colSpan={5} style={{ padding: 16, textAlign: 'center', color: '#fde68a' }}>Chưa có dữ liệu.</td></tr>
+                          ) : (
+                            group.rows.map((r) => (
+                              <tr key={r.key} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', textAlign: 'right', color: '#e5e7eb' }}>
+                                <td style={{ padding: '8px 12px', textAlign: 'left', color: '#fef08a' }}>{group.label(r.key)}</td>
+                                <td style={{ padding: '8px 12px' }}>{r.home_view}</td>
+                                <td style={{ padding: '8px 12px' }}>{r.view}</td>
+                                <td style={{ padding: '8px 12px' }}>{r.checkout}</td>
+                                <td style={{ padding: '8px 12px' }}>{r.order}</td>
+                              </tr>
+                            ))
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : null}
           </div>
         )}
 

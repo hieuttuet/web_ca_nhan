@@ -12,6 +12,7 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
   <script src="../../../templates-catalog.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/audio-policy-kit.js"></script>
   <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
@@ -360,8 +361,8 @@
         }
 
         tryAutoStart() {
-          // Không tự bật lại nếu người xem đã chủ động tắt tiếng hoặc đang mở Studio
-          if (this.userMuted || this.studioMuted) return;
+          // Không tự bật lại nếu người xem đã chủ động tắt tiếng (tắt tiếng khi mở Studio do AudioPolicyKit lo)
+          if (this.userMuted) return;
           if (!this.enabled) this.setEnabled(true);
           else this.ensureCtx();
         }
@@ -521,23 +522,8 @@
       const audio = new SnowGlobeAudio();
       document.getElementById('btn-audio').addEventListener('click', () => {
         audio.userMuted = audio.enabled;
-        audio.studioMuted = false;
         audio.setEnabled(!audio.enabled);
       });
-
-      // Tự tắt tiếng khi mở Studio, bật lại khi đóng (nếu trước đó đang bật)
-      let audioWasOnBeforeStudio = false;
-      function muteForStudio() {
-        if (audio.studioMuted) return;
-        audioWasOnBeforeStudio = audio.enabled;
-        audio.studioMuted = true;
-        if (audio.enabled) audio.setEnabled(false);
-      }
-      function restoreAudioAfterStudio() {
-        if (!audio.studioMuted) return;
-        audio.studioMuted = false;
-        if (audioWasOnBeforeStudio && !audio.userMuted) audio.setEnabled(true);
-      }
 
       // =========================================================================
       // 3. THREE.JS 3D MAGICAL SNOW GLOBE SCENE
@@ -3114,7 +3100,6 @@
         const el = document.getElementById(id);
         const wasOpen = !el.classList.contains('hidden');
         el.classList.add('hidden');
-        if (id === 'modal-creator') restoreAudioAfterStudio();
         if (id === 'modal-gift' && wasOpen) {
           resetGiftSequenceVisuals();
           camFocusTarget.copy(CAM_FOCUS_HOME);
@@ -3299,7 +3284,6 @@
 
       function openCreatorModalSynced() {
         syncModalInputsFromState();
-        muteForStudio();
         document.getElementById('modal-creator').classList.remove('hidden');
       }
 

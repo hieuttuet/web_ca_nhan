@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="../../../templates-catalog.js"></script>
   <script src="/shared/payment-qr-kit.js"></script>
+  <script src="/shared/audio-policy-kit.js"></script>
 
   <link rel="stylesheet" href="./style.css" />
 </head>
@@ -1502,6 +1503,8 @@
           onGiftLoaded(order) {
             const receiver = TextPixelScanner.formatProperName(order.receiver_name || 'Thúy Quỳnh');
             currentReceiverName = receiver;
+            // Giữ tên người gửi để form sửa sau mua không ghi đè thành mặc định
+            if (order.sender_name) document.getElementById('input-creator-sender').value = order.sender_name;
 
             if (order.payload && Array.isArray(order.payload.customStages)) {
               const cs = order.payload.customStages;
@@ -1516,11 +1519,7 @@
               currentThemeIndex = order.payload.themeIndex % COLOR_THEMES.length;
               syncThemeChips(currentThemeIndex);
             }
-
-            // Ẩn tất cả phần tử chỉ dành cho người tạo
-            document.querySelectorAll('.creator-only, [data-creator-only]').forEach((el) => {
-              el.style.display = 'none';
-            });
+            // Ẩn .creator-only ở chế độ người nhận do PaymentQrKit lo (và giữ form khi sửa sau mua).
           }
         });
       }

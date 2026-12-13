@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/audio-policy-kit.js"></script>
   <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
@@ -2113,7 +2114,6 @@
         const orderId = params.get('id');
         if (orderId) {
           appState.isViewerMode = true;
-          document.querySelectorAll('.creator-only').forEach((el) => el.classList.add('hidden'));
           try {
             const res = await fetch(`/api/check-order?code=${encodeURIComponent(orderId)}`);
             const data = await res.json();

@@ -10,6 +10,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../templates-catalog.js"></script>
   <script src="/shared/payment-qr-kit.js"></script>
+  <script src="/shared/audio-policy-kit.js"></script>
   <script src="/shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
@@ -2785,34 +2786,12 @@
     document.getElementById('in-moon-photo')?.addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const rawImg = new Image();
-        rawImg.onload = () => {
-          // Nén/resize ảnh về tối đa 720px JPEG 0.82 chuẩn 3d-visual.md
-          const maxSide = 720;
-          let tw = rawImg.width;
-          let th = rawImg.height;
-          if (tw > maxSide || th > maxSide) {
-            if (tw >= th) {
-              th = Math.round((th * maxSide) / tw);
-              tw = maxSide;
-            } else {
-              tw = Math.round((tw * maxSide) / th);
-              th = maxSide;
-            }
-          }
-          const c = document.createElement('canvas');
-          c.width = tw;
-          c.height = th;
-          c.getContext('2d').drawImage(rawImg, 0, 0, tw, th);
-          state.moonPhoto = (typeof compressCanvasSmart === 'function' ? compressCanvasSmart(c, 0.78) : (function(w){ return w.indexOf('data:image/webp') === 0 ? w : c.toDataURL('image/jpeg', 0.78); })(c.toDataURL('image/webp', 0.78)));
-          document.querySelectorAll('.moon-preset-chip').forEach((ch) => ch.classList.remove('active'));
-          refreshMoonChosenPhoto();
-        };
-        rawImg.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+      PaymentQrKit.compressImageFile(file, 720, 0.78).then((dataUrl) => {
+        if (!dataUrl) return;
+        state.moonPhoto = dataUrl;
+        document.querySelectorAll('.moon-preset-chip').forEach((ch) => ch.classList.remove('active'));
+        refreshMoonChosenPhoto();
+      });
     });
 
     document.getElementById('btn-preview-creator')?.addEventListener('click', () => {

@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -355,14 +356,14 @@
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
 
-      const DEFAULT_PHOTOS = [
+      const DEFAULT_PHOTOS = (window.SamplePhotoKit || { or: (s, a) => a }).or('couple', [
         makeFallbackPhoto(['#592942', '#260e1c'], '👩', 'Bé Iu Của Anh'),
         makeFallbackPhoto(['#4a284c', '#1e0e24'], '🧑', 'Anh Iu Của Em'),
         makeFallbackPhoto(['#702c48', '#331020'], '💑', 'Kỷ Niệm Đôi Ta'),
         makeFallbackPhoto(['#853456', '#3d1326'], '💐', 'Valentine 14/2'),
         makeFallbackPhoto(['#5f294a', '#290d1f'], '📸', 'Từng Khoảnh Khắc'),
         makeFallbackPhoto(['#7c394e', '#381520'], '💞', 'Mãi Bên Nhau')
-      ];
+      ]);
 
       const PRESETS = {
         valentine: {

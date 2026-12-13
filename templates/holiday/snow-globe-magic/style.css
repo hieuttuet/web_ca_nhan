@@ -1348,3 +1348,168 @@ body.vibe-golden_star {
     animation: none !important;
   }
 }
+
+
+/* ==================== NÂNG CẤP HÌNH ẢNH: CỬA SỔ ĐÊM, BOKEH, VIGNETTE ==================== */
+.window-pane {
+  overflow: hidden;
+  opacity: 0.94;
+  border: 10px solid #3b1d0e;
+  background:
+    radial-gradient(ellipse at 72% 18%, rgba(254, 240, 138, 0.12), transparent 40%),
+    linear-gradient(180deg, #050b1f 0%, #0b1a3a 55%, #16294d 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(251, 191, 36, 0.18),
+    inset 0 0 70px rgba(147, 197, 253, 0.16),
+    0 0 0 3px rgba(20, 8, 3, 0.7),
+    0 0 80px rgba(251, 191, 36, 0.1);
+}
+.window-pane::before,
+.window-pane::after {
+  z-index: 4;
+  background: #3b1d0e;
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.14);
+}
+.window-pane::before { width: 7px; }
+.window-pane::after { height: 7px; }
+
+.window-sky-stars {
+  position: absolute;
+  inset: 0 0 30% 0;
+  z-index: 1;
+  background-image:
+    radial-gradient(1.4px 1.4px at 8% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 18% 42%, #dbeafe, transparent),
+    radial-gradient(1.6px 1.6px at 27% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 36% 33%, #fef9c3, transparent),
+    radial-gradient(1.3px 1.3px at 44% 8%, #fff, transparent),
+    radial-gradient(1px 1px at 58% 26%, #dbeafe, transparent),
+    radial-gradient(1.5px 1.5px at 63% 48%, #fff, transparent),
+    radial-gradient(1px 1px at 86% 36%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 93% 12%, #fef9c3, transparent),
+    radial-gradient(1px 1px at 12% 60%, #fff, transparent);
+  animation: skyTwinkle 3.6s ease-in-out infinite alternate;
+}
+.window-sky-stars.s2 {
+  background-image:
+    radial-gradient(1.2px 1.2px at 5% 34%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 22% 24%, #fef9c3, transparent),
+    radial-gradient(1px 1px at 31% 54%, #fff, transparent),
+    radial-gradient(1.3px 1.3px at 49% 20%, #dbeafe, transparent),
+    radial-gradient(1px 1px at 54% 40%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 77% 8%, #fff, transparent),
+    radial-gradient(1px 1px at 81% 52%, #dbeafe, transparent),
+    radial-gradient(1.2px 1.2px at 96% 44%, #fff, transparent);
+  animation-duration: 4.4s;
+  animation-delay: -2s;
+}
+@keyframes skyTwinkle {
+  0% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+
+.window-moon {
+  z-index: 1;
+  opacity: 0.95;
+  background: radial-gradient(circle at 38% 36%, #fffbeb 0%, #fef3c7 45%, #fde68a 75%, #fcd34d 100%);
+  box-shadow:
+    0 0 0 10px rgba(254, 243, 199, 0.06),
+    0 0 40px 8px rgba(254, 240, 138, 0.38),
+    0 0 110px 30px rgba(191, 219, 254, 0.14);
+}
+.window-moon::after {
+  content: '';
+  position: absolute;
+  inset: 22% 48% 50% 20%;
+  border-radius: 50%;
+  background: rgba(217, 160, 60, 0.22);
+  box-shadow: 18px 14px 0 -2px rgba(217, 160, 60, 0.16), 6px 26px 0 -4px rgba(217, 160, 60, 0.14);
+}
+.window-sleigh { z-index: 2; }
+
+.window-village {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 42%;
+  z-index: 3;
+}
+.village-windows rect { filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.9)); animation: villageGlow 4s ease-in-out infinite alternate; }
+.village-windows rect.w2 { animation-delay: -1.6s; animation-duration: 5.2s; }
+@keyframes villageGlow {
+  0% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* Sương giá đọng ở 4 góc kính + tuyết đọng bậu cửa */
+.window-frost {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 86vw);
+  height: min(460px, 56vh);
+  border-radius: 220px 220px 18px 18px;
+  border: 10px solid transparent;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 0% 100%, rgba(226, 240, 255, 0.42), rgba(226, 240, 255, 0.12) 16%, transparent 30%),
+    radial-gradient(circle at 100% 100%, rgba(226, 240, 255, 0.42), rgba(226, 240, 255, 0.12) 16%, transparent 30%),
+    radial-gradient(circle at 12% 14%, rgba(226, 240, 255, 0.22), transparent 22%),
+    radial-gradient(circle at 88% 14%, rgba(226, 240, 255, 0.22), transparent 22%);
+  background-clip: padding-box;
+  mix-blend-mode: screen;
+}
+.window-frost::after {
+  content: '';
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  bottom: -18px;
+  height: 16px;
+  border-radius: 8px 8px 4px 4px;
+  background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 70%, #94a3b8 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  opacity: 0.5;
+}
+
+/* Bokeh đèn dây nhỏ, nhiều màu (thay các mảng màu cam/xanh lớn) */
+.bokeh-dot {
+  position: absolute;
+  width: var(--s, 16px);
+  height: var(--s, 16px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--c), 0.75) 0%, rgba(var(--c), 0.35) 45%, rgba(var(--c), 0) 72%);
+  box-shadow: 0 0 calc(var(--s, 16px) * 0.9) rgba(var(--c), 0.35);
+  filter: blur(1.5px);
+  animation: bokehTwinkle 4.8s ease-in-out infinite alternate;
+}
+@keyframes bokehTwinkle {
+  0% { opacity: 0.25; transform: scale(0.85); }
+  100% { opacity: 0.9; transform: scale(1.08); }
+}
+
+/* Viền tối điện ảnh quanh khung hình */
+.scene-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 85% 75% at 50% 46%, transparent 58%, rgba(5, 2, 1, 0.38) 82%, rgba(3, 1, 0, 0.72) 100%);
+}
+
+@media (max-width: 520px) {
+  .window-pane, .window-frost { border-width: 7px; }
+  .bokeh-dot:nth-of-type(n+7) { display: none; }
+  .scene-vignette {
+    background: radial-gradient(ellipse 100% 70% at 50% 46%, transparent 55%, rgba(5, 2, 1, 0.34) 82%, rgba(3, 1, 0, 0.66) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window-sky-stars, .village-windows rect, .bokeh-dot { animation: none; }
+}

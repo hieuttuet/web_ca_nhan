@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -1108,7 +1109,7 @@
         img.src = url;
       }
 
-      const defaultPhotoUrls = Array.from({ length: 6 }, (_, i) => createArtisticPlaceholderUrl(i));
+      const defaultPhotoUrls = (window.SamplePhotoKit || { or: (s, a) => a }).or('couple', Array.from({ length: 6 }, (_, i) => createArtisticPlaceholderUrl(i)));
 
       function getSpotlightItems() {
         const preset = RECIPIENT_PRESETS[appState.recipientPreset] || RECIPIENT_PRESETS.lover;

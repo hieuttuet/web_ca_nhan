@@ -11,6 +11,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../templates-catalog.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -789,6 +790,8 @@
 
         return c;
       }
+      // Ảnh mẫu từ kho shared/sample-photos thay tranh vẽ khi người mua chưa tải ảnh (người nhận vẫn thấy tranh vẽ)
+      if (window.SamplePhotoKit) buildDefaultSummerIllustration = SamplePhotoKit.wrapCanvasBuilder('birthday', buildDefaultSummerIllustration, { count: 6, when: () => !state.photos.length, onReady: () => refreshAllPhotoTextures() });
 
       function buildPolaroidCanvas(photoImg, idx) {
         const W = 512;

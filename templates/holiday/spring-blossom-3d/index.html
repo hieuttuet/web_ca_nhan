@@ -11,6 +11,7 @@
   <script src="../../../templates-catalog.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
 
   <link rel="stylesheet" href="./style.css" />
 </head>
@@ -303,6 +304,12 @@
         { url: generateFestivePhoto('Bình An Hạnh Phúc', 'Tết Sum Vầy', '🏮', '#581c87', '#be185d'), caption: 'Khoảnh Khắc Đoàn Viên' },
         { url: generateFestivePhoto('Xuân An Nhiên', 'Cát Tường Như Ý', '🌼', '#78350f', '#b91c1c'), caption: 'Nắng Ấm Ngày Xuân' }
       ];
+
+      // Ảnh mẫu từ kho shared/sample-photos chỉ để hiển thị; khi tạo đơn sẽ đổi lại thành tranh lễ hội (fallbackUrl)
+      if (window.SamplePhotoKit && SamplePhotoKit.enabled) {
+        const samples = SamplePhotoKit.list('couple', appState.photos.length);
+        appState.photos = appState.photos.map((p, i) => Object.assign({}, p, { url: samples[i], fallbackUrl: p.url }));
+      }
     }
 
     /**
@@ -1929,7 +1936,7 @@
           message: appState.message,
           payload: {
             region: appState.region,
-            photos: appState.photos
+            photos: (window.SamplePhotoKit ? SamplePhotoKit.stripSamples(appState.photos) : appState.photos)
           },
           emoji: isNorth ? '🌸' : '🌼',
           waitTitle: '📲 Quét QR Mở Khóa Thiệp Lộc Xuân 3D',
@@ -2096,6 +2103,8 @@
 
       document.getElementById('in-photo-file').addEventListener('change', async (e) => {
         const files = Array.from(e.target.files || []);
+        // Tải ảnh thật lần đầu: bỏ các ảnh mẫu
+        if (window.SamplePhotoKit) appState.photos = appState.photos.filter((p) => !SamplePhotoKit.isSample(p.url));
         for (const f of files) {
           if (appState.photos.length >= 6) break;
           const dataUrl = await compressUploadedImage(f);

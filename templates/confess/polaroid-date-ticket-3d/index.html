@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -373,12 +374,12 @@
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
 
-      const DEFAULT_PHOTOS = [
+      const DEFAULT_PHOTOS = (window.SamplePhotoKit || { or: (s, a) => a }).or('couple_teen', [
         makeCutePhoto('#4a382c', '#261a12', 'Bó Hoa Tặng Em 💐', '<circle cx="150" cy="140" r="32" fill="#f7c4ca"/><circle cx="210" cy="140" r="32" fill="#eea3af"/><circle cx="180" cy="116" r="34" fill="#ffd9df"/><polygon points="128,166 232,166 180,244" fill="#dfbe9a"/>'),
         makeCutePhoto('#e8c79e', '#c69a6b', 'Date? 🎀', '<circle cx="180" cy="152" r="56" fill="#f5d0a2"/><circle cx="144" cy="110" r="18" fill="#e6b078"/><circle cx="216" cy="110" r="18" fill="#e6b078"/><circle cx="164" cy="148" r="5.5" fill="#2d1e14"/><circle cx="196" cy="148" r="5.5" fill="#2d1e14"/><polygon points="160,192 200,192 180,178" fill="#241914"/><circle cx="180" cy="184" r="5" fill="#241914"/>'),
         makeCutePhoto('#d9b68c', '#aa8258', 'Đợi Em Đồng Ý ♥', '<circle cx="180" cy="154" r="52" fill="#f9e6cf"/><circle cx="150" cy="118" r="14" fill="#eec7a4"/><circle cx="210" cy="118" r="14" fill="#eec7a4"/><polygon points="212,118 228,108 226,126" fill="#f284a4"/><circle cx="166" cy="150" r="5" fill="#3a281d"/><circle cx="194" cy="150" r="5" fill="#3a281d"/><ellipse cx="180" cy="164" rx="7" ry="5" fill="#f294a6"/>'),
         makeCutePhoto('#f4ebe0', '#e3d0b8', 'Kỷ Niệm Đôi Ta 📸', '<path d="M180 218 C180 218 116 176 116 134 C116 108 136 92 158 100 C170 104 176 112 180 122 C184 112 190 104 202 100 C224 92 244 108 244 134 C244 176 180 218 180 218 Z" fill="#dc778b" stroke="#ffffff" stroke-width="5"/>')
-      ];
+      ]);
 
       const PRESETS = {
         sweetDate: {

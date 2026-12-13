@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -1364,6 +1365,8 @@
         ];
 
         const hasUserPhotos = appState.photos.length > 0;
+        // Chưa tải ảnh: dùng ảnh mẫu từ kho shared/sample-photos (người nhận vẫn thấy tranh hoa)
+        const samplePhotos = !hasUserPhotos && window.SamplePhotoKit ? SamplePhotoKit.list('couple', 6) : [];
         const count = slots.length; // Always render 6 prominent 3D photo frames
 
         for (let idx = 0; idx < count; idx++) {
@@ -1408,11 +1411,11 @@
             photoMeshes.push(mesh);
           };
 
-          if (!hasUserPhotos || idx >= appState.photos.length) {
+          if (hasUserPhotos ? idx >= appState.photos.length : !samplePhotos.length) {
             const defCanvas = createDefaultArtCardCanvas(idx);
             addFrameMeshFromCanvas(defCanvas, defCanvas.toDataURL('image/png'));
           } else {
-            const item = appState.photos[idx];
+            const item = hasUserPhotos ? appState.photos[idx] : samplePhotos[idx];
             const src = typeof item === 'string' ? item : item.url;
             if (!src) {
               const defCanvas = createDefaultArtCardCanvas(idx);

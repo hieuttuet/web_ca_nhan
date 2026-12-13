@@ -10,6 +10,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../templates-catalog.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body data-theme="rose-galaxy" data-phase="INTRO_HOLD">
@@ -1523,8 +1524,11 @@
       const myToken = ++texBuildToken;
       const activeUrls = (state.photos || []).filter((u) => typeof u === 'string' && u.length > 0).slice(0, 8);
       let sources = [];
-      if (activeUrls.length > 0) {
-        const loaded = await Promise.all(activeUrls.map(loadImageElement));
+      // Chưa tải ảnh: dùng ảnh mẫu từ kho shared/sample-photos (người nhận vẫn thấy tranh vũ trụ)
+      const sampleUrls = !activeUrls.length && window.SamplePhotoKit ? SamplePhotoKit.list('couple', 6) : [];
+      const urlsToLoad = activeUrls.length > 0 ? activeUrls : sampleUrls;
+      if (urlsToLoad.length > 0) {
+        const loaded = await Promise.all(urlsToLoad.map(loadImageElement));
         sources = loaded.filter(Boolean);
       }
       if (myToken !== texBuildToken) return;
@@ -2089,7 +2093,7 @@
       if (!img) return;
       const featured = (typeof state.framePhoto === 'string' && state.framePhoto)
         ? state.framePhoto
-        : (state.photos[0] || defaultArtDataUrls[0]);
+        : (state.photos[0] || (window.SamplePhotoKit && SamplePhotoKit.url('couple', 0)) || defaultArtDataUrls[0]);
       img.src = featured;
     }
 

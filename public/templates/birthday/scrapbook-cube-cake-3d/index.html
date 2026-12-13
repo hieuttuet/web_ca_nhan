@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -321,14 +322,14 @@
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
 
-      const DEFAULT_PHOTOS = [
+      const DEFAULT_PHOTOS = (window.SamplePhotoKit || { or: (s, a) => a }).or('birthday', [
         makeBirthdayArtPhoto('#52242c', '#230d12', 'Happy Birthday 21 ♥', '<ellipse cx="210" cy="240" rx="92" ry="22" fill="#fff4ea" opacity="0.9"/><rect x="134" y="168" width="152" height="72" rx="18" fill="#f7c8d0"/><ellipse cx="210" cy="168" rx="76" ry="18" fill="#ffeef2"/><rect x="204" y="110" width="12" height="58" rx="4" fill="#fff7e2"/><ellipse cx="210" cy="94" rx="11" ry="18" fill="#ffb347"/><ellipse cx="210" cy="96" rx="5" ry="9" fill="#fff5b8"/>'),
         makeBirthdayArtPhoto('#3a2029', '#190b10', 'Ánh Nến Lung Linh', '<circle cx="210" cy="184" r="78" fill="#ffd9a0" opacity="0.24"/><rect x="150" y="182" width="120" height="62" rx="14" fill="#e8b89a"/><rect x="150" y="176" width="120" height="22" rx="10" fill="#fff5ea"/><rect x="190" y="130" width="8" height="46" fill="#ffe29a"/><rect x="222" y="134" width="8" height="42" fill="#ffa8b8"/><circle cx="194" cy="119" r="9" fill="#ffa43b"/><circle cx="226" cy="123" r="9" fill="#ffa43b"/>'),
         makeBirthdayArtPhoto('#662839', '#2b0d17', 'Bó Hoa Hồng Tặng Em', '<circle cx="176" cy="176" r="46" fill="#e46982"/><circle cx="244" cy="176" r="46" fill="#d44d6a"/><circle cx="210" cy="150" r="48" fill="#f2859c"/><polygon points="150,206 270,206 210,295" fill="#f8e3d6" opacity="0.92"/><path d="M180 228 Q210 250 240 228" stroke="#c8435b" stroke-width="5" fill="none"/>'),
         makeBirthdayArtPhoto('#4c2734', '#220e15', 'Khoảnh Khắc Ngọt Ngào', '<circle cx="210" cy="176" r="64" fill="#ff9fb6" opacity="0.3"/><path d="M210 248 C210 248 134 202 134 156 C134 126 158 106 184 114 C198 118 206 128 210 138 C214 128 222 118 236 114 C262 106 286 126 286 156 C286 202 210 248 210 248 Z" fill="#ff6b8b" stroke="#fff2f5" stroke-width="6"/>'),
         makeBirthdayArtPhoto('#5b2b36', '#280f16', 'Tuổi Mới Tỏa Sáng', '<polygon points="210,88 228,144 286,144 240,178 258,234 210,200 162,234 180,178 134,144 192,144" fill="#ffd479" stroke="#fff8e0" stroke-width="6" stroke-linejoin="round"/>'),
         makeBirthdayArtPhoto('#442130', '#1b0b12', 'Mãi Yêu Thương Em', '<rect x="136" y="132" width="148" height="122" rx="14" fill="#fff4eb" stroke="#f5b4c2" stroke-width="6"/><path d="M136 146 L210 198 L284 146" fill="none" stroke="#c7435c" stroke-width="6"/><circle cx="210" cy="198" r="18" fill="#c7435c"/><path d="M210 205 C210 205 201 199 201 194 C201 191 204 189 206 190 C208 190 209 192 210 193 C211 192 212 190 214 190 C216 189 219 191 219 194 C219 199 210 205 210 205 Z" fill="#fff4eb"/>')
-      ];
+      ]);
 
       const PRESETS = {
         sweetBabe: {

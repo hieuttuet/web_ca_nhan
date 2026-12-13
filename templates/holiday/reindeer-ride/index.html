@@ -10,6 +10,7 @@
 
   <script src="../../../templates-catalog.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
 
   <link rel="stylesheet" href="./style.css" />
 </head>
@@ -2461,6 +2462,12 @@
         url: generateFestivePhoto(p.t, p.s, p.icon),
         caption: `${p.t} • ${appState.receiver}`
       }));
+
+      // Ảnh mẫu từ kho shared/sample-photos chỉ để hiển thị; khi tạo đơn sẽ đổi lại thành tranh lễ hội (fallbackUrl)
+      if (window.SamplePhotoKit && SamplePhotoKit.enabled) {
+        const samples = SamplePhotoKit.list('couple', appState.photos.length);
+        appState.photos = appState.photos.map((p, i) => Object.assign({}, p, { url: samples[i], fallbackUrl: p.url }));
+      }
     }
 
     function triggerDroppedGiftExplosion() {
@@ -2746,7 +2753,7 @@
           receiverName: appState.receiver,
           occasion: appState.occasion,
           message: appState.message,
-          payload: { photos: appState.photos },
+          payload: { photos: (window.SamplePhotoKit ? SamplePhotoKit.stripSamples(appState.photos) : appState.photos) },
           emoji: '🦌',
           waitTitle: '📲 Quét QR Mở Khóa Thiệp Tuần Lộc 3D',
           successTitle: '🦌 Thiệp Tuần Lộc 3D Đã Sẵn Sàng!',
@@ -2981,6 +2988,8 @@
 
       document.getElementById('in-photo-file').addEventListener('change', async (e) => {
         const files = Array.from(e.target.files || []);
+        // Tải ảnh thật lần đầu: bỏ các ảnh mẫu
+        if (window.SamplePhotoKit) appState.photos = appState.photos.filter((p) => !SamplePhotoKit.isSample(p.url));
         if (!files.length) return;
         showToast('⏳ Đang tối ưu ảnh kỷ niệm...');
         for (const f of files) {

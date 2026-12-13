@@ -12,13 +12,41 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
   <script src="../../../templates-catalog.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <!-- Cozy Room & Frosty Window Backdrop -->
   <div class="cabin-backdrop" aria-hidden="true">
     <div class="window-pane">
+      <div class="window-sky-stars" aria-hidden="true"></div>
+      <div class="window-sky-stars s2" aria-hidden="true"></div>
       <div class="window-moon"></div>
+      <svg class="window-village" viewBox="0 0 680 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path d="M0,112 C90,92 170,104 250,96 C340,86 430,104 520,92 C590,84 640,96 680,90 L680,150 L0,150 Z" fill="#1e3350" />
+        <g fill="#0c1a2e">
+          <path d="M30,108 L46,62 L62,108 Z" /><path d="M70,104 L82,72 L94,104 Z" />
+          <path d="M560,98 L576,50 L592,98 Z" /><path d="M600,96 L614,62 L628,96 Z" /><path d="M636,94 L648,66 L660,94 Z" />
+          <path d="M120,104 L120,84 L150,62 L180,84 L180,104 Z" />
+          <path d="M210,100 L210,76 L246,50 L282,76 L282,100 Z" /><rect x="262" y="52" width="9" height="16" />
+          <path d="M420,100 L420,80 L452,58 L484,80 L484,100 Z" />
+          <path d="M500,96 L500,82 L522,66 L544,82 L544,96 Z" />
+        </g>
+        <g fill="#e2e8f0" opacity="0.75">
+          <path d="M118,85 L150,61 L182,85 L176,85 L150,66 L124,85 Z" />
+          <path d="M208,77 L246,49 L284,77 L277,77 L246,55 L215,77 Z" />
+          <path d="M418,81 L452,57 L486,81 L479,81 L452,62 L425,81 Z" />
+          <path d="M498,83 L522,65 L546,83 L540,83 L522,70 L504,83 Z" />
+          <path d="M40,80 L46,62 L52,80 Z" /><path d="M570,70 L576,50 L582,70 Z" />
+        </g>
+        <g class="village-windows" fill="#fbbf24">
+          <rect x="136" y="88" width="8" height="8" /><rect x="156" y="88" width="8" height="8" />
+          <rect x="228" y="82" width="9" height="9" /><rect x="255" y="82" width="9" height="9" class="w2" />
+          <rect x="440" y="84" width="8" height="8" class="w2" /><rect x="462" y="84" width="8" height="8" />
+          <rect x="517" y="84" width="9" height="7" />
+        </g>
+        <path d="M0,122 C120,110 250,124 380,114 C500,106 600,120 680,112 L680,150 L0,150 Z" fill="#cbd5e1" opacity="0.22" />
+      </svg>
       <svg class="window-sleigh" viewBox="0 0 330 96" style="width:195px; opacity:0.92;">
         <!-- Green Gift Sack on Sleigh -->
         <ellipse cx="32" cy="42" rx="12" ry="11" fill="#16a34a" stroke="#fde047" stroke-width="1.5" />
@@ -48,9 +76,17 @@
         <circle cx="266" cy="23" r="3.2" fill="#ef4444" />
       </svg>
     </div>
-    <div class="bokeh-light" style="width:240px;height:240px;left:6%;top:18%;background:rgba(245,158,11,0.22);"></div>
-    <div class="bokeh-light" style="width:200px;height:200px;right:8%;top:22%;background:rgba(56,189,248,0.18);animation-delay:1.8s;"></div>
-    <div class="bokeh-light" style="width:160px;height:160px;left:18%;bottom:24%;background:rgba(239,68,68,0.16);animation-delay:3.1s;"></div>
+    <div class="window-frost" aria-hidden="true"></div>
+    <span class="bokeh-dot" style="--s:22px;left:7%;top:14%;--c:255,214,120;"></span>
+    <span class="bokeh-dot" style="--s:14px;left:13%;top:30%;--c:255,99,99;animation-delay:-1.2s;"></span>
+    <span class="bokeh-dot" style="--s:30px;left:4%;top:44%;--c:120,220,160;animation-delay:-2.6s;"></span>
+    <span class="bokeh-dot" style="--s:12px;left:20%;top:9%;--c:125,180,255;animation-delay:-3.4s;"></span>
+    <span class="bokeh-dot" style="--s:18px;left:16%;top:52%;--c:255,214,120;animation-delay:-0.6s;"></span>
+    <span class="bokeh-dot" style="--s:26px;right:6%;top:12%;--c:255,140,200;animation-delay:-2.1s;"></span>
+    <span class="bokeh-dot" style="--s:14px;right:14%;top:28%;--c:255,214,120;animation-delay:-4.2s;"></span>
+    <span class="bokeh-dot" style="--s:32px;right:3%;top:40%;--c:125,180,255;animation-delay:-1.7s;"></span>
+    <span class="bokeh-dot" style="--s:12px;right:19%;top:8%;--c:120,220,160;animation-delay:-3s;"></span>
+    <span class="bokeh-dot" style="--s:20px;right:15%;top:50%;--c:255,99,99;animation-delay:-0.9s;"></span>
     <div class="oak-table-glow"></div>
   </div>
 
@@ -64,6 +100,7 @@
   </div>
 
   <canvas id="globe-canvas"></canvas>
+  <div class="scene-vignette" aria-hidden="true"></div>
 
   <!-- TOP HUD -->
   <div class="top-hud">
@@ -76,14 +113,6 @@
       <button type="button" id="btn-replay" class="hud-btn">🔄 Xem Lại</button>
       <button type="button" id="btn-audio" class="hud-btn">🔇 Âm Thanh</button>
     </div>
-  </div>
-
-  <!-- Thanh tiến trình 5 màn -->
-  <div id="story-progress-row" class="story-progress-row hidden" aria-hidden="true">
-    <div class="story-dots">
-      <span class="story-dot"></span><span class="story-dot"></span><span class="story-dot"></span><span class="story-dot"></span><span class="story-dot"></span>
-    </div>
-    <span id="story-step-label" class="story-step-label"></span>
   </div>
 
   <!-- 3D Photo Frame Zoom HUD -->
@@ -518,6 +547,9 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.outputEncoding = THREE.sRGBEncoding;
+      // Chỉnh màu điện ảnh: ACES giúp vùng sáng mềm, gỗ & nhung đỏ có chiều sâu
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 0.92;
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 60);
@@ -539,6 +571,11 @@
       const cabinWindowLight = new THREE.PointLight(0xfbbf24, 1.2, 5.0);
       cabinWindowLight.position.set(0, 0.25, 0.85);
       scene.add(cabinWindowLight);
+
+      // Ánh trăng lạnh từ cửa sổ phía sau: viền xanh nhạt trên mép cầu, cây thông, hộp quà
+      const moonRimLight = new THREE.DirectionalLight(0x8fb4ff, 0.75);
+      moonRimLight.position.set(2.5, 4.2, -6);
+      scene.add(moonRimLight);
 
       // Procedural Textures
       function createOakWoodTexture() {
@@ -564,6 +601,130 @@
         const tex = new THREE.CanvasTexture(c);
         tex.encoding = THREE.sRGBEncoding;
         tex.wrapS = THREE.RepeatWrapping;
+        return tex;
+      }
+
+      // Mặt bàn gỗ sồi: các tấm ván chạy ngang, vân gỗ, mắt gỗ và khe nối
+      function createTableWoodTexture() {
+        const c = document.createElement('canvas');
+        c.width = 1024;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+        const tones = ['#6a3819', '#58300f', '#71401d', '#5e3214'];
+        const plankH = 128;
+        for (let p = 0; p < 4; p++) {
+          const y0 = p * plankH;
+          const g = ctx.createLinearGradient(0, y0, 0, y0 + plankH);
+          g.addColorStop(0, tones[p]);
+          g.addColorStop(0.5, tones[(p + 1) % 4]);
+          g.addColorStop(1, tones[p]);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, y0, 1024, plankH);
+          for (let i = 0; i < 26; i++) {
+            ctx.strokeStyle = i % 3 === 0 ? 'rgba(255,196,140,0.08)' : 'rgba(30,12,4,0.22)';
+            ctx.lineWidth = 0.8 + Math.random() * 1.8;
+            const y = y0 + 6 + Math.random() * (plankH - 12);
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.bezierCurveTo(340, y + (Math.random() - 0.5) * 18, 680, y + (Math.random() - 0.5) * 18, 1024, y);
+            ctx.stroke();
+          }
+          for (let k = 0; k < 2; k++) {
+            const kx = Math.random() * 1024;
+            const ky = y0 + 30 + Math.random() * (plankH - 60);
+            const kg = ctx.createRadialGradient(kx, ky, 1, kx, ky, 16);
+            kg.addColorStop(0, 'rgba(28,10,3,0.75)');
+            kg.addColorStop(1, 'rgba(28,10,3,0)');
+            ctx.fillStyle = kg;
+            ctx.beginPath();
+            ctx.ellipse(kx, ky, 22, 9, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = 'rgba(18,7,2,0.85)';
+          ctx.fillRect(0, y0, 1024, 3);
+          ctx.fillStyle = 'rgba(255,200,150,0.10)';
+          ctx.fillRect(0, y0 + 3, 1024, 2);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(2.2, 1.4);
+        tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        return tex;
+      }
+
+      // Độ trong suốt mặt bàn: rõ ở phía trước, tan dần vào bóng tối phía sau
+      function createTableFadeTexture() {
+        const c = document.createElement('canvas');
+        c.width = 4;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 0, 256);
+        g.addColorStop(0, '#000000');
+        g.addColorStop(0.32, '#3a3a3a');
+        g.addColorStop(0.6, '#ffffff');
+        g.addColorStop(1, '#ffffff');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 4, 256);
+        return new THREE.CanvasTexture(c);
+      }
+
+      // Bóng tiếp xúc mềm (blob shadow) đặt dưới các vật trên bàn
+      function createContactShadowTexture() {
+        const c = document.createElement('canvas');
+        c.width = 128;
+        c.height = 128;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+        g.addColorStop(0, 'rgba(0,0,0,0.85)');
+        g.addColorStop(0.45, 'rgba(0,0,0,0.5)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 128, 128);
+        return new THREE.CanvasTexture(c);
+      }
+
+      // Giấy gói nhung đỏ thẫm với hoa văn sao vàng
+      function createVelvetGiftTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(128, 110, 10, 128, 128, 190);
+        g.addColorStop(0, '#a3132a');
+        g.addColorStop(0.6, '#7d0c1f');
+        g.addColorStop(1, '#540716');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 2600; i++) {
+          ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.07)';
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 1.4, 1.4);
+        }
+        const drawStar = (x, y, r) => {
+          ctx.beginPath();
+          for (let k = 0; k < 8; k++) {
+            const a = (k / 8) * Math.PI * 2 - Math.PI / 2;
+            const rr = k % 2 === 0 ? r : r * 0.36;
+            ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+          }
+          ctx.closePath();
+          ctx.fill();
+        };
+        for (let row = 0; row < 8; row++) {
+          for (let col = 0; col < 8; col++) {
+            const x = col * 32 + (row % 2 ? 16 : 0) + 8;
+            const y = row * 32 + 8;
+            ctx.fillStyle = 'rgba(251,191,36,0.62)';
+            drawStar(x, y, 6.5);
+            ctx.fillStyle = 'rgba(253,224,71,0.38)';
+            ctx.beginPath();
+            ctx.arc(x + 16, y + 16, 1.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
         return tex;
       }
 
@@ -936,6 +1097,8 @@
         };
         img.src = imgUrl;
       }
+      // Khung ảnh 3D cạnh quả cầu: demo hiện ảnh mẫu thay vì thẻ "Our Memory"
+      if (window.SamplePhotoKit && SamplePhotoKit.enabled) updateFramePhotoTexture(SamplePhotoKit.url('couple', 0));
 
       // Snow-Dusted Pine Trees (GLTF/GLB Hybrid Loader + Safe Fallback)
       const pineTreeContainer = new THREE.Group();
@@ -1197,7 +1360,7 @@
       scene.add(roomPropsGroup);
 
       // Left Warm Wax Candle with Brass Candlestick Holder (reflects on glass surface)
-      const candleMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.38 });
+      const candleMat = new THREE.MeshStandardMaterial({ color: 0xfff1d6, roughness: 0.55, emissive: 0x3a1a00, emissiveIntensity: 0.25 });
       const candleSaucer = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.34, 0.09, 24), brassMat);
       candleSaucer.position.set(-3.45, -2.18, -1.2);
       roomPropsGroup.add(candleSaucer);
@@ -1231,6 +1394,56 @@
       const candleGroup = new THREE.Group();
       roomPropsGroup.add(candleGroup);
       [candleSaucer, candle1, flame1, flameHalo].forEach((o) => candleGroup.add(o));
+
+      // Giọt sáp chảy, mép sáp và bấc nến
+      const CX = -3.45;
+      const CZ = -1.2;
+      const CANDLE_TOP_Y = -1.18;
+      const candleRim = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.03, 8, 28), candleMat);
+      candleRim.rotation.x = Math.PI / 2;
+      candleRim.position.set(CX, CANDLE_TOP_Y, CZ);
+      candleGroup.add(candleRim);
+      for (let i = 0; i < 7; i++) {
+        const ang = (i / 7) * Math.PI * 2 + 0.4 + Math.sin(i * 12.9) * 0.3;
+        const len = 0.12 + ((i * 37) % 10) / 10 * 0.28;
+        const r = 0.2 + 0.012;
+        const drip = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.026, len, 8), candleMat);
+        drip.position.set(CX + Math.cos(ang) * r, CANDLE_TOP_Y - len / 2 + 0.01, CZ + Math.sin(ang) * r);
+        candleGroup.add(drip);
+        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.034, 8, 8), candleMat);
+        tip.scale.set(1, 1.25, 1);
+        tip.position.set(CX + Math.cos(ang) * r, CANDLE_TOP_Y - len + 0.01, CZ + Math.sin(ang) * r);
+        candleGroup.add(tip);
+      }
+      const wick = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.008, 0.008, 0.09, 6),
+        new THREE.MeshBasicMaterial({ color: 0x1c1917 })
+      );
+      wick.position.set(CX, CANDLE_TOP_Y + 0.04, CZ);
+      candleGroup.add(wick);
+
+      // Nhành nhựa ruồi (lá xanh bóng + quả đỏ) dưới chân nến
+      const hollyLeafMat = new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.32, metalness: 0.05 });
+      const hollyBerryMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.22, emissive: 0x450a0a, emissiveIntensity: 0.6 });
+      const hollyBase = new THREE.Vector3(CX + 0.22, -2.1, CZ + 0.34);
+      [-0.7, 0.15, 0.95].forEach((a, i) => {
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), hollyLeafMat);
+        leaf.scale.set(1, 0.16, 0.42);
+        leaf.position.set(hollyBase.x + Math.cos(a) * 0.11, hollyBase.y + i * 0.012, hollyBase.z + Math.sin(a) * 0.08);
+        leaf.rotation.set(0.25, -a, 0.12);
+        candleGroup.add(leaf);
+      });
+      [[0, 0], [0.055, 0.025], [0.02, -0.05]].forEach(([dx, dz]) => {
+        const berry = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), hollyBerryMat);
+        berry.position.set(hollyBase.x + dx - 0.02, hollyBase.y + 0.05, hollyBase.z + dz + 0.02);
+        candleGroup.add(berry);
+      });
+
+      // Ánh nến thật: chiếu sáng bàn, đế cầu, hộp quà và chập chờn theo ngọn lửa
+      const CANDLE_LIGHT_BASE = 1.5;
+      const candleLight = new THREE.PointLight(0xffa040, CANDLE_LIGHT_BASE, 7.5, 1.4);
+      candleLight.position.set(CX, -0.95, CZ + 0.15);
+      candleGroup.add(candleLight);
 
       // Right Decorated Luxury Mini Christmas Tree (reflects on glass surface)
       const roomTree = new THREE.Group();
@@ -1343,13 +1556,24 @@
             // Soft curved studio window highlight
             float arcHighlight = smoothstep(0.64, 0.94, dot(N, normalize(vec3(-0.35, 0.68, 0.64)))) * 0.26;
 
+            // Phản chiếu khung cửa sổ đêm 4 ô kính trên mặt cầu
+            vec3 R = reflect(-V, N);
+            vec2 wq = vec2((R.x + 0.42) / 0.24, (R.y - 0.5) / 0.22);
+            float winBox = (1.0 - smoothstep(0.82, 1.0, abs(wq.x))) * (1.0 - smoothstep(0.82, 1.0, abs(wq.y)));
+            float mullion = smoothstep(0.05, 0.12, abs(wq.x)) * smoothstep(0.05, 0.12, abs(wq.y));
+            float windowRefl = winBox * mullion * 0.24;
+            // Viền kính sáng mảnh ở mép cầu
+            float rimLine = smoothstep(0.88, 0.985, 1.0 - max(dot(N, V), 0.0)) * 0.34;
+
             vec3 finalCol = refractedRim
               + uRimColor * fresnel * 0.62
               + uCandleColor * specCandle
               + uTreeColor * specTree
-              + vec3(1.0) * arcHighlight;
+              + vec3(1.0) * arcHighlight
+              + vec3(0.82, 0.9, 1.0) * windowRefl
+              + mix(uRimColor, vec3(1.0), 0.6) * rimLine;
 
-            float alpha = clamp(0.05 + fresnel * 0.68 + specCandle + specTree + arcHighlight, 0.05, 0.92);
+            float alpha = clamp(0.05 + fresnel * 0.68 + specCandle + specTree + arcHighlight + windowRefl + rimLine, 0.05, 0.94);
             gl_FragColor = vec4(finalCol, alpha);
           }
         `
@@ -1530,11 +1754,19 @@
       snowGlobeGroup.add(giftBoxGroup);
 
       const giftBodyMat = new THREE.MeshStandardMaterial({
-        color: 0x991b1b,
-        roughness: 0.36,
-        metalness: 0.18,
-        emissive: 0x000000,
-        toneMapped: false
+        map: createVelvetGiftTexture(),
+        color: 0xffffff,
+        roughness: 0.62,
+        metalness: 0.06,
+        emissive: 0x000000
+      });
+      // Ruy băng satin vàng bóng
+      const ribbonMat = new THREE.MeshStandardMaterial({
+        color: 0xf5c542,
+        roughness: 0.24,
+        metalness: 0.72,
+        emissive: 0x3b2600,
+        emissiveIntensity: 0.55
       });
       const giftBody = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.34, 0.44), giftBodyMat);
       giftBoxGroup.add(giftBody);
@@ -1548,26 +1780,33 @@
       giftLidPivot.add(giftLid);
 
       // Crossed Gold Satin Ribbons
-      const ribbonV = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.36, 0.46), brassMat);
+      const ribbonV = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.36, 0.46), ribbonMat);
       giftBoxGroup.add(ribbonV);
-      const ribbonH = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.36, 0.095), brassMat);
+      const ribbonH = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.36, 0.095), ribbonMat);
       giftBoxGroup.add(ribbonH);
-      const ribbonLidV = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.105, 0.50), brassMat);
+      const ribbonLidV = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.105, 0.50), ribbonMat);
       ribbonLidV.position.set(0, 0.04, 0.22);
       giftLidPivot.add(ribbonLidV);
-      const ribbonLidH = new THREE.Mesh(new THREE.BoxGeometry(0.63, 0.105, 0.105), brassMat);
+      const ribbonLidH = new THREE.Mesh(new THREE.BoxGeometry(0.63, 0.105, 0.105), ribbonMat);
       ribbonLidH.position.set(0, 0.04, 0.22);
       giftLidPivot.add(ribbonLidH);
 
       // Sculpted 3D Bow Loops on Lid
-      const bowKnot = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), brassMat);
-      bowKnot.position.set(0, 0.105, 0.22);
+      const bowKnot = new THREE.Mesh(new THREE.SphereGeometry(0.066, 14, 12), ribbonMat);
+      bowKnot.scale.set(1, 0.85, 1);
+      bowKnot.position.set(0, 0.115, 0.22);
       giftLidPivot.add(bowKnot);
       [-1, 1].forEach((dir) => {
-        const loop = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.026, 10, 20), brassMat);
-        loop.position.set(dir * 0.085, 0.125, 0.22);
-        loop.rotation.set(0.35, dir * 0.4, dir * -0.35);
+        const loop = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.036, 12, 28), ribbonMat);
+        loop.scale.set(1, 0.78, 0.55);
+        loop.position.set(dir * 0.13, 0.17, 0.22);
+        loop.rotation.set(0.3, dir * 0.35, dir * -0.42);
         giftLidPivot.add(loop);
+        // Hai đuôi nơ buông xuống nắp
+        const tail = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.012, 0.24), ribbonMat);
+        tail.position.set(dir * 0.07, 0.1, 0.22 + 0.11);
+        tail.rotation.set(0.28, dir * -0.55, 0);
+        giftLidPivot.add(tail);
       });
 
       const giftGlowHalo = new THREE.Sprite(
@@ -1698,9 +1937,185 @@
       let giftReady = false;
       let giftOpenProgress = 0;
 
+      // =========================================================================
+      // 6A. BÀN GỖ SỒI + BÓNG TIẾP XÚC + VÒNG LÁ THÔNG ĐÈN NHÁY Ở MÉP BÀN
+      // =========================================================================
+      const TABLE_LOCAL_Y = -2.25; // mặt bàn theo hệ tọa độ quả cầu (ngay dưới chân đế)
+      const tableGroup = new THREE.Group();
+      scene.add(tableGroup);
+      const tableTopMat = new THREE.MeshStandardMaterial({
+        map: createTableWoodTexture(),
+        alphaMap: createTableFadeTexture(),
+        transparent: true,
+        roughness: 0.68,
+        metalness: 0.02,
+        color: 0xc49a7a
+      });
+      const tableTop = new THREE.Mesh(new THREE.PlaneGeometry(22, 10), tableTopMat);
+      tableTop.rotation.x = -Math.PI / 2;
+      tableTop.position.z = -5;
+      tableTop.renderOrder = -2;
+      tableGroup.add(tableTop);
+      const tableEdge = new THREE.Mesh(
+        new THREE.BoxGeometry(22, 0.32, 0.16),
+        new THREE.MeshStandardMaterial({ map: createOakWoodTexture(), color: 0x9a6a48, roughness: 0.5, metalness: 0.05 })
+      );
+      tableEdge.position.set(0, -0.16, -0.08);
+      tableGroup.add(tableEdge);
+
+      const contactShadowTex = createContactShadowTexture();
+      function makeContactShadow(size, opacity) {
+        const m = new THREE.Mesh(
+          new THREE.PlaneGeometry(size, size),
+          new THREE.MeshBasicMaterial({
+            map: contactShadowTex,
+            color: 0x000000,
+            transparent: true,
+            opacity,
+            depthWrite: false,
+            polygonOffset: true,
+            polygonOffsetFactor: -2,
+            polygonOffsetUnits: -2
+          })
+        );
+        m.rotation.x = -Math.PI / 2;
+        m.renderOrder = -1;
+        return m;
+      }
+      const globeShadow = makeContactShadow(6.6, 0.62);
+      globeShadow.position.y = TABLE_LOCAL_Y + 0.004;
+      snowGlobeGroup.add(globeShadow);
+      const giftShadow = makeContactShadow(1.05, 0.7);
+      giftShadow.position.y = -0.168;
+      giftBoxGroup.add(giftShadow);
+      const candleShadow = makeContactShadow(1.35, 0.6);
+      candleShadow.position.set(-3.45, -2.222, -1.2 + 0.05);
+      candleGroup.add(candleShadow);
+      const treeShadow = makeContactShadow(1.9, 0.6);
+      treeShadow.position.y = -2.198;
+      roomTree.add(treeShadow);
+
+      // Vòng lá thông: kim lá (instanced), quả thông, quả mọng, châu và chuỗi đèn nháy
+      const garlandGroup = new THREE.Group();
+      tableGroup.add(garlandGroup);
+      const GARLAND_HALF = 6.2;
+      const garlandPath = (x) => new THREE.Vector3(
+        x,
+        0.07 + Math.sin(x * 1.25) * 0.035,
+        -0.13 + Math.sin(x * 2.1 + 0.6) * 0.045
+      );
+      const gDummy = new THREE.Object3D();
+      const NEEDLE_COUNT = 560;
+      const needleMesh = new THREE.InstancedMesh(
+        new THREE.ConeGeometry(0.036, 0.25, 5),
+        new THREE.MeshStandardMaterial({ color: 0x4f6f55, roughness: 0.85 }),
+        NEEDLE_COUNT
+      );
+      const needleTones = [0x0b3d1f, 0x0f4a26, 0x14532d, 0x0a2e18, 0x6f8f7c];
+      const needleColor = new THREE.Color();
+      for (let i = 0; i < NEEDLE_COUNT; i++) {
+        const x = -GARLAND_HALF + Math.random() * GARLAND_HALF * 2;
+        const p = garlandPath(x);
+        const a = Math.random() * Math.PI * 2;
+        const rr = Math.random() * 0.085;
+        gDummy.position.set(p.x + (Math.random() - 0.5) * 0.08, p.y + Math.sin(a) * rr * 0.7, p.z + Math.cos(a) * rr);
+        gDummy.lookAt(gDummy.position.x + (Math.random() - 0.5) * 2, gDummy.position.y + Math.random() * 1.2 - 0.2, gDummy.position.z + (Math.random() - 0.5) * 2);
+        gDummy.rotateX(Math.PI / 2);
+        gDummy.updateMatrix();
+        needleMesh.setMatrixAt(i, gDummy.matrix);
+        needleColor.setHex(needleTones[i % 19 === 0 ? 4 : i % 4]);
+        needleMesh.setColorAt(i, needleColor);
+      }
+      garlandGroup.add(needleMesh);
+
+      const pineconeMat = new THREE.MeshStandardMaterial({ color: 0x3f220c, roughness: 0.9 });
+      for (let i = 0; i < 9; i++) {
+        const x = -GARLAND_HALF + 0.6 + i * ((GARLAND_HALF * 2 - 1.2) / 8);
+        const p = garlandPath(x);
+        const cone = new THREE.Mesh(new THREE.DodecahedronGeometry(0.075, 1), pineconeMat);
+        cone.scale.set(0.85, 1.45, 0.85);
+        cone.position.set(p.x + 0.1, p.y + 0.02, p.z + 0.07);
+        cone.rotation.set(1.2, 0, (i % 2 ? 1 : -1) * 0.9);
+        garlandGroup.add(cone);
+      }
+
+      const BERRY_COUNT = 60;
+      const berryMesh = new THREE.InstancedMesh(
+        new THREE.SphereGeometry(0.034, 8, 8),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.25, metalness: 0.15 }),
+        BERRY_COUNT
+      );
+      const berryTones = [0xdc2626, 0xb91c1c, 0xd99a0b, 0xdc2626];
+      for (let i = 0; i < BERRY_COUNT; i++) {
+        const cluster = Math.floor(i / 3);
+        const x = -GARLAND_HALF + 0.3 + cluster * ((GARLAND_HALF * 2 - 0.6) / 19);
+        const p = garlandPath(x);
+        const isBauble = cluster % 4 === 2;
+        gDummy.position.set(p.x + (i % 3) * 0.05 - 0.05, p.y + 0.06 + (i % 2) * 0.03, p.z + 0.08);
+        gDummy.rotation.set(0, 0, 0);
+        gDummy.scale.setScalar(isBauble ? (i % 3 === 0 ? 1.9 : 0) : 1);
+        gDummy.updateMatrix();
+        berryMesh.setMatrixAt(i, gDummy.matrix);
+        needleColor.setHex(isBauble ? berryTones[2] : berryTones[i % 2]);
+        berryMesh.setColorAt(i, needleColor);
+      }
+      gDummy.scale.setScalar(1);
+      garlandGroup.add(berryMesh);
+
+      // Chuỗi đèn nháy nhiều màu (lõi sáng + quầng sáng cộng màu)
+      const GLIGHT_COUNT = 44;
+      const gLightPos = new Float32Array(GLIGHT_COUNT * 3);
+      const gLightCol = new Float32Array(GLIGHT_COUNT * 3);
+      const gLightBase = [];
+      const gLightPalette = [0xfff1c1, 0xff4d4d, 0x4ade80, 0x60a5fa, 0xfbbf24, 0xf472b6];
+      for (let i = 0; i < GLIGHT_COUNT; i++) {
+        const x = -GARLAND_HALF + (i + 0.5) * (GARLAND_HALF * 2 / GLIGHT_COUNT);
+        const p = garlandPath(x);
+        gLightPos[i * 3] = p.x;
+        gLightPos[i * 3 + 1] = p.y + 0.07 + Math.sin(i * 1.7) * 0.03;
+        gLightPos[i * 3 + 2] = p.z + 0.1;
+        const c = new THREE.Color(gLightPalette[i % gLightPalette.length]);
+        gLightBase.push(c);
+        gLightCol[i * 3] = c.r;
+        gLightCol[i * 3 + 1] = c.g;
+        gLightCol[i * 3 + 2] = c.b;
+      }
+      const gLightGeo = new THREE.BufferGeometry();
+      gLightGeo.setAttribute('position', new THREE.BufferAttribute(gLightPos, 3));
+      gLightGeo.setAttribute('color', new THREE.BufferAttribute(gLightCol, 3));
+      const gLightGlow = new THREE.Points(gLightGeo, new THREE.PointsMaterial({
+        size: 0.34,
+        map: createSnowSpriteTexture(),
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.85,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      }));
+      garlandGroup.add(gLightGlow);
+      const gLightCore = new THREE.Points(gLightGeo, new THREE.PointsMaterial({
+        size: 0.075,
+        vertexColors: true,
+        transparent: true,
+        depthWrite: false
+      }));
+      garlandGroup.add(gLightCore);
+
+      function updateGarlandTwinkle(t) {
+        for (let i = 0; i < GLIGHT_COUNT; i++) {
+          const k = 0.45 + 0.55 * Math.max(0, Math.sin(t * (1.6 + (i % 5) * 0.35) + i * 2.3));
+          const c = gLightBase[i];
+          gLightCol[i * 3] = c.r * k;
+          gLightCol[i * 3 + 1] = c.g * k;
+          gLightCol[i * 3 + 2] = c.b * k;
+        }
+        gLightGeo.attributes.color.needsUpdate = true;
+      }
+
       // Chất lượng thích ứng: máy yếu (dưới ~40 fps) tự giảm độ nét, số hạt và độ phân giải khúc xạ
       let lowQuality = false;
       const CANDLE_ORIGIN = new THREE.Vector3(-3.45, -2.18, -1.2); // Vị trí gốc của đĩa nến (desktop)
+      const CANDLE_SAUCER_BOTTOM = -2.225; // đáy đĩa nến theo tọa độ gốc
 
       function updateResponsiveLayout() {
         const aspect = window.innerWidth / window.innerHeight;
@@ -1709,23 +2124,31 @@
         snowGlobeGroup.position.y = isMobile ? 0.42 : 0.40;
 
         // Màn dọc: ẩn cây thông bàn, giữ ngọn nến (thu nhỏ, đặt trước đế cầu bên trái)
+        // Mặt bàn nằm ngay dưới chân đế; mép bàn trước (vòng lá thông) nằm sát đáy khung hình
+        const tableY = snowGlobeGroup.position.y + TABLE_LOCAL_Y * snowGlobeGroup.scale.x;
+        tableGroup.position.set(0, tableY, isMobile ? 3.05 : 2.62);
+        garlandGroup.scale.setScalar(isMobile ? 0.8 : 1);
+
         roomPropsGroup.visible = true;
         roomTree.visible = !isMobile;
+        roomTree.position.y = tableY + 2.2;
         if (isMobile) {
           const s = 0.5;
-          const target = new THREE.Vector3(-0.82, -1.4, 1.9);
+          const target = new THREE.Vector3(-0.82, tableY - (CANDLE_SAUCER_BOTTOM - CANDLE_ORIGIN.y) * s, 1.9);
           candleGroup.scale.setScalar(s);
           candleGroup.position.copy(target).sub(CANDLE_ORIGIN.clone().multiplyScalar(s));
         } else {
           candleGroup.scale.setScalar(1);
-          candleGroup.position.set(0, 0, 0);
+          candleGroup.position.set(0, tableY - CANDLE_SAUCER_BOTTOM, 0);
         }
 
         // Hộp quà: desktop bên phải chân đế; mobile chính giữa phía trước để luôn nằm trong khung hình
-        giftBaseY = isMobile ? -2.2 : -2.04;
+        // (đáy hộp chạm mặt bàn: tâm hộp = mặt bàn + nửa chiều cao 0.17 × tỉ lệ)
+        giftBaseY = TABLE_LOCAL_Y + 0.17 * (isMobile ? 1.3 : 1) + 0.002;
         if (isMobile) {
-          giftBoxGroup.position.set(0, giftBaseY, 3.0);
-          giftBoxGroup.rotation.y = -0.2;
+          // lệch phải để không che bảng tên trên đế, đối xứng với ngọn nến bên trái
+          giftBoxGroup.position.set(0.9, giftBaseY, 3.0);
+          giftBoxGroup.rotation.y = -0.38;
           giftBoxGroup.scale.setScalar(1.3);
         } else {
           giftBoxGroup.position.set(2.45, giftBaseY, 2.05);
@@ -1759,6 +2182,15 @@
       }
       updateResponsiveLayout();
       window.addEventListener('resize', updateResponsiveLayout);
+
+      function keepEmissiveMaterialsBright() {
+        scene.traverse((obj) => {
+          const mats = Array.isArray(obj.material) ? obj.material : (obj.material ? [obj.material] : []);
+          mats.forEach((m) => {
+            if (m.isMeshBasicMaterial || m.isPointsMaterial || m.isSpriteMaterial) m.toneMapped = false;
+          });
+        });
+      }
 
       // =========================================================================
       // 6B. KỊCH BẢN 5 MÀN: Thư mời → Đánh thức → Mở quà → Lá thư → Lời chúc cuối
@@ -2164,6 +2596,8 @@
           cabinWindowLight.color.setHex(0x38bdf8);
           warmFireLight.color.setHex(0xd946ef);
           iceRimLight.color.setHex(0x38bdf8);
+          candleLight.color.setHex(0xf0abfc);
+          moonRimLight.color.setHex(0x67e8f9);
           glassShaderUniforms.uRimColor.value.setHex(0x7dd3fc);
           glassShaderUniforms.uCandleColor.value.setHex(0xe879f9);
           glassShaderUniforms.uTreeColor.value.setHex(0x38bdf8);
@@ -2177,6 +2611,8 @@
           cabinWindowLight.color.setHex(0xfbbf24);
           warmFireLight.color.setHex(0xf59e0b);
           iceRimLight.color.setHex(0xfef08a);
+          candleLight.color.setHex(0xffb020);
+          moonRimLight.color.setHex(0xbfdbfe);
           glassShaderUniforms.uRimColor.value.setHex(0xfde047);
           glassShaderUniforms.uCandleColor.value.setHex(0xfbbf24);
           glassShaderUniforms.uTreeColor.value.setHex(0xfef08a);
@@ -2190,6 +2626,8 @@
           cabinWindowLight.color.setHex(0xfbbf24);
           warmFireLight.color.setHex(0xff9e2c);
           iceRimLight.color.setHex(0x93c5fd);
+          candleLight.color.setHex(0xffa040);
+          moonRimLight.color.setHex(0x8fb4ff);
           glassShaderUniforms.uRimColor.value.setHex(0xfef08a);
           glassShaderUniforms.uCandleColor.value.setHex(0xffb347);
           glassShaderUniforms.uTreeColor.value.setHex(0x38bdf8);
@@ -2257,10 +2695,11 @@
       }
 
       function cycle3DFramePhoto(dir) {
-        if (!appState.photos || appState.photos.length === 0) return;
-        const total = appState.photos.length;
+        const photos = getGiftPhotos();
+        if (photos.length === 0) return;
+        const total = photos.length;
         appState.currentGiftPhotoIdx = ((appState.currentGiftPhotoIdx + dir) % total + total) % total;
-        const item = appState.photos[appState.currentGiftPhotoIdx];
+        const item = photos[appState.currentGiftPhotoIdx];
         updateFramePhotoTexture(typeof item === 'string' ? item : item.url);
       }
 
@@ -2452,6 +2891,8 @@
         auroraUniforms.uTime.value = t;
         pondUniforms.uTime.value = t;
         flame1.scale.y = 1.45 + Math.sin(t * 13) * 0.18;
+        candleLight.intensity = CANDLE_LIGHT_BASE * (0.84 + Math.sin(t * 13) * 0.07 + Math.sin(t * 7.3 + 1.7) * 0.06 + Math.sin(t * 23.1) * 0.03);
+        updateGarlandTwinkle(t);
         flameHalo.scale.lerp(new THREE.Vector3(1.15, 1.15, 1), 0.08);
         rtStar.rotation.y += dt * 1.4;
 
@@ -2662,6 +3103,7 @@
         glassSphere.visible = true;
         renderer.render(scene, camera);
       }
+      keepEmissiveMaterialsBright();
       animate();
 
       // =========================================================================
@@ -2699,13 +3141,14 @@
         const img = document.getElementById('gift-photo-img');
         const nav = document.getElementById('gift-photo-nav');
         const counter = document.getElementById('gift-photo-counter');
-        if (!appState.photos || appState.photos.length === 0) {
+        const photos = getGiftPhotos();
+        if (photos.length === 0) {
           box.classList.add('hidden');
           return;
         }
-        const total = appState.photos.length;
+        const total = photos.length;
         appState.currentGiftPhotoIdx = ((appState.currentGiftPhotoIdx % total) + total) % total;
-        const item = appState.photos[appState.currentGiftPhotoIdx];
+        const item = photos[appState.currentGiftPhotoIdx];
         img.src = typeof item === 'string' ? item : item.url;
         box.classList.remove('hidden');
         if (total > 1) {
@@ -2747,7 +3190,13 @@
       let giftOpenedOnce = false;
       let letterPage = 0;
       function hasGiftPhotos() {
-        return Array.isArray(appState.photos) && appState.photos.length > 0;
+        return getGiftPhotos().length > 0;
+      }
+
+      // Ảnh hiển thị: ảnh người mua, hoặc ảnh mẫu từ kho shared/sample-photos khi chưa tải (người nhận không thấy ảnh mẫu)
+      function getGiftPhotos() {
+        if (Array.isArray(appState.photos) && appState.photos.length > 0) return appState.photos;
+        return window.SamplePhotoKit ? SamplePhotoKit.list('couple', 6).map((url) => ({ url })) : [];
       }
 
       function setLetterPage(n) {

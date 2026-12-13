@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -962,8 +963,11 @@
           photoMesh.userData = { isPhotoFrame: true, photoIndex: i };
           holder.add(photoMesh);
 
-          if (appState.photos[i] && appState.photos[i].url) {
-            createCoverPhotoTexture(appState.photos[i].url, (tex) => {
+          // Chưa tải ảnh: dùng ảnh mẫu từ kho shared/sample-photos (người nhận vẫn thấy tranh vẽ)
+          const sampleUrl = !appState.photos.length && window.SamplePhotoKit ? SamplePhotoKit.url('couple', i) : null;
+          const frameUrl = (appState.photos[i] && appState.photos[i].url) || sampleUrl;
+          if (frameUrl) {
+            createCoverPhotoTexture(frameUrl, (tex) => {
               photoMat.map = tex;
               photoMat.needsUpdate = true;
             });
@@ -1140,8 +1144,11 @@
         rec.textContent = `✨ ${appState.honorific} • ${appState.receiver}`;
         cap.textContent = DEFAULT_CAPTIONS[safeIdx % DEFAULT_CAPTIONS.length];
 
+        const spotSample = !appState.photos.length && window.SamplePhotoKit ? SamplePhotoKit.url('couple', safeIdx) : null;
         if (appState.photos[safeIdx] && appState.photos[safeIdx].url) {
           img.src = appState.photos[safeIdx].url;
+        } else if (spotSample) {
+          img.src = spotSample;
         } else {
           const fallbackCanvas = document.createElement('canvas');
           fallbackCanvas.width = 512;

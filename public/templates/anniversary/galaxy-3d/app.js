@@ -80,6 +80,15 @@ const DEFAULT_PHOTOS = [
   }
 ];
 
+// Ảnh mẫu từ kho shared/sample-photos chỉ để hiển thị; khi tạo đơn sẽ đổi lại thành tranh mặc định (fallbackUrl)
+if (window.SamplePhotoKit && SamplePhotoKit.enabled) {
+  const samples = SamplePhotoKit.list('couple', DEFAULT_PHOTOS.length);
+  DEFAULT_PHOTOS.forEach((p, i) => {
+    p.fallbackUrl = p.url;
+    p.url = samples[i];
+  });
+}
+
 const THEME_PALETTES = {
   pink: { inside: '#ff5ca8', outside: '#7e22ce', heart: '#ff2a85' },
   purple: { inside: '#c084fc', outside: '#3b82f6', heart: '#a855f7' },
@@ -974,7 +983,7 @@ function generateShareableUrl() {
     anniversaryDate: appState.anniversaryDate,
     melody: appState.melody,
     message: appState.message,
-    photos: appState.photos.slice(0, 6)
+    photos: (window.SamplePhotoKit ? SamplePhotoKit.stripSamples(appState.photos) : appState.photos).slice(0, 6)
   };
 
   const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(payload));
@@ -1077,7 +1086,7 @@ async function openVietQRModal() {
         defaultShape: appState.defaultShape,
         anniversaryDate: appState.anniversaryDate,
         melody: appState.melody,
-        photos: appState.photos.slice(0, 8)
+        photos: (window.SamplePhotoKit ? SamplePhotoKit.stripSamples(appState.photos) : appState.photos).slice(0, 8)
       },
       emoji: '🪐',
       waitTitle: '📲 Quét QR Mở Khóa Vũ Trụ 3D',
@@ -1184,6 +1193,8 @@ window.addEventListener('DOMContentLoaded', async () => {
     const files = Array.from(e.target.files || []);
     if (!files.length) return;
 
+    // Tải ảnh thật lần đầu: bỏ các ảnh mẫu
+    if (window.SamplePhotoKit) appState.photos = appState.photos.filter((p) => !SamplePhotoKit.isSample(p.url));
     showToast('⏳ Đang tối ưu ảnh lên Ngân Hà 3D...');
     for (const file of files) {
       if (appState.photos.length >= 8) break;

@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body class="skin-royal">
@@ -2662,18 +2663,25 @@
         document.getElementById(id).classList.add('hidden');
       };
 
+      // Ảnh hiển thị: ảnh người mua, hoặc ảnh mẫu từ kho shared/sample-photos khi chưa tải (người nhận không thấy ảnh mẫu)
+      function getGiftPhotos() {
+        if (Array.isArray(appState.photos) && appState.photos.length > 0) return appState.photos;
+        return window.SamplePhotoKit ? SamplePhotoKit.list('couple', 6).map((url) => ({ url })) : [];
+      }
+
       function renderGiftPhoto() {
         const photoBox = document.getElementById('gift-photo-box');
         const photoImg = document.getElementById('gift-photo-img');
         const photoNav = document.getElementById('gift-photo-nav');
         const counter = document.getElementById('gift-photo-counter');
-        if (!appState.photos || appState.photos.length === 0) {
+        const photos = getGiftPhotos();
+        if (photos.length === 0) {
           photoBox.classList.add('hidden');
           return;
         }
-        const total = appState.photos.length;
+        const total = photos.length;
         appState.currentGiftPhotoIdx = ((appState.currentGiftPhotoIdx % total) + total) % total;
-        const item = appState.photos[appState.currentGiftPhotoIdx];
+        const item = photos[appState.currentGiftPhotoIdx];
         photoImg.src = typeof item === 'string' ? item : item.url;
         photoBox.classList.remove('hidden');
         if (total > 1) {
@@ -2926,7 +2934,7 @@
       const giftPhotoBox = document.getElementById('gift-photo-box');
       giftPhotoBox.addEventListener('pointerdown', (e) => { giftSwipeX = e.clientX; });
       giftPhotoBox.addEventListener('pointerup', (e) => {
-        if (giftSwipeX === null || appState.photos.length < 2) { giftSwipeX = null; return; }
+        if (giftSwipeX === null || getGiftPhotos().length < 2) { giftSwipeX = null; return; }
         const dx = e.clientX - giftSwipeX;
         giftSwipeX = null;
         if (Math.abs(dx) > 36) {

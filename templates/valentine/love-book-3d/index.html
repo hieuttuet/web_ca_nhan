@@ -11,6 +11,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../templates-catalog.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -956,7 +957,7 @@
       // Tạo Canvas vuông từ ảnh upload (crop cover) hoặc tranh mặc định
       function buildPhotoCanvas(idx) {
         return new Promise((resolve) => {
-          const url = state.photos[idx];
+          const url = state.photos[idx] || (!state.photos.length && window.SamplePhotoKit ? SamplePhotoKit.url('couple', idx) : null);
           if (!url) {
             resolve(buildDefaultFairytaleArt(idx));
             return;

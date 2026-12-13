@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -277,14 +278,14 @@
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
 
-      const DEFAULT_DEMO_PHOTOS = [
+      const DEFAULT_DEMO_PHOTOS = (window.SamplePhotoKit || { or: (s, a) => a }).or('birthday', [
         buildDemoPhotoDataUri(['#6e2c44', '#2e101c'], '🎂', 'Khoảnh Khắc #1'),
         buildDemoPhotoDataUri(['#8a4558', '#421b2a'], '✨', 'Khoảnh Khắc #2'),
         buildDemoPhotoDataUri(['#5e2b4b', '#271225'], '🌸', 'Khoảnh Khắc #3'),
         buildDemoPhotoDataUri(['#9b5c58', '#441f22'], '🕯️', 'Khoảnh Khắc #4'),
         buildDemoPhotoDataUri(['#753955', '#341524'], '💌', 'Khoảnh Khắc #5'),
         buildDemoPhotoDataUri(['#854e3c', '#3c1b18'], '🌠', 'Khoảnh Khắc #6')
-      ];
+      ]);
 
       const PRESETS = {
         bestfriend: {

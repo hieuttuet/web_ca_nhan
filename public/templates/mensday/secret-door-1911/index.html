@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -325,14 +326,14 @@
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
 
-      const DEFAULT_PHOTOS = [
+      const DEFAULT_PHOTOS = (window.SamplePhotoKit || { or: (s, a) => a }).or('couple', [
         makeFallbackPhoto(['#4f2d4c', '#20132d'], '💑', 'Khoảnh Khắc Đôi Ta'),
         makeFallbackPhoto(['#35426e', '#171d38'], '👔', 'Chúc Mừng 19/11'),
         makeFallbackPhoto(['#6b3556', '#2b152a'], '🧸', 'Luôn Bên Anh'),
         makeFallbackPhoto(['#3b4b75', '#19213c'], '⚽', 'Nụ Cười Rạng Rỡ'),
         makeFallbackPhoto(['#703b5a', '#2b1424'], '💐', 'Hạnh Phúc Nhé'),
         makeFallbackPhoto(['#443a6c', '#1a1632'], '📸', '360° Kỷ Niệm')
-      ];
+      ]);
 
       const PRESETS = {
         lover: {

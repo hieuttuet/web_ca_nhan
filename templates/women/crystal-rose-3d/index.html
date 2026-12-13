@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -1597,6 +1598,8 @@
         spotlightItems.length = 0;
 
         const hasUserPhotos = appState.photos.length > 0;
+        // Chưa tải ảnh: dùng ảnh mẫu từ kho shared/sample-photos (người nhận vẫn thấy thiệp pha lê)
+        const samplePhotos = !hasUserPhotos && window.SamplePhotoKit ? SamplePhotoKit.list('couple', 6) : [];
         const count = 6;
         const orbitR = 2.88;
 
@@ -1637,11 +1640,11 @@
             };
           };
 
-          if (!hasUserPhotos) {
+          if (!hasUserPhotos && !samplePhotos.length) {
             const cardCanvas = createDefaultCrystalArtCard(idx);
             addFrameMeshFromCanvas(cardCanvas, cardCanvas.toDataURL('image/jpeg', 0.88));
           } else {
-            const item = appState.photos[idx % appState.photos.length];
+            const item = hasUserPhotos ? appState.photos[idx % appState.photos.length] : samplePhotos[idx];
             const src = typeof item === 'string' ? item : item.url;
             if (!src) {
               const cardCanvas = createDefaultCrystalArtCard(idx);

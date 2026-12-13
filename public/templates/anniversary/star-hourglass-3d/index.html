@@ -10,6 +10,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../templates-catalog.js"></script>
   <script src="/shared/payment-qr-kit.js"></script>
+  <script src="/shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -1963,6 +1964,11 @@
     heroAuraSprite.position.z = -0.18;
     heroPhotoGroup.add(heroAuraSprite);
 
+    // Ảnh hiển thị: ảnh người mua, hoặc ảnh mẫu từ kho shared/sample-photos khi chưa tải (người nhận không thấy ảnh mẫu)
+    function getDisplayPhotoUrl() {
+      return state.photoDataUrl || (window.SamplePhotoKit ? SamplePhotoKit.url('couple', 2) : null);
+    }
+
     function refreshHeroPhotoTexture() {
       const applyCvs = (cvs) => {
         const tex = new THREE.CanvasTexture(cvs);
@@ -1973,12 +1979,12 @@
         const thumb = document.getElementById('photo-thumb');
         if (thumb) thumb.src = cvs.toDataURL('image/png');
       };
-      if (state.photoDataUrl) {
+      if (getDisplayPhotoUrl()) {
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = () => applyCvs(buildHeroPhotoCanvas(img));
         img.onerror = () => applyCvs(buildHeroPhotoCanvas(null));
-        img.src = state.photoDataUrl;
+        img.src = getDisplayPhotoUrl();
       } else {
         applyCvs(buildHeroPhotoCanvas(null));
       }
@@ -2351,11 +2357,11 @@
         sctx.clearRect(0, 0, spotCvs.width, spotCvs.height);
         sctx.drawImage(built, 0, 0, spotCvs.width, spotCvs.height);
       };
-      if (state.photoDataUrl) {
+      if (getDisplayPhotoUrl()) {
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = () => drawToSpotlight(img);
-        img.src = state.photoDataUrl;
+        img.src = getDisplayPhotoUrl();
       } else {
         drawToSpotlight(null);
       }

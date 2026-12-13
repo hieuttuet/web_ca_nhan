@@ -11,6 +11,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../templates-catalog.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -948,7 +949,7 @@
 
       function buildPhotoCanvas(idx) {
         const s = 768;
-        const dataUrl = state.photos[idx] || null;
+        const dataUrl = state.photos[idx] || (!state.photos.length && window.SamplePhotoKit ? SamplePhotoKit.url('couple', idx) : null);
         if (!dataUrl) {
           return Promise.resolve(buildDefaultValentineArt(idx));
         }

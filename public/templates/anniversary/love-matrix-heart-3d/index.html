@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -228,14 +229,14 @@
         return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
       }
 
-      const DEFAULT_PHOTOS = [
+      const DEFAULT_PHOTOS = (window.SamplePhotoKit || { or: (s, a) => a }).or('couple', [
         makeFallbackPhoto(['#4a1b2b', '#1b0711'], '💐', 'Ngày Mình Bên Nhau'),
         makeFallbackPhoto(['#5b2b39', '#230b14'], '💑', 'Khoảnh Khắc Ấm Áp'),
         makeFallbackPhoto(['#61342c', '#26100d'], '🕯️', 'Bữa Tối Dưới Ánh Nến'),
         makeFallbackPhoto(['#4b2342', '#1d0a1b'], '🌹', 'Bó Hoa Tặng Em'),
         makeFallbackPhoto(['#6a2c44', '#2a0c18'], '📸', 'Những Ngày Có Em'),
         makeFallbackPhoto(['#532433', '#1f0912'], '💞', 'Mãi Như Ngày Đầu')
-      ];
+      ]);
 
       const PRESETS = {
         oneYear: {

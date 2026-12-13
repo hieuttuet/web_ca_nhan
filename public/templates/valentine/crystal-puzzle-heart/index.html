@@ -11,6 +11,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="../../../templates-catalog.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -822,14 +823,8 @@
         return cvs;
       }
 
-      const DEFAULT_COUPLE_SAMPLES = [
-        '../../../shared/sample-photos/couple/couple-01.webp',
-        '../../../shared/sample-photos/couple/couple-02.webp',
-        '../../../shared/sample-photos/couple/couple-03.webp',
-        '../../../shared/sample-photos/couple/couple-04.webp',
-        '../../../shared/sample-photos/couple/couple-05.webp',
-        '../../../shared/sample-photos/couple/couple-06.webp'
-      ];
+      // Ảnh mẫu từ kho shared/sample-photos (người nhận không thấy ảnh mẫu, quay về tranh pha lê)
+      const DEFAULT_COUPLE_SAMPLES = window.SamplePhotoKit ? SamplePhotoKit.list('couple', 6) : [];
 
       function buildPhotoCanvas(idx) {
         const s = 768;

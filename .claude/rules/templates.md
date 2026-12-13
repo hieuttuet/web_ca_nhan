@@ -21,6 +21,14 @@ Nguồn chuẩn chi tiết (đọc khi tạo hoặc sửa template):
 - Dùng ID chuẩn để `PaymentQrKit` tự xử lý chế độ sửa sau mua: mở form `#btn-customize` / `#btn-open-customize` / `#btn-open-creator`; lưu/thanh toán `#btn-pay` / `#btn-open-payment` / `#btn-create-order` / `#btn-submit-creator`. Mỗi lần mở form phải đồng bộ ngược state lên các ô nhập (`syncModalInputsFromState()`).
 - Phải hoạt động đúng ở 4 chế độ URL: bình thường, `?id=…` (người nhận, ẩn `.creator-only`), `?id=…&edit_token=…` (sửa, form có sẵn dữ liệu cũ), `?preview=1` (ẩn HUD, tắt tiếng).
 
+## Ảnh mẫu (bắt buộc cho mọi template có ảnh)
+- Ảnh demo **luôn lấy từ kho `shared/sample-photos/`** (người Việt 18–23 tuổi, webp 512×512) qua `shared/sample-photo-kit.js`. Không dùng tranh vẽ emoji/gradient, ảnh stock ngoài hay ảnh tự vẽ làm ảnh demo chính.
+- Nạp `<script src="../../../shared/sample-photo-kit.js"></script>` ngay sau `payment-qr-kit.js`. Nhóm ảnh theo sự kiện: `couple` (kỷ niệm, valentine, lễ hội, 8/3, 20/10, 19/11), `couple_teen` (tỏ tình), `birthday` (sinh nhật).
+- API: `SamplePhotoKit.list(set, n)`, `.url(set, idx)`, `.or(set, mảngCũ)`, `.wrapCanvasBuilder(set, hàmVẽ, { when, onReady })`, `.stripSamples(photos)`, `.isSample(url)`.
+- Ảnh mẫu **chỉ để hiển thị**: không ghi vào payload đơn hàng. Nếu template lưu ảnh mặc định trong `appState.photos`, phải gắn `fallbackUrl` và gửi đơn qua `SamplePhotoKit.stripSamples(...)`; lần tải ảnh thật đầu tiên phải bỏ hết ảnh mẫu.
+- Chỉ dùng ảnh mẫu khi người mua **chưa tải ảnh nào** (không trộn ảnh người lạ với ảnh khách). Người nhận (`?id=` không kèm `edit_token`) không bao giờ thấy ảnh mẫu: kit tự tắt, template quay về tranh vẽ mặc định.
+- Thêm ảnh mới vào kho: webp 512×512 (cắt vuông giữa, `quality` ~82), đặt tên `<nhóm>-NN.webp`, rồi khai báo trong `SETS` của `sample-photo-kit.js`.
+
 ## HUD & âm thanh
 - `.top-hud`: bên trái `← Trang chủ` (`creator-only`). Bên phải là các nút phụ, nút loa `🔊`/`🔇` (không dùng `🎵`) và nút `📹`. Trên mobile các nút bên phải xếp thành cột dọc, chỉ hiện icon.
 - `.bottom-dock`: một hàng ngang gồm `💌 Tâm Thư`, `🎨 Tùy Chỉnh` và **duy nhất một** CTA `✨ Tạo Link & QR`.

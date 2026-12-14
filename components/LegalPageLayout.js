@@ -183,6 +183,9 @@ export default function LegalPageLayout({ title, subtitle, activePath, topNav, c
         >
           <div>
             © 2026 Bản quyền thuộc về {LEGAL_INFO.hkdShortName} ({LEGAL_INFO.domain}).
+            <br />
+            Giấy chứng nhận đăng ký hộ kinh doanh số {LEGAL_INFO.licenseNumber} do {LEGAL_INFO.licenseIssuer} cấp lần
+            đầu ngày {LEGAL_INFO.licenseDate}.
           </div>
           <div>
             {LEGAL_INFO.hotline} • {LEGAL_INFO.email}

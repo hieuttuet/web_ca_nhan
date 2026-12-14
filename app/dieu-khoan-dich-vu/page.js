@@ -11,7 +11,7 @@ export default function TermsOfServicePage() {
   return (
     <LegalPageLayout
       title="Điều khoản sử dụng dịch vụ"
-      subtitle={`Cập nhật lần cuối: 09/12/2026 • Vui lòng đọc kỹ các Điều Khoản Dịch Vụ này trước khi sử dụng website Món Quà 3D, được vận hành bởi ${LEGAL_INFO.hkdName} (Địa chỉ: ${LEGAL_INFO.address}).`}
+      subtitle={`Cập nhật lần cuối: 14/12/2026 • Vui lòng đọc kỹ các Điều Khoản Dịch Vụ này trước khi sử dụng website Món Quà 3D, được vận hành bởi ${LEGAL_INFO.hkdName} (Địa chỉ: ${LEGAL_INFO.address}).`}
       activePath="/dieu-khoan-dich-vu"
     >
       <LegalSection heading="1. Chấp Nhận Điều Khoản">
@@ -98,7 +98,7 @@ export default function TermsOfServicePage() {
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <li>
             Sản phẩm số được bán theo từng đơn hàng lẻ (không tự động gia hạn). Giá bán được niêm yết rõ bằng Việt Nam
-            Đồng (VNĐ) trước bước thanh toán.
+            Đồng (VNĐ) trước bước thanh toán, chi tiết tại Chính sách giá, thanh toán và giao nhận.
           </li>
           <li>
             Thanh toán được thực hiện qua chuyển khoản ngân hàng VietQR. Ngay khi giao dịch thành công, hệ thống tự động
@@ -111,7 +111,87 @@ export default function TermsOfServicePage() {
         </ul>
       </LegalSection>
 
-      <LegalSection heading="7. Giới Hạn Trách Nhiệm">
+      <LegalSection heading="7. Phương Thức Cung Cấp Dịch Vụ">
+        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <li>
+            <b>Cách sử dụng:</b> Chọn mẫu quà tặng, nhập tên, lời chúc, tải ảnh, chọn nhạc và xem trước; thanh toán
+            VietQR; nhận đường link, mã QR quà tặng và mã bảo mật quản lý để gửi tặng, chỉnh sửa hoặc xóa thiệp.
+          </li>
+          <li>
+            <b>Tính năng chính:</b> Quà tặng 3D tương tác có nhạc nền và ảnh kỷ niệm; người mua tự chỉnh sửa miễn phí tối
+            đa 03 lần; tự xóa dữ liệu bất cứ lúc nào.
+          </li>
+          <li>
+            <b>Thời hạn sử dụng:</b> Theo gói khách hàng chọn (30 ngày, 180 ngày, 365 ngày hoặc Vĩnh viễn), tính từ thời
+            điểm thanh toán thành công. Gói Vĩnh viễn được lưu giữ không giới hạn thời gian trong suốt thời gian website
+            còn hoạt động.
+          </li>
+          <li>
+            <b>Thiết bị phù hợp:</b> Điện thoại, máy tính bảng hoặc máy tính có trình duyệt phiên bản mới (Chrome,
+            Safari, Edge, Firefox) hỗ trợ WebGL và có kết nối internet.
+          </li>
+          <li>
+            <b>Số thiết bị sử dụng đồng thời:</b> Không giới hạn; bất kỳ ai có đường link hoặc mã QR đều xem được quà
+            tặng.
+          </li>
+          <li>
+            <b>Hạn chế:</b> Thiết bị cũ hoặc cấu hình thấp có thể hiển thị hiệu ứng 3D chậm hoặc giản lược.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection heading="8. Điều Kiện & Hạn Chế Cung Cấp Dịch Vụ">
+        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <li>
+            <b>Khách hàng:</b> Từ đủ 16 tuổi; người dưới 16 tuổi cần có sự đồng ý và giám sát của cha, mẹ hoặc người
+            giám hộ hợp pháp.
+          </li>
+          <li>
+            <b>Phạm vi địa lý:</b> Thanh toán bằng tài khoản ngân hàng tại Việt Nam có hỗ trợ VietQR. Người nhận quà xem
+            được ở bất kỳ đâu có kết nối internet.
+          </li>
+          <li><b>Số lượng:</b> Không giới hạn số đơn hàng.</li>
+          <li>
+            <b>Thời gian:</b> Website hoạt động 24/7. Dịch vụ có thể tạm gián đoạn khi bảo trì (được thông báo trước
+            trên website nếu có kế hoạch), khi nhà cung cấp hạ tầng hoặc ngân hàng gặp sự cố, hoặc do sự kiện bất khả
+            kháng.
+          </li>
+          <li><b>Nội dung:</b> Theo quy định tại Mục 3 và Mục 5 của Điều khoản này.</li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection heading="9. Chấm Dứt Dịch Vụ">
+        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <li>
+            <b>Hết thời hạn gói:</b> Đường link ngừng truy cập và nội dung quà tặng bị xóa theo chu kỳ dọn dữ liệu của
+            hệ thống.
+          </li>
+          <li>
+            <b>Người mua tự xóa thiệp:</b> Có hiệu lực ngay khi xác nhận xóa bằng mã đơn hàng và mã bảo mật; nội dung bị
+            xóa vĩnh viễn và không hoàn phí do sản phẩm số cá nhân hóa đã được bàn giao.
+          </li>
+          <li>
+            <b>Người mua yêu cầu chấm dứt qua kênh hỗ trợ:</b> Có hiệu lực từ thời điểm người mua gửi yêu cầu (email,
+            Zalo hoặc phiếu khiếu nại trực tuyến). Chúng tôi phản hồi xác nhận trong vòng 01 ngày làm việc. Việc hoàn
+            phí (nếu có) áp dụng theo Chính sách đổi trả và hoàn tiền.
+          </li>
+          <li>
+            <b>Hoàn tiền do lỗi kỹ thuật:</b> Đường link quà tặng bị vô hiệu hóa sau khi hoàn tiền thành công.
+          </li>
+          <li>
+            <b>Vi phạm Điều khoản:</b> Chúng tôi gỡ bỏ, vô hiệu hóa đường link vi phạm và không hoàn phí (Mục 5).
+          </li>
+          <li>
+            <b>Website ngừng hoạt động:</b> Chúng tôi thông báo trên website ít nhất 30 ngày trước khi ngừng cung cấp
+            dịch vụ.
+          </li>
+          <li>
+            <b>Phương thức hoàn tiền:</b> Chuyển khoản về đúng tài khoản đã thanh toán trong 01 – 03 ngày làm việc.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection heading="10. Giới Hạn Trách Nhiệm">
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <li>
             Chúng tôi nỗ lực duy trì hệ thống hoạt động ổn định 24/7, nhưng không chịu trách nhiệm đối với các gián đoạn
@@ -122,7 +202,7 @@ export default function TermsOfServicePage() {
         </ul>
       </LegalSection>
 
-      <LegalSection heading="8. Thay Đổi Điều Khoản & Luật Điều Chỉnh">
+      <LegalSection heading="11. Thay Đổi Điều Khoản & Luật Điều Chỉnh">
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <li>
             Chúng tôi có quyền cập nhật Điều Khoản Dịch Vụ này theo tình hình vận hành thực tế và sẽ công bố công khai

@@ -11,7 +11,7 @@ export default function RefundPolicyPage() {
   return (
     <LegalPageLayout
       title="Chính sách đổi trả và hoàn tiền"
-      subtitle="Cập nhật lần cuối: 09/12/2026"
+      subtitle="Cập nhật lần cuối: 14/12/2026"
       activePath="/chinh-sach-doi-tra-hoan-tien"
     >
       <LegalSection heading="Thông Báo Quan Trọng">
@@ -53,9 +53,10 @@ export default function RefundPolicyPage() {
             thông tin cá nhân sau khi link đã hoạt động bình thường.
           </li>
           <li>
-            <b>Hỗ trợ chỉnh sửa miễn phí:</b> Trường hợp bạn lỡ gõ sai chính tả lời chúc hoặc muốn đổi ảnh sau khi đã
-            mở khóa, vui lòng liên hệ CSKH trong vòng 24 giờ kể từ lúc thanh toán để được kỹ thuật viên hỗ trợ chỉnh sửa
-            thủ công miễn phí 01 lần.
+            <b>Tự chỉnh sửa miễn phí:</b> Trường hợp bạn lỡ gõ sai chính tả lời chúc hoặc muốn đổi ảnh sau khi đã
+            mở khóa, bạn có thể tự chỉnh sửa miễn phí tối đa 03 lần bằng đường dẫn quản lý được cấp sau khi thanh toán
+            (trong thời hạn gói). Nếu làm mất đường dẫn quản lý hoặc gặp khó khăn, vui lòng liên hệ CSKH để được hỗ
+            trợ.
           </li>
         </ul>
       </LegalSection>

@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPageLayout
       title="Chính sách bảo mật thông tin cá nhân"
-      subtitle="Cập nhật lần cuối: 08/12/2026"
+      subtitle="Cập nhật lần cuối: 14/12/2026"
       activePath="/chinh-sach-bao-mat"
     >
       <LegalSection heading="1. Đơn vị thu thập và quản lý thông tin">
@@ -21,6 +21,10 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             <b>Mã số hộ kinh doanh / Mã số thuế:</b> {LEGAL_INFO.taxId}
+          </li>
+          <li>
+            <b>Giấy chứng nhận đăng ký hộ kinh doanh:</b> số {LEGAL_INFO.licenseNumber}, cấp lần đầu ngày{' '}
+            {LEGAL_INFO.licenseDate} bởi {LEGAL_INFO.licenseIssuer}
           </li>
           <li>
             <b>Địa chỉ trụ sở:</b> Thôn Lam Hùng, xã Sơn Đông, tỉnh Phú Thọ
@@ -76,10 +80,16 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             <b>Hạ tầng lưu trữ:</b> Dữ liệu website và nội dung quà tặng được lưu trữ trên hạ tầng điện toán đám mây
-            (Vercel và hệ thống lưu trữ đám mây liên kết) có đặt máy chủ tại nước ngoài. Bằng việc sử dụng dịch vụ, bạn
+            (Vercel – lưu trữ website; Supabase – cơ sở dữ liệu và lưu trữ hình ảnh) có đặt máy chủ tại nước ngoài. Bằng việc sử dụng dịch vụ, bạn
             đồng ý việc dữ liệu được truyền tải và lưu trữ trên hạ tầng này; chúng tôi chỉ hợp tác với các nhà cung cấp
             đáp ứng tiêu chuẩn bảo mật và tuân thủ quy định chuyển dữ liệu xuyên biên giới theo Luật Bảo vệ dữ liệu cá
             nhân số 91/2025/QH15.
+          </li>
+          <li>
+            <b>Người được tiếp cận dữ liệu:</b> Chủ hộ kinh doanh (người trực tiếp vận hành website); các nhà cung cấp
+            hạ tầng xử lý dữ liệu thay mặt chúng tôi gồm Vercel (lưu trữ website), Supabase (cơ sở dữ liệu, lưu trữ hình
+            ảnh) và SePay (nhận thông báo giao dịch chuyển khoản để xác nhận đơn hàng); cơ quan nhà nước có thẩm quyền
+            khi có yêu cầu hợp pháp. Ngoài ra, bất kỳ ai có đường link hoặc mã QR quà tặng đều xem được nội dung quà.
           </li>
           <li>
             <b>Thời gian lưu trữ:</b> Nội dung thiệp 3D (hình ảnh, lời chúc) được lưu trữ theo đúng gói thời hạn bạn

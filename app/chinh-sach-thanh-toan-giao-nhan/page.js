@@ -2,19 +2,41 @@ import LegalPageLayout, { LegalSection } from '../../components/LegalPageLayout'
 import { LEGAL_INFO } from '../../lib/legal-config';
 
 export const metadata = {
-  title: 'Chính sách thanh toán và giao nhận | Món Quà 3D',
+  title: 'Chính sách giá, thanh toán và giao nhận | Món Quà 3D',
   description:
-    'Quy định về hình thức thanh toán trực tuyến qua VietQR và phương thức bàn giao sản phẩm số quà tặng 3D cá nhân hóa.'
+    'Quy định về giá, hình thức thanh toán trực tuyến qua VietQR và phương thức bàn giao sản phẩm số quà tặng 3D cá nhân hóa.'
 };
 
 export default function PaymentDeliveryPolicyPage() {
   return (
     <LegalPageLayout
-      title="Chính sách thanh toán và giao nhận"
+      title="Chính sách giá, thanh toán và giao nhận"
       subtitle={`Áp dụng cho dịch vụ tạo thiệp điện tử và quà tặng 3D cá nhân hóa tại ${LEGAL_INFO.domain}`}
       activePath="/chinh-sach-thanh-toan-giao-nhan"
     >
-      <LegalSection heading="1. Hình thức thanh toán">
+      <LegalSection heading="1. Chính sách giá">
+        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <li>
+            Giá từng mẫu quà tặng được niêm yết bằng Việt Nam Đồng (VNĐ) và là <b>giá cuối cùng khách hàng phải trả</b>,
+            đã bao gồm các loại thuế theo quy định (nếu có).
+          </li>
+          <li>
+            Sản phẩm số nên <b>không phát sinh phí vận chuyển</b> hay phí dịch vụ nào khác ngoài các khoản hiển thị
+            trước khi thanh toán.
+          </li>
+          <li>
+            Phụ phí theo gói thời hạn lưu trữ (hiển thị rõ khi chọn gói): Gói 1 tháng +0đ, Gói 6 tháng +20.000đ, Gói 1
+            năm +30.000đ, Gói Vĩnh viễn +50.000đ.
+          </li>
+          <li>Khoản ủng hộ thêm (nếu có) hoàn toàn do khách hàng tự nguyện lựa chọn.</li>
+          <li>
+            Phí chuyển khoản liên ngân hàng (nếu ngân hàng của khách hàng thu) do khách hàng chịu. Số tiền trên mã QR
+            đúng bằng tổng tiền hiển thị trên màn hình thanh toán.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection heading="2. Hình thức thanh toán">
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <li>
             Website Món Quà 3D (<b>{LEGAL_INFO.domain}</b>) áp dụng phương thức thanh toán trực tuyến qua chuyển khoản
@@ -25,10 +47,16 @@ export default function PaymentDeliveryPolicyPage() {
             Toàn bộ giao dịch thanh toán được xử lý bảo mật thông qua hệ thống ngân hàng tại Việt Nam. Website không thu
             thập hay lưu trữ thông tin thẻ ngân hàng, mật khẩu đăng nhập ngân hàng của khách hàng.
           </li>
+          <li>
+            <b>Hoàn tiền:</b> Khi đơn hàng đủ điều kiện hoàn tiền hoặc dịch vụ bị chấm dứt do lỗi từ phía chúng tôi, tiền
+            được chuyển khoản về đúng tài khoản đã thanh toán trong 01 – 03 ngày làm việc (chi tiết tại Chính sách đổi trả
+            và hoàn tiền).
+          </li>
+          <li>Website không áp dụng chương trình tích điểm hay ví điện tử nội bộ.</li>
         </ul>
       </LegalSection>
 
-      <LegalSection heading="2. Phương thức và thời gian giao nhận sản phẩm">
+      <LegalSection heading="3. Phương thức và thời gian giao nhận sản phẩm">
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <li>
             <b>Đặc thù sản phẩm:</b> Sản phẩm cung cấp là thiệp điện tử / quà tặng 3D cá nhân hóa (sản phẩm số), hoàn

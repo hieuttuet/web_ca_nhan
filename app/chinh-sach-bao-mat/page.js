@@ -81,9 +81,10 @@ export default function PrivacyPolicyPage() {
           <li>
             <b>Hạ tầng lưu trữ:</b> Dữ liệu website và nội dung quà tặng được lưu trữ trên hạ tầng điện toán đám mây
             (Vercel – lưu trữ website; Supabase – cơ sở dữ liệu và lưu trữ hình ảnh) có đặt máy chủ tại nước ngoài. Bằng việc sử dụng dịch vụ, bạn
-            đồng ý việc dữ liệu được truyền tải và lưu trữ trên hạ tầng này; chúng tôi chỉ hợp tác với các nhà cung cấp
-            đáp ứng tiêu chuẩn bảo mật và tuân thủ quy định chuyển dữ liệu xuyên biên giới theo Luật Bảo vệ dữ liệu cá
-            nhân số 91/2025/QH15.
+            đồng ý việc dữ liệu được truyền tải và lưu trữ trên hạ tầng này. Chúng tôi chỉ chuyển dữ liệu ra nước ngoài
+            trong phạm vi cần thiết để vận hành dịch vụ, chỉ hợp tác với các nhà cung cấp đáp ứng tiêu chuẩn bảo mật và
+            tuân thủ quy định về chuyển dữ liệu cá nhân xuyên biên giới theo Luật Bảo vệ dữ liệu cá nhân số
+            91/2025/QH15.
           </li>
           <li>
             <b>Người được tiếp cận dữ liệu:</b> Chủ hộ kinh doanh (người trực tiếp vận hành website); các nhà cung cấp

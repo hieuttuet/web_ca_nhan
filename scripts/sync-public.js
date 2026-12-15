@@ -106,6 +106,7 @@ function loadEnvDomainValues() {
   const suffixHosts = new Set();
   if (!strict) {
     suffixHosts.add('.vercel.app');
+    suffixHosts.add('.workers.dev'); // phương án dự phòng Cloudflare
   }
 
   for (const raw of rawValues) {

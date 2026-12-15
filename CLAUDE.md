@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Website bán quà tặng số 3D cá nhân hóa (tiếng Việt). Next.js 14 lo API, trang pháp lý, admin và link chia sẻ; mỗi template là một trang HTML/CSS/JS thuần (Three.js r128, Canvas). Dữ liệu ở Supabase (REST), thanh toán VietQR + webhook SePay, deploy Vercel.
+Website bán quà tặng số 3D cá nhân hóa (tiếng Việt). Next.js 15 lo API, trang pháp lý, admin và link chia sẻ; mỗi template là một trang HTML/CSS/JS thuần (Three.js r128, Canvas). Dữ liệu ở Supabase (REST), thanh toán VietQR + webhook SePay, deploy Vercel.
 
 ## Lệnh
 

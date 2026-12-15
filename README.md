@@ -2,7 +2,7 @@
 
 Website bán **thiệp/quà tặng số cá nhân hóa** (tỏ tình, kỷ niệm, sinh nhật, Valentine, 8/3 & 20/10, 19/11, Lễ Tết & Noel). Khách chọn mẫu, nhập tên – lời chúc – ảnh, thanh toán qua **VietQR**, hệ thống tự xác nhận qua webhook **SePay** và trả về một đường link riêng để gửi người nhận.
 
-- **Framework**: Next.js 14 (App Router), chỉ dùng cho API, trang chính sách, trang admin và route chia sẻ.
+- **Framework**: Next.js 15 (App Router), React 19, chỉ dùng cho API, trang chính sách, trang admin và route chia sẻ.
 - **Giao diện mẫu**: mỗi template là một file HTML tĩnh độc lập (Canvas / Three.js / CSS 3D).
 - **Dữ liệu**: Supabase (PostgreSQL), gọi qua REST bằng service role key, không dùng SDK.
 - **Triển khai**: Vercel (kèm cron dọn đơn chờ hằng ngày).
@@ -110,6 +110,33 @@ Quy chuẩn hiệu ứng 3D chi tiết: [.agents/rules/3d-visual.md](.agents/rul
 ## Triển Khai (Vercel)
 
 Kết nối repo với Vercel, điền biến môi trường rồi deploy; `vercel.json` đã cấu hình lệnh build và cron. Trên SePay, trỏ webhook về `https://<domain>/api/sepay-webhook` với API Key trùng `SEPAY_API_KEY`.
+
+## Dự Phòng Cloudflare Workers
+
+Dùng khi Vercel ngừng phục vụ. Dữ liệu và ảnh vẫn ở Supabase, tên miền đã dùng DNS Cloudflare nên link quà cũ giữ nguyên. Next.js chạy trên Workers qua [OpenNext](https://opennext.js.org/cloudflare).
+
+| File | Vai trò |
+|---|---|
+| `wrangler.jsonc` | Cấu hình Worker `dieubatngo`, static assets, cron `0 3 * * *` |
+| `cloudflare-worker.js` | Bọc worker của OpenNext: trả trang chủ từ `home.html`, chạy cron gọi `/api/cleanup-pending` |
+| `open-next.config.ts` | Cấu hình OpenNext (không dùng R2) |
+
+| Lệnh | Việc làm |
+|---|---|
+| `npm run cf:preview` | Build bản Cloudflare rồi chạy thử ở local bằng runtime Workers (http://localhost:8787) |
+| `npm run cf:deploy` | Build và deploy lên Cloudflare |
+
+Chuẩn bị một lần (làm trước, khi Vercel còn chạy):
+1. `npx wrangler login` (tài khoản Cloudflare đang giữ DNS của domain).
+2. Nạp biến môi trường cho Worker: `npx wrangler secret put <TÊN>` cho từng biến trong bảng **Biến Môi Trường** (bắt buộc có `CRON_SECRET`). `SUPABASE_URL` và `ALLOWED_DOMAINS` còn được đọc lúc build, nên máy chạy `cf:deploy` cần có chúng trong `.env.local`.
+3. `npm run cf:deploy`, rồi mở `https://dieubatngo.<tài-khoản>.workers.dev` kiểm tra: trang chủ, một template, `/q/<mã đơn thật>`, trang chính sách.
+
+Khi chuyển thật:
+1. Cloudflare → Workers → `dieubatngo` → **Domains & Routes** → thêm Custom Domain `dieubatngo.ap.vn` (và `www`). Cloudflare tự thay bản ghi DNS đang trỏ về Vercel.
+2. Webhook SePay đi theo domain nên không cần sửa.
+3. Trong 20 ngày làm việc: cập nhật hạ tầng trong Chính sách bảo mật và hồ sơ thông báo với Bộ Công Thương.
+
+Lưu ý: gói Workers miễn phí giới hạn 100.000 request/ngày và 10 ms CPU mỗi request; chạy thật nên dùng gói Workers Paid (5 USD/tháng). OpenNext khuyên phát triển trên Windows qua WSL; build trực tiếp trên Windows đã chạy được ở thời điểm viết.
 
 ---
 

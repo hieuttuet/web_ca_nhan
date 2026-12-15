@@ -1,12 +1,12 @@
 # Kiến trúc & Tech Stack
 
 ## Tech stack
-- **Next.js 14 (App Router), React 18, JavaScript thuần**: không TypeScript, không ESLint/Prettier, không test framework.
+- **Next.js 15 (App Router), React 19, JavaScript thuần**: không TypeScript, không ESLint/Prettier, không test framework.
 - Next.js chỉ lo: API (`app/api/*/route.js`), trang pháp lý/hỗ trợ, trang admin, link chia sẻ `/q/[orderCode]` và trả trang chủ qua `app/route.js`.
 - **Mỗi template quà tặng là trang HTML/CSS/JS thuần** (Vanilla, không bundler). Đồ họa dùng **Three.js r128 qua CDN cdnjs** và Canvas 2D. Có thể dùng thêm MediaPipe Hands, DeviceMotion hoặc Web Audio.
 - **Supabase**: Postgres + Storage bucket `gift-photos`. Server gọi **REST trực tiếp bằng `fetch`** kèm `SUPABASE_SERVICE_ROLE_KEY`, không dùng `@supabase/supabase-js`.
 - **Thanh toán**: VietQR (`img.vietqr.io`), xác nhận tự động bằng webhook SePay.
-- **Hosting**: Vercel, cron trong `vercel.json`.
+- **Hosting**: Vercel, cron trong `vercel.json`. Dự phòng: Cloudflare Workers qua OpenNext (`wrangler.jsonc`, `cloudflare-worker.js`, xem README). Code phía server phải chạy được cả hai nơi: không đọc file bằng `fs` lúc chạy (ngoài `app/route.js` đã có xử lý riêng), không dùng `runtime = 'edge'`.
 - Build-time: `terser` và `javascript-obfuscator` (chỉ dùng trong `scripts/sync-public.js`).
 
 ## Cấu trúc thư mục

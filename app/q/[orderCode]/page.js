@@ -38,7 +38,8 @@ function resolveTemplate(order) {
 }
 
 export async function generateMetadata({ params }) {
-  const code = String(params.orderCode || '').toUpperCase().trim();
+  const { orderCode } = await params;
+  const code = String(orderCode || '').toUpperCase().trim();
   const order = await fetchOrderByCode(code);
   const tpl = resolveTemplate(order);
 
@@ -83,7 +84,8 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function GiftShortLinkPage({ params }) {
-  const code = String(params.orderCode || '').toUpperCase().trim();
+  const { orderCode } = await params;
+  const code = String(orderCode || '').toUpperCase().trim();
   const order = await fetchOrderByCode(code);
   const tpl = resolveTemplate(order);
 

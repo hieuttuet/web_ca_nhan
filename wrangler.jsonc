@@ -1,0 +1,27 @@
+// Phương án dự phòng: chạy web trên Cloudflare Workers (xem README, mục "Dự phòng Cloudflare").
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": "cloudflare-worker.js",
+  "name": "dieubatngo",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    // Giữ nguyên đường dẫn .html (template, home.html) như trên Vercel, không tự chuyển hướng.
+    "html_handling": "none"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "dieubatngo"
+    }
+  ],
+  // Thay cron trong vercel.json: dọn đơn PENDING lúc 03:00 UTC.
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  },
+  "observability": {
+    "enabled": true
+  }
+}

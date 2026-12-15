@@ -1,8 +1,6 @@
 import { ImageResponse } from 'next/og';
 import '../../../templates-catalog.js';
 
-export const runtime = 'edge';
-
 export async function GET(req) {
   const { searchParams } = new URL(req.url);
   const code = String(searchParams.get('code') || '').toUpperCase().trim();

@@ -827,3 +827,23 @@ if (typeof globalThis !== 'undefined') {
   globalThis.TEMPLATES_CATALOG = TEMPLATES_CATALOG;
   globalThis.TEMPLATES_BY_CATEGORY = TEMPLATES_BY_CATEGORY;
 }
+
+// Giá chỉnh trong trang admin ghi đè giá mặc định ở trên, nạp 1 lần mỗi lần tải trang (bỏ qua khi mở bằng file://).
+// Nạp xong phát sự kiện 'catalog-prices-updated' để trang đang mở vẽ lại giá.
+if (typeof window !== 'undefined' && typeof fetch === 'function' && /^https?:$/.test(window.location.protocol)) {
+  fetch('/api/template-prices', { cache: 'no-store' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      const prices = (data && data.prices) || {};
+      let changed = false;
+      TEMPLATES_CATALOG.forEach((tpl) => {
+        const custom = prices[tpl.id];
+        if (!custom || !(Number(custom.price) > 0)) return;
+        tpl.price = Number(custom.price);
+        tpl.oldPrice = Number(custom.oldPrice) > 0 ? Number(custom.oldPrice) : null;
+        changed = true;
+      });
+      if (changed) window.dispatchEvent(new Event('catalog-prices-updated'));
+    })
+    .catch(() => {});
+}

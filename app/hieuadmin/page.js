@@ -101,6 +101,12 @@ export default function HieuAdminDashboardPage() {
   const [loadingFunnel, setLoadingFunnel] = useState(false);
   const [funnelError, setFunnelError] = useState('');
 
+  // --- Giá mẫu ---
+  const [priceRows, setPriceRows] = useState([]);
+  const [priceDrafts, setPriceDrafts] = useState({});
+  const [loadingPrices, setLoadingPrices] = useState(false);
+  const [savingPriceId, setSavingPriceId] = useState('');
+
   async function loadOrders({
     nextPage = page,
     nextSize = pageSize,
@@ -207,6 +213,67 @@ export default function HieuAdminDashboardPage() {
     }
   }
 
+  async function loadPrices(nextKey = adminKey) {
+    setLoadingPrices(true);
+    try {
+      const res = await fetch('/api/admin/template-prices', {
+        headers: { 'x-admin-key': nextKey }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Không tải được bảng giá mẫu');
+      const rows = data.templates || [];
+      setPriceRows(rows);
+      setPriceDrafts(
+        Object.fromEntries(rows.map((r) => [r.id, { price: String(r.price || ''), oldPrice: String(r.oldPrice || '') }]))
+      );
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoadingPrices(false);
+    }
+  }
+
+  function updatePriceDraft(id, field, value) {
+    setPriceDrafts((prev) => ({ ...prev, [id]: { ...prev[id], [field]: value.replace(/\D/g, '') } }));
+  }
+
+  async function saveTemplatePrice(row) {
+    const draft = priceDrafts[row.id] || {};
+    setSavingPriceId(row.id);
+    try {
+      const res = await fetch('/api/admin/template-prices', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey },
+        body: JSON.stringify({ templateId: row.id, price: Number(draft.price), oldPrice: Number(draft.oldPrice) || null })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Lưu giá thất bại');
+      await loadPrices(adminKey);
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setSavingPriceId('');
+    }
+  }
+
+  async function resetTemplatePrice(row) {
+    if (!window.confirm(`Đưa "${row.title}" về giá mặc định ${Number(row.defaultPrice).toLocaleString('vi-VN')}đ?`)) return;
+    setSavingPriceId(row.id);
+    try {
+      const res = await fetch(`/api/admin/template-prices?templateId=${encodeURIComponent(row.id)}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-key': adminKey }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Đặt lại giá thất bại');
+      await loadPrices(adminKey);
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setSavingPriceId('');
+    }
+  }
+
   function changeFunnelRange(days) {
     setFunnelDays(days);
     loadFunnel(adminKey, days);
@@ -218,6 +285,7 @@ export default function HieuAdminDashboardPage() {
     loadReviews(nextKey);
     loadIdeas(nextKey);
     loadFunnel(nextKey);
+    loadPrices(nextKey);
   }
 
   useEffect(() => {
@@ -396,6 +464,7 @@ export default function HieuAdminDashboardPage() {
     { id: 'funnel', label: '📈 Phễu bán hàng', count: funnel ? funnel.totals.paid : 0 },
     { id: 'complaints', label: '🛡️ Khiếu nại', count: pendingComplaintsCount || complaints.length, highlight: pendingComplaintsCount > 0 },
     { id: 'reviews', label: '⭐ Cảm nhận', count: reviews.length },
+    { id: 'prices', label: '💰 Giá mẫu', count: priceRows.filter((r) => r.custom).length },
     { id: 'ideas', label: '💡 Ý tưởng đóng góp', count: ideas.length }
   ];
 
@@ -1114,6 +1183,118 @@ export default function HieuAdminDashboardPage() {
                         </td>
                       </tr>
                     ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* ==================== TAB: GIÁ MẪU ==================== */}
+        {activeTab === 'prices' && (
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
+              <span style={{ fontSize: '0.85rem', color: '#fde68a' }}>
+                Giá áp dụng ngay cho đơn mới (làm tròn 1.000đ). Giá gạch bỏ trống = không hiện.
+              </span>
+              <button
+                type="button"
+                onClick={() => loadPrices(adminKey)}
+                style={{ padding: '9px 16px', borderRadius: 12, border: '1px solid #fde047', background: 'rgba(251,191,36,0.16)', color: '#fef08a', fontWeight: 700, cursor: 'pointer' }}
+              >
+                🔄 Làm mới
+              </button>
+            </div>
+
+            <div style={{ overflowX: 'auto', borderRadius: 16, border: '1px solid rgba(251,191,36,0.28)', background: 'rgba(20,9,12,0.85)' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.86rem' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid rgba(251,191,36,0.25)', color: '#fde047', textAlign: 'left' }}>
+                    <th style={{ padding: '12px 14px' }}>Mẫu</th>
+                    <th style={{ padding: '12px 14px' }}>Mặc định</th>
+                    <th style={{ padding: '12px 14px' }}>Giá bán</th>
+                    <th style={{ padding: '12px 14px' }}>Giá gạch</th>
+                    <th style={{ padding: '12px 14px' }}>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {loadingPrices && priceRows.length === 0 ? (
+                    <tr><td colSpan={5} style={{ padding: 24, textAlign: 'center', color: '#fde68a' }}>⏳ Đang tải bảng giá...</td></tr>
+                  ) : (
+                    priceRows.map((row) => {
+                      const draft = priceDrafts[row.id] || { price: '', oldPrice: '' };
+                      const dirty = draft.price !== String(row.price || '') || draft.oldPrice !== String(row.oldPrice || '');
+                      const busy = savingPriceId === row.id;
+                      const inputStyle = {
+                        width: 110,
+                        padding: '7px 10px',
+                        borderRadius: 8,
+                        border: '1px solid rgba(251,191,36,0.4)',
+                        background: 'rgba(0,0,0,0.35)',
+                        color: '#fffbeb',
+                        fontSize: '0.86rem'
+                      };
+                      return (
+                        <tr key={row.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                          <td style={{ padding: '11px 14px' }}>
+                            <div style={{ fontWeight: 700, color: '#fef08a' }}>
+                              {row.title}
+                              {row.custom && (
+                                <span style={{ marginLeft: 8, padding: '2px 8px', borderRadius: 999, fontSize: '0.7rem', background: 'rgba(16,185,129,0.2)', color: '#6ee7b7' }}>
+                                  Đã chỉnh
+                                </span>
+                              )}
+                            </div>
+                            <div style={{ fontSize: '0.72rem', color: '#a8a29e' }}>{row.category} • {row.id}</div>
+                          </td>
+                          <td style={{ padding: '11px 14px', color: '#d6d3d1', whiteSpace: 'nowrap' }}>
+                            {Number(row.defaultPrice).toLocaleString('vi-VN')}đ
+                            {row.defaultOldPrice ? (
+                              <div style={{ fontSize: '0.72rem', textDecoration: 'line-through', color: '#a8a29e' }}>
+                                {Number(row.defaultOldPrice).toLocaleString('vi-VN')}đ
+                              </div>
+                            ) : null}
+                          </td>
+                          <td style={{ padding: '11px 14px' }}>
+                            <input inputMode="numeric" value={draft.price} onChange={(e) => updatePriceDraft(row.id, 'price', e.target.value)} style={inputStyle} />
+                          </td>
+                          <td style={{ padding: '11px 14px' }}>
+                            <input inputMode="numeric" value={draft.oldPrice} placeholder="Không" onChange={(e) => updatePriceDraft(row.id, 'oldPrice', e.target.value)} style={inputStyle} />
+                          </td>
+                          <td style={{ padding: '11px 14px', display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                            <button
+                              type="button"
+                              disabled={!dirty || busy}
+                              onClick={() => saveTemplatePrice(row)}
+                              style={{
+                                ...btnBase,
+                                border: '1px solid rgba(16,185,129,0.6)',
+                                background: 'rgba(16,185,129,0.18)',
+                                color: '#6ee7b7',
+                                opacity: !dirty || busy ? 0.45 : 1
+                              }}
+                            >
+                              {busy ? '⏳' : '💾 Lưu'}
+                            </button>
+                            {row.custom && (
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => resetTemplatePrice(row)}
+                                style={{
+                                  ...btnBase,
+                                  border: '1px solid rgba(251,191,36,0.45)',
+                                  background: 'rgba(251,191,36,0.12)',
+                                  color: '#fef08a'
+                                }}
+                              >
+                                ↩️ Mặc định
+                              </button>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })
                   )}
                 </tbody>
               </table>

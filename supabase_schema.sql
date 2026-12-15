@@ -221,6 +221,20 @@ grant execute on function public.funnel_paid_orders(timestamptz, timestamptz) to
 
 
 -- ==========================================
+-- BẢNG GIÁ MẪU CHỈNH TỪ ADMIN (tab 💰 Giá mẫu)
+-- Mẫu không có dòng ở đây dùng giá trong templates-catalog.js.
+-- ==========================================
+create table if not exists public.template_prices (
+  template_id text primary key,             -- id trong templates-catalog.js
+  price integer not null check (price > 0), -- giá bán (VNĐ, bội 1.000)
+  old_price integer,                        -- giá gạch ngang, null = không hiện
+  updated_at timestamptz not null default now()
+);
+
+-- Chỉ server (service role) đọc/ghi
+alter table public.template_prices enable row level security;
+
+-- ==========================================
 -- MIGRATION MỘT LẦN: ĐỔI ĐỊA CHỈ ẢNH SUPABASE -> /img/...
 -- Chỉ chạy SAU KHI bản code có rewrite `/img/:path*` (next.config.mjs) đã chạy trên Vercel.
 -- Chạy lại nhiều lần vẫn an toàn (lần sau không còn dòng nào khớp).
@@ -228,7 +242,6 @@ grant execute on function public.funnel_paid_orders(timestamptz, timestamptz) to
 -- Xem trước số dòng sẽ đổi:
 -- select count(*) from public.orders where payload::text like '%/storage/v1/object/public/gift-photos/%';
 -- select count(*) from public.complaints where evidence_url like '%/storage/v1/object/public/gift-photos/%';
-x`
 update public.orders
 set payload = regexp_replace(
   payload::text,

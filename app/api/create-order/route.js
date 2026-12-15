@@ -11,6 +11,7 @@ import {
   resolvePlan,
   uploadPayloadImages
 } from '../../../lib/order-utils';
+import { fetchTemplatePriceOverrides } from '../../../lib/template-prices';
 
 export async function POST(req) {
   try {
@@ -44,9 +45,13 @@ export async function POST(req) {
 
     const catalog = globalThis.TEMPLATES_CATALOG || [];
     const matchedTemplate = catalog.find((t) => t.id === templateId);
-    const rawBasePrice = matchedTemplate
-      ? Number(matchedTemplate.price)
-      : parseInt(process.env.PRICE_VND || '29000', 10);
+    // Giá chỉnh trong admin (bảng template_prices) được ưu tiên hơn giá trong catalog
+    const priceOverride = matchedTemplate ? (await fetchTemplatePriceOverrides(templateId))[templateId] : null;
+    const rawBasePrice = priceOverride
+      ? priceOverride.price
+      : matchedTemplate
+        ? Number(matchedTemplate.price)
+        : parseInt(process.env.PRICE_VND || '29000', 10);
     // Đảm bảo giá gốc luôn chẵn nghìn (không lẻ 1đ)
     const baseAmount = Math.max(1000, Math.round(rawBasePrice / 1000) * 1000);
 

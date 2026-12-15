@@ -43,7 +43,7 @@ app/
   ho-tro/, chinh-sach-*/, dieu-khoan-dich-vu/, …   Trung tâm hỗ trợ & trang pháp lý
 components/, lib/        Layout trang pháp lý, auth admin, tiện ích đơn hàng, cấu hình pháp lý
 scripts/sync-public.js   Đồng bộ + bảo vệ mã nguồn vào public/
-supabase_schema.sql      Schema DB: orders, complaints, reviews, feature_ideas
+supabase_schema.sql      Schema DB: orders, complaints, reviews, feature_ideas, funnel_events, template_prices
 ```
 
 **Quy tắc quan trọng:** luôn sửa file nguồn trong `templates/`, `shared/`, `index.html`, `templates-catalog.js`. Các mục `public/templates`, `public/shared`, `public/home.html`, `public/templates-catalog.js` bị ghi đè mỗi lần chạy `dev`/`build`.
@@ -57,6 +57,8 @@ supabase_schema.sql      Schema DB: orders, complaints, reviews, feature_ideas
 5. Cron Vercel `GET /api/cleanup-pending` (03:00 UTC hằng ngày, xác thực bằng `CRON_SECRET`) dọn đơn chờ quá hạn.
 
 Phễu bán hàng: `shared/funnel-track.js` (trang chủ nạp trực tiếp, template được `payment-qr-kit.js` tự nạp) gửi sự kiện ẩn danh `home_view → view → customize → checkout → order` và `gift_view` tới `POST /api/track` → bảng `funnel_events`. Trang admin tab **📈 Phễu bán hàng** đọc qua `GET /api/admin/funnel?days=` (số đơn đã trả lấy từ bảng `orders`). Không ghi khi `?preview=1` hoặc `?edit_token=`; cron dọn sự kiện cũ hơn 180 ngày.
+
+Giá mẫu: mặc định lấy từ `templates-catalog.js`; tab admin **💰 Giá mẫu** (`/api/admin/template-prices`) ghi giá/giá gạch riêng vào bảng `template_prices`. `create-order` ưu tiên giá trong bảng; trang chủ và template nạp giá qua `GET /api/template-prices` (không cache, 1 lần mỗi lần tải trang).
 
 API khác: `update-order`, `delete-order`, `download-qr` (proxy tải ảnh QR cùng origin), `og` (ảnh preview), `reviews`, `ideas`, `submit-complaint`, và nhóm `admin/*` (header `x-admin-key`).
 

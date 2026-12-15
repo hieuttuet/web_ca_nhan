@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPageLayout
       title="Chính sách bảo mật thông tin cá nhân"
-      subtitle="Cập nhật lần cuối: 14/12/2026"
+      subtitle="Cập nhật lần cuối: 15/12/2026"
       activePath="/chinh-sach-bao-mat"
     >
       <LegalSection heading="1. Đơn vị thu thập và quản lý thông tin">
@@ -141,7 +141,31 @@ export default function PrivacyPolicyPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection heading="6. Cam kết bảo mật và thay đổi chính sách">
+      <LegalSection heading="6. Cookie và lưu trữ trên trình duyệt">
+        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <li>
+            <b>Không dùng cookie quảng cáo hay theo dõi:</b> Website không sử dụng cookie và không gắn công cụ phân tích
+            hoặc quảng cáo của bên thứ ba (như Google Analytics, TikTok Pixel, Facebook Pixel).
+          </li>
+          <li>
+            <b>Lưu trữ cục bộ cần thiết cho dịch vụ:</b> Trình duyệt của bạn lưu (bằng <code>localStorage</code> /{' '}
+            <code>sessionStorage</code>) đơn hàng đang chờ thanh toán, danh sách quà bạn đã tạo (mã đơn, tên hiển thị,
+            mã bảo mật quản lý) để bạn tìm lại và quản lý quà, cảm nhận/ý tưởng bạn vừa gửi và lựa chọn danh mục đang xem. Dữ liệu này nằm trên thiết
+            bị của bạn, không gửi cho bên nào khác; bạn có thể xóa bất kỳ lúc nào bằng chức năng xóa dữ liệu duyệt web
+            của trình duyệt (khi đó danh sách quà đã lưu trên máy sẽ mất, quà vẫn mở được bằng đường link).
+          </li>
+          <li>
+            <b>Thống kê ẩn danh:</b> Mã phiên ngẫu nhiên dùng cho thống kê lượt xem (mục 2) chỉ tồn tại trong thẻ trình
+            duyệt đang mở và tự mất khi bạn đóng thẻ, không dùng để nhận diện cá nhân.
+          </li>
+          <li>
+            Nếu sau này website sử dụng cookie hoặc công cụ phân tích, quảng cáo của bên thứ ba, chúng tôi sẽ cập nhật
+            chính sách này và chỉ kích hoạt các công cụ đó sau khi bạn đồng ý.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection heading="7. Cam kết bảo mật và thay đổi chính sách">
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <li>
             Chúng tôi áp dụng giao thức mã hóa kết nối (HTTPS) và kiểm soát truy cập máy chủ chặt chẽ để bảo vệ dữ liệu

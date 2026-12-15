@@ -128,15 +128,13 @@ Tài liệu này quy định chuẩn kỹ thuật đồ họa 2D/3D, ánh sáng,
       payload,
       emoji,
       cardTitle,
-      scanLabel,
-      footerHint,
       gradientStops
     });
     ```
   - Hệ thống `PaymentQrKit` + `/api/create-order` tự xử lý:
     1. **Chọn 4 gói thời hạn** (giá chẵn nghìn dựa trên giá gốc trong `templates-catalog.js`): `1m` (1 tháng / 30 ngày, `+0đ`), `6m` (6 tháng / 180 ngày - *Phổ biến*, `+20.000đ`), `1y` (1 năm / 365 ngày, `+30.000đ`), `lifetime` (Vĩnh viễn, `+50.000đ`).
     2. **Tip trà đá 1 hàng ngang**: `5k · 10k · 15k · Khác`.
-    3. **VietQR tự động + Mở khóa qua SePay Webhook + Thiệp QR Canvas (`600×780`)**.
+    3. **VietQR tự động + Mở khóa qua SePay Webhook + Thiệp QR Canvas (`600×580`: tiêu đề, tên người nhận, mã QR) + nút Copy Link / Tải Thiệp QR / Chia Sẻ / Mở Xem Ngay**.
     4. **Link gửi người nhận (`/q/<orderCode>` → `?id=LOVE...`)** luôn giữ nguyên sạch sẽ, **tuyệt đối không hiển thị gói hay ngày hết hạn** lên giao diện người nhận (`stripPrivateOrderMeta` tự lọc `_meta`).
 
 - **Chuẩn Hỗ Trợ Chỉnh Sửa Sau Mua (`?id=LOVE...&edit_token=...` — tối đa 3 lần)**:

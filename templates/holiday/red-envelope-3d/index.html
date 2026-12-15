@@ -275,74 +275,6 @@
     </div>
   </div>
 
-  <!-- PAYMENT MODAL -->
-  <div id="modal-payment" class="modal-backdrop hidden">
-    <div class="modal-card" style="max-width: 420px; text-align: center;">
-      <button type="button" class="modal-close-corner" id="btn-close-payment" aria-label="Đóng">✕</button>
-      <h3 class="modal-title" style="padding-right: 0;">Thanh Toán VietQR Tự Động</h3>
-      <p class="modal-subtitle">Quét mã bên dưới để kích hoạt link Lì Xì Đỏ 3D vĩnh viễn.</p>
-
-      <div class="payment-status-pill" id="payment-status-pill">
-        <span>⏳</span><span id="payment-status-text">Đang chờ xác nhận chuyển khoản...</span>
-      </div>
-
-      <div class="qr-box">
-        <img id="payment-qr-img" src="" alt="Mã VietQR thanh toán" />
-      </div>
-
-      <button type="button" id="btn-download-pay-qr" class="btn-download-qr" style="margin-bottom:12px;">
-        📥 Tải Mã QR Chuyển Tiền
-      </button>
-
-      <div style="border-radius:14px;background:rgba(15,6,6,0.65);border:1px solid rgba(251,191,36,0.28);padding:10px 14px;margin-bottom:8px;font-size:0.82rem;text-align:left;">
-        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
-          <span style="color:#d6c7b2;">Ngân hàng:</span>
-          <strong id="pay-bank-name">MB</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
-          <span style="color:#d6c7b2;">Chủ tài khoản:</span>
-          <strong id="pay-account-name">---</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
-          <span style="color:#d6c7b2;">Số tài khoản:</span>
-          <strong id="pay-account-no">---</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
-          <span style="color:#d6c7b2;">Số tiền:</span>
-          <strong id="pay-amount-text" style="color:#fde047;">39.000đ</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;padding:5px 0;">
-          <span style="color:#d6c7b2;">Nội dung CK (Bắt buộc):</span>
-          <strong id="payment-order-code" style="color:#fda4af;">--</strong>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SUCCESS MODAL (Chuẩn Hoa Đào / Hoa Mai Rơi 3D) -->
-  <div id="modal-success" class="modal-backdrop hidden">
-    <div class="modal-card" style="max-width: 460px; text-align: center;">
-      <button type="button" class="modal-close-corner" onclick="closeModal('modal-success')" aria-label="Đóng">✕</button>
-      <h3 class="modal-title" style="padding-right: 0; color: #6ee7b7;">🎉 Tạo Lì Xì Đỏ 3D Thành Công!</h3>
-      <p class="modal-subtitle">Tải tấm <b>Thiệp QR Lì Xì 3D</b> hoặc sao chép link gửi cho người nhận tự tay vuốt mở bao lì xì nhé.</p>
-
-      <div style="margin: 0 auto 12px; max-width: 280px; border-radius: 16px; overflow: hidden; border: 1.5px solid rgba(251,191,36,0.5); box-shadow: 0 14px 34px rgba(0,0,0,0.55);">
-        <canvas id="gift-card-canvas" width="600" height="780" style="width:100%; height:auto; display:block;"></canvas>
-      </div>
-
-      <div class="share-link-box">
-        <input id="success-share-url" type="text" readonly />
-        <button type="button" id="btn-copy-link" class="mini-chip" style="padding: 0 14px;">Sao chép</button>
-      </div>
-
-      <div class="share-actions-3" style="margin-bottom:8px;">
-        <button type="button" id="btn-download-card-img" class="btn-download-qr" style="margin-bottom:0;">📥 Tải Thiệp QR</button>
-        <button type="button" id="btn-download-share-qr" class="btn-download-qr" style="margin-bottom:0;">📥 Tải Ảnh QR</button>
-      </div>
-      <button type="button" id="btn-preview-created" class="btn-primary-dock" style="width:100%; padding: 11px 14px; font-size:0.86rem;">✨ Mở Xem Ngay</button>
-    </div>
-  </div>
-
   <script>
     (function () {
       'use strict';
@@ -375,9 +307,7 @@
         wish: 'Chúc bạn một năm mới Tài Lộc dồi dào, Bình An trọn vẹn, vạn sự hanh thông và luôn rạng rỡ nụ cười!',
         photos: [],
         currentGiftPhotoIdx: 0,
-        isViewerMode: false,
-        orderCode: '',
-        pollTimer: null
+        isViewerMode: false
       };
 
       function computeShuffledPrizes() {
@@ -3315,114 +3245,6 @@
         e.target.value = '';
       });
 
-      // Direct QR Download & Pending Order delegated to shared/payment-qr-kit.js
-      function downloadQrDirectly(url, filename) {
-        return PaymentQrKit.downloadBlobImage(url, filename);
-      }
-
-      function savePendingOrder(snap) {
-        PaymentQrKit.savePendingOrder(appState.templateId, snap);
-      }
-
-      function loadPendingOrder() {
-        return PaymentQrKit.loadPendingOrder(appState.templateId);
-      }
-
-      function clearPendingOrder() {
-        PaymentQrKit.clearPendingOrder(appState.templateId);
-      }
-
-      function renderRedEnvelopeGiftCard(shareUrl) {
-        PaymentQrKit.renderGiftQrCard(document.getElementById('gift-card-canvas'), {
-          shareUrl,
-          cardTitle: '🧧 LÌ XÌ ĐỎ 3D HOÀNG GIA 🧧',
-          receiver: appState.receiver || 'Minh Khuê',
-          sender: appState.sender || 'Minh Khang',
-          occasion: appState.occasion || 'Tài Lộc Bình An',
-          scanLabel: 'Quét QR để Vuốt Mở Lì Xì 3D',
-          footerHint: 'Vuốt mở phong bao & Xóc Quẻ Đầu Năm 3D',
-          gradientStops: ['#450a0a', '#991b1b', '#2d0606']
-        });
-      }
-
-      function showSuccessModal(orderCode) {
-        clearPendingOrder();
-        if (appState.pollTimer) {
-          clearInterval(appState.pollTimer);
-          appState.pollTimer = null;
-        }
-        closeModal('modal-payment');
-
-        const shareUrl = `${window.location.origin}/q/${encodeURIComponent(orderCode)}`;
-        const qrImgUrl = `https://api.qrserver.com/v1/create-qr-code/?size=520x520&data=${encodeURIComponent(shareUrl)}`;
-        document.getElementById('success-share-url').value = shareUrl;
-        renderRedEnvelopeGiftCard(shareUrl);
-        document.getElementById('modal-success').classList.remove('hidden');
-
-        document.getElementById('btn-download-card-img').onclick = () => {
-          const c = document.getElementById('gift-card-canvas');
-          downloadQrDirectly(c.toDataURL('image/png'), `Thiep-QR-LiXi-${orderCode}.png`);
-        };
-        document.getElementById('btn-download-share-qr').onclick = () => {
-          downloadQrDirectly(qrImgUrl, `QR-LiXi-${orderCode}.png`);
-        };
-        document.getElementById('btn-preview-created').onclick = () => {
-          window.location.href = shareUrl;
-        };
-      }
-
-      async function checkOrderStatusOnce(code) {
-        if (!code) return;
-        try {
-          const res = await fetch(`/api/check-order?code=${encodeURIComponent(code)}`);
-          const data = await res.json();
-          if (data && data.status === 'PAID') {
-            showSuccessModal(code);
-          }
-        } catch (_) {}
-      }
-
-      function openPaymentModal(snap) {
-        appState.orderCode = snap.orderCode;
-        document.getElementById('payment-order-code').textContent = snap.orderCode;
-        document.getElementById('payment-qr-img').src = snap.qrUrl;
-        document.getElementById('pay-bank-name').textContent = snap.bankId || 'MB';
-        document.getElementById('pay-account-name').textContent = snap.accountName || '---';
-        document.getElementById('pay-account-no').textContent = snap.accountNo || '---';
-        document.getElementById('pay-amount-text').textContent = `${Number(snap.amount || 39000).toLocaleString('vi-VN')}đ`;
-        document.getElementById('btn-download-pay-qr').onclick = () => {
-          downloadQrDirectly(snap.qrUrl, `vietqr-${snap.orderCode}.png`);
-        };
-        document.getElementById('modal-payment').classList.remove('hidden');
-
-        if (appState.pollTimer) clearInterval(appState.pollTimer);
-        appState.pollTimer = setInterval(() => checkOrderStatusOnce(snap.orderCode), 3500);
-        checkOrderStatusOnce(snap.orderCode);
-      }
-
-      document.getElementById('btn-close-payment').addEventListener('click', () => {
-        clearPendingOrder();
-        if (appState.pollTimer) clearInterval(appState.pollTimer);
-        closeModal('modal-payment');
-      });
-
-      window.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && appState.orderCode) {
-          checkOrderStatusOnce(appState.orderCode);
-        }
-      });
-      window.addEventListener('focus', () => {
-        if (appState.orderCode) checkOrderStatusOnce(appState.orderCode);
-      });
-
-      document.getElementById('btn-copy-link').addEventListener('click', async () => {
-        const val = document.getElementById('success-share-url').value;
-        try {
-          await navigator.clipboard.writeText(val);
-          document.getElementById('btn-copy-link').textContent = 'Đã chép ✓';
-        } catch (_) {}
-      });
-
       function syncCreatorInputsToState() {
         const sender = document.getElementById('input-sender').value.trim() || 'Người Bạn Thân';
         const receiver = document.getElementById('input-receiver').value.trim() || 'Bạn Yêu Thương';
@@ -3485,8 +3307,6 @@
             waitTitle: '📲 Thanh Toán VietQR Lì Xì Đỏ 3D',
             successTitle: '🧧 Tạo Lì Xì Đỏ 3D Thành Công!',
             cardTitle: '🧧 LÌ XÌ ĐỎ 3D HOÀNG GIA 🧧',
-            scanLabel: 'Quét QR để Vuốt Mở Lì Xì 3D',
-            footerHint: 'Vuốt mở phong bao & Xóc Quẻ Đầu Năm 3D',
             gradientStops: ['#450a0a', '#991b1b', '#2d0606']
           });
           closeModal('modal-creator');
@@ -3556,8 +3376,6 @@
             templateId: appState.templateId,
             emoji: '🧧',
             cardTitle: '🧧 LÌ XÌ ĐỎ 3D HOÀNG GIA 🧧',
-            scanLabel: 'Quét QR để Vuốt Mở Lì Xì 3D',
-            footerHint: 'Vuốt mở phong bao & Xóc Quẻ Đầu Năm 3D',
             gradientStops: ['#450a0a', '#991b1b', '#2d0606']
           });
         }

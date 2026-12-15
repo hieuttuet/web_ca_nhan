@@ -2176,9 +2176,9 @@
         </div>
 
         <div class="c-form-group">
-          <label class="c-form-label">Mã đơn hàng của bạn</label>
+          <label class="c-form-label">Mã đơn hàng hoặc link quà</label>
           <div style="display: flex; gap: 8px;">
-            <input type="text" id="lookup-order-code" class="c-form-input" placeholder="VD: LOVEM8K3X9A7" style="text-transform: uppercase;" />
+            <input type="text" id="lookup-order-code" class="c-form-input" placeholder="VD: LOVEM8K3X9A7 hoặc dán link quà" style="text-transform: uppercase;" />
             <button type="button" id="btn-do-lookup" class="c-btn-submit" style="width: auto; padding: 0 20px; white-space: nowrap;" onclick="handleLookupOrder()">
               <span>🔍 Tra Cứu</span>
             </button>
@@ -2195,7 +2195,7 @@
             Nhập <b>Mã đơn hàng</b> và <b>Mã bảo mật 8 ký tự</b> đã nhận sau khi thanh toán để tự mở trang chỉnh sửa hoặc xóa vĩnh viễn toàn bộ ảnh &amp; lời chúc khỏi hệ thống.
           </p>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-bottom: 10px;">
-            <input type="text" id="manage-order-code" class="c-form-input" placeholder="Mã đơn (VD: LOVEM8K3...)" style="text-transform: uppercase;" />
+            <input type="text" id="manage-order-code" class="c-form-input" placeholder="Mã đơn hoặc link sửa" style="text-transform: uppercase;" />
             <input type="text" id="manage-edit-token" class="c-form-input" placeholder="Mã bảo mật (VD: A7K9P2M4)" style="text-transform: uppercase;" />
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -2781,11 +2781,19 @@
       });
     }
 
+    // Lấy mã đơn (LOVE...) và mã bảo mật từ mã, link quà, link sửa hoặc nội dung chuyển khoản khách dán vào
+    function parseOrderInput(raw) {
+      const text = String(raw || '').trim().toUpperCase();
+      const codeMatch = text.match(/(?:[?&]ID=|\/Q\/)(LOVE[A-Z0-9]{4,14})/) || text.match(/(LOVE[A-Z0-9]{4,14})/);
+      const tokenMatch = text.match(/[?&]EDIT_TOKEN=([A-Z0-9]+)/);
+      return { code: codeMatch ? codeMatch[1] : text, token: tokenMatch ? tokenMatch[1] : '' };
+    }
+
     // Tra cứu mã đơn hàng tự động
     async function handleLookupOrder() {
       const input = document.getElementById('lookup-order-code');
       const resultBox = document.getElementById('lookup-result-box');
-      const code = (input.value || '').trim().toUpperCase();
+      const code = parseOrderInput(input.value).code;
 
       if (!code) {
         alert('Vui lòng nhập mã đơn hàng (Ví dụ: LOVEM8K3...)');
@@ -2899,8 +2907,12 @@
       const codeInput = document.getElementById('manage-order-code');
       const tokenInput = document.getElementById('manage-edit-token');
       const resultBox = document.getElementById('manage-result-box');
-      const code = (codeInput?.value || '').trim().toUpperCase();
-      const token = (tokenInput?.value || '').trim();
+      const parsed = parseOrderInput(codeInput?.value);
+      const code = parsed.code;
+      const token = (tokenInput?.value || '').trim() || parsed.token;
+      // Dán link sửa: hiện lại mã đơn và tự điền mã bảo mật
+      if (codeInput && code) codeInput.value = code;
+      if (tokenInput && token) tokenInput.value = token;
 
       if (!code) {
         alert('Vui lòng nhập Mã đơn hàng (VD: LOVE...).');
@@ -2908,7 +2920,7 @@
         return;
       }
       if (!token) {
-        alert('Vui lòng nhập Mã bảo mật quản lý / xóa thiệp.');
+        alert('Vui lòng nhập Mã bảo mật sửa / xóa thiệp.');
         tokenInput?.focus();
         return;
       }

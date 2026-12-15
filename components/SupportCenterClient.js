@@ -57,6 +57,14 @@ function resolveTemplateEngineUrl(templateType) {
   return matched ? matched.engineUrl : 'templates/anniversary/galaxy-3d/index.html';
 }
 
+// Lấy mã đơn (LOVE...) và mã bảo mật từ mã, link quà, link sửa hoặc nội dung chuyển khoản khách dán vào
+function parseOrderInput(raw) {
+  const text = String(raw || '').trim().toUpperCase();
+  const codeMatch = text.match(/(?:[?&]ID=|\/Q\/)(LOVE[A-Z0-9]{4,14})/) || text.match(/(LOVE[A-Z0-9]{4,14})/);
+  const tokenMatch = text.match(/[?&]EDIT_TOKEN=([A-Z0-9]+)/);
+  return { code: codeMatch ? codeMatch[1] : text, token: tokenMatch ? tokenMatch[1] : '' };
+}
+
 export default function SupportCenterClient() {
   const [activeTab, setActiveTab] = useState('lookup');
 
@@ -96,7 +104,7 @@ export default function SupportCenterClient() {
   }, []);
 
   async function handleLookupOrder() {
-    const code = lookupCode.trim().toUpperCase();
+    const code = parseOrderInput(lookupCode).code;
     if (!code) {
       alert('Vui lòng nhập mã đơn hàng (Ví dụ: LOVEM8K3...)');
       return;
@@ -115,14 +123,18 @@ export default function SupportCenterClient() {
   }
 
   async function handleManageAction(action) {
-    const code = manageCode.trim().toUpperCase();
-    const token = managePin.trim();
+    const parsed = parseOrderInput(manageCode);
+    const code = parsed.code;
+    const token = managePin.trim() || parsed.token;
+    // Dán link sửa: hiện lại mã đơn và tự điền mã bảo mật
+    if (code) setManageCode(code);
+    if (token) setManagePin(token);
     if (!code) {
       alert('Vui lòng nhập Mã đơn hàng (VD: LOVE...).');
       return;
     }
     if (!token) {
-      alert('Vui lòng nhập Mã bảo mật quản lý / xóa thiệp.');
+      alert('Vui lòng nhập Mã bảo mật sửa / xóa thiệp.');
       return;
     }
 
@@ -307,7 +319,7 @@ export default function SupportCenterClient() {
 
           <div>
             <label style={labelStyle} htmlFor="support-lookup-code">
-              Mã đơn hàng của bạn
+              Mã đơn hàng hoặc link quà
             </label>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
               <input
@@ -315,7 +327,7 @@ export default function SupportCenterClient() {
                 type="text"
                 value={lookupCode}
                 onChange={(e) => setLookupCode(e.target.value.toUpperCase())}
-                placeholder="VD: LOVEM8K3X9A7"
+                placeholder="VD: LOVEM8K3X9A7 hoặc dán link quà"
                 style={{ ...inputStyle, flex: 1, minWidth: '210px', textTransform: 'uppercase' }}
               />
               <button
@@ -504,7 +516,7 @@ export default function SupportCenterClient() {
                 type="text"
                 value={manageCode}
                 onChange={(e) => setManageCode(e.target.value.toUpperCase())}
-                placeholder="Mã đơn (VD: LOVEM8K3...)"
+                placeholder="Mã đơn hoặc link sửa"
                 style={{ ...inputStyle, textTransform: 'uppercase' }}
               />
               <input

@@ -286,21 +286,23 @@
     }
   }
 
-  // ==================== 3. GIFT QR CARD RENDERER (600x780) ====================
+  // ==================== 3. GIFT QR CARD RENDERER (600x580) ====================
   function renderGiftQrCard(canvas, opts = {}) {
     if (!canvas) return;
+    canvas.width = 600;
+    canvas.height = 580;
     const g = canvas.getContext('2d');
     const stops = opts.gradientStops || ['#450a0a', '#991b1b', '#2d0606'];
-    const bg = g.createLinearGradient(0, 0, 600, 780);
+    const bg = g.createLinearGradient(0, 0, 600, 580);
     bg.addColorStop(0, stops[0]);
     bg.addColorStop(0.55, stops[1]);
     bg.addColorStop(1, stops[2]);
     g.fillStyle = bg;
-    g.fillRect(0, 0, 600, 780);
+    g.fillRect(0, 0, 600, 580);
 
     g.strokeStyle = '#fde047';
     g.lineWidth = 4;
-    g.strokeRect(24, 24, 552, 732);
+    g.strokeRect(24, 24, 552, 532);
 
     g.fillStyle = '#fef08a';
     g.textAlign = 'center';
@@ -328,24 +330,6 @@
       g.drawImage(qrImg, 160, 210, 280, 280);
     };
     qrImg.src = qrUrl;
-
-    g.fillStyle = '#fde047';
-    g.font = '700 22px "Plus Jakarta Sans", sans-serif';
-    g.fillText(opts.scanLabel || 'Quét QR để Mở Quà 3D', 300, 565);
-
-    g.fillStyle = '#fef2f2';
-    let subSize = 18;
-    const subLine = `Từ: ${opts.sender || 'Người Thương'} • ${opts.occasion || ''}`.replace(/\s*•\s*$/, '');
-    do {
-      g.font = `500 ${subSize}px "Plus Jakarta Sans", sans-serif`;
-      if (g.measureText(subLine).width <= 510 || subSize <= 12) break;
-      subSize -= 1;
-    } while (subSize > 12);
-    g.fillText(subLine, 300, 610);
-
-    g.fillStyle = 'rgba(253, 224, 71, 0.78)';
-    g.font = '600 15px "Plus Jakarta Sans", sans-serif';
-    g.fillText(opts.footerHint || 'Chạm để mở thiệp & không gian kỷ niệm 3D', 300, 705);
   }
 
   // ==================== 4. UNIFIED MODAL (PLAN + TIP -> VIETQR -> SUCCESS / EDIT) ====================
@@ -680,23 +664,23 @@
           <div style="font-size:1.85rem; margin-bottom:2px;" id="pqk-success-emoji">🎉</div>
           <h3 class="pqk-title" style="color:#6ee7b7;" id="pqk-success-title">Thiệp 3D Đã Sẵn Sàng!</h3>
           <p class="pqk-sub" id="pqk-success-sub">Tải tấm <b>Thiệp QR</b> bên dưới hoặc sao chép đường link gửi tặng người nhận nhé!</p>
-          <div class="pqk-canvas-wrap"><canvas id="pqk-gift-card-canvas" width="600" height="780"></canvas></div>
+          <div class="pqk-canvas-wrap"><canvas id="pqk-gift-card-canvas" width="600" height="580"></canvas></div>
           <input id="pqk-share-url" type="text" class="pqk-input" readonly />
           <div class="pqk-btn-row">
-            <button type="button" id="pqk-btn-copy" class="pqk-btn-primary">📋 Copy Link Quà</button>
+            <button type="button" id="pqk-btn-copy" class="pqk-btn-primary">📋 Copy Link</button>
             <button type="button" id="pqk-btn-download-card" class="pqk-btn-secondary">📥 Tải Thiệp QR</button>
           </div>
           <div class="pqk-btn-row">
-            <button type="button" id="pqk-btn-download-qr" class="pqk-btn-secondary" style="color:#fde047;">📥 Tải Ảnh QR</button>
+            <button type="button" id="pqk-btn-share" class="pqk-btn-secondary" style="color:#fde047;">📤 Chia Sẻ</button>
             <button type="button" id="pqk-btn-open-share" class="pqk-btn-primary">✨ Mở Xem Ngay</button>
           </div>
 
           <div class="pqk-edit-link-box" id="pqk-edit-link-box" style="display:none;">
             <div class="pqk-edit-link-title" id="pqk-edit-link-title">✏️ Link tự chỉnh sửa & Mã bảo mật (Còn 3/3 lần)</div>
-            <div class="pqk-edit-link-desc">Lưu riêng link hoặc mã bảo mật này để tự sửa tên, lời chúc, đổi ảnh hoặc xóa thiệp khi cần (không gửi cho người nhận):</div>
+            <div class="pqk-edit-link-desc">Lưu riêng link hoặc mã bảo mật này để tự sửa tên, lời chúc, đổi ảnh hoặc xóa thiệp khi cần (xem trong mục Quà đã tạo):</div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(15,23,42,0.75);border:1px solid rgba(251,191,36,0.45);border-radius:10px;padding:8px 10px;margin-bottom:8px;">
               <div style="text-align:left;min-width:0;">
-                <div style="font-size:0.7rem;color:#cbd5e1;">🔐 Mã bảo mật quản lý / xóa thiệp:</div>
+                <div style="font-size:0.7rem;color:#cbd5e1;">🔐 Mã bảo mật sửa / xóa thiệp:</div>
                 <strong id="pqk-manage-pin" style="font-size:0.96rem;letter-spacing:0.12em;color:#fde047;font-family:monospace;"></strong>
               </div>
               <button type="button" id="pqk-btn-copy-pin" class="pqk-btn-secondary" style="width:auto;padding:6px 12px;font-size:0.74rem;border-color:rgba(251,191,36,0.55);color:#fef08a;flex-shrink:0;">📋 Copy Mã</button>
@@ -842,7 +826,7 @@
       try {
         await navigator.clipboard.writeText(document.getElementById('pqk-share-url').value);
         btn.textContent = 'Đã chép ✓';
-        setTimeout(() => { btn.textContent = '📋 Copy Link Quà'; }, 2000);
+        setTimeout(() => { btn.textContent = '📋 Copy Link'; }, 2000);
       } catch (_) {}
     });
 
@@ -876,10 +860,24 @@
       await downloadBlobImage(c.toDataURL('image/png'), `Thiep-QR-${activeOrderCode || 'VIP'}.png`);
     });
 
-    document.getElementById('pqk-btn-download-qr').addEventListener('click', async () => {
+    // Chia sẻ thiệp QR + link qua menu chia sẻ của máy (Zalo, Messenger...); máy không hỗ trợ thì chép link
+    document.getElementById('pqk-btn-share').addEventListener('click', async () => {
+      const btn = document.getElementById('pqk-btn-share');
       const shareUrl = document.getElementById('pqk-share-url').value;
-      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=520x520&data=${encodeURIComponent(shareUrl)}`;
-      await downloadBlobImage(qrUrl, `QR-${activeOrderCode || 'VIP'}.png`);
+      const data = { title: 'Món quà 3D dành cho bạn', text: '🎁 Mở món quà 3D dành cho bạn:', url: shareUrl };
+      try {
+        if (navigator.share) {
+          const c = document.getElementById('pqk-gift-card-canvas');
+          const blob = await new Promise((resolve) => c.toBlob(resolve, 'image/png'));
+          const file = blob ? new File([blob], `Thiep-QR-${activeOrderCode || 'Gift'}.png`, { type: 'image/png' }) : null;
+          if (file && navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file];
+          await navigator.share(data);
+          return;
+        }
+        await navigator.clipboard.writeText(shareUrl);
+        btn.textContent = 'Đã chép link ✓';
+        setTimeout(() => { btn.textContent = '📤 Chia Sẻ'; }, 2000);
+      } catch (_) {}
     });
 
     const recheck = () => {
@@ -1171,10 +1169,6 @@
       shareUrl,
       cardTitle: cfg.cardTitle,
       receiver: cfg.receiverName,
-      sender: cfg.senderName,
-      occasion: cfg.occasion,
-      scanLabel: cfg.scanLabel,
-      footerHint: cfg.footerHint,
       gradientStops: cfg.gradientStops
     });
 

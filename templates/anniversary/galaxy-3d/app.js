@@ -1072,8 +1072,6 @@ async function openVietQRModal() {
       waitTitle: '📲 Quét QR Mở Khóa Vũ Trụ 3D',
       successTitle: '🎉 Vũ Trụ 3D Đã Sẵn Sàng!',
       cardTitle: '✨ MÓN QUÀ VŨ TRỤ KỶ NIỆM 3D ✨',
-      scanLabel: 'Quét mã QR để bước vào Ngân Hà 3D',
-      footerHint: 'Xoay 360° & chạm ảnh kỷ niệm 3D',
       gradientStops: ['#1e1b4b', '#831843', '#090d16']
     });
     document.getElementById('modal-creator')?.classList.add('hidden');
@@ -1101,8 +1099,6 @@ window.addEventListener('DOMContentLoaded', async () => {
       templateId: appState.templateId || 'galaxy_love_3d',
       emoji: '🪐',
       cardTitle: '✨ MÓN QUÀ VŨ TRỤ KỶ NIỆM 3D ✨',
-      scanLabel: 'Quét mã QR để bước vào Ngân Hà 3D',
-      footerHint: 'Xoay 360° & chạm ảnh kỷ niệm 3D',
       gradientStops: ['#1e1b4b', '#831843', '#090d16']
     });
   }

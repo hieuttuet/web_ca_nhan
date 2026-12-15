@@ -1473,36 +1473,72 @@
     global.compressCanvasSmart = compressCanvasSmart;
   }
 
+  function drawScaledCanvas(source, tw, th) {
+    const cvs = document.createElement('canvas');
+    cvs.width = tw;
+    cvs.height = th;
+    cvs.getContext('2d').drawImage(source, 0, 0, tw, th);
+    return cvs;
+  }
+
+  // Canvas trống (toàn điểm trong suốt hoặc toàn đen) = trình duyệt vẽ ảnh thất bại
+  function isCanvasBlank(cvs) {
+    try {
+      const data = cvs.getContext('2d').getImageData(0, 0, cvs.width, cvs.height).data;
+      let allClear = true;
+      let allBlack = true;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] !== 0) allClear = false;
+        if (data[i] || data[i + 1] || data[i + 2]) allBlack = false;
+        if (!allClear && !allBlack) return false;
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   function compressImageFile(file, maxSide = 720, quality = 0.78) {
     return new Promise((resolve) => {
       if (!file) return resolve('');
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          let tw = img.width;
-          let th = img.height;
-          const cap = Math.min(720, maxSide || 720);
-          if (tw > cap || th > cap) {
-            if (tw >= th) {
-              th = Math.round((th * cap) / tw);
-              tw = cap;
-            } else {
-              tw = Math.round((tw * cap) / th);
-              th = cap;
-            }
+      // Dùng object URL thay vì data URL để không giữ chuỗi base64 khổng lồ của ảnh camera trong bộ nhớ
+      const objUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = async () => {
+        URL.revokeObjectURL(objUrl);
+        let tw = img.width;
+        let th = img.height;
+        const cap = Math.min(720, maxSide || 720);
+        if (tw > cap || th > cap) {
+          if (tw >= th) {
+            th = Math.round((th * cap) / tw);
+            tw = cap;
+          } else {
+            tw = Math.round((tw * cap) / th);
+            th = cap;
           }
-          const cvs = document.createElement('canvas');
-          cvs.width = tw;
-          cvs.height = th;
-          cvs.getContext('2d').drawImage(img, 0, 0, tw, th);
-          resolve(compressCanvasSmart(cvs, quality));
-        };
-        img.onerror = () => resolve('');
-        img.src = ev.target.result;
+        }
+        let cvs = drawScaledCanvas(img, tw, th);
+        // Ảnh camera Android độ phân giải lớn có thể vẽ ra canvas trống: giải mã thu nhỏ sẵn rồi vẽ lại
+        if (isCanvasBlank(cvs) && typeof createImageBitmap === 'function') {
+          try {
+            const bmp = await createImageBitmap(file, {
+              imageOrientation: 'from-image',
+              resizeWidth: tw,
+              resizeHeight: th,
+              resizeQuality: 'high'
+            });
+            cvs = drawScaledCanvas(bmp, tw, th);
+            if (bmp.close) bmp.close();
+          } catch (_) {}
+        }
+        resolve(isCanvasBlank(cvs) ? '' : compressCanvasSmart(cvs, quality));
       };
-      reader.onerror = () => resolve('');
-      reader.readAsDataURL(file);
+      img.onerror = () => {
+        URL.revokeObjectURL(objUrl);
+        resolve('');
+      };
+      img.src = objUrl;
     });
   }
 
@@ -1516,21 +1552,9 @@
       const currentList = typeof opts.getList === 'function' ? opts.getList() : [];
       const files = Array.from(e.target.files || []).slice(0, Math.max(0, maxCount - currentList.length));
       files.forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
-            const c = document.createElement('canvas');
-            c.width = Math.round(img.width * ratio);
-            c.height = Math.round(img.height * ratio);
-            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            const dataUrl = compressCanvasSmart(c, quality);
-            if (typeof opts.onPhotoReady === 'function') opts.onPhotoReady(dataUrl);
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
+        compressImageFile(file, maxSide, quality).then((dataUrl) => {
+          if (dataUrl && typeof opts.onPhotoReady === 'function') opts.onPhotoReady(dataUrl);
+        });
       });
       e.target.value = '';
     });

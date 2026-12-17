@@ -73,8 +73,8 @@
       💡 Chạm xoay 360° • Trượt ngang chuyển ảnh • Bấm ảnh xem cận cảnh
     </div>
 
-    <!-- Bottom Action Dock -->
-    <nav class="bottom-dock">
+    <!-- Hàng chuyển chế độ cảnh (nằm trên thanh nút chuẩn) -->
+    <nav class="bottom-dock mode-dock">
       <button type="button" id="btn-mode-tree" class="dock-pill-btn active">
         <span>🎄</span><span>Cây Thông</span>
       </button>
@@ -84,12 +84,19 @@
       <button type="button" id="btn-mode-explode" class="dock-pill-btn">
         <span>🎁</span><span>Bung Quà & Ảnh</span>
       </button>
-      <button type="button" id="btn-open-letter" class="dock-pill-btn">
+    </nav>
+
+    <!-- Bottom Action Dock -->
+    <nav id="main-dock" class="bottom-dock">
+      <button type="button" id="btn-open-letter" class="std-dock-btn dock-pill-btn">
         <span>💌</span><span>Tâm Thư</span>
       </button>
-      <button type="button" id="btn-open-creator" class="dock-pill-btn primary-cta creator-only">
+      <button type="button" id="btn-dock-customize" class="std-dock-btn dock-pill-btn creator-only" onclick="document.getElementById('btn-open-creator').click()">
+        <span>🎨</span><span>Tùy Chỉnh</span>
+      </button>
+      <button type="button" id="btn-open-creator" class="std-dock-btn dock-pill-btn primary-cta creator-only">
         <span>✨ Tạo Thiệp Riêng</span>
-        <span style="background: rgba(0,0,0,0.3); padding: 2px 8px; border-radius: 999px; font-size: 0.75rem;">39.000đ</span>
+        <span class="dock-price-badge" data-price-badge="christmas_tree_3d">39k</span>
       </button>
     </nav>
   </div>
@@ -1154,7 +1161,7 @@
 
     function switchMode(newMode) {
       currentMode = newMode;
-      document.querySelectorAll('.bottom-dock .dock-pill-btn').forEach((btn) => btn.classList.remove('active'));
+      document.querySelectorAll('.mode-dock .dock-pill-btn').forEach((btn) => btn.classList.remove('active'));
 
       if (newMode === 'TREE') document.getElementById('btn-mode-tree')?.classList.add('active');
       else if (newMode === 'EXPLODE' || newMode === 'PHOTO') document.getElementById('btn-mode-explode')?.classList.add('active');
@@ -1507,7 +1514,7 @@
               vBtn.style.textDecoration = 'none';
               vBtn.style.opacity = '0.9';
               vBtn.innerHTML = '<span>🎁</span><span>Tạo Cây Thông Tương Tự</span>';
-              document.querySelector('.bottom-dock').appendChild(vBtn);
+              document.getElementById('main-dock').appendChild(vBtn);
             }
 
             // Hiện màn hình chào mừng người nhận

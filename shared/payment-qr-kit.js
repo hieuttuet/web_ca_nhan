@@ -1641,6 +1641,41 @@
     return { mode: 'default' };
   }
 
+  // ==================== 6. THANH NÚT DƯỚI CHUẨN (badge giá + chiều cao nút) ====================
+  // Badge giá ở nút CTA: <span class="dock-price-badge" data-price-badge="<templateId>">39k</span>
+  function renderPriceBadges() {
+    document.querySelectorAll('[data-price-badge]').forEach((el) => {
+      el.textContent = Math.round(resolveTemplateBasePrice(el.getAttribute('data-price-badge')) / 1000) + 'k';
+    });
+  }
+
+  function injectDockStyles() {
+    if (document.getElementById('pqk-dock-style')) return;
+    const style = document.createElement('style');
+    style.id = 'pqk-dock-style';
+    style.textContent = `
+      .std-dock-btn.std-dock-btn {
+        height: 40px; box-sizing: border-box; white-space: nowrap;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .dock-price-badge[data-price-badge] {
+        display: inline-block; margin-left: 4px; padding: 2px 7px; border-radius: 999px;
+        background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.4);
+        font-size: 0.72rem; font-weight: 800; line-height: 1.2; color: #fde047; white-space: nowrap;
+      }
+      @media (max-width: 520px) {
+        .std-dock-btn.std-dock-btn.std-dock-btn { height: 36px; padding: 0 10px; font-size: 0.74rem; gap: 4px; }
+        .dock-price-badge[data-price-badge] { margin-left: 2px; padding: 1px 5px; font-size: 0.66rem; }
+      }
+    `;
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  injectDockStyles();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderPriceBadges);
+  else renderPriceBadges();
+  window.addEventListener('catalog-prices-updated', renderPriceBadges);
+
   // Tự động kiểm tra chế độ hết hạn & chế độ ?edit_token=... ngay cả với các mẫu tự fetch /api/check-order
   bootstrapUrlOrderAndEditCheck();
 

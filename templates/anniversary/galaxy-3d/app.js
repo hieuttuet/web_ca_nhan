@@ -819,10 +819,6 @@ function syncUIFromState() {
     chip.classList.toggle('active', chip.dataset.theme === appState.theme);
   });
 
-  const priceBadge = document.getElementById('cta-price-badge');
-  if (priceBadge && appState.price) {
-    priceBadge.textContent = Number(appState.price).toLocaleString('vi-VN') + 'đ';
-  }
   const btnProceed = document.getElementById('btn-proceed-payment');
   if (btnProceed && appState.price) {
     btnProceed.innerHTML = `💳 Tạo Link & Thiệp QR (${Number(appState.price).toLocaleString('vi-VN')}đ)`;

@@ -443,31 +443,33 @@
       cursor: pointer;
     }
 
-    /* Static Content Layer */
+    /* Lớp tĩnh: emoji dự phòng nằm dưới ảnh bìa (hiện khi ảnh lỗi) */
     .tpl-preview-static {
       position: absolute;
       inset: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.35s ease;
-      z-index: 1;
-    }
-
-    .tpl-card.is-previewing .tpl-preview-static {
-      opacity: 0.15;
     }
 
     .tpl-preview-emoji {
       font-size: 3.8rem;
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5));
       animation: floatEmoji 3.4s ease-in-out infinite;
-      transition: transform 0.25s ease;
     }
 
-    .tpl-card:hover .tpl-preview-emoji {
-      transform: scale(1.08);
+    /* Ảnh bìa thật chụp từ mẫu */
+    .tpl-preview-cover {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .tpl-card:hover .tpl-preview-cover {
+      transform: scale(1.05);
     }
 
     .tpl-preview-prompt {
@@ -485,99 +487,183 @@
       backdrop-filter: blur(8px);
       white-space: nowrap;
       pointer-events: none;
-      transition: all 0.25s ease;
-      display: inline-flex;
+    }
+
+    /* ==================== POPUP XEM THỬ (khung điện thoại) ==================== */
+    .pv-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      display: none;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 40px;
+      padding: 20px;
+      background: rgba(5, 3, 12, 0.86);
+      backdrop-filter: blur(12px);
     }
 
-    .tpl-card.is-previewing .tpl-preview-prompt {
-      opacity: 0;
-      transform: translate(-50%, 8px);
+    .pv-modal.open {
+      display: flex;
     }
 
-    /* Live Iframe Stage (render ở tỷ lệ Desktop rồi thu phóng 0.4x khớp khung card) */
-    .tpl-live-iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 250%;
-      height: 250%;
-      transform: scale(0.4);
-      transform-origin: 0 0;
-      border: none;
-      z-index: 2;
-      opacity: 0;
-      transition: opacity 0.4s ease;
-      pointer-events: none;
+    .pv-phone {
+      position: relative;
+      height: min(780px, calc(100vh - 40px));
+      aspect-ratio: 9 / 19.5;
+      padding: 10px;
+      border-radius: 46px;
+      background: #0b0b10;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 0 6px rgba(255, 255, 255, 0.04);
+      flex-shrink: 0;
+    }
+
+    .pv-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      overflow: hidden;
       background: #060312;
     }
 
-    .tpl-live-iframe.loaded {
-      opacity: 1;
+    .pv-screen iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
     }
 
-    /* Live Status Badge on corner */
-    .tpl-live-status-pill {
+    .pv-loading {
       position: absolute;
-      top: 8px;
-      right: 8px;
-      z-index: 5;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      color: #34d399;
-      backdrop-filter: blur(8px);
-      display: none;
+      inset: 0;
+      z-index: 2;
+      display: flex;
       align-items: center;
-      gap: 5px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-      animation: fadeInStatus 0.3s ease;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 0.4s ease;
     }
 
-    .tpl-live-status-pill.active {
-      display: inline-flex;
-    }
-
-    .tpl-live-status-pill .live-dot-green {
-      width: 6px;
-      height: 6px;
-    }
-
-    .tpl-btn-stop-preview {
-      display: none;
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      z-index: 6;
-      background: rgba(239, 68, 68, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+    .pv-loading span {
+      font-size: 0.78rem;
+      font-weight: 700;
       color: #ffffff;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 3px 10px;
+    }
+
+    .pv-screen.loaded .pv-loading {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pv-side {
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: #ffffff;
+    }
+
+    .pv-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .pv-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .pv-side .btn-create,
+    .pv-side .btn-demo {
+      flex: none;
+      justify-content: center;
+    }
+
+    .pv-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 3;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.55);
+      color: #ffffff;
+      font-size: 1.1rem;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: transform 0.2s ease;
     }
 
-    .tpl-card.is-previewing .tpl-btn-stop-preview {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+    /* Điện thoại: thiệp toàn màn hình, thanh mua ở đáy */
+    @media (max-width: 640px) {
+      .pv-modal {
+        padding: 0;
+        gap: 0;
+        flex-direction: column;
+      }
 
-    .tpl-btn-stop-preview:hover {
-      transform: scale(1.05);
-    }
+      /* Thiệp chiếm phần trên, không bị thanh mua che */
+      .pv-phone {
+        width: 100vw;
+        height: auto;
+        flex: 1;
+        min-height: 0;
+        aspect-ratio: auto;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
 
-    @keyframes fadeInStatus {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
+      .pv-screen {
+        border-radius: 0;
+      }
+
+      .pv-side {
+        width: 100%;
+        box-sizing: border-box;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(8, 4, 16, 0.88);
+        backdrop-filter: blur(10px);
+      }
+
+      .pv-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .pv-title {
+        font-size: 0.86rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .pv-price {
+        font-size: 0.82rem;
+      }
+
+      .pv-side .btn-demo {
+        display: none;
+      }
+
+      /* Nút đóng nằm trong thanh mua để không đè nút của mẫu */
+      .pv-close {
+        position: static;
+        flex-shrink: 0;
+      }
     }
 
     /* Nội dung Card thoáng đãng (More Whitespace) */
@@ -691,12 +777,6 @@
       background: rgba(255, 255, 255, 0.12);
       border-color: rgba(255, 255, 255, 0.28);
       transform: translateY(-1px);
-    }
-
-    .btn-demo.active {
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.15);
-      border-color: rgba(16, 185, 129, 0.4);
     }
 
     /* Primary CTA: Tạo Ngay nổi bật tuyệt đối (Luôn cố định 1 dòng) */
@@ -2393,140 +2473,79 @@
       });
     }
 
-    /* ==================== SMART 3D LIVE PREVIEW CONTROLLER ==================== */
-    let activePreviewCard = null;
-    let previewHoverTimer = null;
-
-    function destroyActiveLivePreview() {
-      if (previewHoverTimer) {
-        clearTimeout(previewHoverTimer);
-        previewHoverTimer = null;
-      }
-      if (!activePreviewCard) return;
-
-      activePreviewCard.classList.remove('is-previewing');
-      const previewBox = activePreviewCard.querySelector('.tpl-preview');
-      if (previewBox) {
-        const iframe = previewBox.querySelector('.tpl-live-iframe');
-        if (iframe) {
-          iframe.src = 'about:blank'; // Giải phóng bộ nhớ WebGL ngay lập tức
-          iframe.remove();
-        }
-        const statusPill = previewBox.querySelector('.tpl-live-status-pill');
-        if (statusPill) statusPill.classList.remove('active');
-      }
-
-      const triggerBtn = activePreviewCard.querySelector('.btn-preview-trigger');
-      if (triggerBtn) {
-        triggerBtn.innerHTML = '<span>▶ Xem Thử</span>';
-        triggerBtn.classList.remove('active');
-      }
-
-      activePreviewCard = null;
+    /* ==================== POPUP XEM THỬ (khung điện thoại / toàn màn hình) ==================== */
+    // Ảnh bìa chụp sẵn nằm cạnh index.html của từng mẫu
+    function getTemplateCoverUrl(tpl) {
+      return tpl.engineUrl.replace(/index\.html$/, 'cover.webp');
     }
 
-    function activateLivePreview(card, engineUrl, tplId) {
-      if (activePreviewCard === card) return;
+    function closePreviewModal() {
+      const modal = document.getElementById('pv-modal');
+      if (!modal || !modal.classList.contains('open')) return;
+      const iframe = modal.querySelector('iframe');
+      if (iframe) {
+        iframe.src = 'about:blank'; // Giải phóng bộ nhớ WebGL ngay lập tức
+        iframe.remove();
+      }
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
 
-      // Hủy mọi iframe đang chạy trước đó (Đảm bảo tối đa 1 iframe WebGL hoạt động)
-      destroyActiveLivePreview();
-
-      activePreviewCard = card;
-      card.classList.add('is-previewing');
-
-      const previewBox = card.querySelector('.tpl-preview');
-      if (!previewBox) return;
-
-      const statusPill = previewBox.querySelector('.tpl-live-status-pill');
-      if (statusPill) {
-        statusPill.innerHTML = '<span class="live-dot-green"></span><span>Đang tải 3D...</span>';
-        statusPill.classList.add('active');
+    function openPreviewModal(tpl, createUrl, demoUrl) {
+      let modal = document.getElementById('pv-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'pv-modal';
+        modal.className = 'pv-modal';
+        modal.innerHTML = `
+          <div class="pv-phone">
+            <div class="pv-screen">
+              <div class="pv-loading"><span>Đang tải...</span></div>
+            </div>
+          </div>
+          <div class="pv-side">
+            <button type="button" class="pv-close" aria-label="Đóng">✕</button>
+            <div class="pv-info">
+              <div class="pv-title"></div>
+              <div class="pv-price"></div>
+            </div>
+            <a class="btn-create pv-create">✨ Tạo Ngay</a>
+            <a class="btn-demo pv-full">⛶ Mở toàn màn hình</a>
+          </div>
+        `;
+        modal.querySelector('.pv-close').addEventListener('click', closePreviewModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closePreviewModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closePreviewModal();
+        });
+        document.body.appendChild(modal);
       }
 
-      const triggerBtn = card.querySelector('.btn-preview-trigger');
-      if (triggerBtn) {
-        triggerBtn.innerHTML = '<span>👁️ Toàn Cảnh</span>';
-        triggerBtn.classList.add('active');
-      }
+      modal.querySelector('.pv-title').textContent = tpl.title;
+      modal.querySelector('.pv-price').textContent = Number(tpl.price).toLocaleString('vi-VN') + 'đ';
+      modal.querySelector('.pv-create').href = createUrl;
+      modal.querySelector('.pv-full').href = demoUrl;
 
-      // Tạo thẻ iframe nạp template với cờ preview=1 (tắt tiếng & ẩn menu thừa)
+      const screen = modal.querySelector('.pv-screen');
+      screen.classList.remove('loaded');
+      screen.querySelector('.pv-loading').style.backgroundImage = `url('${getTemplateCoverUrl(tpl)}')`;
+
+      // Nạp mẫu với cờ preview=popup: chạy từ đầu như người nhận (shared/tiktok-mode.js ẩn .creator-only)
       const iframe = document.createElement('iframe');
-      iframe.className = 'tpl-live-iframe';
-      const sep = engineUrl.includes('?') ? '&' : '?';
-      iframe.src = `${engineUrl}${sep}preview=1`;
-      iframe.setAttribute('loading', 'lazy');
-      iframe.setAttribute('title', '3D Live Preview');
+      const sep = tpl.engineUrl.includes('?') ? '&' : '?';
+      iframe.src = `${tpl.engineUrl}${sep}preview=popup`;
+      iframe.title = tpl.title;
       iframe.setAttribute('allow', 'autoplay');
+      iframe.onload = () => screen.classList.add('loaded');
+      screen.appendChild(iframe);
 
-      iframe.onload = () => {
-        if (activePreviewCard === card) {
-          iframe.classList.add('loaded');
-          if (statusPill) {
-            statusPill.innerHTML = '<span class="live-dot-green"></span><span>3D Live</span>';
-          }
-
-          // Backup: Khóa âm thanh và ẩn toàn bộ HUD/overlay nếu cùng origin (file:// đã được shared/tiktok-mode.js xử lý trực tiếp)
-          try {
-            const doc = iframe.contentDocument;
-            if (doc) {
-              if (!doc.getElementById('shared-preview-clean-style')) {
-                const style = doc.createElement('style');
-                style.id = 'shared-preview-clean-style';
-                style.textContent = `
-                  header.top-hud, .top-hud, .top-hud-bar, .top-hud-group, .top-left-group, .top-right-group,
-                  .top-bar, .hud-header, .hud-top-right, .top-center-stack, .hud-region-switch,
-                  .preset-bar, .presets-bar, .quick-presets-bar, .quick-preset-bar, .anniversary-presets-bar,
-                  .galaxy-header, .valentine-header, .rose-header, .silk-header, #rose-header, #garden-header,
-                  .phase-pill-wrap, #phase-pill, .phase-pill,
-                  [class*="-progress-row"], #book-progress-row, #puzzle-progress-row,
-                  .bottom-dock, .bottom-bar, .bottom-hud, .bottom-hud-stack, .hud-bottom-bar, .dock-wrap, .controls-bar,
-                  .hud-hint, .hud-hint-bottom, #hud-hint, .hud-occasion-badge, .hud-couple-names, #hud-days,
-                  .occasion-pill, .hud-names, .gesture-badge, .bloom-status-pill,
-                  .story-caption-pill, .action-hint-pill, .swipe-hint-pill, .swipe-hint-wrap,
-                  .sound-unlock-pill, .sound-prompt-pill, .bow-charge-wrap, .stage-badge, .stage-hint,
-                  .gift-tap-banner, .ingot-pointer, .webcam-container, .webcam-close-btn,
-                  .intro-overlay, .intro-story-overlay, .intro-splash, .modal-backdrop, .spotlight-modal,
-                  .photo-spotlight-overlay, .memory-burst-overlay, .ambient-controls,
-                  .creator-modal, .form-container, #creator-panel, .ui-panel, .nav-btn, .hud-btn,
-                  .toast, .toast-msg, #toast-container, .watermark-btn, #btn-tiktok-mode, .shared-tiktok-btn,
-                  .creator-only {
-                    display: none !important;
-                    opacity: 0 !important;
-                    visibility: hidden !important;
-                    pointer-events: none !important;
-                  }
-                  body, html {
-                    overflow: hidden !important;
-                  }
-                `;
-                doc.head.appendChild(style);
-              }
-
-              doc.querySelectorAll('audio, video').forEach((el) => {
-                el.muted = true;
-                el.pause();
-              });
-
-              if (iframe.contentWindow) {
-                if (iframe.contentWindow.soundEnabled !== undefined) {
-                  iframe.contentWindow.soundEnabled = false;
-                }
-                if (iframe.contentWindow.musicBox) {
-                  iframe.contentWindow.musicBox.isMuted = true;
-                }
-              }
-            }
-          } catch (err) {}
-        }
-      };
-
-      previewBox.appendChild(iframe);
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
 
     function renderTemplateCards() {
-      // Hủy preview cũ khi đổi danh mục
-      destroyActiveLivePreview();
-
       const grid = document.getElementById('templates-grid');
       grid.innerHTML = '';
 
@@ -2542,8 +2561,6 @@
         };
         list = list.slice().sort((a, b) => seasonalRank(a) - seasonalRank(b)).slice(0, 9);
       }
-
-      const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
       list.forEach((tpl) => {
         const card = document.createElement('article');
@@ -2570,23 +2587,13 @@
               <span class="tpl-browser-badge">${tpl.badge}</span>
             </div>
 
-            <!-- Vùng Xem Trước Động / Tĩnh -->
-            <div class="tpl-preview" style="background: ${tpl.previewGradient};" data-demo-url="${demoUrl}">
+            <!-- Ảnh bìa thật (emoji dự phòng nằm dưới, hiện khi ảnh lỗi) -->
+            <div class="tpl-preview" style="background: ${tpl.previewGradient};">
               <div class="tpl-preview-static">
                 <div class="tpl-preview-emoji">${tpl.previewEmoji}</div>
-                <div class="tpl-preview-prompt">
-                  <span>${isTouchDevice ? '👆 Chạm xem động 3D' : '✨ Rê chuột xem động 3D'}</span>
-                </div>
               </div>
-
-              <!-- Huy hiệu trạng thái Live khi kích hoạt -->
-              <div class="tpl-live-status-pill">
-                <span class="live-dot-green"></span>
-                <span>3D Live</span>
-              </div>
-
-              <!-- Nút đóng xem thử trên Mobile -->
-              <button type="button" class="tpl-btn-stop-preview" title="Dừng xem thử">✕ Dừng</button>
+              <img class="tpl-preview-cover" src="${getTemplateCoverUrl(tpl)}" alt="${tpl.title}" loading="lazy" onerror="this.remove()">
+              <div class="tpl-preview-prompt">▶ Xem thử</div>
             </div>
           </div>
 
@@ -2607,58 +2614,10 @@
           </div>
         `;
 
-        const previewBox = card.querySelector('.tpl-preview');
-        const triggerBtn = card.querySelector('.btn-preview-trigger');
-        const stopBtn = card.querySelector('.tpl-btn-stop-preview');
-
-        // 1. Kích hoạt trên Desktop bằng Hover (có độ trễ 200ms để mượt mà khi cuộn)
-        if (!isTouchDevice) {
-          card.addEventListener('mouseenter', () => {
-            if (card === activePreviewCard) return;
-            if (previewHoverTimer) clearTimeout(previewHoverTimer);
-            previewHoverTimer = setTimeout(() => {
-              activateLivePreview(card, tpl.engineUrl, tpl.id);
-            }, 200);
-          });
-
-          card.addEventListener('mouseleave', () => {
-            if (previewHoverTimer) {
-              clearTimeout(previewHoverTimer);
-              previewHoverTimer = null;
-            }
-            if (card === activePreviewCard) {
-              destroyActiveLivePreview();
-            }
-          });
-        }
-
-        // 2. Chạm vào màn hình Preview
-        previewBox.addEventListener('click', (e) => {
-          if (e.target.closest('.tpl-btn-stop-preview')) return;
-          if (isTouchDevice && card !== activePreviewCard) {
-            // Chạm lần 1: Kích hoạt xem động 3D
-            activateLivePreview(card, tpl.engineUrl, tpl.id);
-          } else {
-            // Chạm lần 2 hoặc trên Desktop: Chuyển trang xem Demo toàn cảnh
-            window.location.href = demoUrl;
-          }
-        });
-
-        // 3. Nút "Xem Thử" / "Toàn Cảnh"
-        triggerBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (card === activePreviewCard) {
-            window.location.href = demoUrl;
-          } else {
-            activateLivePreview(card, tpl.engineUrl, tpl.id);
-          }
-        });
-
-        // 4. Nút Dừng xem thử
-        stopBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          destroyActiveLivePreview();
-        });
+        // Bấm ảnh bìa hoặc nút "Xem Thử" đều mở popup xem thiệp chạy thật
+        const openPreview = () => openPreviewModal(tpl, createUrl, demoUrl);
+        card.querySelector('.tpl-preview').addEventListener('click', openPreview);
+        card.querySelector('.btn-preview-trigger').addEventListener('click', openPreview);
 
         grid.appendChild(card);
       });

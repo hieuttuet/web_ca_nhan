@@ -4,7 +4,7 @@
  * cộng thêm gift_view (người nhận mở quà, đo độ lan truyền).
  * - Trang chủ nạp trực tiếp file này; template được payment-qr-kit.js tự nạp.
  * - Mỗi bước chỉ tính 1 lần cho mỗi phiên (tab) và mỗi trang.
- * - Bỏ qua: ?preview=1 (quay TikTok), ?edit_token= (người mua sửa quà), file://, trình duyệt tự động.
+ * - Bỏ qua: ?preview=1 (quay TikTok), ?preview=popup (popup Xem Thử ở trang chủ), ?edit_token= (người mua sửa quà), file://, trình duyệt tự động.
  */
 (function (global) {
   if (global.FunnelTrack) return;
@@ -19,7 +19,7 @@
   const params = new URLSearchParams(global.location.search);
   const disabled =
     global.location.protocol === 'file:' ||
-    params.get('preview') === '1' ||
+    params.has('preview') ||
     Boolean(params.get('edit_token')) ||
     Boolean(global.navigator && global.navigator.webdriver);
 

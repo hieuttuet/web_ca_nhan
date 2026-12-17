@@ -1446,7 +1446,7 @@
   function restorePendingIfAny(cfg = {}) {
     if (editSession.active) return false;
     const params = new URLSearchParams(window.location.search);
-    if (params.get('id') || params.get('preview') === '1') return false;
+    if (params.get('id') || params.has('preview')) return false;
 
     const snap = loadPendingOrder(cfg.templateId);
     if (!snap || !snap.orderCode) return false;
@@ -1628,7 +1628,7 @@
       return { mode: 'create' };
     }
 
-    const isPreview = /[?&]preview=1(?:&|$)/.test(window.location.search);
+    const isPreview = /[?&]preview=(1|popup)(?:&|$)/.test(window.location.search);
     if (!isPreview && options.restorePending !== false && tplId) {
       restorePendingIfAny({
         templateId: tplId,

@@ -8,7 +8,9 @@
 
   const IS_PREVIEW = /[?&]preview=1(?:&|$)/.test(window.location.search);
   const HAS_EDIT_TOKEN = /[?&]edit_token=([^&]+)/.test(window.location.search);
-  const IS_VIEWER = /[?&]id=([^&]+)/.test(window.location.search) && !HAS_EDIT_TOKEN;
+  // ?preview=popup: popup "Xem Thử" ở trang chủ, chạy từ đầu như người nhận (ẩn .creator-only)
+  const IS_POPUP = /[?&]preview=popup(?:&|$)/.test(window.location.search);
+  const IS_VIEWER = (/[?&]id=([^&]+)/.test(window.location.search) && !HAS_EDIT_TOKEN) || IS_POPUP;
 
   if (IS_VIEWER) {
     document.documentElement.classList.add('viewer-mode');
@@ -351,7 +353,7 @@
 
   function mountButton() {
     initUnifiedMobileTopHud();
-    if (document.getElementById('btn-tiktok-mode')) return;
+    if (IS_POPUP || document.getElementById('btn-tiktok-mode')) return;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.id = 'btn-tiktok-mode';

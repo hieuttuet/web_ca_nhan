@@ -12,6 +12,7 @@
   <script src="../../../shared/payment-qr-kit.js"></script>
   <script src="../../../shared/audio-policy-kit.js"></script>
   <script src="../../../shared/sample-photo-kit.js"></script>
+  <script src="../../../shared/frost-reveal-kit.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
@@ -61,8 +62,20 @@
     <div id="hud-names" class="hud-names">Bảo Nam ❤️ Minh Anh</div>
   </div>
 
+  <!-- KỂ CHUYỆN THEO VUỐT: dây kéo thắp sáng cây + chấm chương -->
+  <div id="story-cord" class="story-cord hidden">
+    <div class="cord-line"></div>
+    <div class="cord-knob" role="button" aria-label="Kéo dây để thắp sáng cây thông">💡</div>
+    <div class="cord-hint">↓ Kéo dây để thắp sáng</div>
+  </div>
+  <div id="story-dots" class="story-progress-row hidden" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <div id="story-dots-hint" class="story-dots-hint"></div>
+  </div>
+
   <!-- Bottom HUD Stack: Gesture Status / Interaction Hint + Action Dock -->
   <div class="bottom-hud-stack">
+
     <!-- Live Gesture Status (Đặt sát phía trên Bottom Dock) -->
     <div id="gesture-status" class="gesture-badge" style="display:none;">
       <span>🖐</span><span id="gesture-text">Đang nhận diện cử chỉ...</span>
@@ -925,6 +938,11 @@
       updateParticleMorphGroup(groupRed, currentMode, morphSpeed, timeSec);
       updateParticleMorphGroup(groupGift, currentMode, morphSpeed, timeSec);
 
+      // Cây tối ở chương 0, bừng sáng khi kéo dây
+      treeLight += (treeLightTarget - treeLight) * 0.04;
+      [groupGold, groupRed, groupGift].forEach((g) => { g.material.opacity = 0.95 * treeLight; });
+      if (dustPoints) dustPoints.material.opacity = 0.7 * treeLight;
+
       updateSnowParticles(timeSec);
 
       if (dustPoints) {
@@ -935,7 +953,7 @@
       if (currentMode === 'TREE') {
         if (loveTextMesh) loveTextMesh.visible = false;
         if (starMesh) {
-          starMesh.visible = true;
+          starMesh.visible = treeLight > 0.5;
           starMesh.rotation.y += 0.02;
           starMesh.rotation.z = Math.sin(timeSec * 2) * 0.15;
         }
@@ -951,7 +969,8 @@
           mesh.position.lerp(new THREE.Vector3(rx, pos.y, rz), 0.08);
           mesh.lookAt(0, pos.y, 0);
           mesh.rotateY(Math.PI);
-          mesh.scale.lerp(new THREE.Vector3(0.65, 0.65, 0.65), 0.08);
+          const s = 0.65 * treeLight;
+          mesh.scale.lerp(new THREE.Vector3(s, s, s), 0.08);
         });
 
       } else if (currentMode === 'HEART') {
@@ -1047,6 +1066,11 @@
         const totalDy = finalY - startPointerY;
         const duration = Date.now() - startPointerTime;
         const isHorizontalSwipe = Math.abs(totalDx) > 25 && Math.abs(totalDx) > Math.abs(totalDy) * 1.1 && duration < 750;
+        const isVerticalSwipe = Math.abs(totalDy) > 60 && Math.abs(totalDy) > Math.abs(totalDx) * 1.3 && duration < 900;
+        if (isVerticalSwipe && currentMode !== 'PHOTO') {
+          goStory(storyStep + (totalDy < 0 ? 1 : -1));
+          return;
+        }
 
         if (currentMode === 'EXPLODE') {
           lastSwipeTime = Date.now();
@@ -1112,6 +1136,12 @@
       window.addEventListener('pointerup', (e) => finishPointerDrag(e.clientX, e.clientY));
       window.addEventListener('pointercancel', (e) => finishPointerDrag(e.clientX, e.clientY));
 
+      container.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) < 20 || Date.now() - lastStoryWheel < 900) return;
+        lastStoryWheel = Date.now();
+        goStory(storyStep + (e.deltaY > 0 ? 1 : -1));
+      }, { passive: true });
+
       // Click on photo in 3D scene to zoom in (hoặc chạm nền để thoát xem cận cảnh)
       const raycaster = new THREE.Raycaster();
       const mouse = new THREE.Vector2();
@@ -1159,6 +1189,85 @@
       setTimeout(fadeHint, 6000);
     }
 
+    /**
+     * KỂ CHUYỆN THEO VUỐT
+     * Chương 0: cây tối, kéo dây để thắp sáng → 1 cây thông → 2 ảnh kỷ niệm → 3 trái tim → 4 tâm thư (phủ băng)
+     */
+    const STORY_STEPS = [
+      { mode: 'TREE' },
+      { mode: 'TREE' },
+      { mode: 'EXPLODE' },
+      { mode: 'HEART' },
+      { mode: 'HEART' }
+    ];
+    let storyStep = 0;
+    let treeLight = 1;
+    let treeLightTarget = 1;
+    let lastStoryWheel = 0;
+    let storyLetterTimer = null;
+
+    function goStory(step) {
+      step = Math.max(1, Math.min(STORY_STEPS.length - 1, step));
+      if (storyStep === 0) lightUpTree();
+      storyStep = step;
+      switchMode(STORY_STEPS[step].mode);
+
+      document.querySelectorAll('#story-dots span').forEach((d, i) => d.classList.toggle('active', i === step - 1));
+      document.getElementById('story-dots-hint').style.visibility = step < STORY_STEPS.length - 1 ? 'visible' : 'hidden';
+
+      clearTimeout(storyLetterTimer);
+      if (step === STORY_STEPS.length - 1) {
+        storyLetterTimer = setTimeout(() => document.getElementById('btn-open-letter').click(), 1400);
+      }
+    }
+
+    function lightUpTree() {
+      treeLightTarget = 1;
+      const cord = document.getElementById('story-cord');
+      cord.classList.add('lit');
+      setTimeout(() => cord.classList.add('hidden'), 1200);
+      document.getElementById('story-dots').classList.remove('hidden');
+      if (!musicBox.isPlaying) musicBox.start();
+    }
+
+    function setupStory() {
+      const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+      document.getElementById('story-dots-hint').textContent = isCoarse ? 'Vuốt lên ↑' : 'Cuộn chuột ↓';
+
+      // ?preview=1 (ảnh bìa, quay TikTok): bỏ cảnh tối, vào thẳng cây đã sáng
+      if (new URLSearchParams(window.location.search).get('preview') === '1') {
+        goStory(1);
+        return;
+      }
+
+      treeLight = 0.08;
+      treeLightTarget = 0.08;
+      const cord = document.getElementById('story-cord');
+      cord.classList.remove('hidden');
+      const knob = cord.querySelector('.cord-knob');
+      let startY = 0;
+      let pulling = false;
+      knob.addEventListener('pointerdown', (e) => {
+        pulling = true;
+        startY = e.clientY;
+        cord.classList.add('pulling');
+        knob.setPointerCapture(e.pointerId);
+      });
+      knob.addEventListener('pointermove', (e) => {
+        if (!pulling) return;
+        cord.style.setProperty('--pull', `${Math.max(0, Math.min(140, e.clientY - startY))}px`);
+      });
+      const release = (e) => {
+        if (!pulling) return;
+        pulling = false;
+        cord.classList.remove('pulling');
+        cord.style.setProperty('--pull', '0px');
+        if (e.clientY - startY > 60 && storyStep === 0) goStory(1);
+      };
+      knob.addEventListener('pointerup', release);
+      knob.addEventListener('pointercancel', release);
+    }
+
     function switchMode(newMode) {
       currentMode = newMode;
       document.querySelectorAll('.mode-dock .dock-pill-btn').forEach((btn) => btn.classList.remove('active'));
@@ -1176,6 +1285,8 @@
       const btn = document.getElementById('btn-toggle-camera');
 
       if (isCameraActive) {
+        // Cây còn tối (chưa kéo dây): thắp sáng luôn để cử chỉ tay thấy được hiệu ứng
+        if (storyStep === 0) goStory(1);
         try {
           showToast('📷 Đang khởi động Camera AI...');
           container.classList.add('active');
@@ -1481,6 +1592,7 @@
       initDefaultPhotos();
       initThreeScene();
       syncUIFromState();
+      setupStory();
 
       // Kiểm tra chế độ người nhận quà (?id=LOVE...)
       const params = new URLSearchParams(window.location.search);
@@ -1533,12 +1645,13 @@
       });
 
       // Bottom Dock buttons
-      document.getElementById('btn-mode-tree').addEventListener('click', () => switchMode('TREE'));
-      document.getElementById('btn-mode-heart').addEventListener('click', () => switchMode('HEART'));
-      document.getElementById('btn-mode-explode').addEventListener('click', () => switchMode('EXPLODE'));
+      document.getElementById('btn-mode-tree').addEventListener('click', () => goStory(1));
+      document.getElementById('btn-mode-heart').addEventListener('click', () => goStory(3));
+      document.getElementById('btn-mode-explode').addEventListener('click', () => goStory(2));
 
       document.getElementById('btn-open-letter').addEventListener('click', () => {
         document.getElementById('modal-letter').classList.remove('hidden');
+        FrostRevealKit.cover(document.querySelector('#modal-letter .letter-card'));
       });
 
       document.getElementById('btn-toggle-camera').addEventListener('click', () => toggleHandTracking());

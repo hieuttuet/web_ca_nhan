@@ -14,6 +14,7 @@
   <script src="../../../shared/payment-qr-kit.js"></script>
   <script src="../../../shared/audio-policy-kit.js"></script>
   <script src="../../../shared/sample-photo-kit.js"></script>
+  <script src="../../../shared/frost-reveal-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -112,6 +113,7 @@
       <button type="button" id="btn-vibe-cycle" class="hud-btn">🔥 Ấm Áp</button>
       <button type="button" id="btn-snapshot" class="hud-btn">📸 Chụp</button>
       <button type="button" id="btn-shake-globe" class="hud-btn" aria-label="Lắc quả cầu">🔮 Lắc Cầu</button>
+      <button type="button" id="btn-enter-globe" class="hud-btn" aria-label="Vào trong quả cầu">🔭 Vào Cầu</button>
       <button type="button" id="btn-replay" class="hud-btn">🔄 Xem Lại</button>
       <button type="button" id="btn-audio" class="hud-btn">🔇 Âm Thanh</button>
     </div>
@@ -132,6 +134,12 @@
     <div id="magic-hint-pill" class="magic-hint-pill">
       <span class="hint-hand" aria-hidden="true">👆</span><span id="magic-hint-text">Chạm quả cầu hoặc lắc điện thoại để đánh thức phép thuật</span>
     </div>
+  </div>
+
+  <!-- KỂ CHUYỆN THEO VUỐT: chấm 5 màn -->
+  <div id="swipe-dots" class="swipe-dots hidden" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <div id="swipe-dots-hint" class="swipe-dots-hint"></div>
   </div>
 
   <!-- FLOATING GIFT UNVEIL PROMPT -->
@@ -2211,6 +2219,7 @@
 
       function setStoryStep(n) {
         storyStep = n;
+        updateSwipeDots();
         const row = document.getElementById('story-progress-row');
         if (!row) return;
         row.classList.toggle('hidden', n <= 0 || IS_PREVIEW);
@@ -2220,6 +2229,73 @@
         });
         if (n > 0) document.getElementById('story-step-label').textContent = `${n}/5 · ${STORY_STEPS[n - 1]}`;
       }
+
+      /**
+       * KỂ CHUYỆN THEO VUỐT: vuốt lên / cuộn xuống để làm bước kế tiếp của màn hiện tại
+       * Màn 1 mở thư mời → 2 đánh thức quả cầu → 3 mở hộp quà (màn 4, 5 tự chạy)
+       */
+      let lastStoryWheel = 0;
+
+      function storyNextAction() {
+        if (storyIntroOpen) return openStoryEnvelope;
+        if (storyStep === 2 && globePhase === 'intro') return triggerMagicGlobe;
+        if (storyStep === 3 && giftReady && globePhase === 'revealed') return open3DGiftBox;
+        return null;
+      }
+
+      function updateSwipeDots() {
+        const dots = document.getElementById('swipe-dots');
+        dots.classList.toggle('hidden', storyStep <= 0 || IS_PREVIEW);
+        dots.querySelectorAll('span').forEach((d, i) => d.classList.toggle('active', i === storyStep - 1));
+        document.getElementById('swipe-dots-hint').style.visibility = storyNextAction() ? 'visible' : 'hidden';
+      }
+
+      // Trả về true nếu đã chuyển màn
+      function storySwipeNext() {
+        const act = storyNextAction();
+        if (!act) return false;
+        act();
+        updateSwipeDots();
+        return true;
+      }
+
+      function setupStorySwipe() {
+        const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+        document.getElementById('swipe-dots-hint').textContent = isCoarse ? 'Vuốt lên ↑' : 'Cuộn chuột ↓';
+        // Bỏ qua vuốt/cuộn trong thư, form và các nút HUD
+        const ignore = (t) => t.closest && t.closest('.modal-backdrop, .top-hud, .bottom-dock, .story-open-btn');
+        let sx = 0;
+        let sy = 0;
+        let st = 0;
+        let tracking = false;
+        const begin = (target, x, y) => {
+          tracking = !ignore(target);
+          sx = x;
+          sy = y;
+          st = Date.now();
+        };
+        const end = (x, y) => {
+          if (!tracking) return;
+          tracking = false;
+          const dx = x - sx;
+          const dy = y - sy;
+          if (dy < -60 && Math.abs(dy) > Math.abs(dx) * 1.3 && Date.now() - st < 900) storySwipeNext();
+        };
+        // Chuột dùng pointer; cảm ứng dùng touch vì pointer bị hủy khi trình duyệt nhận vuốt dọc
+        window.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') begin(e.target, e.clientX, e.clientY); });
+        window.addEventListener('pointerup', (e) => { if (e.pointerType === 'mouse') end(e.clientX, e.clientY); });
+        window.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) begin(e.target, e.touches[0].clientX, e.touches[0].clientY);
+          else tracking = false;
+        }, { passive: true });
+        window.addEventListener('touchend', (e) => end(e.changedTouches[0].clientX, e.changedTouches[0].clientY), { passive: true });
+        window.addEventListener('wheel', (e) => {
+          if (ignore(e.target) || e.deltaY < 20 || Date.now() - lastStoryWheel < 900) return;
+          lastStoryWheel = Date.now();
+          storySwipeNext();
+        }, { passive: true });
+      }
+      setupStorySwipe();
 
       function vibrate(pattern) {
         try {
@@ -2389,6 +2465,7 @@
         fromEl.classList.toggle('hidden', !appState.sender);
         btn.disabled = false;
         btn.textContent = '🎁 Mở Quà';
+        setStoryStep(1);
       }
 
       function hideStoryIntro() {
@@ -2510,6 +2587,7 @@
       }
 
       function resetToIntro() {
+        if (insideGlobe) setInsideGlobe(false);
         hideFinale();
         finaleShown = false;
         letterFromGift = false;
@@ -2529,11 +2607,13 @@
         document.getElementById('magic-hint-wrap').classList.remove('hidden');
         audio.stopChristmasLofi();
         closeModal('modal-gift');
+        updateSwipeDots();
       }
 
       function open3DGiftBox() {
         if (!giftReady || globePhase === 'opening_gift') return;
         if (!document.getElementById('modal-gift').classList.contains('hidden')) return;
+        if (insideGlobe) setInsideGlobe(false);
         globePhase = 'opening_gift';
         phaseTimer = 0;
         letterFromGift = true;
@@ -2551,6 +2631,7 @@
         if (flyLetterMat.map) flyLetterMat.map.dispose();
         flyLetterMat.map = createEnvelopeTexture(appState.receiver);
         flyLetterMat.needsUpdate = true;
+        updateSwipeDots();
       }
 
       // Nâng cấp 3: Dynamic Atmosphere Switcher (Classic Warm / Cyber Ice / Golden Star)
@@ -2665,6 +2746,7 @@
 
       let photoZoomMode = false;
       function setPhotoZoom(on) {
+        if (on && insideGlobe) setInsideGlobe(false);
         photoZoomMode = on;
         document.getElementById('frame-zoom-hud').classList.toggle('hidden', !on);
         if (on) {
@@ -2686,6 +2768,23 @@
         const item = photos[appState.currentGiftPhotoIdx];
         updateFramePhotoTexture(typeof item === 'string' ? item : item.url);
       }
+
+      // Bay vào trong quả cầu: camera vào lòng kính (bán kính 2.12), chạm khoảng trống để bắn pháo hoa
+      let insideGlobe = false;
+      function setInsideGlobe(on) {
+        insideGlobe = on;
+        if (on && photoZoomMode) setPhotoZoom(false);
+        // Trong cầu: camera cao, nhìn chếch xuống cả ngôi làng
+        targetCamZ = on ? 1.0 : 8.6;
+        targetOrbitX = 0;
+        if (on) camFocusTarget.set(0, 0.6, -0.8);
+        else camFocusTarget.copy(CAM_FOCUS_HOME);
+        document.getElementById('btn-enter-globe').textContent = on ? '↩ Ra Ngoài' : '🔭 Vào Cầu';
+        // Hộp quà ở ngoài cầu: chỉ nhắc mở quà khi đã ra ngoài
+        document.getElementById('gift-tap-banner').classList.toggle('hidden', on || !giftReady || globePhase !== 'revealed');
+        if (on) showMagicHint('✨ Chạm lên bầu trời trong cầu để bắn pháo hoa', 4000);
+      }
+      document.getElementById('btn-enter-globe').addEventListener('click', () => setInsideGlobe(!insideGlobe));
 
       document.getElementById('btn-frame-exit').addEventListener('click', () => setPhotoZoom(false));
       document.getElementById('btn-frame-prev').addEventListener('click', () => cycle3DFramePhoto(-1));
@@ -2746,6 +2845,12 @@
             return;
           }
 
+          if (insideGlobe) {
+            launchMagicCelebration([raycaster.ray.at(1.6, new THREE.Vector3())], 0.45);
+            audio.playMagicChime();
+            return;
+          }
+
           const hitGlobe = raycaster.intersectObjects([glassSphere, baseTop, baseMid], true);
           if (hitGlobe.length > 0 || globePhase === 'intro') {
             triggerMagicGlobe();
@@ -2755,6 +2860,8 @@
 
       canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
+        // Đang có bước kể chuyện kế tiếp: cuộn để chuyển màn, không zoom
+        if (insideGlobe || storyNextAction()) return;
         targetCamZ = Math.max(5.0, Math.min(10.5, targetCamZ + e.deltaY * 0.004));
       }, { passive: false });
 
@@ -2768,7 +2875,7 @@
       }, { passive: true });
 
       canvas.addEventListener('touchmove', (e) => {
-        if (e.touches.length === 2 && pinchStartDist > 0) {
+        if (e.touches.length === 2 && pinchStartDist > 0 && !insideGlobe) {
           const dist = Math.hypot(
             e.touches[0].clientX - e.touches[1].clientX,
             e.touches[0].clientY - e.touches[1].clientY
@@ -2869,8 +2976,15 @@
         camera.position.z += (targetCamZ + camDolly - camera.position.z) * 0.1;
         camFocus.lerp(camFocusTarget, Math.min(1, dt * 3.2));
         camera.position.x += (camFocus.x * 0.45 - camera.position.x) * 0.08;
-        camera.position.y += (0.85 + camDolly * 0.18 + (camFocus.y - 0.15) * 0.3 - camera.position.y) * 0.08;
+        camera.position.y += ((insideGlobe ? 1.35 : 0.85) + camDolly * 0.18 + (camFocus.y - 0.15) * 0.3 - camera.position.y) * 0.08;
         camera.lookAt(camFocus);
+        // Góc nhìn rộng hơn và hạt tuyết nhỏ lại khi ở trong cầu
+        snowMat.size += ((insideGlobe ? 0.02 : 0.056) - snowMat.size) * 0.08;
+        const fovTarget = insideGlobe ? 64 : 42;
+        if (Math.abs(camera.fov - fovTarget) > 0.05) {
+          camera.fov += (fovTarget - camera.fov) * 0.08;
+          camera.updateProjectionMatrix();
+        }
         glassShaderUniforms.uTime.value = t;
         auroraUniforms.uTime.value = t;
         pondUniforms.uTime.value = t;
@@ -2960,7 +3074,8 @@
         snowGlobeGroup.rotation.y = orbitRotY + Math.sin(t * 0.45) * 0.05;
 
         // Crisp 3D Hologram Text fades in smoothly once particles gather
-        const targetTextOpacity = (globePhase === 'morphing' || globePhase === 'revealed' || globePhase === 'opening_gift') ? 0.96 : 0.0;
+        // Trong cầu: ẩn chữ để không che tầm nhìn
+        const targetTextOpacity = !insideGlobe && (globePhase === 'morphing' || globePhase === 'revealed' || globePhase === 'opening_gift') ? 0.96 : 0.0;
         globeTextMat.opacity += (targetTextOpacity - globeTextMat.opacity) * (globePhase === 'swirl' || globePhase === 'intro' ? 0.18 : 0.06);
 
         // Phase transitions
@@ -3046,7 +3161,7 @@
             cArr[ix + 2] = THREE.MathUtils.lerp(1, ambCol.b, tint);
           } else {
             // morphing / revealed / opening_gift
-            if (d.isTextParticle && textTargets.length > 0) {
+            if (d.isTextParticle && textTargets.length > 0 && !insideGlobe) {
               const tgt = textTargets[i % tLen];
               const lerpSpd = globePhase === 'morphing' ? 0.075 : 0.14;
               x += (tgt.x - x) * lerpSpd + Math.sin(t * 2.2 + i) * 0.0012;
@@ -3211,6 +3326,7 @@
         document.getElementById('letter-pager').classList.toggle('hidden', !hasGiftPhotos());
         setLetterPage(0);
         document.getElementById('modal-gift').classList.remove('hidden');
+        FrostRevealKit.cover(document.querySelector('#modal-gift .letter-paper'));
       }
 
       document.getElementById('btn-gift-prev').addEventListener('click', () => {

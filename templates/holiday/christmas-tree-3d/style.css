@@ -736,3 +736,114 @@ html, body {
 .bottom-dock.mode-dock {
   justify-content: center;
 }
+
+/* ==================== KỂ CHUYỆN THEO VUỐT ==================== */
+/* Dây kéo thắp sáng cây (chương 0) */
+.story-cord {
+  --pull: 0px;
+  position: fixed;
+  top: 0;
+  left: 28%;
+  z-index: 26;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  transition: opacity 0.8s ease 0.3s;
+}
+.story-cord.hidden,
+.story-progress-row.hidden {
+  display: none;
+}
+.story-cord.lit {
+  opacity: 0;
+  pointer-events: none;
+}
+.cord-line {
+  width: 2px;
+  height: calc(30vh + var(--pull));
+  background: linear-gradient(180deg, #8a6d1f, var(--gold-light));
+  box-shadow: 0 0 6px rgba(252, 238, 167, 0.6);
+  transition: height 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.story-cord.pulling .cord-line {
+  transition: none;
+}
+.cord-knob {
+  width: 46px;
+  height: 46px;
+  margin-top: -2px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  background: radial-gradient(circle at 35% 30%, #fff7d6, #d4af37 70%);
+  box-shadow: 0 0 22px rgba(252, 238, 167, 0.75);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  animation: cordBob 2.2s ease-in-out infinite;
+}
+.story-cord.pulling .cord-knob {
+  animation: none;
+  cursor: grabbing;
+}
+.cord-hint {
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  background: rgba(5, 13, 26, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  white-space: nowrap;
+  pointer-events: none;
+}
+@keyframes cordBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* Chấm chương bên phải */
+.story-progress-row {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 24;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.story-progress-row span {
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+.story-progress-row span.active {
+  height: 22px;
+  background: var(--gold-light);
+}
+.story-dots-hint {
+  margin-top: 6px;
+  writing-mode: vertical-rl;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  animation: cordBob 1.6s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .story-cord {
+    left: 24%;
+  }
+  .story-progress-row {
+    right: 10px;
+  }
+}

@@ -18,6 +18,7 @@
   <script src="../../../shared/payment-qr-kit.js"></script>
   <script src="../../../shared/audio-policy-kit.js"></script>
   <script src="../../../shared/sample-photo-kit.js"></script>
+  <script src="../../../shared/graphics-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -187,6 +188,7 @@
   <script>
     (() => {
       'use strict';
+      GraphicsKit.roundBoxes(); // bo cạnh mọi khối hộp, gọi trước khi dựng cảnh
 
       // =========================================================================
       // 1. TRẠNG THÁI & NỘI DUNG
@@ -403,6 +405,8 @@
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
       const scene = new THREE.Scene();
+      GraphicsKit.envLight(renderer, scene, { top: 0x9cc8ff, horizon: 0xfff0d8, bottom: 0x6a8a4a, skyK: 0.3, intensity: 1.2, panels: [{ pos: [-5, 9, 7], color: 0xfff2d8, k: 1, size: 9 }, { pos: [6, 3, -7], color: 0xffc8e0, k: 1, size: 6 }] });
+      GraphicsKit.rim({ color: 0xfff0d0, strength: 0.12 });
       const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.05, 200);
       scene.fog = new THREE.Fog(0xffe2c8, 16, 40);
 
@@ -438,6 +442,7 @@
         composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), 0.45, 0.5, 0.9));
         satPass = new THREE.ShaderPass(SatShader);
         composer.addPass(satPass);
+        GraphicsKit.gradePass(composer, { tint: [1.02, 1.0, 0.97], vignette: 0.18 });
       }
       const clock = new THREE.Clock();
       const perf = { acc: 0, n: 0 };
@@ -2410,6 +2415,7 @@
         prepareIntro();
         audio.setEnabled(true);
       }
+      GraphicsKit.scaleLights(scene, { dir: 0.8, hemi: 0.3 }); // đã có IBL nên giảm đèn gốc
       init();
     })();
   </script>

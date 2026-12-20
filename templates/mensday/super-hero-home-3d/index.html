@@ -18,6 +18,7 @@
   <script src="../../../shared/payment-qr-kit.js"></script>
   <script src="../../../shared/audio-policy-kit.js"></script>
   <script src="../../../shared/sample-photo-kit.js"></script>
+  <script src="../../../shared/graphics-kit.js"></script>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -181,6 +182,7 @@
   <script>
     (() => {
       'use strict';
+      GraphicsKit.roundBoxes(); // bo cạnh mọi khối hộp, gọi trước khi dựng cảnh
 
       // =========================================================================
       // 1. TRẠNG THÁI & NỘI DUNG
@@ -362,6 +364,8 @@
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
       const scene = new THREE.Scene();
+      GraphicsKit.envLight(renderer, scene, { top: 0xfff0dc, horizon: 0xe8d8c0, bottom: 0x3a4a80, skyK: 0.3, intensity: 1, panels: [{ pos: [-5, 9, 7], color: 0xfff0d8, k: 1, size: 8 }, { pos: [8, 4, -4], color: 0x9ab8ff, k: 1, size: 6 }] });
+      GraphicsKit.rim({ color: 0xffe6b0, strength: 0.12 });
       scene.background = new THREE.Color(0x1b2550);
       const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.05, 100);
 
@@ -397,6 +401,7 @@
         composer = new THREE.EffectComposer(renderer, rt);
         composer.addPass(new THREE.RenderPass(scene, camera));
         composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), 0.5, 0.5, 0.9));
+        GraphicsKit.gradePass(composer, { tint: [1.01, 1.0, 0.99] });
       }
       const clock = new THREE.Clock();
       const perf = { acc: 0, n: 0 };
@@ -1719,6 +1724,7 @@
         $('mash-label').classList.remove('hidden');
         const g = storyGen;
         let power = 0;
+        let taps = 0; // chạm đủ số lần thì mở được, kể cả khi chạm chậm
         let lastPop = 0;
         await new Promise((res) => {
           let tick = 0;
@@ -1730,7 +1736,8 @@
           };
           const tapPower = () => {
             if (g !== storyGen || power >= 1) return;
-            power = Math.min(1, power + 0.085);
+            taps++;
+            power = taps >= 22 ? 1 : Math.min(1, power + 0.085);
             if (power >= 1) {
               finish();
               return;
@@ -1747,7 +1754,7 @@
             if (g !== storyGen) { clearInterval(tick); return; }
             if (AUTO) tapPower();
             if (power >= 1) return;
-            power = Math.max(0, power - 0.012);
+            power = Math.max(0, power - 0.006);
             $('mash-fill').style.width = `${power * 100}%`;
           }, 100);
         });
@@ -2657,6 +2664,7 @@
         prepareIntro();
         audio.setEnabled(true);
       }
+      GraphicsKit.scaleLights(scene, { dir: 0.6, hemi: 0 }); // đã có IBL nên giảm đèn gốc
       init();
     })();
   </script>

@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cây Cầu Khóa Tình Yêu 🔒 Khắc Tên Hai Ta, Ném Chìa Xuống Sông</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="../../../templates-catalog.js"></script>
+  <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/audio-policy-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+  <div class="scene-vignette" aria-hidden="true"></div>
+  <div id="door-flash" class="door-flash" aria-hidden="true"></div>
+
+  <!-- TOP HUD -->
+  <div class="top-hud">
+    <div class="top-hud-group">
+      <a href="../../../index.html" class="hud-btn creator-only"><span>←</span><span>Trang chủ</span></a>
+    </div>
+    <div class="top-hud-group">
+      <button type="button" id="btn-skip" class="hud-btn" aria-label="Tới phần ném chìa khóa"><span>⏭</span><span>Ném Chìa</span></button>
+      <button type="button" id="btn-replay" class="hud-btn" aria-label="Xem lại từ đầu"><span>🔄</span><span>Xem Lại</span></button>
+      <button type="button" id="btn-audio" class="hud-btn" aria-label="Bật tắt âm thanh"><span id="audio-icon">🔊</span><span>Âm Thanh</span></button>
+    </div>
+  </div>
+
+  <div id="tour-progress" class="tour-progress hidden" aria-hidden="true"><i id="tour-progress-bar"></i></div>
+  <div id="story-caption" class="story-caption" aria-live="polite"><span id="story-caption-text"></span></div>
+  <div id="hint-pill" class="hint-pill hidden"></div>
+
+  <button type="button" id="btn-throw" class="action-btn hidden">🔑 Ném Chìa Khóa</button>
+
+  <div id="finale-title" class="finale-title hidden" aria-live="polite">
+    <div id="finale-kicker" class="finale-kicker">🔒 KHÓA CHẶT YÊU THƯƠNG 🔒</div>
+    <div id="finale-from" class="finale-from"></div>
+  </div>
+
+  <!-- BOTTOM DOCK -->
+  <div class="bottom-dock">
+    <div class="dock-btn-row">
+      <button type="button" id="btn-open-letter" class="btn-secondary-dock">💌 Tâm Thư</button>
+      <button type="button" id="btn-open-customize" class="btn-secondary-dock creator-only">🎨 Tùy Chỉnh</button>
+      <button type="button" id="btn-open-creator" class="btn-primary-dock creator-only">
+        ✨ Tạo Thiệp Riêng <span class="dock-price-badge" data-price-badge="valentine_love_lock_bridge">39k</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MÀN MỞ ĐẦU: GIẤY HẸN -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="intro-inner">
+      <p class="intro-kicker">Có người hẹn bạn ở cây cầu đêm nay</p>
+      <div class="intro-ticket">
+        <div class="ticket-head"><span>🔒 GIẤY HẸN</span><span id="ticket-no">No. 14.02</span></div>
+        <div class="ticket-route">
+          <div class="stop">GIỮ KHÓA<b id="ticket-r">Bạn</b></div>
+          <div class="rail">🔑</div>
+          <div class="stop">GIỮ CHÌA<b id="ticket-s">Mình</b></div>
+        </div>
+        <div class="ticket-meta">
+          <div>Ngày<b id="ticket-date">--.--</b></div>
+          <div>Nơi hẹn<b>Cầu Tình Yêu</b></div>
+          <div>Hiệu lực<b>Mãi mãi</b></div>
+        </div>
+      </div>
+      <button type="button" id="btn-intro-start" class="intro-btn" disabled>⏳ Đang chuẩn bị…</button>
+      <p class="intro-tip">🔊 Bật âm thanh để nghe tiếng piano</p>
+    </div>
+  </div>
+
+  <!-- TÂM THƯ -->
+  <div id="modal-letter" class="modal-backdrop hidden">
+    <div class="letter-stage">
+      <div class="letter-paper">
+        <div class="letter-seal" aria-hidden="true">♥</div>
+        <button type="button" class="modal-close-corner letter-close" id="btn-close-letter" aria-label="Đóng">✕</button>
+        <div id="letter-page-wish" class="letter-page is-active">
+          <div class="letter-kicker" id="letter-kicker">Thư Valentine</div>
+          <div id="letter-heading" class="letter-heading">Gửi Bạn</div>
+          <div class="letter-divider" aria-hidden="true">♥ ✦ ♥</div>
+          <div id="letter-wish" class="letter-wish"></div>
+          <div id="letter-sign" class="letter-sign">Thương gửi ♥</div>
+        </div>
+        <div id="letter-page-photos" class="letter-page">
+          <div class="letter-kicker">Album Hai Ta</div>
+          <div class="letter-heading" style="font-size:1.55rem;">Những điều mình khóa lại</div>
+          <div class="polaroid">
+            <img id="letter-photo-img" src="" alt="Ảnh kỷ niệm" />
+            <div class="polaroid-caption" id="letter-photo-caption">Mãi bên nhau ♥</div>
+          </div>
+          <div id="letter-photo-nav" class="gift-photo-nav">
+            <button type="button" id="btn-letter-prev" class="gift-photo-arrow" aria-label="Ảnh trước" title="Ảnh trước">‹</button>
+            <span id="letter-photo-counter">Ảnh 1 / 1</span>
+            <button type="button" id="btn-letter-next" class="gift-photo-arrow" aria-label="Ảnh sau" title="Ảnh sau">›</button>
+          </div>
+        </div>
+        <div id="letter-pager" class="letter-pager hidden">
+          <div class="letter-dots" aria-hidden="true"><span class="active"></span><span></span></div>
+          <button type="button" id="btn-letter-flip" class="letter-flip-btn">📷 Album ›</button>
+        </div>
+      </div>
+      <button type="button" class="btn-primary-dock letter-back-btn" id="btn-letter-back">🔒 Trở lại cây cầu</button>
+      <a id="gift-remake-cta" class="gift-remake-cta hidden" href="index.html?create=1">
+        💞 Bạn cũng muốn khóa một lời hứa? Tạo của riêng bạn →
+      </a>
+    </div>
+  </div>
+
+  <!-- STUDIO TÙY CHỈNH -->
+  <div id="modal-creator" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button type="button" class="modal-close-corner" id="btn-close-creator" aria-label="Đóng">✕</button>
+      <h3 class="modal-title">🔒 Ổ Khóa Của Hai Bạn</h3>
+      <p class="modal-subtitle">Tên, ngày và lời hứa được khắc lên ổ khóa trái tim vàng. Ảnh treo trên lan can cầu.</p>
+
+      <div class="form-group">
+        <label class="form-label">Lời chúc gợi ý</label>
+        <div class="chip-row" id="preset-chips">
+          <button type="button" class="chip-btn" data-preset="valentine">🌹 Valentine</button>
+          <button type="button" class="chip-btn" data-preset="new">💑 Mới yêu</button>
+          <button type="button" class="chip-btn" data-preset="propose">💍 Cầu hôn</button>
+          <button type="button" class="chip-btn" data-preset="distance">🌙 Yêu xa</button>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="input-receiver">Tên người ấy</label>
+          <input id="input-receiver" class="form-input" type="text" maxlength="20" placeholder="VD: Gia Hân" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="input-sender">Tên của bạn</label>
+          <input id="input-sender" class="form-input" type="text" maxlength="20" placeholder="VD: Đức Anh" />
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="input-date">Ngày khắc trên khóa</label>
+          <input id="input-date" class="form-input" type="date" style="color-scheme: dark;" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="input-promise">Lời hứa (ngắn)</label>
+          <input id="input-promise" class="form-input" type="text" maxlength="48" placeholder="VD: Mãi bên nhau" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-wish">Tâm thư</label>
+        <textarea rows="5" id="input-wish" class="form-textarea" maxlength="600" placeholder="Viết cho người ấy…"></textarea>
+      </div>
+
+      <div class="form-group" id="photo-group">
+        <label class="form-label" for="input-photos">Ảnh <span id="photo-count-label">(0/6 ảnh riêng)</span></label>
+        <input id="input-photos" type="file" accept="image/*" multiple style="display:none;" />
+        <label for="input-photos" class="vn-file-picker">
+          <span class="vn-file-btn-pill">📸 Tải Ảnh Lên</span>
+          <span class="vn-file-status" data-for="input-photos">4 ảnh đầu treo trên lan can</span>
+        </label>
+        <div id="photo-preview-grid" class="photo-preview-grid"></div>
+        <p id="photo-note" class="form-note"></p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-preview-creator" class="btn-secondary-dock">👁️ Áp Dụng &amp; Xem Thử</button>
+        <button type="button" id="btn-create-order" class="btn-primary-dock">✨ Tạo Link &amp; QR</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // 1. TRẠNG THÁI & NỘI DUNG
+      // =========================================================================
+      const PRESETS = {
+        valentine: {
+          promise: 'Mãi bên nhau, dù thế nào đi nữa',
+          letter: 'Valentine này, mình muốn khóa lại một lời hứa: sẽ luôn nắm tay {{receiver}}, qua những ngày nắng lẫn ngày mưa. Chìa khóa đã nằm dưới đáy sông rồi, nên trái tim mình cũng chẳng thể trao cho ai khác nữa. Happy Valentine! 🌹'
+        },
+        new: {
+          promise: 'Bắt đầu thôi, mình yêu nhau nhé',
+          letter: 'Mới yêu thôi mà mình đã muốn khắc tên {{receiver}} lên mọi thứ rồi. Cảm ơn vì đã đến bên mình. Mong chuyện tình của mình sẽ dài như con sông này, và vững chắc như ổ khóa trên cây cầu ấy. 💑'
+        },
+        propose: {
+          promise: 'Về chung một nhà nhé',
+          letter: 'Gửi {{receiver}}, mình đã nghĩ rất lâu về khoảnh khắc này. Mình muốn khóa lại lời hứa sẽ chăm sóc, yêu thương và ở bên bạn suốt đời. Bạn sẽ đồng ý cùng mình giữ chiếc chìa khóa này chứ? 💍'
+        },
+        distance: {
+          promise: 'Xa mấy cũng chung một trái tim',
+          letter: 'Dù hai đứa ở hai thành phố khác nhau, mình vẫn luôn hướng về {{receiver}}. Ổ khóa này là lời hứa: khoảng cách không làm mình buông tay. Rồi một ngày, mình sẽ cùng đứng trên cây cầu thật nhé. 🌙'
+        }
+      };
+      const todayIso = () => {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      };
+
+      const appState = {
+        templateId: 'valentine_love_lock_bridge',
+        sender: 'Đức Anh',
+        receiver: 'Gia Hân',
+        date: todayIso(),
+        promise: PRESETS.valentine.promise,
+        wish: PRESETS.valentine.letter,
+        photos: [],
+        isViewerMode: false
+      };
+      const MAX_PHOTOS = 6;
+
+      const params = new URLSearchParams(window.location.search);
+      const IS_PREVIEW = params.get('preview') === '1';
+      const $ = (id) => document.getElementById(id);
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+      function fillTokens(text) {
+        const r = appState.receiver || 'bạn';
+        const s = appState.sender || 'mình';
+        return String(text || '').split('{{receiver}}').join(r).split('{{sender}}').join(s);
+      }
+      function formatDate(iso) {
+        if (!iso) return '';
+        const [y, m, d] = iso.split('-');
+        return `${d}.${m}.${y}`;
+      }
+      function getDisplayPhotos() {
+        if (appState.photos.length > 0) return appState.photos.map((p) => (typeof p === 'string' ? p : p.url));
+        return window.SamplePhotoKit ? SamplePhotoKit.list('couple', 6) : [];
+      }
+
+      // =========================================================================
+      // 2. ÂM THANH: piano đêm, tiếng khóa, nước, pháo hoa
+      // =========================================================================
+      class NightAudio {
+        constructor() {
+          this.ctx = null;
+          this.master = null;
+          this.enabled = true;
+          this.musicTimer = null;
+          this.waterTimer = null;
+        }
+        ensure() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return false;
+            this.ctx = new AC();
+            this.master = this.ctx.createGain();
+            this.master.gain.value = this.enabled ? 0.8 : 0;
+            this.master.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          return true;
+        }
+        setEnabled(on) {
+          this.enabled = on;
+          if (this.ensure()) {
+            const now = this.ctx.currentTime;
+            this.master.gain.cancelScheduledValues(now);
+            this.master.gain.linearRampToValueAtTime(on ? 0.8 : 0, now + 0.25);
+          }
+          $('audio-icon').textContent = on ? '🔊' : '🔇';
+        }
+        tone(freq, dur, type, gain, when = 0, attack = 0.01) {
+          if (!this.ensure()) return;
+          const t = this.ctx.currentTime + when;
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(gain, t + attack);
+          g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+          o.connect(g);
+          g.connect(this.master);
+          o.start(t);
+          o.stop(t + dur + 0.05);
+        }
+        noise(dur, freq, type, gain, when = 0) {
+          if (!this.ensure()) return;
+          const t = this.ctx.currentTime + when;
+          const len = Math.floor(this.ctx.sampleRate * (dur + 0.05));
+          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+          const src = this.ctx.createBufferSource();
+          src.buffer = buf;
+          const f = this.ctx.createBiquadFilter();
+          f.type = type;
+          f.frequency.value = freq;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(gain, t);
+          g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+          src.connect(f);
+          f.connect(g);
+          g.connect(this.master);
+          src.start(t);
+          src.stop(t + dur + 0.05);
+        }
+        piano(f, when, gain = 0.06, dur = 1.6) {
+          this.tone(f, dur, 'triangle', gain, when, 0.004);
+          this.tone(f * 2, dur * 0.4, 'sine', gain * 0.25, when, 0.003);
+        }
+        click() {
+          this.noise(0.04, 4000, 'highpass', 0.25);
+          this.noise(0.06, 1800, 'bandpass', 0.2, 0.07);
+          this.tone(2600, 0.12, 'square', 0.015, 0.07, 0.002);
+        }
+        engrave() { this.noise(0.08, 6000, 'highpass', 0.03); }
+        chime() { [1046.5, 1318.51, 1567.98, 2093].forEach((f, i) => this.tone(f, 1.3, 'sine', 0.06, i * 0.09, 0.004)); }
+        whoosh() { this.noise(0.6, 1200, 'bandpass', 0.08); }
+        splash() {
+          this.noise(0.5, 900, 'lowpass', 0.3);
+          this.noise(0.25, 3000, 'bandpass', 0.08, 0.02);
+          for (let i = 0; i < 6; i++) this.tone(500 + Math.random() * 700, 0.12, 'sine', 0.03, 0.15 + i * 0.09, 0.005);
+        }
+        swell() {
+          [220, 277.18, 329.63, 440, 554.37].forEach((f, i) => this.tone(f, 4.5, 'sine', 0.045, i * 0.2, 1.4));
+          for (let i = 0; i < 12; i++) this.tone(1400 + Math.random() * 1800, 0.7, 'sine', 0.02, 1 + i * 0.22, 0.004);
+        }
+        firework(delay = 0) {
+          this.noise(1.0, 140, 'lowpass', 0.3, delay);
+          for (let i = 0; i < 7; i++) this.noise(0.05, 3500 + Math.random() * 3000, 'highpass', 0.03, delay + 0.3 + i * 0.08);
+        }
+        startWater() {
+          if (this.waterTimer || !this.ensure()) return;
+          this.noise(0.01, 400, 'lowpass', 0.0001);
+          this.waterTimer = setInterval(() => {
+            if (Math.random() < 0.7) this.noise(1.4, 380 + Math.random() * 200, 'lowpass', 0.025);
+          }, 900);
+        }
+        // Piano rải hợp âm tự sáng tác: F – C – Dm – Bb
+        startMusic() {
+          if (this.musicTimer || !this.ensure()) return;
+          const chords = [
+            [87.31, [174.61, 261.63, 349.23, 440, 523.25]],
+            [65.41, [130.81, 196, 261.63, 329.63, 392]],
+            [73.42, [146.83, 220, 293.66, 349.23, 440]],
+            [58.27, [116.54, 174.61, 233.08, 293.66, 349.23]]
+          ];
+          const melody = [
+            [698.46, 0], [659.25, 3], [587.33, 4.5], [523.25, 6],
+            [587.33, 8], [523.25, 11], [440, 12.5], [392, 14],
+            [440, 16], [523.25, 19], [587.33, 20.5], [698.46, 22],
+            [659.25, 24], [587.33, 27], [523.25, 28], [523.25, 30]
+          ];
+          const step = 0.3;
+          let bar = 0;
+          let next = this.ctx.currentTime + 0.1;
+          this.musicTimer = setInterval(() => {
+            if (!this.ctx) return;
+            while (next < this.ctx.currentTime + 0.6) {
+              const when = next - this.ctx.currentTime;
+              const [root, arp] = chords[bar % 4];
+              this.tone(root, step * 8, 'sine', 0.06, when, 0.02);
+              const pattern = [0, 1, 2, 3, 4, 3, 2, 1];
+              pattern.forEach((k, i) => this.piano(arp[k], when + i * step, 0.022, 1.2));
+              melody.forEach(([f, at]) => {
+                if (at >= (bar % 4) * 8 && at < (bar % 4) * 8 + 8) this.piano(f, when + (at - (bar % 4) * 8) * step, 0.05, 2.2);
+              });
+              next += step * 8;
+              bar++;
+            }
+          }, 150);
+        }
+      }
+      const audio = new NightAudio();
+      $('btn-audio').addEventListener('click', () => audio.setEnabled(!audio.enabled));
+
+      // =========================================================================
+      // 3. RENDERER & ÁNH SÁNG
+      // =========================================================================
+      const canvas = $('scene-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const FOG_HEX = 0x0b1534;
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(FOG_HEX, 0.0065);
+      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 900);
+
+      scene.add(new THREE.HemisphereLight(0x8aa0e8, 0x1a1020, 0.55));
+      const moonLight = new THREE.DirectionalLight(0xd0dcff, 0.5);
+      moonLight.position.set(-60, 80, -100);
+      scene.add(moonLight);
+      const lampL = new THREE.PointLight(0xffc27a, 1.3, 22, 1.5);
+      lampL.position.set(-6, 8, 0);
+      scene.add(lampL);
+      const lampR = new THREE.PointLight(0xffc27a, 1.3, 22, 1.5);
+      lampR.position.set(6, 8, 0);
+      scene.add(lampR);
+      const heroLight = new THREE.PointLight(0xff7aa8, 0, 6, 1.6);
+      heroLight.position.set(0, 6, -1.2);
+      scene.add(heroLight);
+
+      // =========================================================================
+      // 4. TIỆN ÍCH
+      // =========================================================================
+      function canvasTex(w, h, draw, repeat) {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        draw(c.getContext('2d'), w, h);
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 4;
+        if (repeat) {
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+        }
+        tex.userData = { canvas: c };
+        return tex;
+      }
+      function tileUV(geo, sx, sy) {
+        const uv = geo.attributes.uv;
+        for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * sx, uv.getY(i) * sy);
+        uv.needsUpdate = true;
+        return geo;
+      }
+      function rand(seed) {
+        let s = seed;
+        return () => {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      }
+      function fitFont(ctx, str, weight, size, family, maxWidth, minSize) {
+        let s = size;
+        ctx.font = `${weight} ${s}px ${family}`;
+        while (s > (minSize || 14) && ctx.measureText(str).width > maxWidth) {
+          s -= 2;
+          ctx.font = `${weight} ${s}px ${family}`;
+        }
+        return s;
+      }
+      function drawCover(ctx, img, x, y, w, h) {
+        const r = Math.max(w / img.width, h / img.height);
+        const sw = w / r;
+        const sh = h / r;
+        ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, w, h);
+      }
+      function heartShape(s) {
+        const sh = new THREE.Shape();
+        sh.moveTo(0, -0.95 * s);
+        sh.bezierCurveTo(-0.15 * s, -0.75 * s, -1.0 * s, -0.25 * s, -1.0 * s, 0.25 * s);
+        sh.bezierCurveTo(-1.0 * s, 0.75 * s, -0.35 * s, 0.95 * s, 0, 0.5 * s);
+        sh.bezierCurveTo(0.35 * s, 0.95 * s, 1.0 * s, 0.75 * s, 1.0 * s, 0.25 * s);
+        sh.bezierCurveTo(1.0 * s, -0.25 * s, 0.15 * s, -0.75 * s, 0, -0.95 * s);
+        return sh;
+      }
+      const GLOW_TEX = canvasTex(128, 128, (ctx) => {
+        const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+        g.addColorStop(0, 'rgba(255,255,255,1)');
+        g.addColorStop(0.25, 'rgba(255,255,255,0.65)');
+        g.addColorStop(0.6, 'rgba(255,255,255,0.15)');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 128, 128);
+      });
+
+      const POINT_SCALE = { value: 400 };
+      function makePointCloud(max, size, blending) {
+        const pos = new Float32Array(max * 3);
+        const col = new Float32Array(max * 3);
+        const alpha = new Float32Array(max);
+        const sizes = new Float32Array(max).fill(1);
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+        geo.setAttribute('aAlpha', new THREE.BufferAttribute(alpha, 1));
+        geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+        const mat = new THREE.ShaderMaterial({
+          uniforms: { map: { value: GLOW_TEX }, uSize: { value: size }, uScale: POINT_SCALE },
+          transparent: true,
+          depthWrite: false,
+          blending: blending || THREE.AdditiveBlending,
+          vertexShader: `
+            attribute vec3 aColor;
+            attribute float aAlpha;
+            attribute float aSize;
+            uniform float uSize;
+            uniform float uScale;
+            varying vec3 vColor;
+            varying float vAlpha;
+            void main() {
+              vColor = aColor;
+              vAlpha = aAlpha;
+              vec4 mv = modelViewMatrix * vec4(position, 1.0);
+              gl_PointSize = uSize * aSize * uScale / max(0.05, -mv.z);
+              gl_Position = projectionMatrix * mv;
+            }
+          `,
+          fragmentShader: `
+            uniform sampler2D map;
+            varying vec3 vColor;
+            varying float vAlpha;
+            void main() {
+              vec4 tex = texture2D(map, gl_PointCoord);
+              gl_FragColor = vec4(vColor * tex.rgb, tex.a * vAlpha);
+            }
+          `
+        });
+        const points = new THREE.Points(geo, mat);
+        points.frustumCulled = false;
+        const flush = () => {
+          geo.attributes.position.needsUpdate = true;
+          geo.attributes.aColor.needsUpdate = true;
+          geo.attributes.aAlpha.needsUpdate = true;
+          geo.attributes.aSize.needsUpdate = true;
+        };
+        return { pos, col, alpha, sizes, geo, mat, points, flush, max };
+      }
+      function createBurstSystem(max, size) {
+        const pc = makePointCloud(max, size);
+        const vel = new Float32Array(max * 3);
+        const life = new Float32Array(max);
+        const maxLife = new Float32Array(max);
+        let cursor = 0;
+        const tmp = new THREE.Color();
+        scene.add(pc.points);
+        function spawn(x, y, z, vx, vy, vz, l, colorHex, s) {
+          const i = cursor;
+          cursor = (cursor + 1) % max;
+          pc.pos[i * 3] = x; pc.pos[i * 3 + 1] = y; pc.pos[i * 3 + 2] = z;
+          vel[i * 3] = vx; vel[i * 3 + 1] = vy; vel[i * 3 + 2] = vz;
+          life[i] = l;
+          maxLife[i] = l;
+          tmp.setHex(colorHex);
+          pc.col[i * 3] = tmp.r; pc.col[i * 3 + 1] = tmp.g; pc.col[i * 3 + 2] = tmp.b;
+          pc.sizes[i] = s || 1;
+        }
+        function burst(c, count, speed, colors, l = 1.4) {
+          for (let k = 0; k < count; k++) {
+            const th = Math.random() * Math.PI * 2;
+            const ph = Math.acos(2 * Math.random() - 1);
+            const sp = speed * (0.75 + Math.random() * 0.25);
+            spawn(c.x, c.y, c.z, sp * Math.sin(ph) * Math.cos(th), sp * Math.cos(ph), sp * Math.sin(ph) * Math.sin(th), l * (0.6 + Math.random() * 0.6), colors[k % colors.length], 0.6 + Math.random() * 0.8);
+          }
+        }
+        function update(dt, gravity = 1.0) {
+          const drag = Math.exp(-dt * 1.4);
+          for (let i = 0; i < max; i++) {
+            if (life[i] <= 0) { pc.alpha[i] = 0; continue; }
+            life[i] -= dt;
+            const ix = i * 3;
+            vel[ix] *= drag;
+            vel[ix + 1] = vel[ix + 1] * drag - gravity * dt;
+            vel[ix + 2] *= drag;
+            pc.pos[ix] += vel[ix] * dt;
+            pc.pos[ix + 1] += vel[ix + 1] * dt;
+            pc.pos[ix + 2] += vel[ix + 2] * dt;
+            const k = Math.max(0, life[i] / maxLife[i]);
+            pc.alpha[i] = k * (k < 0.4 ? 0.6 + 0.4 * Math.sin(i * 7 + life[i] * 30) : 1);
+          }
+          pc.flush();
+        }
+        function clear() {
+          life.fill(0);
+          pc.alpha.fill(0);
+          pc.flush();
+        }
+        return { burst, spawn, update, clear };
+      }
+      const sparkles = createBurstSystem(900, 0.18);
+      const fireworks = createBurstSystem(2400, 2.4);
+
+      // =========================================================================
+      // 5. DÒNG SÔNG: shader mặt nước có phản chiếu và gợn sóng hình trái tim
+      // =========================================================================
+      const RIVER_W = 52;
+      const reflTex = canvasTex(512, 1024, (ctx, w, h) => {
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, w, h);
+        const R = rand(5);
+        // vệt sáng phản chiếu từ phố đèn hai bên bờ (dọc theo dòng chảy)
+        for (let i = 0; i < 90; i++) {
+          const side = R() < 0.5;
+          const x = side ? R() * w * 0.16 : w - R() * w * 0.16;
+          const y0 = R() * h * 0.78;
+          const len = 40 + R() * 160;
+          const hue = 20 + R() * 30;
+          const g = ctx.createLinearGradient(0, y0, 0, y0 + len);
+          g.addColorStop(0, `hsla(${hue},95%,65%,0)`);
+          g.addColorStop(0.4, `hsla(${hue},95%,65%,${0.25 + R() * 0.45})`);
+          g.addColorStop(1, `hsla(${hue},95%,65%,0)`);
+          ctx.fillStyle = g;
+          ctx.fillRect(x, y0, 2 + R() * 5, len);
+        }
+        // phản chiếu đèn trên cầu (gần v = 0.8)
+        for (let i = 0; i < 8; i++) {
+          const x = (0.1 + i * 0.115) * w;
+          const g = ctx.createLinearGradient(0, h * 0.78, 0, h * 0.95);
+          g.addColorStop(0, 'rgba(255,190,110,0)');
+          g.addColorStop(0.5, 'rgba(255,190,110,0.55)');
+          g.addColorStop(1, 'rgba(255,190,110,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(x - 3, h * 0.78, 6, h * 0.17);
+        }
+        // vầng trăng phản chiếu
+        const mg = ctx.createRadialGradient(w * 0.35, h * 0.2, 0, w * 0.35, h * 0.2, 120);
+        mg.addColorStop(0, 'rgba(220,230,255,0.45)');
+        mg.addColorStop(1, 'rgba(220,230,255,0)');
+        ctx.fillStyle = mg;
+        ctx.fillRect(0, 0, w, h * 0.5);
+      });
+      reflTex.encoding = THREE.LinearEncoding;
+      const HEART_C = new THREE.Vector2(0, -16);
+      const waterUniforms = {
+        uTime: { value: 0 },
+        uRefl: { value: reflTex },
+        uHeart: { value: new THREE.Vector3(HEART_C.x, HEART_C.y, -1) },
+        uTaps: { value: [new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 0, -1)] },
+        uFog: { value: new THREE.Color(0x0b1534) }
+      };
+      const water = new THREE.Mesh(new THREE.PlaneGeometry(RIVER_W + 8, 520, 1, 1), new THREE.ShaderMaterial({
+        uniforms: waterUniforms,
+        vertexShader: `
+          varying vec3 vWorld;
+          void main() {
+            vec4 w = modelMatrix * vec4(position, 1.0);
+            vWorld = w.xyz;
+            gl_Position = projectionMatrix * viewMatrix * w;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform sampler2D uRefl;
+          uniform vec3 uHeart;
+          uniform vec3 uTaps[3];
+          uniform vec3 uFog;
+          varying vec3 vWorld;
+          float dot2(vec2 v) { return dot(v, v); }
+          float sdHeart(vec2 p) {
+            p.x = abs(p.x);
+            if (p.y + p.x > 1.0) return sqrt(dot2(p - vec2(0.25, 0.75))) - sqrt(2.0) / 4.0;
+            return sqrt(min(dot2(p - vec2(0.0, 1.0)), dot2(p - 0.5 * max(p.x + p.y, 0.0)))) * sign(p.x - p.y);
+          }
+          float heartRing(vec2 d, float S, float w) {
+            vec2 p = vec2(d.x, -d.y) / S + vec2(0.0, 0.55);
+            float sd = sdHeart(p) * S;
+            return exp(-pow(sd / w, 2.0));
+          }
+          void main() {
+            vec2 uv = vec2((vWorld.x + 30.0) / 60.0, (vWorld.z + 420.0) / 520.0);
+            float wave = sin(vWorld.z * 0.9 + uTime * 1.6) * 0.004 + sin(vWorld.z * 2.3 - uTime * 2.1 + vWorld.x) * 0.002;
+            vec3 refl = texture2D(uRefl, vec2(uv.x + wave, uv.y)).rgb;
+            float shimmer = 0.75 + 0.25 * sin(vWorld.z * 4.0 + uTime * 3.0 + vWorld.x * 2.0);
+            vec3 viewDir = normalize(cameraPosition - vWorld);
+            float fres = pow(1.0 - clamp(viewDir.y, 0.0, 1.0), 3.0);
+            vec3 col = mix(vec3(0.018, 0.035, 0.09), vec3(0.08, 0.11, 0.24), fres);
+            col += refl * shimmer * 0.95;
+            // gợn sóng trái tim
+            if (uHeart.z >= 0.0) {
+              vec2 d = vWorld.xz - uHeart.xy;
+              float t = uHeart.z;
+              float k1 = 1.0 - exp(-t * 0.9);
+              float S1 = 1.0 + 10.0 * k1;
+              float ring = heartRing(d, S1, 0.28 + 0.25 * k1);
+              float k2 = 1.0 - exp(-max(0.0, t - 0.7) * 0.9);
+              ring += heartRing(d, 0.6 + 7.2 * k2, 0.22) * step(0.7, t) * 0.7;
+              float k3 = 1.0 - exp(-max(0.0, t - 1.4) * 0.9);
+              ring += heartRing(d, 0.4 + 4.6 * k3, 0.2) * step(1.4, t) * 0.55;
+              vec2 p = vec2(d.x, -d.y) / S1 + vec2(0.0, 0.55);
+              float inside = smoothstep(0.02, -0.25, sdHeart(p));
+              float pulse = 0.8 + 0.2 * sin(uTime * 2.4);
+              col += vec3(1.0, 0.32, 0.55) * ring * 1.5 * pulse;
+              col += vec3(1.0, 0.45, 0.62) * inside * 0.16 * pulse;
+            }
+            for (int i = 0; i < 3; i++) {
+              if (uTaps[i].z < 0.0) continue;
+              float r = uTaps[i].z * 3.2;
+              float dist = length(vWorld.xz - uTaps[i].xy);
+              float a = exp(-pow((dist - r) / 0.3, 2.0)) * max(0.0, 1.0 - uTaps[i].z / 2.2);
+              col += vec3(1.0, 0.6, 0.75) * a * 0.9;
+            }
+            float fd = length(cameraPosition - vWorld);
+            float fogF = 1.0 - exp(-pow(fd * 0.0065, 2.0));
+            col = mix(col, uFog, fogF);
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      }));
+      water.rotation.x = -Math.PI / 2;
+      water.position.set(0, 0, -160);
+      scene.add(water);
+
+      // Bờ kè hai bên
+      const quayMat = new THREE.MeshStandardMaterial({ color: 0x3a3a4a, roughness: 0.9 });
+      [-1, 1].forEach((s) => {
+        const q = new THREE.Mesh(new THREE.BoxGeometry(160, 5.4, 600), quayMat);
+        q.position.set(s * (RIVER_W / 2 + 80), 1.7, -150);
+        scene.add(q);
+      });
+      // Đèn dọc bờ kè
+      const quayLamps = makePointCloud(120, 1.1);
+      scene.add(quayLamps.points);
+      for (let i = 0; i < 120; i++) {
+        const s = i % 2 ? 1 : -1;
+        const z = 30 - Math.floor(i / 2) * 7;
+        quayLamps.pos.set([s * (RIVER_W / 2 + 1.5), 6.6, z], i * 3);
+        quayLamps.col.set([1, 0.78, 0.5], i * 3);
+        quayLamps.alpha[i] = 0.85;
+      }
+      quayLamps.flush();
+
+      // =========================================================================
+      // 6. THÀNH PHỐ ĐÊM
+      // =========================================================================
+      const winTex = canvasTex(128, 256, (ctx, w, h) => {
+        ctx.fillStyle = '#0b0f1e';
+        ctx.fillRect(0, 0, w, h);
+        const R = rand(9);
+        for (let y = 6; y < h; y += 16) {
+          for (let x = 6; x < w; x += 16) {
+            const v = R();
+            if (v < 0.45) continue;
+            ctx.fillStyle = v > 0.9 ? '#ffe2a8' : v > 0.7 ? '#f5b25e' : v > 0.6 ? '#9fc0ff' : '#5a4a3a';
+            ctx.fillRect(x, y, 8, 9);
+          }
+        }
+      }, true);
+      {
+        const R = rand(31);
+        const place = (x, z, w, d, h) => {
+          const geo = tileUV(new THREE.BoxGeometry(w, h, d), Math.max(1, Math.round(w / 6)), Math.max(1, Math.round(h / 12)));
+          const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: winTex, color: new THREE.Color().setHSL(0.6 + R() * 0.1, 0.2, 0.55 + R() * 0.25) }));
+          m.position.set(x, 4.4 + h / 2, z);
+          scene.add(m);
+        };
+        for (let i = 0; i < 70; i++) {
+          const s = R() < 0.5 ? -1 : 1;
+          const x = s * (RIVER_W / 2 + 10 + R() * 70);
+          const z = -20 - R() * 220;
+          place(x, z, 8 + R() * 10, 8 + R() * 10, 10 + R() * R() * 50);
+        }
+        for (let i = 0; i < 26; i++) place(-140 + i * 11 + R() * 4, -260 - R() * 30, 9 + R() * 6, 9, 14 + R() * 46);
+        // tháp truyền hình xa có đèn nhấp nháy
+        const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 2.4, 90, 8), new THREE.MeshBasicMaterial({ color: 0x1a2140 }));
+        tower.position.set(60, 49, -230);
+        scene.add(tower);
+      }
+      const towerBlink = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: 0xff3355, blending: THREE.AdditiveBlending, depthWrite: false }));
+      towerBlink.position.set(60, 95, -230);
+      towerBlink.scale.set(6, 6, 1);
+      scene.add(towerBlink);
+
+      // Trời sao + trăng
+      {
+        const N = 1300;
+        const pos = new Float32Array(N * 3);
+        for (let i = 0; i < N; i++) {
+          const th = Math.random() * Math.PI * 2;
+          const ph = Math.random() * Math.PI * 0.42;
+          const r = 600;
+          pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+          pos[i * 3 + 1] = r * Math.cos(ph) - 30;
+          pos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th) - 100;
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 1.5, map: GLOW_TEX, transparent: true, depthWrite: false, fog: false })));
+        const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: 0xe8eeff, fog: false, depthWrite: false }));
+        moon.scale.set(90, 90, 1);
+        moon.position.set(-150, 170, -420);
+        scene.add(moon);
+        const core = new THREE.Mesh(new THREE.CircleGeometry(14, 40), new THREE.MeshBasicMaterial({ color: 0xf6f8ff, fog: false, toneMapped: false }));
+        core.position.set(-150, 170, -419);
+        core.lookAt(0, 10, 40);
+        scene.add(core);
+      }
+
+      // =========================================================================
+      // 7. CÂY CẦU: vòm đá, mặt cầu, lan can lưới sắt, cột đèn
+      // =========================================================================
+      const DECK_Y = 5;
+      const BRIDGE_L = 68;
+      const RAIL_Z = 2.45;
+      const stoneMat = new THREE.MeshStandardMaterial({ color: 0x8a7f78, roughness: 0.85 });
+      {
+        const deck = new THREE.Mesh(new THREE.BoxGeometry(BRIDGE_L, 0.5, 5.4), new THREE.MeshStandardMaterial({ color: 0x6b5a4c, roughness: 0.8 }));
+        deck.position.set(0, DECK_Y - 0.25, 0);
+        scene.add(deck);
+        // mặt cầu lát gỗ
+        const plankTex = canvasTex(256, 256, (ctx, w, h) => {
+          for (let i = 0; i < 16; i++) {
+            ctx.fillStyle = i % 2 ? '#7a5a40' : '#6a4c36';
+            ctx.fillRect(i * 16, 0, 15, h);
+          }
+        }, true);
+        const planks = new THREE.Mesh(tileUV(new THREE.PlaneGeometry(BRIDGE_L, 4.8), 20, 1), new THREE.MeshStandardMaterial({ map: plankTex, roughness: 0.8 }));
+        planks.rotation.x = -Math.PI / 2;
+        planks.position.y = DECK_Y + 0.01;
+        scene.add(planks);
+        // ba nhịp vòm đá
+        [-17.3, 0, 17.3].forEach((cx) => {
+          const sh = new THREE.Shape();
+          sh.moveTo(-8.65, -2);
+          sh.lineTo(-8.65, DECK_Y - 0.5);
+          sh.lineTo(8.65, DECK_Y - 0.5);
+          sh.lineTo(8.65, -2);
+          sh.lineTo(7.2, -2);
+          sh.absellipse(0, -2, 7.2, 5.6, 0, Math.PI, false);
+          sh.lineTo(-8.65, -2);
+          const geo = new THREE.ExtrudeGeometry(sh, { depth: 5.2, bevelEnabled: false });
+          geo.translate(cx, 0, -2.6);
+          scene.add(new THREE.Mesh(geo, stoneMat));
+        });
+      }
+      // Lan can lưới sắt
+      const latticeTex = canvasTex(128, 128, (ctx, w, h) => {
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(w, h);
+        ctx.moveTo(w, 0);
+        ctx.lineTo(0, h);
+        ctx.stroke();
+        ctx.lineWidth = 10;
+        ctx.strokeRect(0, 0, w, h);
+      }, true);
+      const ironMat = new THREE.MeshStandardMaterial({ color: 0x2a2a34, roughness: 0.4, metalness: 0.7 });
+      [-RAIL_Z, RAIL_Z].forEach((z) => {
+        const lat = new THREE.Mesh(tileUV(new THREE.PlaneGeometry(BRIDGE_L, 1.0), BRIDGE_L / 1.0, 1), new THREE.MeshStandardMaterial({ map: latticeTex, color: 0x3a3a46, roughness: 0.4, metalness: 0.6, alphaTest: 0.5, side: THREE.DoubleSide }));
+        lat.position.set(0, DECK_Y + 0.6, z);
+        scene.add(lat);
+        const top = new THREE.Mesh(new THREE.BoxGeometry(BRIDGE_L, 0.09, 0.14), ironMat);
+        top.position.set(0, DECK_Y + 1.12, z);
+        scene.add(top);
+        const bottom = new THREE.Mesh(new THREE.BoxGeometry(BRIDGE_L, 0.08, 0.1), ironMat);
+        bottom.position.set(0, DECK_Y + 0.1, z);
+        scene.add(bottom);
+      });
+      // Cột đèn cổ điển
+      const bridgeLamps = [];
+      for (let x = -30; x <= 30; x += 10) {
+        if (x === 0) continue;
+        [-1, 1].forEach((s) => {
+          const z = s * (RAIL_Z + 0.15);
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.11, 3.6, 10), ironMat);
+          pole.position.set(x, DECK_Y + 1.8, z);
+          scene.add(pole);
+          const cage = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.18, 0.5, 6), new THREE.MeshBasicMaterial({ color: 0xffd9a0, toneMapped: false }));
+          cage.position.set(x, DECK_Y + 3.85, z);
+          scene.add(cage);
+          const cap = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.32, 6), ironMat);
+          cap.position.set(x, DECK_Y + 4.25, z);
+          scene.add(cap);
+          const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: 0xffc27a, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.85 }));
+          glow.scale.set(3, 3, 1);
+          glow.position.set(x, DECK_Y + 3.85, z);
+          scene.add(glow);
+          bridgeLamps.push(glow);
+        });
+      }
+
+      // =========================================================================
+      // 8. HÀNG NGHÌN Ổ KHÓA
+      // =========================================================================
+      const LOCK_N = 2600;
+      const HEART_LOCK_N = 500;
+      const lockMat = new THREE.MeshStandardMaterial({ roughness: 0.3, metalness: 0.6 });
+      const lockBodies = new THREE.InstancedMesh(new THREE.BoxGeometry(0.13, 0.15, 0.05), lockMat, LOCK_N);
+      const shackleGeo = new THREE.TorusGeometry(0.045, 0.012, 6, 12, Math.PI);
+      const shackles = new THREE.InstancedMesh(shackleGeo, new THREE.MeshStandardMaterial({ color: 0xc8ccd8, roughness: 0.25, metalness: 0.9 }), LOCK_N + HEART_LOCK_N);
+      const miniHeartGeo = new THREE.ExtrudeGeometry(heartShape(0.085), { depth: 0.04, bevelEnabled: false });
+      const heartLocks = new THREE.InstancedMesh(miniHeartGeo, new THREE.MeshStandardMaterial({ roughness: 0.3, metalness: 0.55 }), HEART_LOCK_N);
+      {
+        const R = rand(123);
+        const m4 = new THREE.Matrix4();
+        const q = new THREE.Quaternion();
+        const e = new THREE.Euler();
+        const one = new THREE.Vector3(1, 1, 1);
+        const p = new THREE.Vector3();
+        const c = new THREE.Color();
+        const lockCols = [0xd9b25a, 0xc0c4cc, 0xd23a4f, 0xe86a9a, 0x4a7bd0, 0x3fae8a, 0xf0a040, 0x8a5ad0, 0xe0d0b0];
+        const heartCols = [0xe0344f, 0xff6f9a, 0xd9b25a, 0xff9ab8, 0xc81e4a];
+        let si = 0;
+        const placeOne = (isHeart, idx) => {
+          let x;
+          let z;
+          let y;
+          // phía thượng nguồn (z âm) dày khóa hơn, chừa chỗ cho khóa chính và ảnh
+          do {
+            z = R() < 0.72 ? -RAIL_Z : RAIL_Z;
+            x = (R() - 0.5) * (BRIDGE_L - 2);
+          } while (z < 0 && Math.abs(x) < 3.4 && R() < 0.92);
+          y = DECK_Y + 0.25 + R() * 0.78;
+          const face = R() < 0.6 ? 1 : -1;
+          p.set(x, y, z + face * 0.05 * (z < 0 ? 1 : -1));
+          e.set((R() - 0.5) * 0.4, (R() - 0.5) * 0.5, (R() - 0.5) * 0.7);
+          q.setFromEuler(e);
+          m4.compose(p, q, one);
+          if (isHeart) {
+            heartLocks.setMatrixAt(idx, m4);
+            c.setHex(heartCols[Math.floor(R() * heartCols.length)]);
+            heartLocks.setColorAt(idx, c);
+          } else {
+            lockBodies.setMatrixAt(idx, m4);
+            c.setHex(lockCols[Math.floor(R() * lockCols.length)]);
+            lockBodies.setColorAt(idx, c);
+          }
+          const sp = new THREE.Vector3(0, isHeart ? 0.065 : 0.075, 0).applyQuaternion(q).add(p);
+          m4.compose(sp, q, one);
+          shackles.setMatrixAt(si++, m4);
+        };
+        for (let i = 0; i < LOCK_N; i++) placeOne(false, i);
+        for (let i = 0; i < HEART_LOCK_N; i++) placeOne(true, i);
+        lockBodies.instanceColor.needsUpdate = true;
+        heartLocks.instanceColor.needsUpdate = true;
+      }
+      scene.add(lockBodies, shackles, heartLocks);
+
+      // =========================================================================
+      // 9. Ổ KHÓA TRÁI TIM CHÍNH + CHÌA KHÓA + ẢNH TREO
+      // =========================================================================
+      const heroGold = new THREE.MeshStandardMaterial({ color: 0xf2c35a, roughness: 0.22, metalness: 0.75, emissive: 0x4a2a00 });
+      const heroLock = new THREE.Group();
+      const HERO_POS = new THREE.Vector3(0, DECK_Y + 0.62, -RAIL_Z + 0.16);
+      heroLock.position.copy(HERO_POS);
+      scene.add(heroLock);
+      {
+        const geo = new THREE.ExtrudeGeometry(heartShape(0.42), { depth: 0.16, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.035, bevelSegments: 4, curveSegments: 24 });
+        geo.translate(0, 0, -0.08);
+        heroLock.add(new THREE.Mesh(geo, heroGold));
+        const sh = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.045, 12, 28, Math.PI), new THREE.MeshStandardMaterial({ color: 0xe6e9f2, roughness: 0.18, metalness: 0.95 }));
+        sh.position.set(0, 0.3, 0);
+        heroLock.add(sh);
+        [-0.2, 0.2].forEach((x) => {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.14, 10), sh.material);
+          leg.position.set(x, 0.24, 0);
+          heroLock.add(leg);
+        });
+      }
+      const engraveTex = canvasTex(512, 512, (ctx, w, h) => drawEngrave(ctx, w, h, 0));
+      const engrave = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.78), new THREE.MeshBasicMaterial({ map: engraveTex, transparent: true, depthWrite: false, toneMapped: false }));
+      engrave.position.set(0, -0.08, 0.13);
+      heroLock.add(engrave);
+      const heroGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: 0xff8ab0, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }));
+      heroGlow.scale.set(2.6, 2.6, 1);
+      heroGlow.position.set(0, 0, -0.2);
+      heroLock.add(heroGlow);
+      function drawEngrave(ctx, w, h, progress) {
+        ctx.clearRect(0, 0, w, h);
+        if (progress <= 0) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, w * progress, h);
+        ctx.clip();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const r = appState.receiver || 'Bạn';
+        const s = appState.sender || 'Mình';
+        const ink = '#6a3a06';
+        ctx.fillStyle = ink;
+        ctx.shadowColor = 'rgba(255,240,200,0.8)';
+        ctx.shadowOffsetY = 2;
+        fitFont(ctx, r, '700', 74, '"Dancing Script", cursive', 300, 34);
+        ctx.fillText(r, w / 2, 170);
+        ctx.font = '700 46px serif';
+        ctx.fillText('♥', w / 2, 232);
+        fitFont(ctx, s, '700', 74, '"Dancing Script", cursive', 300, 34);
+        ctx.fillText(s, w / 2, 292);
+        ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(formatDate(appState.date), w / 2, 352);
+        ctx.restore();
+      }
+      // Chìa khóa
+      const key = new THREE.Group();
+      scene.add(key);
+      {
+        const bow = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.035, 10, 24), heroGold);
+        bow.position.x = -0.2;
+        key.add(bow);
+        const bowHeart = new THREE.Mesh(new THREE.ExtrudeGeometry(heartShape(0.05), { depth: 0.02, bevelEnabled: false }), new THREE.MeshStandardMaterial({ color: 0xff5f8a, roughness: 0.3, metalness: 0.3 }));
+        bowHeart.position.set(-0.2, 0, -0.01);
+        key.add(bowHeart);
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.36, 10), heroGold);
+        shaft.rotation.z = Math.PI / 2;
+        shaft.position.x = 0.07;
+        key.add(shaft);
+        [0.18, 0.23].forEach((x, i) => {
+          const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.08 + i * 0.03, 0.025), heroGold);
+          tooth.position.set(x, -0.05 - i * 0.015, 0);
+          key.add(tooth);
+        });
+      }
+      const keyGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: 0xffd98a, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.7 }));
+      keyGlow.scale.set(0.9, 0.9, 1);
+      key.add(keyGlow);
+      const KEY_HOLD = new THREE.Vector3(0.62, DECK_Y + 0.95, -RAIL_Z + 0.55);
+      const KEY_SPLASH = new THREE.Vector3(HEART_C.x, 0.05, HEART_C.y);
+
+      // Ảnh polaroid treo trên lan can
+      const tags = [];
+      [-2.6, -1.45, 1.45, 2.6].forEach((x, i) => {
+        const pivot = new THREE.Group();
+        pivot.position.set(x, DECK_Y + 1.14, -RAIL_Z + 0.12);
+        scene.add(pivot);
+        const ribbon = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.3), new THREE.MeshBasicMaterial({ color: 0xff5f8a, side: THREE.DoubleSide }));
+        ribbon.position.y = -0.15;
+        pivot.add(ribbon);
+        const tex = canvasTex(256, 300, (ctx, w, h) => drawTag(ctx, w, h, null, i));
+        const card = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.586), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, side: THREE.DoubleSide }));
+        card.position.y = -0.3 - 0.293;
+        pivot.add(card);
+        tags.push({ pivot, tex, seed: i * 1.7 });
+      });
+      function drawTag(ctx, w, h, img, i) {
+        ctx.fillStyle = '#fbf7ef';
+        ctx.fillRect(0, 0, w, h);
+        if (img) drawCover(ctx, img, 14, 14, w - 28, w - 28);
+        else {
+          ctx.fillStyle = ['#f9a8c6', '#a7c4ff', '#ffd59a', '#c9b3ff'][i % 4];
+          ctx.fillRect(14, 14, w - 28, w - 28);
+        }
+        ctx.fillStyle = '#b4233c';
+        ctx.font = '700 30px "Dancing Script", cursive';
+        ctx.textAlign = 'center';
+        ctx.fillText('♥', w / 2, h - 18);
+      }
+
+      // Đèn trời bay lên
+      const LANTERN_N = 46;
+      const lanternTex = canvasTex(64, 96, (ctx, w, h) => {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#c2410c');
+        g.addColorStop(0.6, '#fb923c');
+        g.addColorStop(1, '#fff1c2');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      });
+      const lanterns = [];
+      for (let i = 0; i < LANTERN_N; i++) {
+        const g = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.26, 0.62, 10, 1, true), new THREE.MeshBasicMaterial({ map: lanternTex, side: THREE.DoubleSide, toneMapped: false }));
+        g.add(body);
+        const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: 0xff9a40, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.8 }));
+        glow.scale.set(2.2, 2.2, 1);
+        glow.position.y = -0.2;
+        g.add(glow);
+        g.visible = false;
+        scene.add(g);
+        const a = Math.random() * Math.PI * 2;
+        const r = Math.random() * 9;
+        lanterns.push({ g, x0: HEART_C.x + Math.cos(a) * r, z0: HEART_C.y + Math.sin(a) * r * 0.8, delay: Math.random() * 4, sp: 1.1 + Math.random() * 0.9, ph: Math.random() * 6 });
+      }
+
+      // =========================================================================
+      // 10. KỊCH BẢN & CAMERA
+      // =========================================================================
+      const V = (x, y, z) => new THREE.Vector3(x, y, z);
+      const CAM_KEYS = [
+        { t: 0, p: V(0, 22, 74), l: V(0, 5, -30) },
+        { t: 4.5, p: V(-31, 8.2, 11), l: V(-20, 5.8, -2) },
+        { t: 7.5, p: V(-24, 6.7, 1.3), l: V(-19, 5.7, -2.4) },
+        { t: 11, p: V(-5.5, 6.6, 1.2), l: V(-1, 5.8, -2.4) },
+        { t: 13, p: V(0, 6.3, 0.9), l: V(0, 5.7, -2.4) },
+        { t: 16, p: V(0.4, 6.2, 0.6), l: V(0, 5.65, -2.4) },
+        { t: 17.4, p: V(-1.6, 6.5, 1.6), l: V(-0.6, 5.6, -2.4) },
+        { t: 19.4, p: V(0.2, 6.9, 2.4), l: V(0.2, 5.4, -5) },
+        { t: 20, p: V(0.2, 6.9, 2.4), l: V(0.2, 5.4, -5) },
+        { t: 21.6, p: V(0, 8.8, -0.6), l: V(0, 0.5, -14) },
+        { t: 24.5, p: V(0, 26, 5), l: V(0, 0, -18) },
+        { t: 29, p: V(0, 24, 26), l: V(0, 8, -30) }
+      ];
+      const THROW_T = 20;
+      const KEY_FLY = 1.6;
+      const TOUR_END = 29;
+
+      let tourT = 0;
+      let tourPlaying = false;
+      let freeMode = false;
+      let thrown = false;
+      let throwAsked = false;
+      let fireworkTimer = 0;
+      let lastEngraveSound = 0;
+      const world = { lockT: -1, splashT: -1, lanternT: -1, finale: false };
+
+      function caption(text, dur) {
+        const el = $('story-caption');
+        $('story-caption-text').textContent = fillTokens(text);
+        el.classList.add('show');
+        clearTimeout(caption.timer);
+        caption.timer = setTimeout(() => el.classList.remove('show'), dur * 1000);
+      }
+      function hideCaption() {
+        clearTimeout(caption.timer);
+        $('story-caption').classList.remove('show');
+      }
+
+      const EVENTS = [
+        { t: 0.3, run: () => caption('Ở thành phố này, có một cây cầu giữ hàng nghìn lời hứa…', 3.8) },
+        { t: 0.4, run: () => { audio.startMusic(); audio.startWater(); }, instant: () => { audio.startMusic(); audio.startWater(); } },
+        { t: 5.0, run: () => caption('…mỗi ổ khóa là một chuyện tình 💞', 3.2) },
+        { t: 8.8, run: () => caption('Và hôm nay, có thêm một lời hứa mới', 3) },
+        { t: 12.0, run: () => { world.lockT = 0; }, instant: () => { world.lockT = 9; } },
+        { t: 15.6, run: () => caption(`“${appState.promise || PRESETS.valentine.promise}”`, 3.4) },
+        { t: 19.2, run: () => askThrow(), instant: () => askThrow() },
+        { t: THROW_T + KEY_FLY, run: () => splash() },
+        { t: 24.2, run: () => caption('Từ giờ, trái tim này đã có chủ ❤️', 3.6) },
+        { t: 27.0, run: () => startFinale() },
+        { t: TOUR_END, run: () => enterFreeMode() }
+      ];
+      const firedEvents = new Set();
+
+      function isPortrait() {
+        return window.innerWidth / window.innerHeight < 0.8;
+      }
+      const camPos = new THREE.Vector3();
+      const camLook = new THREE.Vector3();
+      function sampleCamera(T) {
+        let i = 0;
+        while (i < CAM_KEYS.length - 1 && CAM_KEYS[i + 1].t <= T) i++;
+        const a = CAM_KEYS[i];
+        const b = CAM_KEYS[Math.min(i + 1, CAM_KEYS.length - 1)];
+        const k = b.t > a.t ? easeInOut(clamp01((T - a.t) / (b.t - a.t))) : 1;
+        camPos.lerpVectors(a.p, b.p, k);
+        camLook.lerpVectors(a.l, b.l, k);
+        if (isPortrait()) {
+          const far = T < 4 || T > 22;
+          camPos.sub(camLook).multiplyScalar(far ? 1.45 : 1.25).add(camLook);
+        }
+      }
+
+      function resetWorld() {
+        world.lockT = -1;
+        world.splashT = -1;
+        world.lanternT = -1;
+        world.finale = false;
+        thrown = false;
+        throwAsked = false;
+        freeMode = false;
+        $('btn-throw').classList.add('hidden');
+        $('finale-title').classList.add('hidden');
+        $('btn-open-creator').classList.remove('cta-glow');
+        waterUniforms.uHeart.value.z = -1;
+        lanterns.forEach((l) => { l.g.visible = false; });
+        sparkles.clear();
+        fireworks.clear();
+        hideCaption();
+      }
+      function seekTour(T) {
+        firedEvents.clear();
+        resetWorld();
+        EVENTS.forEach((ev, idx) => {
+          if (ev.t < T) {
+            firedEvents.add(idx);
+            if (ev.instant) ev.instant();
+          }
+        });
+        tourT = T;
+      }
+      function startTour(fromT) {
+        seekTour(fromT || 0);
+        tourPlaying = true;
+        $('tour-progress').classList.toggle('hidden', IS_PREVIEW);
+      }
+      function updateTour(dt) {
+        if (!tourPlaying) return;
+        tourT += dt;
+        if (!thrown && tourT > THROW_T) tourT = THROW_T;
+        EVENTS.forEach((ev, idx) => {
+          if (!firedEvents.has(idx) && tourT >= ev.t) {
+            firedEvents.add(idx);
+            ev.run();
+          }
+        });
+        $('tour-progress-bar').style.width = `${Math.min(100, (tourT / TOUR_END) * 100)}%`;
+      }
+
+      function askThrow() {
+        if (thrown || throwAsked) return;
+        throwAsked = true;
+        caption('Ném chìa khóa xuống sông để khóa chặt lời hứa 🔑', 4.5);
+        $('btn-throw').classList.remove('hidden');
+        if (IS_PREVIEW) setTimeout(() => { if (!thrown && throwAsked) doThrow(); }, 2400);
+      }
+      function doThrow() {
+        if (thrown) return;
+        thrown = true;
+        $('btn-throw').classList.add('hidden');
+        hideCaption();
+        audio.whoosh();
+        tourT = Math.max(tourT, THROW_T);
+      }
+      $('btn-throw').addEventListener('click', () => {
+        audio.ensure();
+        doThrow();
+      });
+      function splash() {
+        world.splashT = 0;
+        world.lanternT = 0;
+        waterUniforms.uHeart.value.z = 0;
+        audio.splash();
+        setTimeout(() => audio.swell(), 300);
+        for (let k = 0; k < 120; k++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 1 + Math.random() * 3;
+          sparkles.spawn(KEY_SPLASH.x, 0.1, KEY_SPLASH.z, Math.cos(a) * sp, 3 + Math.random() * 4, Math.sin(a) * sp, 1.2 + Math.random() * 0.6, k % 3 ? 0xcfe6ff : 0xff9ab8, 1.4);
+        }
+      }
+      function startFinale() {
+        if (world.finale) return;
+        world.finale = true;
+        fireworkTimer = 0;
+        audio.chime();
+        $('finale-kicker').textContent = '🔒 KHÓA CHẶT YÊU THƯƠNG 🔒';
+        $('finale-from').textContent = `${appState.receiver || 'Bạn'} ♥ ${appState.sender || 'Mình'} • ${formatDate(appState.date)}`;
+        $('finale-title').classList.remove('hidden');
+        if (!appState.isViewerMode) {
+          const cta = $('btn-open-creator');
+          cta.classList.remove('cta-glow');
+          void cta.offsetWidth;
+          cta.classList.add('cta-glow');
+        }
+      }
+      function launchFirework() {
+        const p = new THREE.Vector3((Math.random() - 0.5) * 110, 28 + Math.random() * 18, -95 - Math.random() * 60);
+        const sets = [[0xff5f8a, 0xffd6e2], [0xffd166, 0xffffff], [0xff8ab0, 0xc8a6ff], [0xf43f5e, 0xffd166]];
+        fireworks.burst(p, 200, 16 + Math.random() * 6, sets[Math.floor(Math.random() * sets.length)], 2.4);
+        audio.firework(0.25);
+      }
+      function enterFreeMode() {
+        freeMode = true;
+        const off = camera.position.clone().sub(ORBIT_T);
+        orbit.radius = orbit.tRadius = off.length();
+        orbit.yaw = orbit.tYaw = Math.atan2(off.x, off.z);
+        orbit.pitch = orbit.tPitch = Math.asin(Math.max(-1, Math.min(1, off.y / orbit.radius)));
+        if (!IS_PREVIEW) showHint('👆 Kéo để ngắm • Chạm mặt sông tạo gợn sóng', 5000);
+      }
+      function skipToThrow() {
+        closeLetterSilently();
+        if (introOpen) hideIntro();
+        startTour(16.8);
+      }
+      $('btn-skip').addEventListener('click', skipToThrow);
+      $('btn-replay').addEventListener('click', () => {
+        closeLetterSilently();
+        if (introOpen) hideIntro();
+        startTour(0);
+      });
+
+      // =========================================================================
+      // 11. GÓC NHÌN TỰ DO & CHẠM
+      // =========================================================================
+      const ORBIT_T = new THREE.Vector3(0, 6, -22);
+      const orbit = { yaw: 0, pitch: 0, radius: 36, tYaw: 0, tPitch: 0, tRadius: 36 };
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      const waterPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+      let tapCursor = 0;
+      let drag = null;
+      canvas.addEventListener('pointerdown', (e) => {
+        audio.ensure();
+        drag = { x: e.clientX, y: e.clientY, moved: false };
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        const dx = e.clientX - drag.x;
+        const dy = e.clientY - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) > 8) drag.moved = true;
+        if (drag.moved && freeMode) {
+          orbit.tYaw = Math.max(-1.0, Math.min(1.0, orbit.tYaw - dx * 0.004));
+          orbit.tPitch = Math.max(0.25, Math.min(1.0, orbit.tPitch + dy * 0.003));
+          drag.x = e.clientX;
+          drag.y = e.clientY;
+        }
+      });
+      window.addEventListener('pointerup', (e) => {
+        if (!drag) return;
+        const wasTap = !drag.moved;
+        drag = null;
+        if (wasTap && e.target === canvas) handleTap(e.clientX, e.clientY);
+      });
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (freeMode) orbit.tRadius = Math.max(16, Math.min(60, orbit.tRadius + e.deltaY * 0.03));
+      }, { passive: false });
+      function handleTap(x, y) {
+        pointer.set((x / window.innerWidth) * 2 - 1, -(y / window.innerHeight) * 2 + 1);
+        raycaster.setFromCamera(pointer, camera);
+        if (raycaster.intersectObject(heroLock, true).length) {
+          audio.click();
+          sparkles.burst(heroLock.getWorldPosition(new THREE.Vector3()), 60, 1.6, [0xffd98a, 0xff9ab8, 0xffffff], 1.2);
+          return;
+        }
+        const hit = raycaster.ray.intersectPlane(waterPlane, new THREE.Vector3());
+        if (hit && Math.abs(hit.x) < RIVER_W / 2) {
+          const tp = waterUniforms.uTaps.value[tapCursor];
+          tapCursor = (tapCursor + 1) % 3;
+          tp.set(hit.x, hit.z, 0);
+          audio.tone(880 + Math.random() * 400, 0.5, 'sine', 0.04, 0, 0.005);
+          if (freeMode) {
+            const l = lanterns.find((it) => !it.g.visible) || lanterns[Math.floor(Math.random() * LANTERN_N)];
+            l.x0 = hit.x;
+            l.z0 = hit.z;
+            l.delay = (world.lanternT >= 0 ? world.lanternT : 0);
+            l.g.visible = true;
+          }
+        }
+      }
+
+      // =========================================================================
+      // 12. VÒNG LẶP
+      // =========================================================================
+      const clock = new THREE.Clock();
+      function approach(cur, target, rate, dt) {
+        return cur + (target - cur) * Math.min(1, dt * rate);
+      }
+      let engraveShown = -1;
+
+      function updateWorld(dt, t) {
+        waterUniforms.uTime.value = t;
+        // Ổ khóa chính hạ xuống, bấm "tách", rồi khắc tên
+        if (world.lockT >= 0) {
+          const prev = world.lockT;
+          world.lockT += dt;
+          const k = clamp01(world.lockT / 1.2);
+          heroLock.visible = true;
+          heroLock.position.set(HERO_POS.x, HERO_POS.y + (1 - easeOut(k)) * 1.6, HERO_POS.z);
+          heroLock.rotation.y = (1 - easeOut(k)) * Math.PI * 2;
+          if (prev < 1.2 && world.lockT >= 1.2) {
+            audio.click();
+            sparkles.burst(HERO_POS, 70, 1.8, [0xffd98a, 0xff9ab8, 0xffffff], 1.1);
+          }
+          const eng = clamp01((world.lockT - 1.5) / 2.2);
+          if (Math.abs(eng - engraveShown) > 0.02 || (eng === 1 && engraveShown !== 1)) {
+            engraveShown = eng;
+            drawEngrave(engraveTex.userData.canvas.getContext('2d'), 512, 512, eng);
+            engraveTex.needsUpdate = true;
+          }
+          if (eng > 0 && eng < 1) {
+            if (t - lastEngraveSound > 0.09) { audio.engrave(); lastEngraveSound = t; }
+            const pen = heroLock.localToWorld(new THREE.Vector3(-0.38 + eng * 0.76, -0.08 + Math.sin(t * 40) * 0.12, 0.16));
+            sparkles.spawn(pen.x, pen.y, pen.z, (Math.random() - 0.5) * 0.6, Math.random() * 0.8, Math.random() * 0.5, 0.5, 0xffe2a0, 0.8);
+          }
+          heroGlow.material.opacity = approach(heroGlow.material.opacity, 0.55 + 0.15 * Math.sin(t * 2), 2, dt);
+          heroLight.intensity = approach(heroLight.intensity, 1.4, 2, dt);
+        } else {
+          heroLock.visible = false;
+          heroGlow.material.opacity = 0;
+          heroLight.intensity = 0;
+          if (engraveShown !== 0) {
+            engraveShown = 0;
+            drawEngrave(engraveTex.userData.canvas.getContext('2d'), 512, 512, 0);
+            engraveTex.needsUpdate = true;
+          }
+        }
+        // Chìa khóa: lơ lửng cạnh ổ khóa → bay theo đường parabol xuống sông
+        if (world.lockT > 2 && tourT < THROW_T + KEY_FLY) {
+          key.visible = true;
+          if (!thrown || tourT <= THROW_T) {
+            key.position.copy(KEY_HOLD);
+            key.position.y += Math.sin(t * 2) * 0.05;
+            key.rotation.set(0, Math.sin(t * 0.8) * 0.4, Math.sin(t * 1.3) * 0.15);
+          } else {
+            const k = clamp01((tourT - THROW_T) / KEY_FLY);
+            key.position.set(lerp(KEY_HOLD.x, KEY_SPLASH.x, k), lerp(KEY_HOLD.y, KEY_SPLASH.y, k) + Math.sin(k * Math.PI) * 4.2, lerp(KEY_HOLD.z, KEY_SPLASH.z, k));
+            key.rotation.z += dt * 12;
+            key.rotation.x += dt * 5;
+            if (Math.random() < 0.8) sparkles.spawn(key.position.x, key.position.y, key.position.z, 0, 0.2, 0, 0.7, 0xffd98a, 1);
+          }
+        } else {
+          key.visible = false;
+        }
+        // Gợn sóng trái tim
+        if (world.splashT >= 0) {
+          world.splashT += dt;
+          waterUniforms.uHeart.value.z = world.splashT;
+        }
+        waterUniforms.uTaps.value.forEach((tp) => {
+          if (tp.z >= 0) {
+            tp.z += dt;
+            if (tp.z > 2.2) tp.z = -1;
+          }
+        });
+        // Đèn trời
+        if (world.lanternT >= 0) {
+          world.lanternT += dt;
+          lanterns.forEach((l) => {
+            const lt = world.lanternT - 0.8 - l.delay;
+            if (lt < 0) { l.g.visible = false; return; }
+            l.g.visible = true;
+            const y = 0.4 + lt * l.sp + Math.min(lt, 2) * 0.2;
+            l.g.position.set(l.x0 + Math.sin(lt * 0.5 + l.ph) * 1.2 + lt * 0.25, y, l.z0 + Math.cos(lt * 0.4 + l.ph) * 0.8 - lt * 0.4);
+            const s = Math.min(1, lt * 2);
+            l.g.scale.setScalar(s);
+            if (y > 95) l.delay += lt;
+          });
+        }
+        // Pháo hoa trên thành phố
+        if (world.finale) {
+          fireworkTimer -= dt;
+          if (fireworkTimer <= 0) {
+            launchFirework();
+            fireworkTimer = 0.9 + Math.random() * 1.2;
+          }
+        }
+        // Ảnh treo đung đưa
+        tags.forEach((tg) => {
+          tg.pivot.rotation.z = Math.sin(t * 1.1 + tg.seed) * 0.08;
+          tg.pivot.rotation.x = Math.sin(t * 0.9 + tg.seed) * 0.06 - 0.05;
+        });
+        bridgeLamps.forEach((g, i) => { g.material.opacity = 0.8 + 0.08 * Math.sin(t * 3 + i); });
+        towerBlink.material.opacity = Math.sin(t * 3) > 0.3 ? 1 : 0.1;
+      }
+
+      function updateCamera(dt, t) {
+        if (freeMode) {
+          orbit.tYaw += dt * 0.03;
+          orbit.yaw = approach(orbit.yaw, orbit.tYaw, 5, dt);
+          orbit.pitch = approach(orbit.pitch, orbit.tPitch, 5, dt);
+          orbit.radius = approach(orbit.radius, orbit.tRadius, 5, dt);
+          const cp = Math.cos(orbit.pitch);
+          camPos.set(
+            ORBIT_T.x + Math.sin(orbit.yaw) * cp * orbit.radius,
+            ORBIT_T.y + Math.sin(orbit.pitch) * orbit.radius,
+            ORBIT_T.z + Math.cos(orbit.yaw) * cp * orbit.radius
+          );
+          camera.position.lerp(camPos, Math.min(1, dt * 6));
+          camera.lookAt(ORBIT_T);
+          return;
+        }
+        sampleCamera(tourT);
+        if (!thrown && tourT >= THROW_T - 0.01) camPos.x += Math.sin(t * 0.6) * 0.15;
+        camera.position.copy(camPos);
+        camera.lookAt(camLook);
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const t = clock.elapsedTime;
+        updateTour(dt);
+        updateWorld(dt, t);
+        sparkles.update(dt, 1.6);
+        fireworks.update(dt, 2.5);
+        updateCamera(dt, t);
+        POINT_SCALE.value = renderer.domElement.height / 2 / Math.tan((camera.fov * Math.PI) / 360) / 2.2;
+        renderer.render(scene, camera);
+      }
+      function onResize() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        camera.aspect = w / h;
+        camera.fov = w / h < 0.8 ? 62 : 48;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+      window.addEventListener('resize', onResize);
+      onResize();
+
+      // =========================================================================
+      // 13. ẢNH & CHỮ THEO DỮ LIỆU
+      // =========================================================================
+      let photoToken = 0;
+      function loadPhotos() {
+        const token = ++photoToken;
+        const urls = getDisplayPhotos();
+        tags.forEach((tg, i) => {
+          drawTag(tg.tex.userData.canvas.getContext('2d'), 256, 300, null, i);
+          tg.tex.needsUpdate = true;
+          const url = urls.length ? urls[i % urls.length] : null;
+          if (!url) return;
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => {
+            if (token !== photoToken) return;
+            drawTag(tg.tex.userData.canvas.getContext('2d'), 256, 300, img, i);
+            tg.tex.needsUpdate = true;
+          };
+          img.src = url;
+        });
+      }
+      function refreshTexts() {
+        engraveShown = -1;
+      }
+
+      // =========================================================================
+      // 14. TÂM THƯ, MÀN MỞ ĐẦU
+      // =========================================================================
+      let letterPage = 0;
+      let letterPhotoIdx = 0;
+      function renderLetterPhoto() {
+        const photos = getDisplayPhotos();
+        if (!photos.length) return;
+        letterPhotoIdx = ((letterPhotoIdx % photos.length) + photos.length) % photos.length;
+        $('letter-photo-img').src = photos[letterPhotoIdx];
+        $('letter-photo-counter').textContent = `Ảnh ${letterPhotoIdx + 1} / ${photos.length}`;
+        $('letter-photo-caption').textContent = `${appState.receiver || 'Bạn'} ♥ ${appState.sender || 'Mình'}`;
+        $('letter-photo-nav').classList.toggle('hidden', photos.length < 2);
+      }
+      function setLetterPage(n) {
+        const hasPhotos = getDisplayPhotos().length > 0;
+        letterPage = hasPhotos ? n : 0;
+        $('letter-page-wish').classList.toggle('is-active', letterPage === 0);
+        $('letter-page-photos').classList.toggle('is-active', letterPage === 1);
+        document.querySelectorAll('.letter-dots span').forEach((d, i) => d.classList.toggle('active', i === letterPage));
+        $('btn-letter-flip').textContent = letterPage === 0 ? '📷 Album ›' : '‹ Quay lại lá thư';
+        if (letterPage === 1) renderLetterPhoto();
+      }
+      function revealWish(el, text) {
+        el.textContent = '';
+        let delay = 400;
+        String(text || '').split(/(\s+)/).forEach((wd) => {
+          if (/^\s+$/.test(wd)) {
+            el.appendChild(document.createTextNode(wd));
+            return;
+          }
+          const span = document.createElement('span');
+          span.className = 'w';
+          span.textContent = wd;
+          span.style.animationDelay = `${delay}ms`;
+          el.appendChild(span);
+          delay += 65;
+        });
+        return delay;
+      }
+      function openLetter() {
+        $('letter-heading').textContent = appState.receiver ? `Gửi ${appState.receiver}` : 'Gửi Bạn';
+        $('letter-kicker').textContent = 'Thư Valentine';
+        const endDelay = revealWish($('letter-wish'), fillTokens(appState.wish));
+        const sign = $('letter-sign');
+        sign.textContent = appState.sender ? `Thương gửi, ${appState.sender} ♥` : 'Thương gửi ♥';
+        sign.style.animation = 'none';
+        void sign.offsetWidth;
+        sign.style.animation = '';
+        sign.style.animationDelay = `${endDelay}ms`;
+        letterPhotoIdx = 0;
+        $('letter-pager').classList.toggle('hidden', getDisplayPhotos().length === 0);
+        setLetterPage(0);
+        $('modal-letter').classList.remove('hidden');
+      }
+      function closeLetterSilently() {
+        $('modal-letter').classList.add('hidden');
+      }
+      $('btn-open-letter').addEventListener('click', openLetter);
+      $('btn-close-letter').addEventListener('click', closeLetterSilently);
+      $('btn-letter-back').addEventListener('click', closeLetterSilently);
+      $('btn-letter-flip').addEventListener('click', () => setLetterPage(letterPage === 0 ? 1 : 0));
+      $('btn-letter-prev').addEventListener('click', () => { letterPhotoIdx--; renderLetterPhoto(); });
+      $('btn-letter-next').addEventListener('click', () => { letterPhotoIdx++; renderLetterPhoto(); });
+
+      let hintTimer = null;
+      function showHint(text, ms) {
+        const el = $('hint-pill');
+        el.textContent = text;
+        el.classList.remove('hidden', 'fade');
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(() => {
+          el.classList.add('fade');
+          hintTimer = setTimeout(() => el.classList.add('hidden'), 600);
+        }, ms);
+      }
+
+      let introOpen = true;
+      function hideIntro() {
+        introOpen = false;
+        const el = $('intro-overlay');
+        el.classList.add('leaving');
+        setTimeout(() => el.classList.add('hidden'), 900);
+      }
+      function startFromIntro() {
+        if (!introOpen) return;
+        hideIntro();
+        audio.setEnabled(audio.enabled);
+        startTour(0);
+      }
+      $('btn-intro-start').addEventListener('click', startFromIntro);
+      function prepareIntro() {
+        $('ticket-r').textContent = appState.receiver || 'Bạn';
+        $('ticket-s').textContent = appState.sender || 'Mình';
+        const d = formatDate(appState.date);
+        $('ticket-date').textContent = d ? d.slice(0, 5) : '--.--';
+        $('ticket-no').textContent = d ? `No. ${d.slice(0, 5)}` : 'No. 14.02';
+        const btn = $('btn-intro-start');
+        btn.disabled = false;
+        btn.textContent = '🔒 Đến Cây Cầu';
+      }
+
+      // =========================================================================
+      // 15. STUDIO TÙY CHỈNH & THANH TOÁN
+      // =========================================================================
+      function renderCreatorPhotoThumbs() {
+        const grid = $('photo-preview-grid');
+        grid.innerHTML = '';
+        const own = appState.photos;
+        const samples = own.length === 0 && window.SamplePhotoKit ? SamplePhotoKit.list('couple', 3) : [];
+        const shown = own.length ? own.map((p) => (typeof p === 'string' ? p : p.url)) : samples;
+        shown.forEach((url, i) => {
+          const div = document.createElement('div');
+          div.className = 'photo-thumb';
+          const img = document.createElement('img');
+          img.src = url;
+          div.appendChild(img);
+          if (own.length) {
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.textContent = '✕';
+            del.setAttribute('aria-label', 'Xóa ảnh');
+            del.onclick = () => {
+              appState.photos.splice(i, 1);
+              renderCreatorPhotoThumbs();
+            };
+            div.appendChild(del);
+          } else {
+            const tag = document.createElement('span');
+            tag.className = 'photo-tag';
+            tag.textContent = `Mẫu #${i + 1}`;
+            div.appendChild(tag);
+          }
+          grid.appendChild(div);
+        });
+        $('photo-count-label').textContent = `(${own.length}/${MAX_PHOTOS} ảnh riêng)`;
+        $('photo-note').textContent = own.length ? '4 ảnh đầu treo trên lan can, tất cả có trong album.' : 'Đang hiện ảnh mẫu. Tải ảnh của bạn để thay.';
+      }
+      PaymentQrKit.bindPhotoUploader($('input-photos'), {
+        maxCount: MAX_PHOTOS,
+        maxSide: 720,
+        quality: 0.78,
+        getList: () => appState.photos,
+        onPhotoReady: (dataUrl) => {
+          appState.photos.push({ url: dataUrl });
+          renderCreatorPhotoThumbs();
+        }
+      });
+      document.querySelectorAll('#preset-chips .chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#preset-chips .chip-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          const p = PRESETS[btn.dataset.preset];
+          const r = $('input-receiver').value.trim() || 'bạn';
+          $('input-wish').value = p.letter.split('{{receiver}}').join(r);
+          $('input-promise').value = p.promise;
+        });
+      });
+      function syncModalInputsFromState() {
+        $('input-sender').value = appState.sender;
+        $('input-receiver').value = appState.receiver;
+        $('input-date').value = appState.date || '';
+        $('input-promise').value = appState.promise || '';
+        $('input-wish').value = fillTokens(appState.wish);
+        document.querySelectorAll('#preset-chips .chip-btn').forEach((b) => b.classList.toggle('active', PRESETS[b.dataset.preset].promise === appState.promise));
+        renderCreatorPhotoThumbs();
+      }
+      function openCreatorModal() {
+        syncModalInputsFromState();
+        $('modal-creator').classList.remove('hidden');
+      }
+      function closeCreatorModal() {
+        $('modal-creator').classList.add('hidden');
+      }
+      $('btn-open-customize').addEventListener('click', openCreatorModal);
+      $('btn-open-creator').addEventListener('click', () => {
+        if (window.__creatorHasCustomized) {
+          $('btn-create-order').click();
+          return;
+        }
+        openCreatorModal();
+      });
+      $('btn-close-creator').addEventListener('click', closeCreatorModal);
+
+      function syncCreatorInputsToState() {
+        appState.sender = $('input-sender').value.trim();
+        appState.receiver = $('input-receiver').value.trim();
+        appState.date = $('input-date').value || appState.date || todayIso();
+        appState.promise = $('input-promise').value.trim() || PRESETS.valentine.promise;
+        appState.wish = $('input-wish').value.trim() || fillTokens(PRESETS.valentine.letter);
+        refreshTexts();
+        loadPhotos();
+      }
+      $('btn-preview-creator').addEventListener('click', () => {
+        syncCreatorInputsToState();
+        closeCreatorModal();
+        if (introOpen) hideIntro();
+        closeLetterSilently();
+        startTour(10.5);
+      });
+
+      function getPaymentConfig() {
+        return {
+          templateId: appState.templateId,
+          templateType: 'love_lock_bridge',
+          emoji: '🔒',
+          waitTitle: 'Quét Mã Khóa Lời Hứa Tình Yêu',
+          successTitle: 'Ổ Khóa Tình Yêu Đã Sẵn Sàng!',
+          cardTitle: '🔒 CÂY CẦU KHÓA TÌNH YÊU 💞',
+          scanLabel: 'Quét QR để mở quà',
+          footerHint: 'Khắc tên hai ta, ném chìa xuống sông',
+          gradientStops: ['#0b1534', '#5a1030', '#030614'],
+          senderName: appState.sender,
+          receiverName: appState.receiver,
+          occasion: 'Valentine • Cây Cầu Khóa Tình Yêu',
+          message: appState.wish,
+          payload: {
+            date: appState.date,
+            promise: appState.promise,
+            photos: window.SamplePhotoKit ? SamplePhotoKit.stripSamples(appState.photos) : appState.photos
+          },
+          usesSamplePhotos: true,
+          hasCustomPhotos: appState.photos.length > 0,
+          onUploadPhotos: () => {
+            openCreatorModal();
+            setTimeout(() => $('photo-group').scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+          }
+        };
+      }
+      $('btn-create-order').addEventListener('click', async () => {
+        syncCreatorInputsToState();
+        const btn = $('btn-create-order');
+        const label = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = '⏳ Đang tạo mã VietQR...';
+        try {
+          closeCreatorModal();
+          await PaymentQrKit.createOrderAndPay(getPaymentConfig());
+        } catch (err) {
+          alert('Có lỗi khi tạo đơn: ' + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = label;
+        }
+      });
+      function hydrateFromOrder(o) {
+        if (!o) return;
+        appState.sender = o.sender_name || '';
+        appState.receiver = o.receiver_name || '';
+        appState.wish = o.message || appState.wish;
+        const p = o.payload || {};
+        if (p.date) appState.date = p.date;
+        if (p.promise) appState.promise = p.promise;
+        if (Array.isArray(p.photos)) appState.photos = p.photos;
+      }
+
+      // =========================================================================
+      // 16. KHỞI ĐỘNG
+      // =========================================================================
+      {
+        const done = new Set();
+        scene.traverse((o) => {
+          [].concat(o.material || []).forEach((m) => {
+            if (done.has(m) || !m.isMeshStandardMaterial || m.map) return;
+            done.add(m);
+            m.color.convertSRGBToLinear();
+            m.emissive.convertSRGBToLinear();
+          });
+        });
+      }
+      refreshTexts();
+      loadPhotos();
+      seekTour(0);
+      animate();
+      if (document.fonts && document.fonts.load) {
+        Promise.all([
+          document.fonts.load('700 40px "Dancing Script"', 'Gia Hân ơ ư ệ'),
+          document.fonts.load('800 26px "Plus Jakarta Sans"', '14.02.2026')
+        ]).then(() => refreshTexts()).catch(() => {});
+      }
+
+      async function init() {
+        let result = { mode: 'default' };
+        try {
+          result = await PaymentQrKit.init({
+            templateId: appState.templateId,
+            emoji: '🔒',
+            cardTitle: '🔒 CÂY CẦU KHÓA TÌNH YÊU 💞',
+            gradientStops: ['#0b1534', '#5a1030', '#030614'],
+            onGiftLoaded: hydrateFromOrder,
+            onDemoMode: () => {},
+            onCreateMode: () => {}
+          }) || result;
+        } catch (err) {
+          console.warn('Không tải được dữ liệu quà:', err);
+        }
+        refreshTexts();
+        loadPhotos();
+        if (result.mode === 'expired') return;
+        appState.isViewerMode = result.mode === 'recipient';
+        if (appState.isViewerMode) $('gift-remake-cta').classList.remove('hidden');
+        if (IS_PREVIEW) {
+          hideIntro();
+          startTour(3);
+          return;
+        }
+        if (result.mode === 'edit' || result.mode === 'create') {
+          hideIntro();
+          startTour(10.5);
+          if (result.mode === 'create') openCreatorModal();
+          return;
+        }
+        prepareIntro();
+        audio.setEnabled(true);
+      }
+      init();
+    })();
+  </script>
+  <script src="../../../shared/tiktok-mode.js"></script>
+</body>
+</html>

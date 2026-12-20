@@ -139,6 +139,42 @@ const CONFESS_TEMPLATES = [
       occasion: 'Lời Tỏ Tình Dưới Pháo Hoa',
       theme: 'pink'
     }
+  },
+  {
+    id: 'confess_cinema_proposal',
+    category: 'confess',
+    salesCount: 'Mới ra mắt',
+    title: 'Rạp Phim Tỏ Tình • Suất Chiếu Dành Riêng 3D',
+    subtitle: 'Bảng đèn rạp ghi tên người ấy, màn nhung kéo ra và bộ phim chiếu chính ảnh của hai bạn. Cảnh cuối là câu hỏi tỏ tình với nút "Không" biết chạy trốn',
+    badge: '🎬 Tỏ Tình Viral',
+    price: 29000,
+    oldPrice: 49000,
+    engineUrl: 'templates/confess/cinema-proposal-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #12040a 0%, #7a1030 50%, #2a0610 100%)',
+    previewEmoji: '🎬',
+    features: ['Ảnh của bạn chiếu trên màn rạp như phim thật', 'Câu hỏi cuối phim + nút "Không" chạy trốn', 'Bảng đèn tên riêng • Bắp rang • Bóng bay tim'],
+    preset: {
+      occasion: 'Tỏ Tình • Rạp Phim Tỏ Tình',
+      theme: 'cinema'
+    }
+  },
+  {
+    id: 'confess_cat_courier',
+    category: 'confess',
+    salesCount: 'Mới ra mắt',
+    title: 'Mèo Đưa Thư Tỏ Tình • Truyện Tương Tác 3D',
+    subtitle: 'Người nhận đánh thức chú mèo, giúp mèo nhảy qua các mái nhà, chọn cho mèo ăn cá hay xoa đầu, rồi gõ cửa sổ nhận thư. Bấm "Không" thì mèo rơm rớm nước mắt năn nỉ',
+    badge: '🐾 Truyện Tương Tác',
+    price: 29000,
+    oldPrice: 59000,
+    engineUrl: 'templates/confess/cat-courier-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #120f2e 0%, #4a3576 55%, #e8559a 100%)',
+    previewEmoji: '🐾',
+    features: ['5 chương truyện, người nhận tự tay chơi', 'Đặt tên & chọn màu lông cho mèo', 'Ảnh phơi trên dây, treo trong phòng người ấy'],
+    preset: {
+      occasion: 'Tỏ Tình • Mèo Đưa Thư',
+      theme: 'cat-courier'
+    }
   }
 ];
 
@@ -282,6 +318,42 @@ const ANNIVERSARY_TEMPLATES = [
       theme: 'pink',
       melody: 'romance'
     }
+  },
+  {
+    id: 'anniversary_memory_train',
+    category: 'anniversary',
+    salesCount: 'Mới ra mắt',
+    title: 'Chuyến Tàu Kỷ Niệm • Những Ga Ngày Đẹp Nhất 3D',
+    subtitle: 'Đoàn tàu hơi nước chở ảnh hai bạn trên ô cửa, dừng ở từng ga cột mốc. Ga cuối đếm số ngày bên nhau rồi tàu bay lên trời vẽ trái tim',
+    badge: '🚂 Kỷ Niệm Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/anniversary/memory-train-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #060b1d 0%, #1e2f5c 50%, #6d1a33 100%)',
+    previewEmoji: '🚂',
+    features: ['3 ga cột mốc có ảnh & ngày riêng', 'Ga Hôm Nay tự đếm số ngày bên nhau', 'Tàu bay lên trời vẽ trái tim, tên hai bạn bằng hạt sáng'],
+    preset: {
+      occasion: 'Kỷ Niệm Yêu • Chuyến Tàu Kỷ Niệm',
+      theme: 'train'
+    }
+  },
+  {
+    id: 'anniversary_tiny_planet',
+    category: 'anniversary',
+    salesCount: 'Mới ra mắt',
+    title: 'Kỷ Niệm • Hành Tinh Nhỏ Của Hai Ta',
+    subtitle: 'Hai chú thỏ mang tên hai bạn sống trên hành tinh tí hon. Người nhận xoay hành tinh tìm nhau, gieo hạt mọc cây kỷ niệm, bắt sao băng, cù lét đám mây mưa thành cầu vồng',
+    badge: '🪐 Truyện Tương Tác',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/anniversary/tiny-planet-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #0d0b2a 0%, #2a2f6e 50%, #4fbf9a 100%)',
+    previewEmoji: '🪐',
+    features: ['5 chương truyện, người nhận tự tay chơi', 'Ảnh mọc thành cây kỷ niệm có chú thích', 'Tự đếm số ngày bên nhau từ ngày bắt đầu'],
+    preset: {
+      occasion: 'Kỷ Niệm Yêu • Hành Tinh Nhỏ',
+      theme: 'tiny-planet'
+    }
   }
 ];
 
@@ -423,6 +495,42 @@ const BIRTHDAY_TEMPLATES = [
     preset: {
       occasion: 'Happy Birthday • Chúc Mừng Sinh Nhật'
     }
+  },
+  {
+    id: 'birthday_carousel_3d',
+    category: 'birthday',
+    salesCount: 'Mới ra mắt',
+    title: 'Vòng Quay Ngựa Gỗ Sinh Nhật • Thổi Nến Thật 3D',
+    subtitle: 'Công viên đêm bật đèn, vòng quay ngựa gỗ chở ảnh của người nhận trên trống gương, tuổi mới thắp bằng bóng đèn. Thổi vào micro để tắt nến, pháo giấy và pháo hoa nổ tung',
+    badge: '🎠 Sinh Nhật Viral',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/birthday/birthday-carousel-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #1a0b33 0%, #c0267a 55%, #f59e0b 100%)',
+    previewEmoji: '🎠',
+    features: ['Thổi nến thật bằng micro', 'Tên trên diềm vòng quay • Tuổi bằng bóng đèn', '8 ảnh xoay trên trống gương • Pháo giấy & pháo hoa'],
+    preset: {
+      occasion: 'Sinh Nhật • Vòng Quay Ngựa Gỗ',
+      theme: 'carousel'
+    }
+  },
+  {
+    id: 'birthday_bear_bakery',
+    category: 'birthday',
+    salesCount: 'Mới ra mắt',
+    title: 'Tiệm Bánh Gấu Nhỏ • Làm Bánh Sinh Nhật 3D',
+    subtitle: 'Người nhận gọi gấu dậy, chọn vị, rót bột (rót quá là tràn!), gọi gấu ngủ quên dậy lấy bánh, phết kem, rắc cốm, cắm nến số tuổi rồi thổi nến. Gấu hắt xì bay bột trắng xóa',
+    badge: '🧸 Truyện Tương Tác',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/birthday/bear-bakery-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #2a1416 0%, #7a2e45 50%, #ff8fb1 100%)',
+    previewEmoji: '🧸',
+    features: ['5 chương làm bánh, người nhận tự tay làm', 'Nến số đúng tuổi, cờ ghép tên, ảnh cắm trên bánh', 'Hát Happy Birthday, thổi nến thật'],
+    preset: {
+      occasion: 'Sinh Nhật • Tiệm Bánh Gấu Nhỏ',
+      theme: 'bear-bakery'
+    }
   }
 ];
 
@@ -551,6 +659,42 @@ const VALENTINE_TEMPLATES = [
       theme: 'pink',
       melody: 'romance'
     }
+  },
+  {
+    id: 'valentine_love_lock_bridge',
+    category: 'valentine',
+    salesCount: 'Mới ra mắt',
+    title: 'Cây Cầu Khóa Tình Yêu • Ném Chìa Xuống Sông 3D',
+    subtitle: 'Cây cầu đêm phủ hàng nghìn ổ khóa, ổ khóa trái tim vàng tự khắc tên hai bạn. Bấm ném chìa xuống sông, mặt nước gợn sóng hình trái tim, đèn trời bay lên và pháo hoa nổ trên thành phố',
+    badge: '🔒 Valentine Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/valentine/love-lock-bridge-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #030614 0%, #5a1030 55%, #f2c35a 100%)',
+    previewEmoji: '🔒',
+    features: ['Ổ khóa vàng khắc tên & ngày của hai bạn', 'Ném chìa tạo gợn sóng trái tim phát sáng', 'Ảnh polaroid treo lan can • Đèn trời & pháo hoa'],
+    preset: {
+      occasion: 'Valentine • Cây Cầu Khóa Tình Yêu',
+      theme: 'lovelock'
+    }
+  },
+  {
+    id: 'valentine_penguin_date',
+    category: 'valentine',
+    salesCount: 'Mới ra mắt',
+    title: 'Buổi Hẹn Mini • Hai Chú Cánh Cụt 3D',
+    subtitle: 'Người nhận giúp chú cánh cụt lấy can đảm tặng viên sỏi, uống chung ly hai ống hút, che dù khi trời mưa, rồi chụp photobooth ra dải ảnh lưu về máy',
+    badge: '🐧 Truyện Tương Tác',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/valentine/penguin-date-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #1e1030 0%, #a04c86 55%, #ffa3b8 100%)',
+    previewEmoji: '🐧',
+    features: ['5 chương hẹn hò, người nhận tự tay chơi', 'Photobooth chụp 4 kiểu, lưu dải ảnh về máy', 'Quán cà phê & biển hiệu mang tên hai bạn'],
+    preset: {
+      occasion: 'Valentine • Buổi Hẹn Mini',
+      theme: 'penguin-date'
+    }
   }
 ];
 
@@ -654,6 +798,44 @@ const WOMEN_TEMPLATES = [
       occasionType: '8/3',
       theme: 'rose_silk'
     }
+  },
+  {
+    id: 'women_muse_gallery',
+    category: 'women',
+    salesCount: 'Mới ra mắt',
+    title: 'Triển Lãm Nàng Thơ • Kiệt Tác Mang Tên Nàng 3D',
+    subtitle: 'Phòng tranh hoàng gia về đêm, ảnh của nàng được vẽ lại thành tranh sơn dầu dưới đèn rọi, bảng đồng khắc lời khen. Cuối sảnh là kiệt tác phủ khăn nhung: bấm vén màn để đèn bật, hoa hồng rơi và tiếng vỗ tay vang lên',
+    badge: '🖼️ 8/3 • 20/10 Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/women/muse-gallery-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #1a0610 0%, #7a1028 55%, #d4a24c 100%)',
+    previewEmoji: '🖼️',
+    features: ['Ảnh hóa tranh sơn dầu có đèn rọi', 'Bảng đồng khắc 3 lời khen riêng', 'Vén màn kiệt tác • Hoa hồng rơi & vỗ tay'],
+    preset: {
+      occasion: '8/3 • Triển Lãm Nàng Thơ',
+      occasionType: '8/3',
+      theme: 'musegallery'
+    }
+  },
+  {
+    id: 'women_hedgehog_garden',
+    category: 'women',
+    salesCount: 'Mới ra mắt',
+    title: 'Khu Vườn Của Nàng • Chú Nhím Làm Vườn 3D',
+    subtitle: 'Khu vườn xám buồn ngủ quên, một quả bóng gai lăn vào rồi hóa ra chú nhím đội mũ rơm. Người nhận chạm nụ cho nhím tưới, mỗi bông nở ra một lời khen, bướm đậu làm nhím nhột cuộn tròn, rồi nhím ôm bó hoa to hơn người lạch bạch mang tặng',
+    badge: '🦔 Truyện Tương Tác',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/women/hedgehog-garden-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #22170f 0%, #c8553d 55%, #ffc496 100%)',
+    previewEmoji: '🦔',
+    features: ['5 bông hoa nở ra 5 lời khen tự viết', 'Vườn xám dần có màu khi hoa nở', 'Chọn ruy băng, gói bó hoa tặng nàng'],
+    preset: {
+      occasion: '8/3 • Khu Vườn Của Nàng',
+      occasionType: '8/3',
+      theme: 'hedgehog-garden'
+    }
   }
 ];
 
@@ -679,6 +861,42 @@ const MENSDAY_TEMPLATES = [
     preset: {
       occasion: 'Quốc Tế Nam Giới 19/11 • Cánh Cửa Kỷ Niệm',
       theme: 'storybook_midnight'
+    }
+  },
+  {
+    id: 'mensday_award_night',
+    category: 'mensday',
+    salesCount: 'Mới ra mắt',
+    title: 'Lễ Trao Cúp • Người Đàn Ông Của Năm 3D',
+    subtitle: 'Đi thảm đỏ giữa ánh flash, bước vào hội trường lễ trao giải với màn LED khổng lồ chiếu đề cử và bảng chỉ số vui tự đặt. Mở phong bì trong tiếng trống dồn, cúp vàng khắc tên trồi lên giữa pháo giấy và pháo hoa sân khấu',
+    badge: '🏆 19/11 Mới',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/mensday/award-night-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #05080f 0%, #1e3a8a 55%, #f5c542 100%)',
+    previewEmoji: '🏆',
+    features: ['Cúp vàng 3D khắc tên người nhận', 'Bảng chỉ số vui tự đặt trên màn LED', 'Mở phong bì • Trống dồn, pháo giấy & vỗ tay'],
+    preset: {
+      occasion: 'Quốc Tế Nam Giới 19/11 • Lễ Trao Cúp',
+      theme: 'award_night'
+    }
+  },
+  {
+    id: 'mensday_super_hero',
+    category: 'mensday',
+    salesCount: 'Mới ra mắt',
+    title: 'Siêu Anh Hùng Nhà Mình • Truyện Tranh 19/11 3D',
+    subtitle: 'Truyện tranh 3D có gương mặt thật của người nhận: thay bóng đèn trên ghế rung rinh, gồng mở nắp lọ dưa, hét toáng vì con gián rồi dũng cảm úp cốc, xách năm túi đồ một chuyến kèm cả mèo. Cuối truyện được trao áo choàng và huy chương 19/11',
+    badge: '🦸 Truyện Tương Tác',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/mensday/super-hero-home-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #0b1430 0%, #1d3557 50%, #e63946 100%)',
+    previewEmoji: '🦸',
+    features: ['Ảnh thật làm gương mặt siêu anh hùng', '5 nhiệm vụ việc nhà vui nhộn, người nhận tự chơi', 'Áo choàng in chữ cái tên, huy chương 19/11'],
+    preset: {
+      occasion: 'Quốc Tế Nam Giới 19/11 • Siêu Anh Hùng Nhà Mình',
+      theme: 'super_hero_home'
     }
   }
 ];
@@ -792,6 +1010,42 @@ const HOLIDAY_TEMPLATES = [
     preset: {
       occasion: 'Merry Christmas',
       theme: 'warm_gold'
+    }
+  },
+  {
+    id: 'christmas_house_tour',
+    category: 'holiday',
+    salesCount: 'Mới ra mắt',
+    title: 'Ghé Thăm Nhà Giáng Sinh • Yêu Tinh Dẫn Đường',
+    subtitle: 'Một chú yêu tinh cầm đèn lồng gõ cửa, dẫn người ấy vào ngôi nhà gỗ ấm áp: cây thông bừng sáng, lò sưởi rực lửa, chiếc tất thêu tên và lá thư chờ sẵn trên bàn',
+    badge: '🏡 Tour Noel 3D',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/holiday/christmas-house-tour/index.html',
+    previewGradient: 'linear-gradient(135deg, #2c100c 0%, #6b1414 50%, #0f2942 100%)',
+    previewEmoji: '🏡',
+    features: ['Tour 3D như phim: gõ cửa, thắp cây thông, đốt lò sưởi', 'Tên thêu trên tất & kết từ hạt sáng • 3 ảnh trên lò sưởi', '4 chất liệu tường • Lá thư tay • Nhạc hộp Noel'],
+    preset: {
+      occasion: 'Merry Christmas',
+      theme: 'knit'
+    }
+  },
+  {
+    id: 'holiday_goat_tet',
+    category: 'holiday',
+    salesCount: 'Mới ra mắt',
+    title: 'Dê Con Về Nhà Ăn Tết • Xuân Đinh Mùi 2027 3D',
+    subtitle: 'Chiều 30 Tết, bé dê đeo ba lô về nhà: người nhận gõ cửa, thắp đèn lồng, cùng gói bánh chưng (dê còn ăn vụng đỗ), hái 3 bao lộc mai ra 3 lời chúc, mở bao lì xì bí mật rồi đếm ngược giao thừa, pháo hoa xếp thành tên người nhận',
+    badge: '🐐 Truyện Tương Tác',
+    price: 39000,
+    oldPrice: 69000,
+    engineUrl: 'templates/holiday/goat-tet-home-3d/index.html',
+    previewGradient: 'linear-gradient(135deg, #1a0505 0%, #c1121f 55%, #ffd36e 100%)',
+    previewEmoji: '🐐',
+    features: ['Pháo hoa giao thừa xếp thành tên người nhận', 'Câu đối có tên, 3 lộc mai là 3 lời chúc riêng', 'Gói bánh chưng, mở lì xì có quà bạn tự đặt'],
+    preset: {
+      occasion: 'Tết Đinh Mùi 2027 • Dê Con Về Nhà Ăn Tết',
+      theme: 'goat_tet_home'
     }
   }
 ];

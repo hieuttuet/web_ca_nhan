@@ -71,7 +71,21 @@
     reindeer_sleigh_magic: 35000,
     spring_blossom_3d: 50000,
     red_envelope_3d: 39000,
-    snow_globe_magic: 39000
+    snow_globe_magic: 39000,
+    christmas_house_tour: 39000,
+    confess_cinema_proposal: 29000,
+    anniversary_memory_train: 39000,
+    birthday_carousel_3d: 39000,
+    valentine_love_lock_bridge: 39000,
+    women_muse_gallery: 39000,
+    mensday_award_night: 39000,
+    confess_cat_courier: 29000,
+    anniversary_tiny_planet: 39000,
+    birthday_bear_bakery: 39000,
+    valentine_penguin_date: 39000,
+    women_hedgehog_garden: 39000,
+    mensday_super_hero: 39000,
+    holiday_goat_tet: 39000
   };
 
   const PLANS = [

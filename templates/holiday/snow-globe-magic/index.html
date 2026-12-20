@@ -452,6 +452,37 @@
           });
         }
 
+        // Pháo hoa: tiếng "bụp" trầm + tiếng lách tách nhỏ, âm lượng nhẹ để không át nhạc
+        playFireworkPop() {
+          if (!this.enabled) return;
+          this.ensureCtx();
+          const now = this.ctx.currentTime;
+          const thump = this.ctx.createOscillator();
+          const tg = this.ctx.createGain();
+          thump.type = 'sine';
+          thump.frequency.setValueAtTime(150, now);
+          thump.frequency.exponentialRampToValueAtTime(48, now + 0.25);
+          tg.gain.setValueAtTime(0.22, now);
+          tg.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          thump.connect(tg);
+          tg.connect(this.masterGain);
+          thump.start(now);
+          thump.stop(now + 0.32);
+          for (let i = 0; i < 7; i++) {
+            const t = now + 0.12 + Math.random() * 0.5;
+            const o = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            o.type = 'square';
+            o.frequency.setValueAtTime(2600 + Math.random() * 2400, t);
+            g.gain.setValueAtTime(0.018, t);
+            g.gain.exponentialRampToValueAtTime(0.0005, t + 0.05);
+            o.connect(g);
+            g.connect(this.masterGain);
+            o.start(t);
+            o.stop(t + 0.06);
+          }
+        }
+
         startChristmasLofi() {
           if (this.lofiTimer) return;
           // Warm lo-fi progression: "We Wish You a Merry Christmas" gentle music-box / Rhodes chords
@@ -1898,6 +1929,158 @@
         fwGeo.attributes.position.needsUpdate = true;
       }
 
+      // Pháo hoa trong lòng quả cầu: toạ độ local của snowGlobeGroup (tự co giãn theo mobile/desktop)
+      // Mỗi quả: pháo bay lên từ mặt tuyết để lại vệt sáng → nổ thành chùm nhiều màu, rơi nhẹ rồi tắt dần
+      const IFW_MAX = 1400;
+      const IFW_COLORS = [0xfde047, 0xf43f5e, 0x38bdf8, 0x4ade80, 0xe879f9, 0xfb923c, 0xffffff];
+      const ifwPos = new Float32Array(IFW_MAX * 3);
+      const ifwCol = new Float32Array(IFW_MAX * 3);
+      const ifwAlpha = new Float32Array(IFW_MAX);
+      const ifwVel = new Float32Array(IFW_MAX * 3);
+      const ifwLife = new Float32Array(IFW_MAX);
+      const ifwMaxLife = new Float32Array(IFW_MAX);
+      const ifwGeo = new THREE.BufferGeometry();
+      ifwGeo.setAttribute('position', new THREE.BufferAttribute(ifwPos, 3));
+      ifwGeo.setAttribute('aColor', new THREE.BufferAttribute(ifwCol, 3));
+      ifwGeo.setAttribute('aAlpha', new THREE.BufferAttribute(ifwAlpha, 1));
+      // Mờ dần bằng alpha từng hạt (không làm tối màu): canvas trong suốt nên hạt tối màu sẽ hiện thành chấm đen
+      const ifwMat = new THREE.ShaderMaterial({
+        uniforms: {
+          map: { value: createSnowSpriteTexture() },
+          uSize: { value: 0.075 },
+          uScale: { value: 400 }
+        },
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexShader: `
+          attribute vec3 aColor;
+          attribute float aAlpha;
+          uniform float uSize;
+          uniform float uScale;
+          varying vec3 vColor;
+          varying float vAlpha;
+          void main() {
+            vColor = aColor;
+            vAlpha = aAlpha;
+            vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+            gl_PointSize = uSize * uScale / -mvPos.z;
+            gl_Position = projectionMatrix * mvPos;
+          }
+        `,
+        fragmentShader: `
+          uniform sampler2D map;
+          varying vec3 vColor;
+          varying float vAlpha;
+          void main() {
+            vec4 tex = texture2D(map, gl_PointCoord);
+            gl_FragColor = vec4(vColor * tex.rgb, tex.a * vAlpha);
+          }
+        `
+      });
+      const ifwPoints = new THREE.Points(ifwGeo, ifwMat);
+      ifwPoints.frustumCulled = false;
+      snowGlobeGroup.add(ifwPoints);
+      let ifwCursor = 0;
+      const ifwRockets = [];
+      const ifwQueue = [];
+      const ifwTmpColor = new THREE.Color();
+
+      function spawnIfwParticle(x, y, z, vx, vy, vz, life, color) {
+        const i = ifwCursor;
+        ifwCursor = (ifwCursor + 1) % IFW_MAX;
+        ifwPos[i * 3] = x; ifwPos[i * 3 + 1] = y; ifwPos[i * 3 + 2] = z;
+        ifwVel[i * 3] = vx; ifwVel[i * 3 + 1] = vy; ifwVel[i * 3 + 2] = vz;
+        ifwLife[i] = life;
+        ifwMaxLife[i] = life;
+        ifwCol[i * 3] = color.r; ifwCol[i * 3 + 1] = color.g; ifwCol[i * 3 + 2] = color.b;
+      }
+
+      function explodeInnerFirework(c, colorHex) {
+        const main = ifwTmpColor.setHex(colorHex).clone();
+        const accent = new THREE.Color(IFW_COLORS[Math.floor(Math.random() * IFW_COLORS.length)]);
+        const count = 130;
+        for (let k = 0; k < count; k++) {
+          const th = Math.random() * Math.PI * 2;
+          const ph = Math.acos(2 * Math.random() - 1);
+          const spd = 0.55 + Math.random() * 0.35;
+          spawnIfwParticle(
+            c.x, c.y, c.z,
+            spd * Math.sin(ph) * Math.cos(th), spd * Math.cos(ph), spd * Math.sin(ph) * Math.sin(th),
+            1.3 + Math.random() * 0.7,
+            k % 5 === 0 ? accent : main
+          );
+        }
+        audio.playFireworkPop();
+      }
+
+      // from/to: Vector3 local; dur: thời gian bay (giây)
+      function launchInnerRocket(to, colorHex, dur = 0.55) {
+        const from = new THREE.Vector3(to.x * 0.55, -0.72, to.z * 0.55);
+        ifwRockets.push({ from, to: to.clone(), t: 0, dur, color: colorHex });
+      }
+
+      // Điểm nổ ngẫu nhiên trên "bầu trời" trong cầu, phía trên ngôi làng và nằm trong tầm nhìn camera
+      function randomInnerSkyPoint() {
+        // Màn dọc hẹp ngang: gom điểm nổ vào giữa
+        const spreadX = snowGlobeGroup.scale.x < 0.8 ? 0.8 : 1.5;
+        return new THREE.Vector3(
+          (Math.random() - 0.5) * spreadX,
+          0.55 + Math.random() * 0.55,
+          -0.55 - Math.random() * 0.55
+        );
+      }
+
+      function startInnerFireworkShow() {
+        ifwQueue.length = 0;
+        const now = clock.elapsedTime;
+        [0.9, 1.6, 2.1, 2.8, 3.2, 3.6, 4.5, 4.55, 4.6].forEach((at, idx) => {
+          ifwQueue.push({ at: now + at, color: IFW_COLORS[idx % IFW_COLORS.length] });
+        });
+      }
+
+      function updateInnerFireworks(dt, t) {
+        while (ifwQueue.length && ifwQueue[0].at <= t) {
+          launchInnerRocket(randomInnerSkyPoint(), ifwQueue.shift().color);
+        }
+        for (let r = ifwRockets.length - 1; r >= 0; r--) {
+          const rk = ifwRockets[r];
+          rk.t += dt / rk.dur;
+          const e = 1 - Math.pow(1 - Math.min(rk.t, 1), 2);
+          const x = THREE.MathUtils.lerp(rk.from.x, rk.to.x, e);
+          const y = THREE.MathUtils.lerp(rk.from.y, rk.to.y, e);
+          const z = THREE.MathUtils.lerp(rk.from.z, rk.to.z, e);
+          // Vệt sáng của pháo đang bay
+          spawnIfwParticle(x, y, z, (Math.random() - 0.5) * 0.05, -0.08, (Math.random() - 0.5) * 0.05, 0.35, ifwTmpColor.setHex(0xfef3c7));
+          if (rk.t >= 1) {
+            explodeInnerFirework(rk.to, rk.color);
+            ifwRockets.splice(r, 1);
+          }
+        }
+
+        const drag = Math.exp(-dt * 1.6);
+        for (let i = 0; i < IFW_MAX; i++) {
+          if (ifwLife[i] <= 0) continue;
+          const ix = i * 3;
+          ifwLife[i] -= dt;
+          ifwVel[ix] *= drag;
+          ifwVel[ix + 1] = ifwVel[ix + 1] * drag - 0.45 * dt;
+          ifwVel[ix + 2] *= drag;
+          ifwPos[ix] += ifwVel[ix] * dt;
+          ifwPos[ix + 1] += ifwVel[ix + 1] * dt;
+          ifwPos[ix + 2] += ifwVel[ix + 2] * dt;
+          // Hạt chạm thành kính thì tắt
+          if (Math.hypot(ifwPos[ix], ifwPos[ix + 1] - 0.05, ifwPos[ix + 2]) > 1.95) ifwLife[i] = 0;
+          // Mờ dần theo tuổi thọ, nhấp nháy nhẹ cuối đời
+          const k = Math.max(0, ifwLife[i] / ifwMaxLife[i]);
+          ifwAlpha[i] = k * (k < 0.35 ? 0.6 + 0.4 * Math.sin(t * 40 + i) : 1);
+        }
+        ifwMat.uniforms.uScale.value = renderer.domElement.height / 2;
+        ifwGeo.attributes.position.needsUpdate = true;
+        ifwGeo.attributes.aColor.needsUpdate = true;
+        ifwGeo.attributes.aAlpha.needsUpdate = true;
+      }
+
       // Idea 4B: Candle Wish Orb flying from left candle into globe
       const wishOrb = new THREE.Sprite(
         new THREE.SpriteMaterial({
@@ -2774,15 +2957,26 @@
       function setInsideGlobe(on) {
         insideGlobe = on;
         if (on && photoZoomMode) setPhotoZoom(false);
-        // Trong cầu: camera cao, nhìn chếch xuống cả ngôi làng
-        targetCamZ = on ? 1.0 : 8.6;
+        // Trong cầu: camera ngang tầm ngôi làng, ngẩng nhìn bầu trời pháo hoa
+        // Dừng ở mép trong lớp kính để thấy cả ngôi làng lẫn bầu trời pháo hoa (cầu nhỏ hơn trên màn dọc)
+        targetCamZ = on ? (snowGlobeGroup.scale.x < 0.8 ? 1.25 : 1.75) : 8.6;
         targetOrbitX = 0;
         if (on) camFocusTarget.set(0, 0.6, -0.8);
         else camFocusTarget.copy(CAM_FOCUS_HOME);
         document.getElementById('btn-enter-globe').textContent = on ? '↩ Ra Ngoài' : '🔭 Vào Cầu';
         // Hộp quà ở ngoài cầu: chỉ nhắc mở quà khi đã ra ngoài
         document.getElementById('gift-tap-banner').classList.toggle('hidden', on || !giftReady || globePhase !== 'revealed');
-        if (on) showMagicHint('✨ Chạm lên bầu trời trong cầu để bắn pháo hoa', 4000);
+        if (on) {
+          // Camera bay tới nơi thì màn pháo hoa bắt đầu, xong màn mới nhắc chạm để bắn thêm
+          audio.tryAutoStart();
+          startInnerFireworkShow();
+          vibrate([20, 30, 20]);
+          setTimeout(() => {
+            if (insideGlobe) showMagicHint('✨ Chạm lên bầu trời để bắn thêm pháo hoa', 4000);
+          }, 5600);
+        } else {
+          ifwQueue.length = 0;
+        }
       }
       document.getElementById('btn-enter-globe').addEventListener('click', () => setInsideGlobe(!insideGlobe));
 
@@ -2846,8 +3040,11 @@
           }
 
           if (insideGlobe) {
-            launchMagicCelebration([raycaster.ray.at(1.6, new THREE.Vector3())], 0.45);
-            audio.playMagicChime();
+            // Bắn pháo về hướng vừa chạm, giữ điểm nổ trong lòng kính
+            const tapLocal = snowGlobeGroup.worldToLocal(raycaster.ray.at(2.2, new THREE.Vector3()));
+            tapLocal.y = THREE.MathUtils.clamp(tapLocal.y, 0.2, 1.3);
+            if (tapLocal.length() > 1.5) tapLocal.setLength(1.5);
+            launchInnerRocket(tapLocal, IFW_COLORS[Math.floor(Math.random() * IFW_COLORS.length)], 0.4);
             return;
           }
 
@@ -2973,10 +3170,11 @@
         orbitRotY += (targetOrbitY - orbitRotY) * 0.1;
         orbitRotX += (targetOrbitX - orbitRotX) * 0.1;
         camDolly += (camDollyTarget - camDolly) * Math.min(1, dt * camDollyRate);
-        camera.position.z += (targetCamZ + camDolly - camera.position.z) * 0.1;
+        // Trong cầu: bỏ qua dolly của màn kể chuyện, bay vào chậm hơn cho ra cảnh "lướt qua lớp kính"
+        camera.position.z += (targetCamZ + (insideGlobe ? 0 : camDolly) - camera.position.z) * (insideGlobe ? 0.035 : 0.1);
         camFocus.lerp(camFocusTarget, Math.min(1, dt * 3.2));
         camera.position.x += (camFocus.x * 0.45 - camera.position.x) * 0.08;
-        camera.position.y += ((insideGlobe ? 1.35 : 0.85) + camDolly * 0.18 + (camFocus.y - 0.15) * 0.3 - camera.position.y) * 0.08;
+        camera.position.y += ((insideGlobe ? 0.95 : 0.85) + (insideGlobe ? 0 : camDolly) * 0.18 + (camFocus.y - 0.15) * 0.3 - camera.position.y) * 0.08;
         camera.lookAt(camFocus);
         // Góc nhìn rộng hơn và hạt tuyết nhỏ lại khi ở trong cầu
         snowMat.size += ((insideGlobe ? 0.02 : 0.056) - snowMat.size) * 0.08;
@@ -3025,6 +3223,8 @@
         } else {
           spiralPoints.material.opacity = 0;
         }
+
+        updateInnerFireworks(dt, t);
 
         if (fwLife > 0) {
           fwLife = Math.max(0, fwLife - dt * 0.65);
@@ -3091,7 +3291,8 @@
           giftReady = true;
           camDollyTarget = 0;
           setStoryStep(3);
-          document.getElementById('gift-tap-banner').classList.remove('hidden');
+          // Hộp quà ở ngoài cầu: đang ở trong thì để setInsideGlobe(false) bật lại nhắc mở quà
+          if (!insideGlobe) document.getElementById('gift-tap-banner').classList.remove('hidden');
         } else if (globePhase === 'opening_gift') {
           updateGiftOpeningSequence(phaseTimer, t);
         }

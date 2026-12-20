@@ -1,0 +1,2439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dê Con Về Nhà Ăn Tết 🐐🧧 Xuân 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  <script src="../../../templates-catalog.js"></script>
+  <script src="../../../shared/payment-qr-kit.js"></script>
+  <script src="../../../shared/audio-policy-kit.js"></script>
+  <script src="../../../shared/sample-photo-kit.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+  <div class="scene-vignette" aria-hidden="true"></div>
+
+  <!-- TOP HUD -->
+  <div class="top-hud">
+    <div class="top-hud-group">
+      <a href="../../../index.html" class="hud-btn creator-only"><span>←</span><span>Trang chủ</span></a>
+    </div>
+    <div class="top-hud-group">
+      <button type="button" id="btn-skip" class="hud-btn" aria-label="Tới đoạn cuối"><span>⏭</span><span>Giao Thừa</span></button>
+      <button type="button" id="btn-replay" class="hud-btn" aria-label="Xem lại từ đầu"><span>🔄</span><span>Xem Lại</span></button>
+      <button type="button" id="btn-audio" class="hud-btn" aria-label="Bật tắt âm thanh"><span id="audio-icon">🔊</span><span>Âm Thanh</span></button>
+    </div>
+  </div>
+
+  <div id="chapter-dots" class="chapter-dots hidden" aria-hidden="true"></div>
+  <div id="chapter-card" class="chapter-card" aria-live="polite"><small id="chapter-no">CHƯƠNG 1</small><b id="chapter-name"></b></div>
+  <div id="hint-pill" class="hint-pill hidden"></div>
+  <div id="heart-counter" class="heart-counter hidden">0/3</div>
+  <div id="emote" class="emote hidden"></div>
+  <div id="praise-layer" aria-live="polite"></div>
+  <div id="countdown-layer"></div>
+
+  <div id="dialog" class="dialog hidden" role="button" tabindex="0">
+    <div id="dialog-avatar" class="dialog-avatar">🐐</div>
+    <div class="dialog-body">
+      <div id="dialog-name" class="dialog-name">DÊ CON</div>
+      <div id="dialog-text" class="dialog-text"></div>
+    </div>
+    <span id="dialog-next" class="dialog-next hidden">▼</span>
+  </div>
+  <div id="choice-row" class="choice-row hidden"></div>
+
+  <div id="finale-title" class="finale-title hidden" aria-live="polite">
+    <div id="finale-kicker" class="finale-kicker"></div>
+    <div id="finale-from" class="finale-from"></div>
+  </div>
+
+  <!-- BOTTOM DOCK -->
+  <div class="bottom-dock">
+    <div class="dock-btn-row">
+      <button type="button" id="btn-open-letter" class="btn-secondary-dock">💌 Tâm Thư</button>
+      <button type="button" id="btn-open-customize" class="btn-secondary-dock creator-only">🎨 Tùy Chỉnh</button>
+      <button type="button" id="btn-open-creator" class="btn-primary-dock creator-only">
+        ✨ Tạo Thiệp Riêng <span class="dock-price-badge" data-price-badge="holiday_goat_tet">39k</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MÀN MỞ ĐẦU -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="intro-inner">
+      <div class="intro-paw" aria-hidden="true">🐐</div>
+      <p class="intro-kicker">Xuân Đinh Mùi 2027, có một bé dê đang về nhà với</p>
+      <div id="intro-name" class="intro-name">Bạn</div>
+      <p id="intro-from" class="intro-from">để cùng ăn Tết</p>
+      <button type="button" id="btn-intro-start" class="intro-btn" disabled>⏳ Đang chuẩn bị…</button>
+      <p class="intro-tip">🔊 Bật âm thanh để nghe nhạc xuân</p>
+    </div>
+  </div>
+
+  <!-- PHONG BÌ -->
+  <div id="modal-envelope" class="modal-backdrop hidden">
+    <div id="envelope-wrap" class="envelope-wrap" role="button" tabindex="0">
+      <div class="envelope">
+        <div class="envelope-seal">🧧</div>
+        <div id="envelope-to" class="envelope-to">Gửi Bạn</div>
+      </div>
+      <div class="envelope-tip">👆 Chạm để mở thư</div>
+    </div>
+  </div>
+
+  <!-- TÂM THƯ -->
+  <div id="modal-letter" class="modal-backdrop hidden">
+    <div class="letter-stage">
+      <div class="letter-paper">
+        <div class="letter-seal" aria-hidden="true">🐐</div>
+        <button type="button" class="modal-close-corner letter-close" id="btn-close-letter" aria-label="Đóng">✕</button>
+        <div class="letter-kicker" id="letter-kicker">Thư chúc Tết Đinh Mùi 2027</div>
+        <div id="letter-heading" class="letter-heading">Gửi Bạn</div>
+        <div class="polaroid">
+          <img id="letter-photo-img" src="" alt="Ảnh kỷ niệm" />
+          <div class="polaroid-caption" id="letter-photo-caption">♡</div>
+        </div>
+        <div id="letter-photo-nav" class="gift-photo-nav">
+          <button type="button" id="btn-letter-prev" class="gift-photo-arrow" aria-label="Ảnh trước" title="Ảnh trước">‹</button>
+          <span id="letter-photo-counter">Ảnh 1 / 1</span>
+          <button type="button" id="btn-letter-next" class="gift-photo-arrow" aria-label="Ảnh sau" title="Ảnh sau">›</button>
+        </div>
+        <div id="letter-wish" class="letter-wish"></div>
+        <div id="letter-sign" class="letter-sign">Thương, ♡</div>
+        <button type="button" id="btn-letter-ask" class="btn-primary-dock letter-next-btn hidden">🎆 Đón giao thừa ›</button>
+      </div>
+      <button type="button" class="btn-secondary-dock letter-back-btn" id="btn-letter-back">🏮 Quay lại</button>
+      <a id="gift-remake-cta" class="gift-remake-cta hidden" href="index.html?create=1">
+        🐐 Bạn cũng muốn gửi lời chúc Tết? Tạo của riêng bạn →
+      </a>
+    </div>
+  </div>
+
+  <!-- STUDIO TÙY CHỈNH -->
+  <div id="modal-creator" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button type="button" class="modal-close-corner" id="btn-close-creator" aria-label="Đóng">✕</button>
+      <h3 class="modal-title">🐐 Dê Con Về Nhà Ăn Tết</h3>
+      <p class="modal-subtitle">3 lộc trên cây mai là 3 lời chúc của bạn. Ảnh 1–2 treo trong cửa sổ, tất cả ảnh nằm trong thư.</p>
+
+      <div class="form-group">
+        <label class="form-label">Gửi tới</label>
+        <div class="chip-row" id="preset-chips">
+          <button type="button" class="chip-btn" data-preset="family">🏠 Gia đình</button>
+          <button type="button" class="chip-btn" data-preset="lover">💕 Người thương</button>
+          <button type="button" class="chip-btn" data-preset="friend">🎉 Bạn bè</button>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="input-receiver">Tên người nhận</label>
+          <input id="input-receiver" class="form-input" type="text" maxlength="14" placeholder="VD: Bảo Anh" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="input-sender">Tên người gửi</label>
+          <input id="input-sender" class="form-input" type="text" maxlength="18" placeholder="VD: Gia Huy" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">3 lời chúc trên cây mai</label>
+        <input id="input-w1" class="form-input" type="text" maxlength="26" />
+        <input id="input-w2" class="form-input" type="text" maxlength="26" style="margin-top:8px;" />
+        <input id="input-w3" class="form-input" type="text" maxlength="26" style="margin-top:8px;" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-gift">Quà trong bao lì xì</label>
+        <input id="input-gift" class="form-input" type="text" maxlength="40" placeholder="VD: Một chầu lẩu do mình bao" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-wish">Tâm thư</label>
+        <textarea rows="5" id="input-wish" class="form-textarea" maxlength="600" placeholder="Viết lời chúc…"></textarea>
+      </div>
+
+      <div class="form-group" id="photo-group">
+        <label class="form-label" for="input-photos">Ảnh <span id="photo-count-label">(0/5 ảnh riêng)</span></label>
+        <input id="input-photos" type="file" accept="image/*" multiple style="display:none;" />
+        <label for="input-photos" class="vn-file-picker">
+          <span class="vn-file-btn-pill">📸 Tải Ảnh Lên</span>
+          <span class="vn-file-status" data-for="input-photos">Tối đa 5 ảnh</span>
+        </label>
+        <div id="photo-preview-grid" class="photo-preview-grid"></div>
+        <p id="photo-note" class="form-note"></p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="btn-preview-creator" class="btn-secondary-dock">👁️ Áp Dụng &amp; Xem Thử</button>
+        <button type="button" id="btn-create-order" class="btn-primary-dock">✨ Tạo Link &amp; QR</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // 1. TRẠNG THÁI & NỘI DUNG
+      // =========================================================================
+      const DEFAULT_WISHES = ['An khang thịnh vượng', 'Vạn sự như ý', 'Cười nhiều hơn năm cũ'];
+      const PRESETS = {
+        family: {
+          gift: 'Một cái ôm thật chặt từ {{sender}}',
+          letter: 'Gửi {{receiver}},\nTết này Dê Con thay {{sender}} về nhà sớm, gói bánh chưng, treo đèn lồng và hái lộc đầu xuân. Chúc cả nhà mình năm Đinh Mùi 2027 thật mạnh khỏe, bình an, sum vầy và lúc nào cũng rộn tiếng cười. 🧧'
+        },
+        lover: {
+          gift: 'Một buổi hẹn đầu năm do {{sender}} bao',
+          letter: 'Gửi {{receiver}},\nNăm mới rồi, {{sender}} chỉ mong một điều: năm nay vẫn được đón giao thừa cùng {{receiver}}. Chúc {{receiver}} năm Đinh Mùi rạng rỡ, bình an, làm gì cũng thuận và luôn được thương thật nhiều. 💕'
+        },
+        friend: {
+          gift: 'Một chầu lẩu do {{sender}} bao',
+          letter: 'Gửi {{receiver}},\nNăm cũ qua rồi, cảm ơn vì đã cùng {{sender}} đi qua bao nhiêu chuyện vui buồn. Chúc {{receiver}} năm Đinh Mùi 2027 tiền vào như nước, deadline tự xong, ăn mãi không mập và vui hết nấc! 🎉'
+        }
+      };
+      const appState = {
+        templateId: 'holiday_goat_tet',
+        sender: 'Gia Huy',
+        receiver: 'Bảo Anh',
+        rel: 'family',
+        wishes: DEFAULT_WISHES.slice(),
+        gift: PRESETS.family.gift,
+        wish: PRESETS.family.letter,
+        photos: [],
+        isViewerMode: false
+      };
+      const MAX_PHOTOS = 5;
+
+      const params = new URLSearchParams(window.location.search);
+      const IS_PREVIEW = params.get('preview') === '1';
+      const AUTO = IS_PREVIEW;
+      const $ = (id) => document.getElementById(id);
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+      const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+      function fillTokens(text) {
+        const r = appState.receiver || 'bạn';
+        const s = appState.sender || 'mình';
+        return String(text || '').split('{{receiver}}').join(r).split('{{sender}}').join(s);
+      }
+      function getDisplayPhotos() {
+        if (appState.photos.length > 0) return appState.photos.map((p) => (typeof p === 'string' ? p : p.url));
+        return window.SamplePhotoKit ? SamplePhotoKit.list('couple', 5) : [];
+      }
+      const wishOf = (i) => appState.wishes[i] || DEFAULT_WISHES[i];
+
+      // =========================================================================
+      // 2. ÂM THANH: nhạc xuân ngũ cung, tiếng dê, pháo hoa
+      // =========================================================================
+      class TetAudio {
+        constructor() {
+          this.ctx = null;
+          this.master = null;
+          this.enabled = true;
+          this.musicTimer = null;
+          this.step = 0;
+        }
+        ensure() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return false;
+            this.ctx = new AC();
+            this.master = this.ctx.createGain();
+            this.master.gain.value = this.enabled ? 0.8 : 0;
+            this.master.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          return true;
+        }
+        setEnabled(on) {
+          this.enabled = on;
+          if (this.ensure()) {
+            const now = this.ctx.currentTime;
+            this.master.gain.cancelScheduledValues(now);
+            this.master.gain.linearRampToValueAtTime(on ? 0.8 : 0, now + 0.25);
+          }
+          $('audio-icon').textContent = on ? '🔊' : '🔇';
+        }
+        tone(freq, dur, type, gain, when = 0, attack = 0.01, freqEnd) {
+          if (!this.ensure()) return;
+          const t = this.ctx.currentTime + when;
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(freq, t);
+          if (freqEnd) o.frequency.exponentialRampToValueAtTime(freqEnd, t + dur);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(gain, t + attack);
+          g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+          o.connect(g);
+          g.connect(this.master);
+          o.start(t);
+          o.stop(t + dur + 0.05);
+        }
+        noise(dur, freq, type, gain, when = 0, q = 1) {
+          if (!this.ensure()) return;
+          const t = this.ctx.currentTime + when;
+          const len = Math.floor(this.ctx.sampleRate * (dur + 0.05));
+          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+          const src = this.ctx.createBufferSource();
+          src.buffer = buf;
+          const f = this.ctx.createBiquadFilter();
+          f.type = type;
+          f.frequency.value = freq;
+          f.Q.value = q;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(gain, t);
+          g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+          src.connect(f);
+          f.connect(g);
+          g.connect(this.master);
+          src.start(t);
+        }
+        // tiếng dê "be be"
+        baa(p = 1) {
+          if (!this.ensure()) return;
+          const t = this.ctx.currentTime;
+          const o = this.ctx.createOscillator();
+          const lfo = this.ctx.createOscillator();
+          const lg = this.ctx.createGain();
+          const g = this.ctx.createGain();
+          o.type = 'sawtooth';
+          o.frequency.value = 520 * p;
+          lfo.frequency.value = 18;
+          lg.gain.value = 40 * p;
+          lfo.connect(lg);
+          lg.connect(o.frequency);
+          const f = this.ctx.createBiquadFilter();
+          f.type = 'bandpass';
+          f.frequency.value = 1400;
+          f.Q.value = 1.2;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.14, t + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+          o.connect(f);
+          f.connect(g);
+          g.connect(this.master);
+          o.start(t);
+          lfo.start(t);
+          o.stop(t + 0.55);
+          lfo.stop(t + 0.55);
+        }
+        knock() { this.tone(160, 0.12, 'sine', 0.35, 0, 0.003, 90); this.noise(0.06, 900, 'lowpass', 0.25); }
+        creak() { this.tone(220, 0.7, 'sawtooth', 0.03, 0, 0.05, 160); }
+        pop() { this.tone(500, 0.12, 'sine', 0.2, 0, 0.005, 1200); }
+        whoosh() { this.noise(0.4, 1200, 'bandpass', 0.22, 0, 0.6); }
+        ting(i = 0) {
+          const base = [1319, 1568, 1760, 2093][i % 4];
+          this.tone(base, 0.6, 'sine', 0.15);
+          this.tone(base * 1.5, 0.4, 'sine', 0.05, 0.05);
+        }
+        coins() { for (let i = 0; i < 7; i++) this.tone(2400 + Math.random() * 1600, 0.15, 'square', 0.03, i * 0.06, 0.003); }
+        drum(when = 0) { this.tone(110, 0.3, 'sine', 0.35, when, 0.003, 55); }
+        gong() { this.tone(196, 2.4, 'sine', 0.2, 0, 0.005, 180); this.tone(294, 2, 'sine', 0.08, 0, 0.005); this.noise(1.2, 3000, 'bandpass', 0.05); }
+        launch() { this.tone(400, 0.8, 'sine', 0.05, 0, 0.05, 1800); this.noise(0.6, 3000, 'highpass', 0.05); }
+        boom() {
+          this.tone(80, 0.9, 'sine', 0.4, 0, 0.003, 35);
+          this.noise(1.3, 900, 'lowpass', 0.35);
+          this.noise(1.6, 5000, 'highpass', 0.05, 0.15);
+        }
+        startMusic() {
+          if (this.musicTimer || !this.ensure()) return;
+          // nhạc xuân ngũ cung Đô: C D E G A
+          const MEL = [72, 74, 76, 79, 81, 79, 76, 74, 76, 79, 81, 84, 81, 79, 76, 0, 79, 76, 74, 72, 74, 76, 74, 72, 69, 72, 74, 76, 74, 72, 0, 0];
+          const BASS = [48, 43, 45, 43];
+          const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
+          this.step = 0;
+          this.musicTimer = setInterval(() => {
+            const s = this.step++;
+            const n = MEL[s % MEL.length];
+            if (n) {
+              this.tone(midi(n), 0.45, 'triangle', 0.04, 0, 0.005);
+              this.tone(midi(n + 12), 0.2, 'sine', 0.012, 0, 0.003);
+            }
+            if (s % 4 === 0) this.tone(midi(BASS[Math.floor(s / 8) % 4]), 0.6, 'sine', 0.06, 0, 0.01);
+            if (s % 8 === 0) this.drum();
+            if (s % 8 === 6) this.tone(1800, 0.08, 'square', 0.012, 0, 0.002);
+          }, 210);
+        }
+      }
+      const audio = new TetAudio();
+      $('btn-audio').addEventListener('click', () => audio.setEnabled(!audio.enabled));
+
+      // =========================================================================
+      // 3. RENDERER, ÁNH SÁNG, HẬU KỲ
+      // =========================================================================
+      const canvas = $('scene-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.0;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.05, 120);
+      scene.fog = new THREE.Fog(0x1a0a24, 14, 40);
+
+      const hemi = new THREE.HemisphereLight(0x8a7ad0, 0x3a1a10, 0.45);
+      scene.add(hemi);
+      const key = new THREE.DirectionalLight(0xffc89a, 0.5);
+      key.position.set(-4, 7, 6);
+      key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024);
+      ['left', 'bottom'].forEach((k) => { key.shadow.camera[k] = -6; });
+      ['right', 'top'].forEach((k) => { key.shadow.camera[k] = 6; });
+      key.shadow.camera.near = 1;
+      key.shadow.camera.far = 25;
+      key.shadow.bias = -0.0015;
+      key.shadow.radius = 4;
+      scene.add(key);
+      const doorLight = new THREE.PointLight(0xffb060, 0, 6, 1.5);
+      doorLight.position.set(0, 1.0, -1.4);
+      scene.add(doorLight);
+      const fireLight = new THREE.PointLight(0xff7a2a, 0, 5, 1.6);
+      fireLight.position.set(3.1, 0.6, -0.9);
+      scene.add(fireLight);
+      const skyFlash = new THREE.PointLight(0xffd36e, 0, 30, 1.2);
+      skyFlash.position.set(0, 7, -5);
+      scene.add(skyFlash);
+
+      let composer = null;
+      if (THREE.EffectComposer && THREE.UnrealBloomPass) {
+        const rtOpts = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat, encoding: THREE.sRGBEncoding, stencilBuffer: true }; // có stencil để được depth 24-bit
+        const rt = renderer.capabilities.isWebGL2 ? new THREE.WebGLMultisampleRenderTarget(1, 1, rtOpts) : new THREE.WebGLRenderTarget(1, 1, rtOpts);
+        composer = new THREE.EffectComposer(renderer, rt);
+        composer.addPass(new THREE.RenderPass(scene, camera));
+        composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), 0.75, 0.55, 0.82));
+      }
+      const clock = new THREE.Clock();
+      const perf = { acc: 0, n: 0 };
+      function watchPerf(rawDt) {
+        if (!composer || clock.elapsedTime < 5) return;
+        perf.acc += Math.min(rawDt, 0.1);
+        perf.n++;
+        if (perf.acc < 3) return;
+        if (perf.acc / perf.n > 1 / 30) {
+          composer = null;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        }
+        perf.acc = 0;
+        perf.n = 0;
+      }
+
+      // =========================================================================
+      // 4. TIỆN ÍCH
+      // =========================================================================
+      function canvasTex(w, h, draw) {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        draw(c.getContext('2d'), w, h);
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 4;
+        tex.userData = { canvas: c };
+        return tex;
+      }
+      function redraw(tex, draw) {
+        const c = tex.userData.canvas;
+        draw(c.getContext('2d'), c.width, c.height);
+        tex.needsUpdate = true;
+      }
+      function rand(seed) {
+        let s = seed;
+        return () => {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      }
+      const lin = (hex) => new THREE.Color(hex).convertSRGBToLinear();
+      const MAT_CACHE = new Map();
+      function M(hex, opts) {
+        const k = hex + JSON.stringify(opts || {});
+        if (MAT_CACHE.has(k)) return MAT_CACHE.get(k);
+        const o = Object.assign({ roughness: 0.6, metalness: 0 }, opts || {});
+        const m = new THREE.MeshStandardMaterial(Object.assign(o, { color: lin(hex) }));
+        if (o.emissive !== undefined) m.emissive = lin(o.emissive);
+        MAT_CACHE.set(k, m);
+        return m;
+      }
+      function mesh(geo, mat, cast = true) {
+        const m = new THREE.Mesh(geo, mat);
+        m.castShadow = cast;
+        m.receiveShadow = true;
+        return m;
+      }
+      function sph(r, hex, sx = 1, sy = 1, sz = 1, seg = 24, opts) {
+        const m = mesh(new THREE.SphereGeometry(r, seg, Math.max(8, Math.round(seg * 0.75))), hex.isMaterial ? hex : M(hex, opts));
+        m.scale.set(sx, sy, sz);
+        return m;
+      }
+      function box(w, h, d, hex, opts) {
+        return mesh(new THREE.BoxGeometry(w, h, d), hex.isMaterial ? hex : M(hex, opts));
+      }
+      function cyl(rt, rb, h, hex, seg = 24, opts) {
+        return mesh(new THREE.CylinderGeometry(rt, rb, h, seg), hex.isMaterial ? hex : M(hex, opts));
+      }
+      function arc(r, tube, hex, flip) {
+        const m = new THREE.Mesh(new THREE.TorusGeometry(r, tube, 6, 16, Math.PI), M(hex));
+        if (flip) m.rotation.z = Math.PI;
+        return m;
+      }
+      function drawCover(ctx, img, x, y, w, h) {
+        const r = Math.max(w / img.width, h / img.height);
+        const sw = w / r;
+        const sh = h / r;
+        ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, w, h);
+      }
+      function fitFont(ctx, str, weight, size, family, maxWidth, minSize) {
+        let s = size;
+        ctx.font = `${weight} ${s}px ${family}`;
+        while (s > (minSize || 14) && ctx.measureText(str).width > maxWidth) {
+          s -= 2;
+          ctx.font = `${weight} ${s}px ${family}`;
+        }
+        return s;
+      }
+      const GLOW_TEX = canvasTex(128, 128, (ctx) => {
+        const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+        g.addColorStop(0, 'rgba(255,255,255,1)');
+        g.addColorStop(0.25, 'rgba(255,255,255,0.65)');
+        g.addColorStop(0.6, 'rgba(255,255,255,0.15)');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 128, 128);
+      });
+      const POINT_SCALE = { value: 400 };
+      function makePointCloud(max, size, normal) {
+        const pos = new Float32Array(max * 3);
+        const col = new Float32Array(max * 3);
+        const alpha = new Float32Array(max);
+        const sizes = new Float32Array(max).fill(1);
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+        geo.setAttribute('aAlpha', new THREE.BufferAttribute(alpha, 1));
+        geo.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+        const mat = new THREE.ShaderMaterial({
+          uniforms: { map: { value: GLOW_TEX }, uSize: { value: size }, uScale: POINT_SCALE },
+          transparent: true,
+          depthWrite: false,
+          fog: false,
+          blending: normal ? THREE.NormalBlending : THREE.AdditiveBlending,
+          vertexShader: `
+            attribute vec3 aColor;
+            attribute float aAlpha;
+            attribute float aSize;
+            uniform float uSize;
+            uniform float uScale;
+            varying vec3 vColor;
+            varying float vAlpha;
+            void main() {
+              vColor = aColor;
+              vAlpha = aAlpha;
+              vec4 mv = modelViewMatrix * vec4(position, 1.0);
+              gl_PointSize = uSize * aSize * uScale / max(0.05, -mv.z);
+              gl_Position = projectionMatrix * mv;
+            }
+          `,
+          fragmentShader: `
+            uniform sampler2D map;
+            varying vec3 vColor;
+            varying float vAlpha;
+            void main() {
+              vec4 tex = texture2D(map, gl_PointCoord);
+              gl_FragColor = vec4(vColor * tex.rgb, tex.a * vAlpha);
+            }
+          `
+        });
+        const points = new THREE.Points(geo, mat);
+        points.frustumCulled = false;
+        const flush = () => {
+          geo.attributes.position.needsUpdate = true;
+          geo.attributes.aColor.needsUpdate = true;
+          geo.attributes.aAlpha.needsUpdate = true;
+          geo.attributes.aSize.needsUpdate = true;
+        };
+        scene.add(points);
+        return { pos, col, alpha, sizes, geo, mat, points, flush, max };
+      }
+      function createBurstSystem(max, size, normal) {
+        const pc = makePointCloud(max, size, normal);
+        const vel = new Float32Array(max * 3);
+        const life = new Float32Array(max);
+        const maxLife = new Float32Array(max);
+        let cursor = 0;
+        const tmp = new THREE.Color();
+        function spawn(x, y, z, vx, vy, vz, l, colorHex, s) {
+          const i = cursor;
+          cursor = (cursor + 1) % max;
+          pc.pos[i * 3] = x; pc.pos[i * 3 + 1] = y; pc.pos[i * 3 + 2] = z;
+          vel[i * 3] = vx; vel[i * 3 + 1] = vy; vel[i * 3 + 2] = vz;
+          life[i] = l;
+          maxLife[i] = l;
+          tmp.setHex(colorHex);
+          pc.col[i * 3] = tmp.r; pc.col[i * 3 + 1] = tmp.g; pc.col[i * 3 + 2] = tmp.b;
+          pc.sizes[i] = s || 1;
+        }
+        function burst(c, count, speed, colors, l = 1.4, up = 0) {
+          for (let k = 0; k < count; k++) {
+            const th = Math.random() * Math.PI * 2;
+            const ph = Math.acos(2 * Math.random() - 1);
+            const sp = speed * (0.75 + Math.random() * 0.25);
+            spawn(c.x, c.y, c.z, sp * Math.sin(ph) * Math.cos(th), sp * Math.cos(ph) + up, sp * Math.sin(ph) * Math.sin(th), l * (0.7 + Math.random() * 0.5), colors[k % colors.length], 0.7 + Math.random() * 0.7);
+          }
+        }
+        function update(dt, gravity = 0.4, drag = 1.6) {
+          const dr = Math.exp(-dt * drag);
+          for (let i = 0; i < max; i++) {
+            if (life[i] <= 0) { pc.alpha[i] = 0; continue; }
+            life[i] -= dt;
+            const ix = i * 3;
+            vel[ix] *= dr;
+            vel[ix + 1] = vel[ix + 1] * dr - gravity * dt;
+            vel[ix + 2] *= dr;
+            pc.pos[ix] += vel[ix] * dt;
+            pc.pos[ix + 1] += vel[ix + 1] * dt;
+            pc.pos[ix + 2] += vel[ix + 2] * dt;
+            const k = Math.max(0, life[i] / maxLife[i]);
+            pc.alpha[i] = normal ? Math.min(1, k * 2) * 0.28 : k * (k < 0.35 ? 0.5 + 0.5 * Math.sin(i * 7 + life[i] * 40) : 1);
+          }
+          pc.flush();
+        }
+        function clear() {
+          life.fill(0);
+          pc.alpha.fill(0);
+          pc.flush();
+        }
+        return { burst, spawn, update, clear };
+      }
+      const sparkles = createBurstSystem(700, 0.13);
+      const fw = createBurstSystem(2600, 0.22);
+      const smoke = createBurstSystem(160, 0.5, true);
+      const GOLD = [0xffd36e, 0xffffff, 0xffb02e, 0xfff0c2];
+      const FW_SETS = [[0xff3b3b, 0xffd36e], [0xffd36e, 0xffffff], [0xff6fb1, 0xffe3f0], [0x6fd3ff, 0xffffff], [0x9dff8a, 0xffd36e]];
+
+      // =========================================================================
+      // 5. KHUNG CẢNH: sân gạch, ngôi nhà, câu đối, đèn lồng, cây mai, bếp bánh chưng
+      // =========================================================================
+      scene.background = canvasTex(16, 512, (ctx, w, h) => {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#140a38');
+        g.addColorStop(0.55, '#3a1a58');
+        g.addColorStop(1, '#7a2a48');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      });
+      {
+        const stars = makePointCloud(220, 0.12);
+        const r = rand(3);
+        for (let i = 0; i < 220; i++) {
+          const a = r() * Math.PI - Math.PI;
+          const rr = 24 + r() * 8;
+          stars.pos.set([Math.cos(a) * rr, 4 + r() * 16, Math.sin(a) * rr * 0.6 - 8], i * 3);
+          stars.col.set([1, 0.95, 0.85], i * 3);
+          stars.alpha[i] = 0.3 + r() * 0.6;
+          stars.sizes[i] = 0.6 + r() * 1.2;
+        }
+        stars.flush();
+      }
+      const coupletTexs = [canvasTex(96, 420, () => {}), canvasTex(96, 420, () => {})];
+      const bannerTex = canvasTex(512, 96, () => {});
+      const windowTexs = [];
+      const doors = [];
+      const lanterns = [];
+      {
+        // sân gạch
+        const yard = new THREE.Mesh(new THREE.CircleGeometry(6.5, 64), new THREE.MeshStandardMaterial({
+          roughness: 0.85,
+          map: canvasTex(512, 512, (ctx, w, h) => {
+            ctx.fillStyle = '#7a3324';
+            ctx.fillRect(0, 0, w, h);
+            for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+              ctx.fillStyle = ['#a8483a', '#b5543f', '#9c4134', '#ad4e3b'][(x * 3 + y * 7) % 4];
+              ctx.fillRect(x * 32 + 2, y * 32 + 2, 28, 28);
+            }
+          })
+        }));
+        yard.rotation.x = -Math.PI / 2;
+        yard.receiveShadow = true;
+        scene.add(yard);
+        const hill = new THREE.Mesh(new THREE.CircleGeometry(40, 32), M(0x1e1430, { roughness: 1 }));
+        hill.rotation.x = -Math.PI / 2;
+        hill.position.y = -0.02;
+        scene.add(hill);
+        // ngôi nhà
+        const house = new THREE.Group();
+        house.position.set(0, 0, -2.75);
+        scene.add(house);
+        const wallMat = M(0xf4c430, { roughness: 0.85 });
+        const wall = box(5.4, 2.3, 1.6, wallMat);
+        wall.position.y = 1.15;
+        house.add(wall);
+        const plinth = box(5.6, 0.25, 1.8, 0x8a5a3c);
+        plinth.position.y = 0.125;
+        house.add(plinth);
+        // mái ngói
+        const roofShape = new THREE.Shape();
+        roofShape.moveTo(-1.3, 0);
+        roofShape.lineTo(1.3, 0);
+        roofShape.lineTo(0, 1.1);
+        roofShape.closePath();
+        const roof = mesh(new THREE.ExtrudeGeometry(roofShape, { depth: 6.0, bevelEnabled: false }), new THREE.MeshStandardMaterial({
+          roughness: 0.7,
+          map: canvasTex(256, 256, (ctx, w, h) => {
+            ctx.fillStyle = '#8a2a1a';
+            ctx.fillRect(0, 0, w, h);
+            for (let y = 0; y < 16; y++) {
+              ctx.fillStyle = y % 2 ? '#a5341f' : '#962e1c';
+              ctx.fillRect(0, y * 16, w, 12);
+            }
+          })
+        }));
+        roof.rotation.y = Math.PI / 2;
+        roof.position.set(-3.0, 2.3, 0);
+        house.add(roof);
+        const ridge = cyl(0.08, 0.08, 6.1, 0x6a1a10, 10);
+        ridge.rotation.z = Math.PI / 2;
+        ridge.position.set(0, 3.42, 0);
+        house.add(ridge);
+        [-1, 1].forEach((s) => {
+          const curl = mesh(new THREE.TorusGeometry(0.16, 0.05, 8, 14, Math.PI), M(0x6a1a10));
+          curl.position.set(s * 3.0, 3.5, 0);
+          curl.rotation.z = s > 0 ? 0 : Math.PI;
+          house.add(curl);
+        });
+        // cửa lớn hai cánh
+        const doorway = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.5), new THREE.MeshBasicMaterial({ color: 0xffc070 }));
+        doorway.position.set(0, 1.0, 0.79);
+        house.add(doorway);
+        [-1, 1].forEach((s) => {
+          const pv = new THREE.Group();
+          pv.position.set(s * 0.55, 0.25, 0.82);
+          const leaf = box(0.55, 1.5, 0.06, 0xb5121b, { roughness: 0.5 });
+          leaf.position.set(-s * 0.275, 0.75, 0);
+          pv.add(leaf);
+          const knob = sph(0.035, 0xffd36e, 1, 1, 1, 10, { metalness: 0.7, roughness: 0.3 });
+          knob.position.set(-s * 0.48, 0.75, 0.05);
+          pv.add(knob);
+          const deco = new THREE.Mesh(new THREE.CircleGeometry(0.12, 24), M(0xffd36e, { metalness: 0.5, roughness: 0.35 }));
+          deco.position.set(-s * 0.275, 1.05, 0.035);
+          pv.add(deco);
+          house.add(pv);
+          doors.push({ pv, s });
+        });
+        const doorTop = box(1.3, 0.12, 0.1, 0x6a1a10);
+        doorTop.position.set(0, 1.81, 0.84);
+        house.add(doorTop);
+        // câu đối hai bên
+        [-1, 1].forEach((s, i) => {
+          const c = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 1.3), new THREE.MeshStandardMaterial({ map: coupletTexs[i], roughness: 0.6, emissive: lin(0x3a0808), emissiveMap: coupletTexs[i], emissiveIntensity: 0.25 }));
+          c.position.set(s * 0.9, 1.05, 0.81);
+          house.add(c);
+        });
+        const banner = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.34), new THREE.MeshStandardMaterial({ map: bannerTex, roughness: 0.6, emissive: lin(0x3a0808), emissiveMap: bannerTex, emissiveIntensity: 0.25 }));
+        banner.position.set(0, 2.06, 0.81);
+        house.add(banner);
+        // cửa sổ có ảnh
+        [-1, 1].forEach((s) => {
+          const tex = canvasTex(256, 220, () => {});
+          const w = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.66), new THREE.MeshStandardMaterial({ map: tex, emissive: lin(0xffffff), emissiveMap: tex, emissiveIntensity: 0.55, roughness: 0.5 }));
+          w.position.set(s * 1.85, 1.15, 0.81);
+          house.add(w);
+          windowTexs.push(tex);
+          const fr = M(0x6a1a10);
+          [[0, 0.37, 0.92, 0.07], [0, -0.37, 0.92, 0.07], [-0.43, 0, 0.07, 0.8], [0.43, 0, 0.07, 0.8]].forEach(([x, y, ww, hh]) => {
+            const b = box(ww, hh, 0.06, fr);
+            b.position.set(s * 1.85 + x, 1.15 + y, 0.82);
+            house.add(b);
+          });
+          // chậu quất trước nhà
+          const pot = cyl(0.22, 0.17, 0.36, 0x2a5aa8);
+          pot.position.set(s * 1.85, 0.18, 1.2);
+          house.add(pot);
+          const bush = sph(0.36, 0x2e6a2a, 1, 1.1, 1, 16, { roughness: 0.8 });
+          bush.position.set(s * 1.85, 0.68, 1.2);
+          house.add(bush);
+          const r = rand(s > 0 ? 9 : 4);
+          for (let k = 0; k < 16; k++) {
+            const a = r() * Math.PI * 2;
+            const b = Math.acos(2 * r() - 1);
+            const kq = sph(0.045, 0xff9a1a, 1, 1, 1, 8, { roughness: 0.4, emissive: 0x442200, emissiveIntensity: 0.4 });
+            kq.position.set(s * 1.85 + Math.sin(b) * Math.cos(a) * 0.34, 0.68 + Math.cos(b) * 0.38, 1.2 + Math.sin(b) * Math.sin(a) * 0.34);
+            house.add(kq);
+          }
+        });
+        // đèn lồng dưới hiên
+        [-2.35, -1.3, 1.3, 2.35].forEach((x, i) => {
+          const g = new THREE.Group();
+          g.position.set(x, 2.02, -1.3);
+          const string = cyl(0.008, 0.008, 0.3, 0x2a0a0a, 4);
+          string.position.y = 0.28;
+          g.add(string);
+          const mat = new THREE.MeshStandardMaterial({ color: lin(0xd62828), roughness: 0.5, emissive: lin(0xff3a1a), emissiveIntensity: 0 });
+          const body = mesh(new THREE.SphereGeometry(0.2, 20, 14), mat);
+          body.scale.set(1, 0.85, 1);
+          g.add(body);
+          [-1, 1].forEach((s) => {
+            const cap = cyl(0.09, 0.09, 0.05, 0xffd36e, 14, { metalness: 0.5 });
+            cap.position.y = s * 0.17;
+            g.add(cap);
+          });
+          for (let k = 0; k < 5; k++) {
+            const tas = cyl(0.006, 0.006, 0.16, 0xffd36e, 4);
+            tas.position.set((k - 2) * 0.018, -0.28, 0);
+            g.add(tas);
+          }
+          const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: 0xff7a3a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+          glow.scale.set(1.3, 1.3, 1);
+          g.add(glow);
+          const hit = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 6), new THREE.MeshBasicMaterial({ visible: false }));
+          g.add(hit);
+          scene.add(g);
+          lanterns.push({ g, mat, glow, hit, on: 0, target: 0, phase: i * 1.3 });
+        });
+        // dây đèn nháy dọc mái
+        const fairy = makePointCloud(48, 0.07);
+        for (let i = 0; i < 48; i++) {
+          const x = -2.95 + (i / 47) * 5.9;
+          fairy.pos.set([x, 2.28 - Math.abs(Math.sin((i / 47) * Math.PI * 4)) * 0.12, -1.42], i * 3);
+          const c = [[1, 0.3, 0.2], [1, 0.85, 0.3], [0.4, 1, 0.5]][i % 3];
+          fairy.col.set(c, i * 3);
+        }
+        scene.userData.fairy = fairy;
+      }
+      // cây mai
+      const maiTags = [];
+      const MAI = V(-3.05, 0, -0.55);
+      {
+        const g = new THREE.Group();
+        g.position.copy(MAI);
+        scene.add(g);
+        const pot = cyl(0.42, 0.32, 0.55, 0x2a5aa8);
+        pot.position.y = 0.275;
+        g.add(pot);
+        const rim = cyl(0.45, 0.45, 0.06, 0xffd36e, 24, { metalness: 0.4 });
+        rim.position.y = 0.55;
+        g.add(rim);
+        const bark = M(0x4a2a1a, { roughness: 0.9 });
+        const branches = [
+          [V(0, 0.5, 0), V(0.05, 1.2, 0.05), V(-0.1, 1.9, 0), V(0.05, 2.6, -0.05)],
+          [V(0.03, 1.1, 0.03), V(0.4, 1.5, 0.1), V(0.75, 1.75, 0.2), V(1.05, 2.05, 0.15)],
+          [V(-0.05, 1.5, 0), V(-0.45, 1.85, 0.05), V(-0.7, 2.25, 0.1)],
+          [V(0, 1.9, 0), V(0.35, 2.3, 0.15), V(0.55, 2.7, 0.1)],
+          [V(0.04, 1.3, 0.03), V(0.1, 1.6, 0.45), V(0.2, 1.9, 0.65)]
+        ];
+        const pts = [];
+        branches.forEach((b, i) => {
+          const curve = new THREE.CatmullRomCurve3(b);
+          const tube = mesh(new THREE.TubeGeometry(curve, 18, i === 0 ? 0.075 : 0.04, 8), bark);
+          g.add(tube);
+          for (let k = 0; k < 60; k++) pts.push(curve.getPoint(0.25 + Math.random() * 0.75));
+        });
+        // hoa mai vàng
+        const N = pts.length;
+        const flowers = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.05, 0), new THREE.MeshStandardMaterial({ color: lin(0xffd21f), emissive: lin(0xffb000), emissiveIntensity: 0.35, roughness: 0.45 }), N);
+        const dm = new THREE.Object3D();
+        const r = rand(11);
+        pts.forEach((p, i) => {
+          dm.position.set(p.x + (r() - 0.5) * 0.3, p.y + (r() - 0.5) * 0.25, p.z + (r() - 0.5) * 0.3);
+          dm.rotation.set(r() * 3, r() * 3, r() * 3);
+          dm.scale.setScalar(0.7 + r() * 0.8);
+          dm.updateMatrix();
+          flowers.setMatrixAt(i, dm.matrix);
+        });
+        flowers.castShadow = true;
+        g.add(flowers);
+        // bao lì xì treo trang trí và 3 lộc chạm được
+        const tagSpots = [V(0.95, 1.78, 0.25), V(-0.55, 1.95, 0.2), V(0.45, 2.5, 0.2)];
+        const decoSpots = [V(0.4, 1.35, 0.35), V(-0.25, 1.4, 0.2), V(0.2, 1.75, 0.6), V(-0.1, 2.25, 0.15)];
+        decoSpots.forEach((p) => {
+          const e = box(0.1, 0.15, 0.01, 0xd62828, { emissive: 0x3a0505, emissiveIntensity: 0.5 });
+          e.position.copy(p);
+          g.add(e);
+          const dot = new THREE.Mesh(new THREE.CircleGeometry(0.025, 12), M(0xffd36e));
+          dot.position.copy(p).add(V(0, 0, 0.006));
+          g.add(dot);
+        });
+        tagSpots.forEach((p, i) => {
+          const pv = new THREE.Group();
+          pv.position.copy(p);
+          const string = cyl(0.004, 0.004, 0.14, 0xffd36e, 4);
+          string.position.y = -0.07;
+          pv.add(string);
+          const tag = box(0.16, 0.24, 0.012, 0xd62828, { emissive: 0x5a0808, emissiveIntensity: 0.6 });
+          tag.position.y = -0.26;
+          pv.add(tag);
+          const fu = new THREE.Mesh(new THREE.CircleGeometry(0.05, 16), M(0xffd36e, { emissive: 0x553300, emissiveIntensity: 0.5 }));
+          fu.position.set(0, -0.24, 0.008);
+          pv.add(fu);
+          const hit = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 6), new THREE.MeshBasicMaterial({ visible: false }));
+          hit.position.y = -0.22;
+          pv.add(hit);
+          g.add(pv);
+          maiTags.push({ pv, hit, home: p.clone(), picked: false, fall: 0 });
+        });
+      }
+      // bếp bánh chưng: mâm gói và nồi luộc
+      const BOARD = V(2.0, 0, 0.55);
+      const POT = V(3.25, 0, -0.85);
+      const layers = [];
+      const banh = new THREE.Group();
+      const pot = new THREE.Group();
+      const flames = [];
+      {
+        const board = box(1.3, 0.08, 0.8, 0xc98d5e);
+        board.position.set(BOARD.x, 0.32, BOARD.z);
+        scene.add(board);
+        [[-0.55, -0.32], [0.55, -0.32], [-0.55, 0.32], [0.55, 0.32]].forEach(([x, z]) => {
+          const leg = box(0.06, 0.3, 0.06, 0x8a5a3c);
+          leg.position.set(BOARD.x + x, 0.15, BOARD.z + z);
+          scene.add(leg);
+        });
+        // khuôn gỗ vuông
+        const mold = new THREE.Group();
+        mold.position.set(BOARD.x, 0.36, BOARD.z);
+        [[0, 0.17, 0.36, 0.03], [0, -0.17, 0.36, 0.03], [0.17, 0, 0.03, 0.36], [-0.17, 0, 0.03, 0.36]].forEach(([x, z, w, d]) => {
+          const b = box(w, 0.14, d, 0xe0b080);
+          b.position.set(x, 0.07, z);
+          mold.add(b);
+        });
+        scene.add(mold);
+        scene.userData.mold = mold;
+        const lay = (h, y, c, w = 0.3) => {
+          const m = box(w, h, w, c, { roughness: 0.8 });
+          m.position.set(BOARD.x, 0.36 + y, BOARD.z);
+          m.visible = false;
+          scene.add(m);
+          layers.push(m);
+          return m;
+        };
+        lay(0.01, 0.005, 0x3f8a2f, 0.33);
+        lay(0.04, 0.03, 0xfffaf0);
+        lay(0.03, 0.065, 0xf2c230);
+        lay(0.03, 0.095, 0xe49a8a);
+        // bánh chưng thành phẩm
+        const cube = box(0.32, 0.14, 0.32, new THREE.MeshStandardMaterial({
+          roughness: 0.7,
+          map: canvasTex(128, 128, (ctx, w, h) => {
+            ctx.fillStyle = '#3f8a2f';
+            ctx.fillRect(0, 0, w, h);
+            ctx.strokeStyle = 'rgba(20,60,15,0.5)';
+            for (let i = 0; i < 10; i++) {
+              ctx.beginPath();
+              ctx.moveTo(i * 14, 0);
+              ctx.lineTo(i * 14 + 20, h);
+              ctx.stroke();
+            }
+          })
+        }));
+        banh.add(cube);
+        [[-0.08, 0], [0.08, 0]].forEach(([x]) => {
+          const s1 = box(0.012, 0.15, 0.33, 0xf0e0b0);
+          s1.position.x = x;
+          banh.add(s1);
+          const s2 = box(0.33, 0.15, 0.012, 0xf0e0b0);
+          s2.position.z = x;
+          banh.add(s2);
+        });
+        banh.position.set(BOARD.x, 0.43, BOARD.z);
+        banh.visible = false;
+        scene.add(banh);
+        // khay nguyên liệu
+        [[0x3f8a2f, -0.45, -0.18], [0xfffaf0, 0.42, -0.2], [0xf2c230, 0.45, 0.18], [0xe49a8a, -0.42, 0.2]].forEach(([c, x, z], i) => {
+          const bowl = cyl(0.12, 0.08, 0.07, i === 0 ? 0xc98d5e : 0xeef4ff, 16);
+          bowl.position.set(BOARD.x + x, 0.4, BOARD.z + z);
+          scene.add(bowl);
+          const fill = i === 0 ? box(0.2, 0.02, 0.14, c) : cyl(0.1, 0.1, 0.03, c, 16);
+          fill.position.set(BOARD.x + x, 0.44, BOARD.z + z);
+          scene.add(fill);
+        });
+        // nồi bánh chưng trên kiềng lửa
+        pot.position.copy(POT);
+        scene.add(pot);
+        const body = cyl(0.42, 0.38, 0.6, 0x3a3a40, 28, { metalness: 0.5, roughness: 0.4 });
+        body.position.y = 0.62;
+        pot.add(body);
+        const water = new THREE.Mesh(new THREE.CircleGeometry(0.39, 24), M(0x8ab0b8, { roughness: 0.1 }));
+        water.rotation.x = -Math.PI / 2;
+        water.position.y = 0.88;
+        pot.add(water);
+        for (let i = 0; i < 3; i++) {
+          const a = (i / 3) * Math.PI * 2;
+          const st = sph(0.14, 0x6a6a70, 1, 0.7, 1, 10, { roughness: 0.95 });
+          st.position.set(Math.cos(a) * 0.32, 0.1, Math.sin(a) * 0.32);
+          pot.add(st);
+        }
+        for (let i = 0; i < 5; i++) {
+          const log = cyl(0.04, 0.04, 0.5, 0x5a3a1a, 6);
+          log.rotation.z = Math.PI / 2;
+          log.rotation.y = (i / 5) * Math.PI;
+          log.position.y = 0.05;
+          pot.add(log);
+        }
+        for (let i = 0; i < 4; i++) {
+          const fl = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: i % 2 ? 0xff6a1a : 0xffc04a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+          fl.position.set((i - 1.5) * 0.1, 0.18, 0.05);
+          pot.add(fl);
+          flames.push(fl);
+        }
+        const lidHit = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 1, 8), new THREE.MeshBasicMaterial({ visible: false }));
+        lidHit.position.y = 0.5;
+        pot.add(lidHit);
+      }
+      // bao lì xì trên tay dê
+      const envG = new THREE.Group();
+      const envFlap = new THREE.Group();
+      {
+        const e = box(0.22, 0.32, 0.02, 0xd62828, { emissive: 0x3a0505, emissiveIntensity: 0.5 });
+        envG.add(e);
+        const fu = new THREE.Mesh(new THREE.CircleGeometry(0.06, 20), M(0xffd36e, { emissive: 0x553300, emissiveIntensity: 0.5 }));
+        fu.position.set(0, -0.02, 0.012);
+        envG.add(fu);
+        envFlap.position.set(0, 0.16, 0.011);
+        const flap = new THREE.Mesh(new THREE.CircleGeometry(0.11, 3), M(0xb5121b, { side: THREE.DoubleSide }));
+        flap.rotation.z = -Math.PI / 2;
+        flap.scale.set(0.6, 1, 1);
+        flap.position.y = -0.04;
+        envFlap.add(flap);
+        envG.add(envFlap);
+        envG.visible = false;
+        scene.add(envG);
+      }
+
+      // =========================================================================
+      // 6. DÊ CON
+      // =========================================================================
+      function buildGoat() {
+        const root = new THREE.Group();
+        const body = new THREE.Group();
+        root.add(body);
+        const wool = M(0xfdfaf2, { roughness: 0.95 });
+        const cream = M(0xf6e6cc, { roughness: 0.8 });
+        const hoof = M(0x3a2a24, { roughness: 0.5 });
+        const legs = [-1, 1].map((s) => {
+          const pv = new THREE.Group();
+          pv.position.set(s * 0.1, 0.24, 0);
+          const l = cyl(0.06, 0.055, 0.2, wool, 10);
+          l.position.y = -0.1;
+          pv.add(l);
+          const h = cyl(0.065, 0.07, 0.06, hoof, 10);
+          h.position.y = -0.21;
+          pv.add(h);
+          body.add(pv);
+          return pv;
+        });
+        // áo đỏ viền vàng
+        const torso = sph(0.22, 0xd62828, 1, 1.05, 0.9, 22, { roughness: 0.55 });
+        torso.position.y = 0.42;
+        body.add(torso);
+        const trim = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.02, 8, 24), M(0xffd36e, { metalness: 0.4 }));
+        trim.rotation.x = Math.PI / 2;
+        trim.position.y = 0.26;
+        body.add(trim);
+        for (let i = 0; i < 3; i++) {
+          const b = sph(0.018, 0xffd36e, 1, 1, 1, 8, { metalness: 0.5 });
+          b.position.set(0.05, 0.36 + i * 0.08, 0.2 - i * 0.004);
+          body.add(b);
+        }
+        // len trắng quanh cổ
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          const p = sph(0.07, wool, 1, 1, 1, 10);
+          p.position.set(Math.cos(a) * 0.16, 0.6, Math.sin(a) * 0.14);
+          body.add(p);
+        }
+        const arms = [-1, 1].map((s) => {
+          const pv = new THREE.Group();
+          pv.position.set(s * 0.21, 0.52, 0.02);
+          const a = cyl(0.045, 0.04, 0.2, wool, 8);
+          a.position.y = -0.1;
+          pv.add(a);
+          const h = sph(0.045, hoof, 1, 0.8, 1, 8);
+          h.position.y = -0.21;
+          pv.add(h);
+          body.add(pv);
+          return pv;
+        });
+        const head = new THREE.Group();
+        head.position.set(0, 0.82, 0.03);
+        body.add(head);
+        const skull = sph(0.2, wool, 1, 0.95, 1, 22);
+        head.add(skull);
+        for (let i = 0; i < 4; i++) {
+          const tuft = sph(0.07, wool, 1, 1, 1, 10);
+          tuft.position.set((i - 1.5) * 0.06, 0.18 + (i % 2) * 0.03, 0.04);
+          head.add(tuft);
+        }
+        const muzzle = sph(0.12, cream, 1.05, 0.85, 1, 16);
+        muzzle.position.set(0, -0.07, 0.14);
+        head.add(muzzle);
+        const nose = sph(0.03, 0xff9aa8, 1.4, 0.8, 0.8, 10);
+        nose.position.set(0, -0.03, 0.255);
+        head.add(nose);
+        const eyesOpen = new THREE.Group();
+        const eyesHappy = new THREE.Group();
+        const blushes = [];
+        [-1, 1].forEach((s) => {
+          const e = sph(0.03, 0x1a1210, 1, 1.2, 0.7, 10, { roughness: 0.2 });
+          e.position.set(s * 0.085, 0.04, 0.18);
+          eyesOpen.add(e);
+          const hl = sph(0.01, 0xffffff, 1, 1, 1, 6, { emissive: 0xffffff, emissiveIntensity: 0.5 });
+          hl.position.set(s * 0.085 + 0.01, 0.055, 0.205);
+          eyesOpen.add(hl);
+          const hp = arc(0.026, 0.008, 0x1a1210, false);
+          hp.position.set(s * 0.085, 0.035, 0.19);
+          eyesHappy.add(hp);
+          const ear = sph(0.07, wool, 1.6, 0.5, 0.7, 10);
+          ear.position.set(s * 0.22, 0.03, 0);
+          ear.rotation.z = s * -0.4;
+          head.add(ear);
+          const inner = sph(0.045, 0xffb8c4, 1.5, 0.35, 0.5, 8);
+          inner.position.set(s * 0.23, 0.03, 0.03);
+          inner.rotation.z = s * -0.4;
+          head.add(inner);
+          const horn = mesh(new THREE.TorusGeometry(0.06, 0.022, 8, 12, Math.PI * 0.9), M(0xe8cfa0, { roughness: 0.5 }));
+          horn.position.set(s * 0.08, 0.19, -0.04);
+          horn.rotation.y = Math.PI / 2;
+          horn.rotation.x = s > 0 ? 0.4 : -0.4;
+          head.add(horn);
+          const bl = sph(0.035, 0xff8fa0, 1.3, 0.7, 0.4, 10, { transparent: true, opacity: 0.55 });
+          bl.position.set(s * 0.14, -0.04, 0.16);
+          head.add(bl);
+          blushes.push(bl);
+        });
+        head.add(eyesOpen, eyesHappy);
+        eyesHappy.visible = false;
+        const beard = sph(0.035, wool, 1, 1.8, 1, 8);
+        beard.position.set(0, -0.18, 0.16);
+        head.add(beard);
+        const tail = sph(0.06, wool, 1, 1, 1, 8);
+        tail.position.set(0, 0.32, -0.22);
+        body.add(tail);
+        // ba lô
+        const pack = new THREE.Group();
+        const pb = box(0.3, 0.32, 0.16, 0x2a5aa8, { roughness: 0.8 });
+        pack.add(pb);
+        const pp = box(0.22, 0.12, 0.04, 0xffd36e);
+        pp.position.set(0, -0.06, 0.09);
+        pack.add(pp);
+        pack.position.set(0, 0.45, -0.27);
+        body.add(pack);
+        const hit = new THREE.Mesh(new THREE.SphereGeometry(0.45, 10, 8), new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.y = 0.55;
+        root.add(hit);
+        root.traverse((o) => { if (o.isMesh && o !== hit) o.castShadow = true; });
+        root.scale.setScalar(1.25);
+        scene.add(root);
+        return { root, body, legs, arms, head, eyesOpen, eyesHappy, blushes, pack, hit, tail };
+      }
+      const goat = Object.assign(buildGoat(), {
+        x: 3.8, z: 2.8, tx: 3.8, tz: 2.8, y: 0, yaw: 0, faceYaw: 0, mode: 'idle', hop: 0, speed: 1.3, blush: 0, holdEnv: false, rice: 0
+      });
+      function goatTo(x, z) {
+        goat.tx = x;
+        goat.tz = z;
+        return until(() => Math.hypot(goat.x - x, goat.z - z) < 0.03);
+      }
+      function setHappy(on) {
+        goat.eyesOpen.visible = !on;
+        goat.eyesHappy.visible = on;
+      }
+      function stepYaw(cur, want, k) {
+        let d = want - cur;
+        while (d > Math.PI) d -= Math.PI * 2;
+        while (d < -Math.PI) d += Math.PI * 2;
+        return cur + d * k;
+      }
+      const _v = new THREE.Vector3();
+      function updateGoat(dt, t) {
+        const dx = goat.tx - goat.x;
+        const dz = goat.tz - goat.z;
+        const d = Math.hypot(dx, dz);
+        const moving = d > 0.02;
+        if (moving) {
+          const step = Math.min(d, dt * goat.speed);
+          goat.x += (dx / d) * step;
+          goat.z += (dz / d) * step;
+        }
+        goat.yaw = stepYaw(goat.yaw, moving ? Math.atan2(dx, dz) : goat.faceYaw, 1 - Math.exp(-dt * 9));
+        goat.hop = Math.max(0, goat.hop - dt * 2.2);
+        const hopH = goat.hop > 0 ? Math.sin(goat.hop * Math.PI) * (goat.bigHop ? 0.6 : 0.3) : 0;
+        goat.root.position.set(goat.x, goat.y + hopH + (moving ? Math.abs(Math.sin(t * 13)) * 0.05 : 0), goat.z);
+        goat.root.rotation.y = goat.yaw;
+        const sw = moving ? Math.sin(t * 13) * 0.6 : 0;
+        goat.legs.forEach((l, i) => { l.rotation.x = i ? -sw : sw; });
+        const m = goat.mode;
+        let A = [[-sw * 0.7, 0.15], [sw * 0.7, 0.15]];
+        if (m === 'knock') A = [[0, 0.15], [-1.6 + Math.max(0, Math.sin(t * 16)) * 0.5, -0.1]];
+        if (m === 'reach') A = [[-2.9, 0.2], [-2.9, 0.2]];
+        if (m === 'work') A = [[-1.2 + Math.sin(t * 10) * 0.3, -0.2], [-1.2 - Math.sin(t * 10) * 0.3, -0.2]];
+        if (m === 'hold') A = [[-1.3, -0.3], [-1.3, -0.3]];
+        if (m === 'cheer') A = [[-2.7, 0.4 + Math.sin(t * 12) * 0.3], [-2.7, 0.4 + Math.cos(t * 12) * 0.3]];
+        if (m === 'bow') A = [[-0.9, -0.5], [-0.9, -0.5]];
+        if (m === 'dance') A = [[-1.5 + Math.sin(t * 8) * 1.0, 0.5], [-1.5 - Math.sin(t * 8) * 1.0, 0.5]];
+        goat.arms.forEach((a, i) => {
+          const s = i ? 1 : -1;
+          a.rotation.x += (A[i][0] - a.rotation.x) * 0.22;
+          a.rotation.z += (s * A[i][1] - a.rotation.z) * 0.22;
+        });
+        const lean = m === 'bow' ? 0.45 : m === 'knock' ? 0.08 : 0;
+        goat.body.rotation.x += (lean - goat.body.rotation.x) * 0.15;
+        goat.body.rotation.z = m === 'dance' ? Math.sin(t * 8) * 0.18 : goat.body.rotation.z * 0.9;
+        goat.head.rotation.z = Math.sin(t * 1.4) * 0.05 + (m === 'tilt' ? 0.35 : 0);
+        goat.tail.position.x = Math.sin(t * 9) * 0.03;
+        goat.blushes.forEach((b) => { b.material.opacity = 0.35 + goat.blush * 0.5; });
+        if (goat.holdEnv) {
+          goat.body.localToWorld(_v.set(0, 0.45, 0.33));
+          envG.position.copy(_v);
+          envG.rotation.set(0, goat.yaw, 0);
+        }
+      }
+
+      // =========================================================================
+      // 7. PHÁO HOA (thường và pháo hoa xếp chữ)
+      // =========================================================================
+      const rockets = [];
+      function launchRocket(target, set) {
+        const from = V(target.x + (Math.random() - 0.5) * 1.5, 0.5, target.z);
+        rockets.push({ p: from, target: target.clone(), t: 0, dur: 1.0 + Math.random() * 0.3, set: set || FW_SETS[Math.floor(Math.random() * FW_SETS.length)] });
+        audio.launch();
+      }
+      function explode(at, set, size = 1) {
+        fw.burst(at, Math.round(150 * size), 3.4 * size, set, 1.8, 0.2);
+        fw.burst(at, 40, 1.0, [0xffffff], 0.6);
+        audio.boom();
+        world.flash = 1;
+      }
+      function updateRockets(dt) {
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.t += dt;
+          const k = Math.min(1, r.t / r.dur);
+          const e = easeOut(k);
+          const x = lerp(r.p.x, r.target.x, e);
+          const y = lerp(r.p.y, r.target.y, e);
+          const z = lerp(r.p.z, r.target.z, e);
+          sparkles.spawn(x, y, z, (Math.random() - 0.5) * 0.2, -0.3, 0, 0.5, 0xffd36e, 0.8);
+          if (k >= 1) {
+            explode(r.target, r.set);
+            rockets.splice(i, 1);
+          }
+        }
+      }
+      // pháo hoa xếp thành chữ
+      const TXT_N = 1400;
+      const txt = makePointCloud(TXT_N, 0.19);
+      const txtState = { n: 0, t: -1, from: [], to: [], delay: new Float32Array(TXT_N), vy: new Float32Array(TXT_N), center: V(0, 5.2, -7) };
+      function sampleText(str, scale) {
+        const c = document.createElement('canvas');
+        c.width = 640;
+        c.height = 160;
+        const ctx = c.getContext('2d');
+        fitFont(ctx, str, 800, 120, '"Baloo 2", sans-serif', 600, 40);
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(str, 320, 84);
+        const data = ctx.getImageData(0, 0, 640, 160).data;
+        const pts = [];
+        for (let y = 0; y < 160; y += 4) for (let x = 0; x < 640; x += 4) {
+          if (data[(y * 640 + x) * 4 + 3] > 128) pts.push([(x - 320) / 320 * scale, (80 - y) / 320 * scale]);
+        }
+        for (let i = pts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pts[i], pts[j]] = [pts[j], pts[i]];
+        }
+        return pts.slice(0, TXT_N);
+      }
+      function textFirework(str, center, scale, colors) {
+        const pts = sampleText(str, scale);
+        txtState.n = pts.length;
+        txtState.t = 0;
+        txtState.center.copy(center);
+        const tmp = new THREE.Color();
+        pts.forEach((p, i) => {
+          txtState.to[i] = [center.x + p[0], center.y + p[1], center.z + (Math.random() - 0.5) * 0.2];
+          txtState.delay[i] = Math.random() * 0.25;
+          txtState.vy[i] = 0;
+          tmp.setHex(colors[i % colors.length]);
+          txt.col.set([tmp.r, tmp.g, tmp.b], i * 3);
+          txt.sizes[i] = 0.8 + Math.random() * 0.5;
+        });
+        for (let i = pts.length; i < TXT_N; i++) txt.alpha[i] = 0;
+        explode(center, [0xffffff, 0xffd36e], 0.6);
+      }
+      function updateTextFirework(dt, t) {
+        if (txtState.t < 0) return;
+        txtState.t += dt;
+        const T = txtState.t;
+        const c = txtState.center;
+        for (let i = 0; i < txtState.n; i++) {
+          const tt = T - txtState.delay[i];
+          const to = txtState.to[i];
+          const ix = i * 3;
+          if (tt < 0) { txt.alpha[i] = 0; continue; }
+          if (tt < 0.9) {
+            const e = easeOut(tt / 0.9);
+            txt.pos[ix] = lerp(c.x, to[0], e);
+            txt.pos[ix + 1] = lerp(c.y, to[1], e);
+            txt.pos[ix + 2] = lerp(c.z, to[2], e);
+            txt.alpha[i] = 1;
+          } else if (tt < 4.2) {
+            txt.pos[ix] = to[0];
+            txt.pos[ix + 1] = to[1] + Math.sin(t * 2 + i) * 0.01;
+            txt.alpha[i] = 0.75 + 0.25 * Math.sin(t * 9 + i * 1.7);
+          } else {
+            txtState.vy[i] -= dt * 1.2;
+            txt.pos[ix + 1] += txtState.vy[i] * dt;
+            txt.alpha[i] = Math.max(0, 1 - (tt - 4.2) / 1.6) * (0.5 + 0.5 * Math.sin(t * 20 + i));
+          }
+        }
+        txt.flush();
+        if (T > 6.5) txtState.t = -1;
+      }
+
+      // =========================================================================
+      // 8. CAMERA
+      // =========================================================================
+      const camState = { pos: V(0, 2.0, 6.8), look: V(0, 1.2, -1.0), rate: 2.5 };
+      const camCur = { pos: camState.pos.clone(), look: camState.look.clone() };
+      function camTo(pos, look, rate = 2.5) {
+        camState.pos.copy(pos);
+        camState.look.copy(look);
+        camState.rate = rate;
+      }
+      function camSnap() {
+        camCur.pos.copy(camState.pos);
+        camCur.look.copy(camState.look);
+      }
+      const CAM_WIDE = () => camTo(V(0, 2.1, 6.9), V(-0.1, 1.25, -1.0), 2);
+      const _cp = new THREE.Vector3();
+      const _cl = new THREE.Vector3();
+      function updateCamera(dt) {
+        _cp.copy(camState.pos);
+        _cl.copy(camState.look);
+        if (camera.aspect < 0.8) {
+          _cp.sub(_cl).multiplyScalar(1.6).add(_cl);
+          _cl.y -= 0.1;
+        }
+        const k = 1 - Math.exp(-dt * camState.rate);
+        camCur.pos.lerp(_cp, k);
+        camCur.look.lerp(_cl, k);
+        camera.position.copy(camCur.pos);
+        camera.lookAt(camCur.look);
+      }
+
+      // =========================================================================
+      // 9. BỘ MÁY KỂ CHUYỆN
+      // =========================================================================
+      let storyGen = 0;
+      const waiters = [];
+      function until(fn) {
+        const g = storyGen;
+        return new Promise((res) => waiters.push({ fn, res, g }));
+      }
+      function sleep(ms) {
+        const g = storyGen;
+        return new Promise((res) => setTimeout(() => { if (g === storyGen) res(); }, ms));
+      }
+      const SPEAKERS = {
+        narr: () => ({ avatar: '📖', name: 'Người kể chuyện' }),
+        goat: () => ({ avatar: '🐐', name: 'DÊ CON' })
+      };
+      let dialogTap = null;
+      let typeTimer = null;
+      let autoTimer = null;
+      function say(who, text) {
+        const g = storyGen;
+        return new Promise((res) => {
+          const sp = SPEAKERS[who]();
+          const full = fillTokens(text);
+          const el = $('dialog');
+          $('dialog-avatar').textContent = sp.avatar;
+          $('dialog-name').textContent = sp.name;
+          const tx = $('dialog-text');
+          tx.textContent = '';
+          $('dialog-next').classList.add('hidden');
+          el.classList.remove('hidden');
+          el.style.animation = 'none';
+          void el.offsetWidth;
+          el.style.animation = '';
+          if (who === 'goat') audio.baa(1.1);
+          let i = 0;
+          let typed = false;
+          clearInterval(typeTimer);
+          const chars = Array.from(full);
+          typeTimer = setInterval(() => {
+            if (g !== storyGen) { clearInterval(typeTimer); return; }
+            i += 2;
+            tx.textContent = chars.slice(0, i).join('');
+            if (i >= chars.length) {
+              clearInterval(typeTimer);
+              typed = true;
+              $('dialog-next').classList.remove('hidden');
+            }
+          }, 30);
+          dialogTap = () => {
+            if (g !== storyGen) return;
+            if (!typed) {
+              clearInterval(typeTimer);
+              tx.textContent = full;
+              typed = true;
+              $('dialog-next').classList.remove('hidden');
+              return;
+            }
+            dialogTap = null;
+            clearTimeout(autoTimer);
+            el.classList.add('hidden');
+            res();
+          };
+          if (AUTO) {
+            clearTimeout(autoTimer);
+            autoTimer = setTimeout(() => {
+              if (g !== storyGen) return;
+              typed = true;
+              if (dialogTap) dialogTap();
+            }, 1300 + chars.length * 38);
+          }
+        });
+      }
+      $('dialog').addEventListener('click', () => { if (dialogTap) dialogTap(); });
+      function hideDialog() {
+        $('dialog').classList.add('hidden');
+        dialogTap = null;
+      }
+      function choose(options) {
+        const g = storyGen;
+        return new Promise((res) => {
+          const row = $('choice-row');
+          row.innerHTML = '';
+          options.forEach((label, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'choice-btn';
+            b.textContent = fillTokens(label);
+            b.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (g !== storyGen) return;
+              row.classList.add('hidden');
+              audio.ting(i);
+              res(i);
+            });
+            row.appendChild(b);
+          });
+          row.classList.remove('hidden');
+          if (AUTO) setTimeout(() => { if (g === storyGen && !row.classList.contains('hidden')) row.children[1 % options.length].click(); }, 1800);
+        });
+      }
+      let hintTimer = null;
+      function showHint(text, ms = 0) {
+        const el = $('hint-pill');
+        el.textContent = fillTokens(text);
+        el.classList.remove('hidden', 'fade');
+        clearTimeout(hintTimer);
+        if (ms) hintTimer = setTimeout(hideHint, ms);
+      }
+      function hideHint() {
+        const el = $('hint-pill');
+        el.classList.add('fade');
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(() => el.classList.add('hidden'), 500);
+      }
+      let emoteUntil = 0;
+      function emote(text, ms = 1400) {
+        const el = $('emote');
+        el.textContent = fillTokens(text);
+        el.classList.remove('hidden', 'run');
+        void el.offsetWidth;
+        el.classList.add('run');
+        emoteUntil = performance.now() + ms;
+      }
+      const _r = new THREE.Vector3();
+      function project(v) {
+        _r.copy(v).project(camera);
+        return [(_r.x * 0.5 + 0.5) * window.innerWidth, (-_r.y * 0.5 + 0.5) * window.innerHeight];
+      }
+      function updateEmote() {
+        const el = $('emote');
+        if (el.classList.contains('hidden')) return;
+        if (performance.now() > emoteUntil) {
+          el.classList.add('hidden');
+          return;
+        }
+        goat.root.getWorldPosition(_v);
+        _v.y += 1.45;
+        const [x, y] = project(_v);
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+      }
+      // thẻ chữ nổi lên (lộc, lì xì)
+      function popText(text, at, ms = 2500) {
+        const el = document.createElement('div');
+        el.className = 'praise-pop';
+        el.textContent = fillTokens(text);
+        const [x, y] = project(at);
+        el.style.left = `${Math.max(90, Math.min(window.innerWidth - 90, x))}px`;
+        el.style.top = `${Math.max(130, y)}px`;
+        el.style.animationDuration = `${ms}ms`;
+        $('praise-layer').appendChild(el);
+        setTimeout(() => el.remove(), ms + 100);
+      }
+      let interact = null;
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      function rayHit(e, objects) {
+        pointer.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+        raycaster.setFromCamera(pointer, camera);
+        return raycaster.intersectObjects(objects, true)[0] || null;
+      }
+      function tapOn(objects, count, hint, onTap, autoEvery = 900) {
+        const g = storyGen;
+        return new Promise((res) => {
+          let n = 0;
+          showHint(hint);
+          const done = (obj) => {
+            if (g !== storyGen || n >= count) return;
+            n++;
+            onTap(n, obj);
+            if (n >= count) {
+              interact = null;
+              hideHint();
+              res();
+            }
+          };
+          interact = {
+            down: (e) => {
+              const h = rayHit(e, typeof objects === 'function' ? objects() : objects);
+              if (h) done(h.object);
+            }
+          };
+          if (AUTO) {
+            const tick = () => {
+              if (g !== storyGen || n >= count) return;
+              done(null);
+              setTimeout(tick, autoEvery);
+            };
+            setTimeout(tick, autoEvery + 300);
+          }
+        });
+      }
+      function counter(text) {
+        const c = $('heart-counter');
+        c.textContent = text;
+        c.classList.toggle('hidden', IS_PREVIEW);
+        c.classList.remove('pop');
+        void c.offsetWidth;
+        c.classList.add('pop');
+      }
+      const CHAPTER_NAMES = ['Về Nhà Ăn Tết', 'Gói Bánh Chưng', 'Hái Lộc Đầu Xuân', 'Bao Lì Xì Bí Mật', 'Đêm Giao Thừa'];
+      function showChapter(i) {
+        const dots = $('chapter-dots');
+        dots.innerHTML = CHAPTER_NAMES.map((_, k) => `<i class="${k < i ? 'done' : k === i ? 'now' : ''}"></i>`).join('');
+        dots.classList.toggle('hidden', IS_PREVIEW);
+        $('chapter-no').textContent = `CHƯƠNG ${i + 1}`;
+        $('chapter-name').textContent = CHAPTER_NAMES[i];
+        const card = $('chapter-card');
+        card.classList.remove('run');
+        void card.offsetWidth;
+        card.classList.add('run');
+      }
+
+      // =========================================================================
+      // 10. TRẠNG THÁI THẾ GIỚI
+      // =========================================================================
+      const world = { door: 0, fire: 0, flash: 0, finale: false, autoFw: 0 };
+      function setLantern(i, on) {
+        lanterns[i].target = on ? 1 : 0;
+      }
+      function resetWorld() {
+        world.door = 0;
+        world.fire = 0;
+        world.flash = 0;
+        world.finale = false;
+        world.autoFw = 0;
+        lanterns.forEach((l) => { l.target = 0; l.on = 0; });
+        layers.forEach((l) => { l.visible = false; });
+        banh.visible = false;
+        banh.position.set(BOARD.x, 0.43, BOARD.z);
+        banh.rotation.set(0, 0, 0);
+        maiTags.forEach((m) => {
+          m.picked = false;
+          m.fall = 0;
+          m.pv.position.copy(m.home);
+          m.pv.rotation.set(0, 0, 0);
+          m.pv.visible = true;
+        });
+        envG.visible = false;
+        envFlap.rotation.x = 0;
+        goat.holdEnv = false;
+        goat.x = goat.tx = 3.8;
+        goat.z = goat.tz = 2.8;
+        goat.y = 0;
+        goat.faceYaw = 0;
+        goat.mode = 'idle';
+        goat.bigHop = false;
+        goat.blush = 0;
+        goat.pack.visible = true;
+        setHappy(false);
+        rockets.length = 0;
+        txtState.t = -1;
+        txt.alpha.fill(0);
+        txt.flush();
+        interact = null;
+        hideDialog();
+        $('praise-layer').innerHTML = '';
+        $('countdown-layer').innerHTML = '';
+        ['heart-counter', 'finale-title', 'hint-pill', 'choice-row', 'modal-envelope', 'modal-letter'].forEach((id) => $(id).classList.add('hidden'));
+        sparkles.clear();
+        fw.clear();
+        smoke.clear();
+      }
+      function updateWorld(dt, t) {
+        doors.forEach((d) => { d.pv.rotation.y += (d.s * world.door * 1.6 - d.pv.rotation.y) * (1 - Math.exp(-dt * 3)); });
+        doorLight.intensity = world.door * 1.6;
+        let litK = 0;
+        lanterns.forEach((l) => {
+          l.on += (l.target - l.on) * (1 - Math.exp(-dt * 4));
+          l.mat.emissiveIntensity = l.on * (1.6 + Math.sin(t * 3 + l.phase) * 0.15);
+          l.glow.material.opacity = l.on * 0.75;
+          l.g.rotation.z = Math.sin(t * 1.3 + l.phase) * 0.05;
+          litK += l.on / 4;
+        });
+        const fairy = scene.userData.fairy;
+        for (let i = 0; i < 48; i++) fairy.alpha[i] = litK * (0.5 + 0.5 * Math.sin(t * 4 + i * 1.3));
+        fairy.flush();
+        hemi.intensity = 0.42 + litK * 0.15;
+        // lửa bếp và hơi nước
+        fireLight.intensity = world.fire * (1.4 + Math.sin(t * 17) * 0.25 + Math.sin(t * 7) * 0.2);
+        flames.forEach((f, i) => {
+          const s = 0.35 + Math.sin(t * 13 + i * 2) * 0.08;
+          f.scale.set(s, s * 1.4, 1);
+          f.material.opacity = world.fire * (0.75 + Math.sin(t * 19 + i) * 0.2);
+        });
+        if (world.fire > 0.5 && Math.random() < dt * 6) smoke.spawn(POT.x + (Math.random() - 0.5) * 0.3, 0.95, POT.z + (Math.random() - 0.5) * 0.3, 0.05, 0.35, 0, 2.5, 0xffffff, 1);
+        // lộc rơi xuống
+        maiTags.forEach((m) => {
+          if (m.fall > 0) {
+            m.fall += dt;
+            m.pv.position.y = Math.max(0.3, m.home.y - m.fall * m.fall * 4);
+            m.pv.rotation.z = Math.sin(m.fall * 9) * 0.4;
+          }
+        });
+        world.flash = Math.max(0, world.flash - dt * 2.5);
+        skyFlash.intensity = world.flash * 1.2;
+        if (world.finale) {
+          world.autoFw -= dt;
+          if (world.autoFw < 0) {
+            world.autoFw = 1.4 + Math.random() * 1.2;
+            launchRocket(V((Math.random() - 0.5) * 9, 4.6 + Math.random() * 1.6, -7 - Math.random() * 2));
+          }
+        }
+      }
+
+      // =========================================================================
+      // 11. KỊCH BẢN 5 CHƯƠNG
+      // =========================================================================
+      async function ch1() {
+        CAM_WIDE();
+        camSnap();
+        await sleep(500);
+        await say('narr', 'Chiều 30 Tết. Dê Con khệ nệ đeo ba lô, lặn lội từ xa về nhà ăn Tết với {{receiver}}.');
+        goat.speed = 1.3;
+        await goatTo(0.1, -0.8);
+        goat.faceYaw = Math.PI;
+        camTo(V(0.4, 1.5, 2.8), V(0, 1.0, -1.6), 2);
+        await say('goat', 'Tới nhà rồi! Nhưng sao nhà tối thui vậy ta… Gõ cửa thử coi!');
+        goat.mode = 'knock';
+        counter('🚪 0/3');
+        await tapOn(doors.map((d) => d.pv).concat([goat.hit]), 3, '👆 Chạm cửa để gõ', (n) => {
+          audio.knock();
+          counter(`🚪 ${n}/3`);
+          popText(['Cốc!', 'Cốc cốc!', 'Cốc cốc cốc!'][n - 1], V(0.3, 1.3, -1.8), 900);
+        }, 700);
+        goat.mode = 'idle';
+        $('heart-counter').classList.add('hidden');
+        audio.creak();
+        world.door = 1;
+        sparkles.burst(V(0, 1.0, -1.7), 60, 1.6, GOLD, 1.2);
+        await sleep(900);
+        goat.hop = 1;
+        setHappy(true);
+        emote('Ơ, cửa tự mở! 😆', 1400);
+        await sleep(1200);
+        setHappy(false);
+        goat.faceYaw = 0;
+        camTo(V(0, 1.9, 4.6), V(0, 1.75, -1.6), 2);
+        await say('goat', 'Tết mà thiếu đèn lồng là không chịu đâu. Thắp hết lên nha!');
+        counter('🏮 0/4');
+        await tapOn(() => lanterns.filter((l) => l.target === 0).map((l) => l.hit), 4, '👆 Chạm đèn lồng để thắp', (n, obj) => {
+          const l = lanterns.find((x) => x.hit === obj) || lanterns.find((x) => x.target === 0);
+          l.target = 1;
+          audio.ting(n);
+          sparkles.burst(l.g.position, 40, 1.2, GOLD, 1);
+          counter(`🏮 ${n}/4`);
+        }, 800);
+        $('heart-counter').classList.add('hidden');
+        await sleep(600);
+        goat.mode = 'cheer';
+        setHappy(true);
+        audio.baa(1.3);
+        emote('Sáng rực rồi! 🏮', 1500);
+        await sleep(1500);
+        goat.mode = 'idle';
+        setHappy(false);
+        await say('goat', 'Nhìn kìa, câu đối có tên {{receiver}} luôn đó!');
+      }
+
+      async function ch2() {
+        lanterns.forEach((l) => { l.target = 1; l.on = 1; });
+        world.door = 1;
+        goat.pack.visible = false;
+        goat.x = goat.tx = 0.4;
+        goat.z = goat.tz = -0.6;
+        goat.faceYaw = 0;
+        CAM_WIDE();
+        await sleep(300);
+        await say('goat', 'Tết mà không có bánh chưng thì sao gọi là Tết. Mình cùng gói nha!');
+        world.fire = 1;
+        await goatTo(BOARD.x, BOARD.z - 0.55);
+        goat.faceYaw = 0;
+        camTo(V(BOARD.x - 0.3, 1.55, BOARD.z + 1.9), V(BOARD.x, 0.6, BOARD.z - 0.2), 2.2);
+        const STEPS = [
+          ['👆 Chạm khuôn để lót lá dong', 'Lá dong xanh 🍃'],
+          ['👆 Chạm để đổ gạo nếp', 'Gạo nếp thơm 🍚'],
+          ['👆 Chạm để thêm đỗ xanh', 'Đỗ xanh bùi 💛'],
+          ['👆 Chạm để thêm thịt', 'Thịt mềm 🥓']
+        ];
+        const mold = scene.userData.mold;
+        for (let i = 0; i < STEPS.length; i++) {
+          goat.mode = 'idle';
+          await tapOn([mold, goat.hit], 1, STEPS[i][0], () => {
+            layers[i].visible = true;
+            goat.mode = 'work';
+            audio.pop();
+            sparkles.burst(V(BOARD.x, 0.5, BOARD.z), 25, 0.9, GOLD, 0.7);
+            popText(STEPS[i][1], V(BOARD.x + 0.5, 0.9, BOARD.z), 1400);
+          }, 900);
+          await sleep(700);
+          if (i === 2) {
+            // dê ăn vụng đỗ
+            goat.mode = 'idle';
+            goat.hop = 0.6;
+            setHappy(true);
+            goat.blush = 1;
+            emote('Ăn thử một hạt thôi 🤭', 1500);
+            audio.pop();
+            await sleep(1500);
+            setHappy(false);
+            goat.blush = 0;
+          }
+        }
+        goat.mode = 'idle';
+        await tapOn([mold, goat.hit], 1, '👆 Chạm để gói lá và buộc lạt', () => {
+          layers.forEach((l) => { l.visible = false; });
+          banh.visible = true;
+          audio.whoosh();
+          sparkles.burst(V(BOARD.x, 0.55, BOARD.z), 60, 1.4, GOLD, 1);
+        }, 900);
+        goat.mode = 'cheer';
+        setHappy(true);
+        emote('Vuông vức chưa! 😎', 1300);
+        await sleep(1300);
+        setHappy(false);
+        // mang bánh bỏ vào nồi
+        goat.mode = 'hold';
+        goat.holdBanh = true;
+        const g = storyGen;
+        const follow = () => {
+          if (g !== storyGen || !goat.holdBanh) return;
+          goat.body.localToWorld(banh.position.set(0, 0.55, 0.32));
+          banh.rotation.y = goat.yaw;
+          requestAnimationFrame(follow);
+        };
+        follow();
+        camTo(V(2.5, 1.9, 2.6), V(2.9, 0.7, -0.6), 2);
+        await goatTo(POT.x - 0.75, POT.z + 0.35);
+        goat.faceYaw = Math.PI / 2;
+        await sleep(400);
+        goat.holdBanh = false;
+        banh.position.set(POT.x, 0.85, POT.z);
+        audio.pop();
+        smoke.burst(V(POT.x, 1.0, POT.z), 20, 0.6, [0xffffff], 1.5, 0.4);
+        goat.mode = 'idle';
+        await sleep(500);
+        banh.visible = false;
+        await say('goat', 'Luộc 8 tiếng là chín. Trong lúc chờ mình đi hái lộc nha!');
+      }
+
+      async function ch3() {
+        lanterns.forEach((l) => { l.target = 1; l.on = 1; });
+        world.door = 1;
+        world.fire = 1;
+        goat.pack.visible = false;
+        goat.x = goat.tx = -0.9;
+        goat.z = goat.tz = 0.6;
+        goat.mode = 'idle';
+        camTo(V(-1.9, 1.7, 3.2), V(-2.7, 1.45, -0.5), 2);
+        await sleep(300);
+        await goatTo(MAI.x + 0.85, MAI.z + 0.85);
+        goat.faceYaw = Math.PI * 1.2;
+        await say('goat', 'Cây mai nở vàng rồi! Trên cành có ba bao lộc đầu xuân, hái giúp Dê Con nha!');
+        counter('🧧 0/3');
+        let n = 0;
+        while (n < 3) {
+          let picked = null;
+          await tapOn(() => maiTags.filter((m) => !m.picked).map((m) => m.hit), 1, '👆 Chạm bao lộc trên cây mai', (k, obj) => {
+            picked = maiTags.find((m) => m.hit === obj) || maiTags.find((m) => !m.picked);
+          }, 1000);
+          if (picked === maiTags[2]) {
+            // lộc cao quá: dê nhảy với không tới
+            goat.mode = 'reach';
+            goat.bigHop = true;
+            for (let j = 0; j < 2; j++) {
+              goat.hop = 1;
+              audio.pop();
+              await sleep(550);
+            }
+            goat.bigHop = false;
+            emote('Cao quá với không tới 😣', 1400);
+            await sleep(1000);
+          }
+          picked.picked = true;
+          picked.fall = 0.01;
+          audio.whoosh();
+          await sleep(500);
+          n++;
+          goat.mode = 'cheer';
+          setHappy(true);
+          audio.coins();
+          picked.pv.getWorldPosition(_v);
+          sparkles.burst(_v, 50, 1.4, GOLD, 1);
+          popText(`🧧 ${wishOf(n - 1)}`, _v.clone().add(V(0, 0.9, 0)), 2600);
+          counter(`🧧 ${n}/3`);
+          await sleep(1500);
+          picked.pv.visible = false;
+          goat.mode = 'idle';
+          setHappy(false);
+        }
+        $('heart-counter').classList.add('hidden');
+        await say('goat', 'Ba lộc này là {{sender}} gửi gắm cho {{receiver}} đó. Năm mới nhất định sẽ thành sự thật!');
+      }
+
+      async function ch4() {
+        lanterns.forEach((l) => { l.target = 1; l.on = 1; });
+        world.door = 1;
+        world.fire = 1;
+        maiTags.forEach((m) => { m.pv.visible = false; });
+        goat.pack.visible = false;
+        goat.x = goat.tx = 0;
+        goat.z = goat.tz = 0.6;
+        goat.faceYaw = 0;
+        camTo(V(0, 1.35, 3.4), V(0, 0.95, 0.3), 2);
+        await sleep(300);
+        goat.mode = 'bow';
+        await say('goat', 'Dê Con chúc Tết {{receiver}}: năm mới an khang, vạn sự như ý ạ!');
+        goat.mode = 'hold';
+        goat.holdEnv = true;
+        envG.visible = true;
+        envFlap.rotation.x = 0;
+        audio.pop();
+        await say('goat', 'Có ba bao lì xì nè. {{receiver}} chọn một bao đi!');
+        const i = await choose(['🧧 Bao số 1', '🧧 Bao số 2', '🧧 Bao số 3']);
+        emote(['Bao đầu tiên luôn hả 😄', 'Chọn hay ghê 😎', 'Bao cuối là bao may 🍀'][i], 1300);
+        await sleep(1200);
+        await tapOn([envG, goat.hit], 1, '👆 Chạm bao lì xì để mở', () => {
+          envFlap.rotation.x = -2.6;
+          audio.coins();
+          envG.getWorldPosition(_v);
+          sparkles.burst(_v.add(V(0, 0.2, 0)), 90, 1.8, GOLD, 1.3);
+        }, 1000);
+        await sleep(400);
+        envG.getWorldPosition(_v);
+        popText(`🎁 ${fillTokens(appState.gift)}`, _v.clone().add(V(0, 0.75, 0)), 3600);
+        setHappy(true);
+        goat.hop = 1;
+        await sleep(1800);
+        await say('goat', 'Nói nhỏ nè: ba bao đều giống nhau hết á. Quà nào cũng là của {{receiver}} 🤭');
+        setHappy(false);
+        goat.holdEnv = false;
+        envG.visible = false;
+        await say('goat', 'Mà… {{receiver}} có lì xì lại cho Dê Con hông? 🥺');
+        goat.mode = 'tilt';
+        goat.blush = 1;
+        await tapOn([goat.hit], 1, '👆 Chạm Dê Con để lì xì lại', () => {
+          audio.coins();
+          sparkles.burst(V(goat.x, 1.0, goat.z), 70, 1.6, GOLD, 1.2);
+        }, 1000);
+        goat.mode = 'dance';
+        setHappy(true);
+        audio.baa(1.35);
+        emote('Yeee! Cảm ơn {{receiver}} 💛', 1800);
+        await sleep(2200);
+        goat.mode = 'idle';
+        goat.blush = 0;
+        setHappy(false);
+      }
+
+      async function ch5() {
+        lanterns.forEach((l) => { l.target = 1; l.on = 1; });
+        world.door = 1;
+        world.fire = 1;
+        maiTags.forEach((m) => { m.pv.visible = false; });
+        goat.pack.visible = false;
+        goat.holdEnv = false;
+        envG.visible = false;
+        goat.x = goat.tx = 0.3;
+        goat.z = goat.tz = 1.0;
+        goat.faceYaw = Math.PI;
+        camTo(V(0, 1.3, 5.2), V(0, 3.4, -4), 1.6);
+        await sleep(400);
+        await say('narr', 'Sắp tới giao thừa rồi. Cả xóm nín thở nhìn lên trời…');
+        await say('goat', '{{receiver}} ơi, mình cùng đếm ngược nha!');
+        await tapOn([goat.hit], 1, '👆 Chạm Dê Con để bắt đầu đếm', () => {}, 900);
+        for (const n of [3, 2, 1]) {
+          const el = document.createElement('div');
+          el.className = 'countdown';
+          el.textContent = n;
+          $('countdown-layer').innerHTML = '';
+          $('countdown-layer').appendChild(el);
+          audio.drum();
+          goat.hop = 0.6;
+          await sleep(1000);
+        }
+        $('countdown-layer').innerHTML = '';
+        audio.gong();
+        launchRocket(V(-3, 5.2, -7), FW_SETS[0]);
+        launchRocket(V(3, 5.6, -7.5), FW_SETS[1]);
+        goat.mode = 'cheer';
+        setHappy(true);
+        await sleep(1300);
+        textFirework(appState.receiver || 'Bạn', V(0, 5.4, -7), 3.6, [0xffd36e, 0xff5a3a, 0xfff0c2]);
+        await sleep(2600);
+        launchRocket(V(-2, 6, -8), FW_SETS[2]);
+        launchRocket(V(2.5, 5, -7), FW_SETS[3]);
+        await sleep(2400);
+        textFirework('2027', V(0, 5.4, -7), 2.6, [0xff3b3b, 0xffd36e]);
+        await sleep(3400);
+        goat.mode = 'idle';
+        setHappy(false);
+        goat.faceYaw = 0;
+        await say('goat', 'Chúc mừng năm mới {{receiver}}! Có thư của {{sender}} gửi nè.');
+        await openEnvelope();
+        await readLetter();
+        world.finale = true;
+        goat.mode = 'dance';
+        setHappy(true);
+        $('finale-kicker').textContent = fillTokens('Chúc Mừng Năm Mới 2027 🧧');
+        $('finale-from').textContent = fillTokens('{{receiver}} • Xuân Đinh Mùi • từ {{sender}}');
+        $('finale-title').classList.remove('hidden');
+        setTimeout(() => $('btn-open-creator').classList.add('cta-glow'), 2000);
+        camTo(V(0, 1.6, 7.6), V(0, 3.1, -3), 0.9);
+        showHint('Chạm bầu trời để bắn pháo hoa 🎆', 5000);
+        interact = {
+          down: (e) => {
+            if (rayHit(e, [goat.hit])) {
+              goat.hop = 1;
+              audio.baa(1.2 + Math.random() * 0.3);
+              emote(['🧧', 'Năm mới vui nha! 🎉', 'Be be 🐐', 'Lì xì nữa hông? 🥺'][Math.floor(Math.random() * 4)], 1100);
+              return;
+            }
+            pointer.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+            raycaster.setFromCamera(pointer, camera);
+            const at = raycaster.ray.at(10, new THREE.Vector3());
+            at.y = Math.max(3.5, at.y);
+            launchRocket(at);
+          }
+        };
+      }
+
+      function openEnvelope() {
+        const g = storyGen;
+        return new Promise((res) => {
+          $('envelope-to').textContent = `Gửi ${appState.receiver || 'bạn'}`;
+          $('modal-envelope').classList.remove('hidden');
+          const go = () => {
+            if (g !== storyGen) return;
+            $('envelope-wrap').onclick = null;
+            audio.ting(1);
+            $('modal-envelope').classList.add('hidden');
+            res();
+          };
+          $('envelope-wrap').onclick = go;
+          if (AUTO) setTimeout(go, 1600);
+        });
+      }
+      function readLetter() {
+        const g = storyGen;
+        return new Promise((res) => {
+          fillLetter();
+          const btn = $('btn-letter-ask');
+          btn.classList.remove('hidden');
+          $('btn-letter-back').classList.add('hidden');
+          $('btn-close-letter').classList.add('hidden');
+          $('modal-letter').classList.remove('hidden');
+          btn.onclick = () => {
+            if (g !== storyGen) return;
+            btn.onclick = null;
+            closeLetter();
+            res();
+          };
+          if (AUTO) setTimeout(() => { if (btn.onclick) btn.onclick(); }, 5200);
+        });
+      }
+
+      const CHAPTERS = [ch1, ch2, ch3, ch4, ch5];
+      async function runStory(from = 0) {
+        const g = ++storyGen;
+        waiters.length = 0;
+        resetWorld();
+        $('btn-open-creator').classList.remove('cta-glow');
+        for (let i = from; i < CHAPTERS.length; i++) {
+          if (g !== storyGen) return;
+          showChapter(i);
+          await CHAPTERS[i]();
+        }
+      }
+      $('btn-replay').addEventListener('click', () => runStory(0));
+      $('btn-skip').addEventListener('click', () => runStory(4));
+
+      canvas.addEventListener('pointerdown', (e) => {
+        audio.ensure();
+        if (dialogTap) {
+          dialogTap();
+          return;
+        }
+        if (interact && interact.down) interact.down(e);
+      });
+
+      // =========================================================================
+      // 12. VÒNG LẶP
+      // =========================================================================
+      function animate() {
+        requestAnimationFrame(animate);
+        const rawDt = clock.getDelta();
+        const dt = Math.min(rawDt, 0.05);
+        const t = clock.elapsedTime;
+        watchPerf(rawDt);
+        for (let i = waiters.length - 1; i >= 0; i--) {
+          const w = waiters[i];
+          if (w.g !== storyGen) waiters.splice(i, 1);
+          else if (w.fn()) {
+            waiters.splice(i, 1);
+            w.res();
+          }
+        }
+        updateWorld(dt, t);
+        updateGoat(dt, t);
+        updateRockets(dt);
+        updateTextFirework(dt, t);
+        sparkles.update(dt, 0.4);
+        fw.update(dt, 0.9, 1.3);
+        smoke.update(dt, -0.05, 0.6);
+        updateCamera(dt);
+        updateEmote();
+        POINT_SCALE.value = renderer.domElement.height / 2 / Math.tan((camera.fov * Math.PI) / 360) / 2.2;
+        if (composer) composer.render();
+        else renderer.render(scene, camera);
+      }
+      function onResize() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        camera.aspect = w / h;
+        camera.fov = w / h < 0.8 ? 56 : 42;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+        if (composer) composer.setSize(w, h);
+      }
+      window.addEventListener('resize', onResize);
+      onResize();
+
+      // =========================================================================
+      // 13. ẢNH & CHỮ THEO DỮ LIỆU
+      // =========================================================================
+      let photoToken = 0;
+      function loadPhotos() {
+        const token = ++photoToken;
+        const urls = getDisplayPhotos();
+        const imgs = [];
+        const paint = () => windowTexs.forEach((tx, i) => redraw(tx, (ctx, w, h) => {
+          ctx.fillStyle = '#ffcf8a';
+          ctx.fillRect(0, 0, w, h);
+          const img = imgs[i % Math.max(1, urls.length)];
+          if (img) drawCover(ctx, img, 18, 14, w - 36, h - 28);
+          else {
+            ctx.font = '90px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(i ? '🧧' : '🏮', w / 2, h / 2);
+          }
+          ctx.strokeStyle = '#d62828';
+          ctx.lineWidth = 6;
+          ctx.strokeRect(14, 10, w - 28, h - 20);
+        }));
+        paint();
+        urls.forEach((url, i) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => {
+            if (token !== photoToken) return;
+            imgs[i] = img;
+            paint();
+          };
+          img.src = url;
+        });
+      }
+      function drawScroll(ctx, w, h, words) {
+        ctx.fillStyle = '#c1121f';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#ffd36e';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(6, 6, w - 12, h - 12);
+        ctx.fillStyle = '#ffd36e';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const step = (h - 30) / words.length;
+        words.forEach((wd, i) => {
+          fitFont(ctx, wd, 800, 40, '"Baloo 2", sans-serif', w - 16, 14);
+          ctx.fillText(wd, w / 2, 18 + step * (i + 0.5));
+        });
+      }
+      function refreshTexts() {
+        const name = appState.receiver || 'Bạn';
+        const nameWords = name.trim().split(/\s+/).slice(0, 3);
+        redraw(coupletTexs[0], (ctx, w, h) => drawScroll(ctx, w, h, ['Phúc', 'Lộc', 'Đầy', 'Nhà']));
+        redraw(coupletTexs[1], (ctx, w, h) => drawScroll(ctx, w, h, ['Xuân'].concat(nameWords).concat(nameWords.length < 3 ? ['An', 'Khang'].slice(0, 3 - nameWords.length) : [])));
+        redraw(bannerTex, (ctx, w, h) => {
+          ctx.fillStyle = '#c1121f';
+          ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = '#ffd36e';
+          ctx.lineWidth = 5;
+          ctx.strokeRect(6, 6, w - 12, h - 12);
+          ctx.fillStyle = '#ffd36e';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          fitFont(ctx, 'CHÚC MỪNG NĂM MỚI 2027', 800, 50, '"Baloo 2", sans-serif', w - 40, 20);
+          ctx.fillText('CHÚC MỪNG NĂM MỚI 2027', w / 2, h / 2 + 3);
+        });
+        loadPhotos();
+      }
+
+      // =========================================================================
+      // 14. TÂM THƯ, MÀN MỞ ĐẦU
+      // =========================================================================
+      let letterPhotoIdx = 0;
+      function renderLetterPhoto() {
+        const photos = getDisplayPhotos();
+        $('letter-photo-nav').classList.toggle('hidden', photos.length < 2);
+        if (!photos.length) {
+          $('letter-photo-img').parentElement.classList.add('hidden');
+          return;
+        }
+        $('letter-photo-img').parentElement.classList.remove('hidden');
+        letterPhotoIdx = ((letterPhotoIdx % photos.length) + photos.length) % photos.length;
+        $('letter-photo-img').src = photos[letterPhotoIdx];
+        $('letter-photo-counter').textContent = `Ảnh ${letterPhotoIdx + 1} / ${photos.length}`;
+        $('letter-photo-caption').textContent = `${wishOf(letterPhotoIdx % 3)} 🧧`;
+      }
+      function revealWish(el, text) {
+        el.textContent = '';
+        let delay = 300;
+        String(text || '').split(/(\s+)/).forEach((wd) => {
+          if (/^\s+$/.test(wd)) {
+            el.appendChild(document.createTextNode(wd));
+            return;
+          }
+          const span = document.createElement('span');
+          span.className = 'w';
+          span.textContent = wd;
+          span.style.animationDelay = `${delay}ms`;
+          el.appendChild(span);
+          delay += 55;
+        });
+        return delay;
+      }
+      function fillLetter() {
+        $('letter-heading').textContent = appState.receiver ? `Gửi ${appState.receiver}` : 'Gửi Bạn';
+        letterPhotoIdx = 0;
+        renderLetterPhoto();
+        const endDelay = revealWish($('letter-wish'), fillTokens(appState.wish));
+        const sign = $('letter-sign');
+        sign.textContent = appState.sender ? `Thương, ${appState.sender} ♡` : 'Thương, ♡';
+        sign.style.animation = 'none';
+        void sign.offsetWidth;
+        sign.style.animation = '';
+        sign.style.animationDelay = `${endDelay}ms`;
+      }
+      function openLetter() {
+        fillLetter();
+        $('btn-letter-ask').classList.add('hidden');
+        $('btn-letter-back').classList.remove('hidden');
+        $('btn-close-letter').classList.remove('hidden');
+        $('modal-letter').classList.remove('hidden');
+      }
+      function closeLetter() {
+        $('modal-letter').classList.add('hidden');
+      }
+      $('btn-open-letter').addEventListener('click', openLetter);
+      $('btn-close-letter').addEventListener('click', closeLetter);
+      $('btn-letter-back').addEventListener('click', closeLetter);
+      $('btn-letter-prev').addEventListener('click', () => { letterPhotoIdx--; renderLetterPhoto(); });
+      $('btn-letter-next').addEventListener('click', () => { letterPhotoIdx++; renderLetterPhoto(); });
+
+      let introOpen = true;
+      function hideIntro() {
+        introOpen = false;
+        const el = $('intro-overlay');
+        el.classList.add('leaving');
+        setTimeout(() => el.classList.add('hidden'), 900);
+      }
+      function startFromIntro() {
+        if (!introOpen) return;
+        hideIntro();
+        audio.setEnabled(audio.enabled);
+        audio.startMusic();
+        runStory(0);
+      }
+      $('btn-intro-start').addEventListener('click', startFromIntro);
+      function prepareIntro() {
+        $('intro-name').textContent = appState.receiver || 'Bạn';
+        $('intro-from').textContent = fillTokens('{{sender}} gửi lời chúc Tết');
+        const btn = $('btn-intro-start');
+        btn.disabled = false;
+        btn.textContent = '🧧 Về Nhà Ăn Tết';
+      }
+
+      // =========================================================================
+      // 15. STUDIO TÙY CHỈNH & THANH TOÁN
+      // =========================================================================
+      function renderCreatorPhotoThumbs() {
+        const grid = $('photo-preview-grid');
+        grid.innerHTML = '';
+        const own = appState.photos;
+        const samples = own.length === 0 && window.SamplePhotoKit ? SamplePhotoKit.list('couple', 3) : [];
+        const shown = own.length ? own.map((p) => (typeof p === 'string' ? p : p.url)) : samples;
+        shown.forEach((url, i) => {
+          const div = document.createElement('div');
+          div.className = 'photo-thumb';
+          const img = document.createElement('img');
+          img.src = url;
+          div.appendChild(img);
+          if (own.length) {
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.textContent = '✕';
+            del.setAttribute('aria-label', 'Xóa ảnh');
+            del.onclick = () => {
+              appState.photos.splice(i, 1);
+              renderCreatorPhotoThumbs();
+            };
+            div.appendChild(del);
+          } else {
+            const tag = document.createElement('span');
+            tag.className = 'photo-tag';
+            tag.textContent = `Mẫu #${i + 1}`;
+            div.appendChild(tag);
+          }
+          grid.appendChild(div);
+        });
+        $('photo-count-label').textContent = `(${own.length}/${MAX_PHOTOS} ảnh riêng)`;
+        $('photo-note').textContent = own.length ? 'Ảnh 1–2 treo trong cửa sổ, tất cả nằm trong thư.' : 'Đang hiện ảnh mẫu. Tải ảnh của bạn để thay.';
+      }
+      PaymentQrKit.bindPhotoUploader($('input-photos'), {
+        maxCount: MAX_PHOTOS,
+        maxSide: 720,
+        quality: 0.78,
+        getList: () => appState.photos,
+        onPhotoReady: (dataUrl) => {
+          appState.photos.push({ url: dataUrl });
+          renderCreatorPhotoThumbs();
+        }
+      });
+      let pickedRel = appState.rel;
+      document.querySelectorAll('#preset-chips .chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pickedRel = btn.dataset.preset;
+          document.querySelectorAll('#preset-chips .chip-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          const r = $('input-receiver').value.trim() || 'bạn';
+          const s = $('input-sender').value.trim() || 'mình';
+          const fill = (x) => x.split('{{receiver}}').join(r).split('{{sender}}').join(s);
+          $('input-wish').value = fill(PRESETS[pickedRel].letter);
+          $('input-gift').value = fill(PRESETS[pickedRel].gift);
+        });
+      });
+      function syncModalInputsFromState() {
+        $('input-sender').value = appState.sender;
+        $('input-receiver').value = appState.receiver;
+        [1, 2, 3].forEach((n) => { $(`input-w${n}`).value = wishOf(n - 1); });
+        $('input-gift').value = fillTokens(appState.gift);
+        $('input-wish').value = fillTokens(appState.wish);
+        pickedRel = appState.rel;
+        document.querySelectorAll('#preset-chips .chip-btn').forEach((b) => b.classList.toggle('active', b.dataset.preset === pickedRel));
+        renderCreatorPhotoThumbs();
+      }
+      function openCreatorModal() {
+        syncModalInputsFromState();
+        $('modal-creator').classList.remove('hidden');
+      }
+      function closeCreatorModal() {
+        $('modal-creator').classList.add('hidden');
+      }
+      $('btn-open-customize').addEventListener('click', openCreatorModal);
+      $('btn-open-creator').addEventListener('click', () => {
+        if (window.__creatorHasCustomized) {
+          $('btn-create-order').click();
+          return;
+        }
+        openCreatorModal();
+      });
+      $('btn-close-creator').addEventListener('click', closeCreatorModal);
+
+      function syncCreatorInputsToState() {
+        appState.sender = $('input-sender').value.trim();
+        appState.receiver = $('input-receiver').value.trim();
+        appState.rel = PRESETS[pickedRel] ? pickedRel : 'family';
+        appState.wishes = [1, 2, 3].map((n) => $(`input-w${n}`).value.trim() || DEFAULT_WISHES[n - 1]);
+        appState.gift = $('input-gift').value.trim() || fillTokens(PRESETS[appState.rel].gift);
+        appState.wish = $('input-wish').value.trim() || fillTokens(PRESETS[appState.rel].letter);
+        refreshTexts();
+      }
+      $('btn-preview-creator').addEventListener('click', () => {
+        syncCreatorInputsToState();
+        closeCreatorModal();
+        if (introOpen) hideIntro();
+        audio.startMusic();
+        runStory(0);
+      });
+
+      function getPaymentConfig() {
+        return {
+          templateId: appState.templateId,
+          templateType: 'goat_tet_home',
+          emoji: '🐐',
+          waitTitle: 'Quét Mã Mở Thiệp Tết',
+          successTitle: 'Dê Con Đã Về Nhà!',
+          cardTitle: '🧧 DÊ CON VỀ NHÀ ĂN TẾT 🐐',
+          scanLabel: 'Quét QR để đón Tết',
+          footerHint: fillTokens('Chúc Mừng Năm Mới 2027, {{receiver}}'),
+          gradientStops: ['#1a0505', '#c1121f', '#ffd36e'],
+          senderName: appState.sender,
+          receiverName: appState.receiver,
+          occasion: 'Tết Đinh Mùi 2027 • Dê Con Về Nhà Ăn Tết',
+          message: appState.wish,
+          payload: {
+            rel: appState.rel,
+            wishes: appState.wishes,
+            gift: appState.gift,
+            photos: window.SamplePhotoKit ? SamplePhotoKit.stripSamples(appState.photos) : appState.photos
+          },
+          usesSamplePhotos: true,
+          hasCustomPhotos: appState.photos.length > 0,
+          onUploadPhotos: () => {
+            openCreatorModal();
+            setTimeout(() => $('photo-group').scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+          }
+        };
+      }
+      $('btn-create-order').addEventListener('click', async () => {
+        syncCreatorInputsToState();
+        const btn = $('btn-create-order');
+        const label = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = '⏳ Đang tạo mã VietQR...';
+        try {
+          closeCreatorModal();
+          await PaymentQrKit.createOrderAndPay(getPaymentConfig());
+        } catch (err) {
+          alert('Có lỗi khi tạo đơn: ' + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = label;
+        }
+      });
+      function hydrateFromOrder(o) {
+        if (!o) return;
+        appState.sender = o.sender_name || '';
+        appState.receiver = o.receiver_name || '';
+        appState.wish = o.message || appState.wish;
+        const p = o.payload || {};
+        if (PRESETS[p.rel]) appState.rel = p.rel;
+        if (Array.isArray(p.wishes)) appState.wishes = [0, 1, 2].map((i) => String(p.wishes[i] || DEFAULT_WISHES[i]).slice(0, 26));
+        if (p.gift) appState.gift = String(p.gift).slice(0, 40);
+        if (Array.isArray(p.photos)) appState.photos = p.photos;
+      }
+
+      // =========================================================================
+      // 16. KHỞI ĐỘNG
+      // =========================================================================
+      resetWorld();
+      CAM_WIDE();
+      camSnap();
+      refreshTexts();
+      animate();
+      if (document.fonts && document.fonts.load) {
+        Promise.all([
+          document.fonts.load('700 40px "Dancing Script"', 'Thương'),
+          document.fonts.load('800 40px "Baloo 2"', 'Xuân Bảo Anh 2027')
+        ]).then(() => { refreshTexts(); }).catch(() => {});
+      }
+
+      async function init() {
+        let result = { mode: 'default' };
+        try {
+          result = await PaymentQrKit.init({
+            templateId: appState.templateId,
+            emoji: '🐐',
+            cardTitle: '🧧 DÊ CON VỀ NHÀ ĂN TẾT 🐐',
+            gradientStops: ['#1a0505', '#c1121f', '#ffd36e'],
+            onGiftLoaded: hydrateFromOrder,
+            onDemoMode: () => {},
+            onCreateMode: () => {}
+          }) || result;
+        } catch (err) {
+          console.warn('Không tải được dữ liệu quà:', err);
+        }
+        refreshTexts();
+        if (result.mode === 'expired') return;
+        appState.isViewerMode = result.mode === 'recipient';
+        if (appState.isViewerMode) $('gift-remake-cta').classList.remove('hidden');
+        if (IS_PREVIEW) {
+          hideIntro();
+          audio.startMusic();
+          runStory(0);
+          return;
+        }
+        if (result.mode === 'edit' || result.mode === 'create') {
+          hideIntro();
+          runStory(0);
+          if (result.mode === 'create') openCreatorModal();
+          return;
+        }
+        prepareIntro();
+        audio.setEnabled(true);
+      }
+      init();
+    })();
+  </script>
+  <script src="../../../shared/tiktok-mode.js"></script>
+</body>
+</html>

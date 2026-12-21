@@ -188,7 +188,7 @@
         <button type="button" id="btn-preview-3d" class="btn-full btn-secondary">
           👁️ Xem Thử 3D
         </button>
-        <button type="button" id="btn-proceed-pay" class="btn-full btn-primary">
+        <button type="button" id="btn-create-order" class="btn-full btn-primary">
           💳 Lấy Link & Thiệp QR (39k)
         </button>
       </div>
@@ -1525,7 +1525,7 @@
 
     async function openVietQRPayment() {
       applyCreatorFormChanges();
-      const btn = document.getElementById('btn-proceed-pay');
+      const btn = document.getElementById('btn-create-order');
       const origText = btn.textContent;
       btn.textContent = '⏳ Đang tạo mã VietQR...';
       btn.disabled = true;
@@ -1710,7 +1710,7 @@
         showToast('✨ Đã cập nhật Cây Thông 3D theo thông tin của bạn!');
       });
 
-      document.getElementById('btn-proceed-pay').addEventListener('click', openVietQRPayment);
+      document.getElementById('btn-create-order').addEventListener('click', openVietQRPayment);
       if (!new URLSearchParams(window.location.search).get('id') && !new URLSearchParams(window.location.search).get('preview')) {
         PaymentQrKit.restorePendingIfAny({
           templateId: 'christmas_tree_3d',

@@ -184,7 +184,7 @@
         <button type="button" id="btn-preview-tet" class="btn-full btn-secondary">
           👁️ Xem Thử
         </button>
-        <button type="button" id="btn-proceed-pay" class="btn-full btn-primary">
+        <button type="button" id="btn-create-order" class="btn-full btn-primary">
           💳 Lấy Link & Thiệp QR (25k)
         </button>
       </div>
@@ -1422,14 +1422,14 @@
       });
 
       // VietQR Payment Workflow
-      document.getElementById('btn-proceed-pay').addEventListener('click', async () => {
+      document.getElementById('btn-create-order').addEventListener('click', async () => {
         appState.sender = document.getElementById('in-sender').value.trim() || 'Minh Quân';
         appState.receiver = document.getElementById('in-receiver').value.trim() || 'Bé Yêu Thúy Quỳnh';
         appState.occasion = document.getElementById('in-occasion').value;
         appState.message = document.getElementById('in-message').value.trim() || generateTetAiWish(appState.occasion, appState.receiver, 0);
         syncUIFromState();
 
-        const btn = document.getElementById('btn-proceed-pay');
+        const btn = document.getElementById('btn-create-order');
         btn.disabled = true;
         btn.textContent = '⏳ Đang khởi tạo đơn...';
 

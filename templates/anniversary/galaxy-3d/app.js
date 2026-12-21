@@ -819,7 +819,7 @@ function syncUIFromState() {
     chip.classList.toggle('active', chip.dataset.theme === appState.theme);
   });
 
-  const btnProceed = document.getElementById('btn-proceed-payment');
+  const btnProceed = document.getElementById('btn-create-order');
   if (btnProceed && appState.price) {
     btnProceed.innerHTML = `💳 Tạo Link & Thiệp QR (${Number(appState.price).toLocaleString('vi-VN')}đ)`;
   }
@@ -1043,7 +1043,7 @@ function renderGiftCardCanvas(shareUrl) {
 
 async function openVietQRModal() {
   applyCreatorChangesTo3D();
-  const btn = document.getElementById('btn-proceed-payment');
+  const btn = document.getElementById('btn-create-order');
   const origText = btn.textContent;
   btn.textContent = '⏳ Đang tạo mã QR...';
   btn.disabled = true;
@@ -1188,7 +1188,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     showToast('✨ Đã cập nhật Vũ Trụ 3D theo thông tin của bạn!');
   });
 
-  document.getElementById('btn-proceed-payment').addEventListener('click', openVietQRModal);
+  document.getElementById('btn-create-order').addEventListener('click', openVietQRModal);
 
   document.querySelectorAll('.modal-close').forEach((btn) => {
     btn.addEventListener('click', () => {

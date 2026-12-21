@@ -2,27 +2,90 @@ import LegalPageLayout, { LegalSection } from '../../components/LegalPageLayout'
 import { LEGAL_INFO } from '../../lib/legal-config';
 
 export const metadata = {
-  title: 'Chính sách đổi trả và hoàn tiền | Món Quà 3D',
+  title: 'Chính sách cung cấp dịch vụ, chấm dứt và hoàn tiền | Món Quà 3D',
   description:
-    'Chính sách đổi trả, chỉnh sửa và hoàn tiền 100% đối với sản phẩm số thiệp điện tử 3D cá nhân hóa tại Món Quà 3D.'
+    'Phương thức cung cấp dịch vụ, chính sách chấm dứt dịch vụ và hoàn tiền đối với sản phẩm số thiệp điện tử 3D cá nhân hóa tại Món Quà 3D.'
 };
 
 export default function RefundPolicyPage() {
   return (
     <LegalPageLayout
-      title="Chính sách đổi trả và hoàn tiền"
-      subtitle="Cập nhật lần cuối: 14/12/2026"
-      activePath="/chinh-sach-doi-tra-hoan-tien"
+      title="Chính sách cung cấp dịch vụ, chấm dứt dịch vụ và hoàn tiền"
+      subtitle="Cập nhật lần cuối: 21/12/2026"
+      activePath="/chinh-sach-cung-cap-dich-vu-va-hoan-tien"
     >
       <LegalSection heading="Thông Báo Quan Trọng">
         <p style={{ margin: 0 }}>
-          Chính sách này quy định rõ các điều kiện, quy trình đổi trả, chỉnh sửa và hoàn tiền đối với các sản phẩm số
+          Chính sách này quy định phương thức cung cấp dịch vụ, việc chấm dứt dịch vụ và các điều kiện, quy trình chỉnh sửa, hoàn tiền đối với các sản phẩm số
           trên website Món Quà 3D, được vận hành bởi <b>{LEGAL_INFO.hkdName}</b>. Vui lòng đọc kỹ trước khi thực hiện
           thanh toán đơn hàng.
         </p>
       </LegalSection>
 
-      <LegalSection heading="1. Điều Kiện Được Hoàn Tiền 100%">
+      <LegalSection heading="1. Phương Thức Cung Cấp Dịch Vụ">
+        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <li>
+            <b>Đặc thù sản phẩm:</b> Thiệp điện tử / quà tặng 3D cá nhân hóa (sản phẩm số), không giao nhận hàng hóa
+            vật lý.
+          </li>
+          <li>
+            <b>Cách sử dụng:</b> Chọn mẫu quà tặng, nhập tên, lời chúc, tải ảnh, chọn nhạc và xem trước; thanh toán
+            VietQR; nhận đường link, mã QR quà tặng và mã bảo mật quản lý để gửi tặng, chỉnh sửa hoặc xóa thiệp.
+          </li>
+          <li>
+            <b>Thời gian bàn giao:</b> Ngay sau khi ngân hàng xác nhận thanh toán thành công đúng số tiền và nội dung
+            chuyển khoản, website tự động mở khóa và hiển thị đường link cùng mã QR quà tặng trên màn hình trong vòng{' '}
+            <b>3 – 5 giây</b>.
+          </li>
+          <li>
+            <b>Tra cứu lại đường dẫn:</b> Không cần tài khoản. Nếu lỡ đóng trình duyệt sau khi thanh toán, khách hàng
+            nhập mã đơn hàng (<code>LOVE...</code>) tại mục <b>&ldquo;Tra Cứu &amp; Tự Mở Khóa&rdquo;</b> để nhận lại
+            đường link ngay lập tức.
+          </li>
+          <li>
+            <b>Tính năng chính:</b> Quà tặng 3D tương tác có nhạc nền và ảnh kỷ niệm; người mua tự chỉnh sửa miễn phí tối
+            đa 03 lần; tự xóa dữ liệu bất cứ lúc nào.
+          </li>
+          <li>
+            <b>Thời hạn sử dụng:</b> Theo gói khách hàng chọn (30 ngày, 180 ngày, 365 ngày hoặc Vĩnh viễn), tính từ thời
+            điểm thanh toán thành công. Gói Vĩnh viễn được lưu giữ không giới hạn thời gian trong suốt thời gian website
+            còn hoạt động.
+          </li>
+          <li>
+            <b>Điều kiện sử dụng:</b> Thiết bị, phạm vi và nội dung theo trang Điều kiện và hạn chế cung cấp dịch vụ.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection heading="2. Chấm Dứt Dịch Vụ">
+        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <li>
+            <b>Hết thời hạn gói:</b> Đường link ngừng truy cập và nội dung quà tặng bị xóa theo chu kỳ dọn dữ liệu của
+            hệ thống.
+          </li>
+          <li>
+            <b>Người mua tự xóa thiệp:</b> Có hiệu lực ngay khi xác nhận xóa bằng mã đơn hàng và mã bảo mật; nội dung bị
+            xóa vĩnh viễn và không hoàn phí do sản phẩm số cá nhân hóa đã được bàn giao.
+          </li>
+          <li>
+            <b>Người mua yêu cầu chấm dứt qua kênh hỗ trợ:</b> Có hiệu lực từ thời điểm người mua gửi yêu cầu (email,
+            Zalo hoặc phiếu khiếu nại trực tuyến). Chúng tôi phản hồi xác nhận trong vòng 01 ngày làm việc. Việc hoàn
+            phí (nếu có) áp dụng theo Mục 3 – Mục 6 của chính sách này.
+          </li>
+          <li>
+            <b>Hoàn tiền do lỗi kỹ thuật:</b> Đường link quà tặng bị vô hiệu hóa sau khi hoàn tiền thành công.
+          </li>
+          <li>
+            <b>Vi phạm quy định nội dung:</b> Chúng tôi gỡ bỏ, vô hiệu hóa đường link vi phạm và không hoàn phí.
+          </li>
+          <li>
+            <b>Website ngừng hoạt động:</b> Chúng tôi thông báo trên website ít nhất 30 ngày trước khi ngừng cung cấp
+            dịch vụ.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection heading="3. Điều Kiện Được Hoàn Tiền 100%">
         <p style={{ margin: 0 }}>
           Chúng tôi luôn nỗ lực đảm bảo trải nghiệm tốt nhất cho mọi món quà bạn gửi đi. Bạn đủ điều kiện yêu cầu hoàn
           tiền 100% giá trị đơn hàng trong các trường hợp sau:
@@ -44,7 +107,7 @@ export default function RefundPolicyPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection heading="2. Các Trường Hợp Không Áp Dụng Đổi Trả / Hoàn Tiền">
+      <LegalSection heading="4. Các Trường Hợp Không Áp Dụng Hoàn Tiền">
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <li>
             <b>Sản phẩm số cá nhân hóa đã kích hoạt thành công:</b> Vì thiệp điện tử 3D được chính bạn thiết kế, xem
@@ -61,9 +124,9 @@ export default function RefundPolicyPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection heading="3. Thời Hạn & Quy Trình Yêu Cầu Hoàn Tiền">
+      <LegalSection heading="5. Thời Hạn & Quy Trình Yêu Cầu Hoàn Tiền">
         <p style={{ margin: 0 }}>
-          Để được hỗ trợ hoàn tiền đối với các đơn hàng đủ điều kiện tại Mục 1, bạn vui lòng gửi yêu cầu trong vòng{' '}
+          Để được hỗ trợ hoàn tiền đối với các đơn hàng đủ điều kiện tại Mục 3, bạn vui lòng gửi yêu cầu trong vòng{' '}
           <b>07 ngày</b> kể từ thời điểm thanh toán theo 4 bước sau:
         </p>
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -86,7 +149,7 @@ export default function RefundPolicyPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection heading="4. Phương Thức & Thời Gian Hoàn Tiền">
+      <LegalSection heading="6. Phương Thức & Thời Gian Hoàn Tiền">
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <li>
             <b>Phương thức hoàn tiền:</b> Tiền được hoàn trả trực tiếp qua hình thức chuyển khoản ngân hàng về đúng số
@@ -100,10 +163,10 @@ export default function RefundPolicyPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection heading="5. Thay Đổi Đối Với Chính Sách Này">
+      <LegalSection heading="7. Thay Đổi Đối Với Chính Sách Này">
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <li>
-            Hộ kinh doanh Mon Qua 3D có thể cập nhật Chính sách đổi trả và hoàn tiền theo tình hình vận hành thực tế.
+            Hộ kinh doanh Mon Qua 3D có thể cập nhật chính sách này theo tình hình vận hành thực tế.
             Mọi thay đổi sẽ được công bố công khai trên trang này kèm ngày cập nhật và chỉ áp dụng cho các đơn hàng phát
             sinh sau thời điểm cập nhật.
           </li>

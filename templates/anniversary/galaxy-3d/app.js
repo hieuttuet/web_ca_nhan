@@ -835,18 +835,6 @@ function syncUIFromState() {
     const topHomeBtn = document.getElementById('btn-top-home');
     if (topHomeBtn) topHomeBtn.style.display = 'none';
 
-    if (!document.getElementById('btn-recipient-create-viral')) {
-      const viralBtn = document.createElement('a');
-      viralBtn.id = 'btn-recipient-create-viral';
-      viralBtn.href = '../../../index.html';
-      viralBtn.className = 'pill-btn';
-      viralBtn.style.textDecoration = 'none';
-      viralBtn.style.opacity = '0.85';
-      viralBtn.innerHTML = `<span>🎁</span><span>Tạo Món Quà Tương Tự</span>`;
-      const bottomBar = document.querySelector('.hud-bottom-bar');
-      if (bottomBar) bottomBar.appendChild(viralBtn);
-    }
-
     const introBadge = document.getElementById('intro-badge');
     if (introBadge) introBadge.textContent = `✨ Món Quà Vũ Trụ Dành Riêng Cho ${appState.receiver} ✨`;
 

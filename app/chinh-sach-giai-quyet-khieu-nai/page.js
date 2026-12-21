@@ -2,42 +2,19 @@ import LegalPageLayout, { LegalSection } from '../../components/LegalPageLayout'
 import { LEGAL_INFO } from '../../lib/legal-config';
 
 export const metadata = {
-  title: 'Hướng dẫn mua hàng & Giải quyết khiếu nại | Món Quà 3D',
+  title: 'Chính sách tiếp nhận và giải quyết khiếu nại | Món Quà 3D',
   description:
-    'Hướng dẫn 4 bước tạo quà tặng 3D và quy trình tiếp nhận giải quyết khiếu nại khách hàng tại Món Quà 3D.'
+    'Phương thức tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại của khách hàng tại Món Quà 3D.'
 };
 
 export default function GuideAndComplaintsPage() {
   return (
     <LegalPageLayout
-      title="Hướng dẫn mua hàng & Quy trình giải quyết khiếu nại"
-      subtitle={`Hướng dẫn sử dụng dịch vụ và quy trình hỗ trợ khách hàng tại ${LEGAL_INFO.domain}`}
-      activePath="/huong-dan-va-giai-quyet-khieu-nai"
+      title="Chính sách tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại"
+      subtitle={`Áp dụng cho khách hàng sử dụng dịch vụ tại ${LEGAL_INFO.domain}`}
+      activePath="/chinh-sach-giai-quyet-khieu-nai"
     >
-      <LegalSection heading="Phần A: Hướng dẫn tạo và nhận link quà tặng 3D">
-        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <li>
-            <b>Bước 1 – Chọn mẫu quà tặng:</b> Truy cập trang chủ <b>{LEGAL_INFO.domain}</b>, duyệt danh sách các mẫu
-            quà tặng 3D theo chủ đề (Tỏ tình, Sinh nhật, Kỷ niệm, Lễ Tết...) và nhấn chọn mẫu ưng ý.
-          </li>
-          <li>
-            <b>Bước 2 – Cá nhân hóa nội dung:</b> Nhập tên người nhận, lời chúc, tải lên hình ảnh kỷ niệm, chọn nhạc nền
-            và xem trước giao diện hiển thị.
-          </li>
-          <li>
-            <b>Bước 3 – Thanh toán VietQR:</b> Hệ thống hiển thị mã QR thanh toán kèm mã đơn hàng riêng (
-            <code>LOVE...</code>). Khách hàng dùng ứng dụng ngân hàng quét mã và giữ nguyên nội dung chuyển khoản mặc
-            định.
-          </li>
-          <li>
-            <b>Bước 4 – Nhận Link &amp; Mã QR:</b> Sau khi chuyển khoản thành công khoảng 3 giây, màn hình tự động mở
-            khóa và cung cấp đường dẫn (URL), mã QR kèm <b>Mã bảo mật quản lý/xóa thiệp</b> để khách hàng lưu giữ hoặc
-            sao chép gửi tặng người thân, bạn bè.
-          </li>
-        </ul>
-      </LegalSection>
-
-      <LegalSection heading="Phần B: Quy trình tiếp nhận và giải quyết khiếu nại">
+      <LegalSection heading="1. Quy trình tiếp nhận và giải quyết">
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <li>
             <b>Bước 1 – Tiếp nhận phản ánh:</b> Khi gặp sự cố về thanh toán, lỗi hiển thị link hoặc chất lượng dịch vụ,
@@ -57,17 +34,17 @@ export default function GuideAndComplaintsPage() {
           </li>
           <li>
             <b>Bước 2 – Xác minh và phản hồi:</b> Bộ phận CSKH tiếp nhận thông tin, đối soát mã đơn hàng (
-            <code>LOVE...</code>) và phản hồi phương án xử lý cho khách hàng trong thời hạn nêu tại Phần C.
+            <code>LOVE...</code>) và phản hồi phương án xử lý cho khách hàng trong thời hạn nêu tại Mục 2.
           </li>
           <li>
             <b>Bước 3 – Giải quyết dứt điểm:</b> Thực hiện mở khóa link thủ công, sửa lỗi kỹ thuật hoặc hoàn tiền 100%
-            theo đúng Chính sách đổi trả và hoàn tiền. Mọi tranh chấp phát sinh (nếu có) sẽ được ưu tiên giải quyết trên
+            theo đúng Chính sách cung cấp dịch vụ, chấm dứt và hoàn tiền. Mọi tranh chấp phát sinh (nếu có) sẽ được ưu tiên giải quyết trên
             tinh thần thương lượng, hòa giải và bảo vệ quyền lợi hợp pháp của người tiêu dùng.
           </li>
         </ul>
       </LegalSection>
 
-      <LegalSection heading="Phần C: Thời hạn phản hồi và xử lý theo từng loại sự cố">
+      <LegalSection heading="2. Thời hạn phản hồi và xử lý theo từng loại sự cố">
         <p style={{ margin: '0 0 10px' }}>
           Thời gian tính từ lúc chúng tôi nhận được yêu cầu kèm mã đơn hàng. Giờ làm việc: {LEGAL_INFO.supportHours}.
           Phiếu khiếu nại trực tuyến được tiếp nhận 24/7.
@@ -105,7 +82,7 @@ export default function GuideAndComplaintsPage() {
               <tr>
                 <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>Yêu cầu chấm dứt dịch vụ</td>
                 <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>01 ngày làm việc</td>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>Theo mục Chấm dứt dịch vụ tại Điều khoản sử dụng dịch vụ</td>
+                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>Theo mục Chấm dứt dịch vụ tại Chính sách cung cấp dịch vụ, chấm dứt và hoàn tiền</td>
               </tr>
               <tr>
                 <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>Nội dung vi phạm, hình ảnh trẻ em bị đăng tải trái phép</td>

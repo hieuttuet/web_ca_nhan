@@ -58,20 +58,7 @@ export default function LegalPageLayout({ title, subtitle, activePath, topNav, c
               fontSize: '1.05rem'
             }}
           >
-            <span
-              style={{
-                width: '30px',
-                height: '30px',
-                borderRadius: '9px',
-                background: 'linear-gradient(135deg, rgba(255, 42, 133, 0.28), rgba(253, 224, 71, 0.2))',
-                border: '1px solid rgba(255, 42, 133, 0.45)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              }}
-            >
-              💖
-            </span>
+            <img src="/favicon.png" alt="" width={30} height={30} style={{ borderRadius: '9px', display: 'block' }} />
             <span>{LEGAL_INFO.brandName}</span>
           </Link>
 

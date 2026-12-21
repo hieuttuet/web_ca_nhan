@@ -640,7 +640,7 @@
               Tôi đã đọc và đồng ý với
               <a href="/dieu-khoan-dich-vu" target="_blank" rel="noopener">Điều khoản dịch vụ</a>,
               <a href="/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách bảo mật</a> và
-              <a href="/chinh-sach-doi-tra-hoan-tien" target="_blank" rel="noopener">Chính sách hoàn tiền</a>.
+              <a href="/chinh-sach-cung-cap-dich-vu-va-hoan-tien" target="_blank" rel="noopener">Chính sách hoàn tiền</a>.
             </span>
           </label>
 

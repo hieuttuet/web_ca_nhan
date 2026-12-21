@@ -20,7 +20,12 @@ const nextConfig = {
         source: '/index.html',
         destination: '/',
         permanent: false
-      }
+      },
+      // Địa chỉ chính sách cũ (trước khi tách theo danh mục Bộ Công Thương)
+      { source: '/chinh-sach-thanh-toan-giao-nhan', destination: '/chinh-sach-thanh-toan', permanent: true },
+      { source: '/chinh-sach-doi-tra-hoan-tien', destination: '/chinh-sach-cung-cap-dich-vu-va-hoan-tien', permanent: true },
+      { source: '/huong-dan-va-giai-quyet-khieu-nai', destination: '/chinh-sach-giai-quyet-khieu-nai', permanent: true },
+      { source: '/huong-dan-mua-hang', destination: '/chinh-sach-thanh-toan', permanent: true }
     ];
   }
 };

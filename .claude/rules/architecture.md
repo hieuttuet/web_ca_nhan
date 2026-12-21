@@ -20,11 +20,11 @@
 | `shared/audio-policy-kit.js` | `AudioPolicyKit`: chen van âm lượng tổng vào mọi Web Audio/`<audio>`, pill mở khóa autoplay, tự tắt tiếng khi mở Studio |
 | `shared/tiktok-mode.js` | Nút quay TikTok `📹`, chế độ `?preview=1`, ẩn `.creator-only` ở chế độ người nhận |
 | `shared/sample-photos/` | Ảnh mẫu |
-| `public/` | **Bản sao sinh tự động** của `templates/`, `shared/`, `templates-catalog.js`, `index.html` (→ `home.html`), không nằm trong git. Chỉ `public/favicon.svg` là file thật |
+| `public/` | **Bản sao sinh tự động** của `templates/`, `shared/`, `templates-catalog.js`, `index.html` (→ `home.html`), không nằm trong git. Chỉ `public/favicon.png` là file thật |
 | `app/api/` | API: `create-order`, `check-order`, `update-order`, `delete-order`, `sepay-webhook`, `cleanup-pending`, `download-qr`, `og` (edge), `reviews`, `ideas`, `submit-complaint`, `admin/{orders,complaints,reviews}` |
 | `app/q/[orderCode]/` | Trang chia sẻ quà (OG metadata), dẫn tới template kèm `?id=` |
 | `app/hieuadmin/` | Trang admin (client component) |
-| `app/ho-tro/`, `app/chinh-sach-*/`, `app/dieu-khoan-dich-vu/`, `app/huong-dan-va-giai-quyet-khieu-nai/` | Trang hỗ trợ & pháp lý (server component, dùng `components/LegalPageLayout.js`) |
+| `app/ho-tro/`, `app/ho-tro-truc-tuyen/`, `app/chinh-sach-*/`, `app/dieu-khoan-dich-vu/`, `app/dieu-kien-cung-cap-dich-vu/` | Trang hỗ trợ & pháp lý (server component, dùng `components/LegalPageLayout.js`). Danh sách và thứ tự theo hồ sơ Bộ Công Thương nằm ở `POLICY_LINKS` (`lib/legal-config.js`); địa chỉ cũ được chuyển hướng trong `next.config.mjs` |
 | `lib/` | `order-utils.js` (gói, edit token, hết hạn, upload ảnh), `admin-auth.js`, `cleanup-pending.js`, `legal-config.js` (thông tin pháp lý tập trung) |
 | `scripts/sync-public.js` | Đồng bộ nguồn → `public/`, kèm bảo vệ khi build |
 | `supabase_schema.sql` | Bảng `orders`, `complaints`, `reviews`, `feature_ideas` |
@@ -34,7 +34,7 @@
 - `npm run dev` (predev) và `node scripts/sync-public.js` **xóa rồi copy lại** `public/templates`, `public/shared`, `public/templates-catalog.js`, `public/home.html` ở dạng nguyên bản.
 - `npm run build` (prebuild), cờ `--protect` hoặc `SYNC_PROTECT=1` làm thêm các bước: tách `<script>` inline ra `_s<N>.min.js`, xóa comment, minify, obfuscate JS, chèn domain lock và chặn F12.
 - Các bản sao trong `public/` nằm trong `.gitignore` (từ 12/2026): Vercel tự sinh lại khi chạy `npm run build`. Sau `npm run build` ở local, chạy `node scripts/sync-public.js` nếu muốn test tĩnh bằng bản chưa mã hóa; không cần làm gì trước khi commit.
-- Không bao giờ sửa tay file trong 4 mục trên của `public/`. `public/favicon.svg` thì là file thật.
+- Không bao giờ sửa tay file trong 4 mục trên của `public/`. `public/favicon.png` thì là file thật.
 
 ## Luồng đơn hàng
 1. Template gọi `PaymentQrKit.createOrderAndPay(...)` → `POST /api/create-order`.

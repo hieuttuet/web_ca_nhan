@@ -1001,7 +1001,7 @@ export default function HieuAdminDashboardPage() {
                 <thead>
                   <tr style={{ borderBottom: '1px solid rgba(251,191,36,0.25)', color: '#fde047', textAlign: 'left' }}>
                     <th style={{ padding: '12px 14px' }}>Mã KN / Đơn</th>
-                    <th style={{ padding: '12px 14px' }}>Liên hệ (Zalo/SĐT)</th>
+                    <th style={{ padding: '12px 14px' }}>Liên hệ (SĐT)</th>
                     <th style={{ padding: '12px 14px' }}>Nội dung vấn đề</th>
                     <th style={{ padding: '12px 14px' }}>Bằng chứng</th>
                     <th style={{ padding: '12px 14px' }}>Trạng thái</th>

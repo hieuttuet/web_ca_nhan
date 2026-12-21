@@ -224,7 +224,7 @@ export default function SupportCenterClient() {
   async function handleSubmitComplaint(e) {
     e.preventDefault();
     if (!complaintContact.trim()) {
-      alert('Vui lòng nhập Số điện thoại hoặc Zalo để CSKH liên hệ hỗ trợ bạn!');
+      alert('Vui lòng nhập Số điện thoại để CSKH liên hệ hỗ trợ bạn!');
       return;
     }
     if (!complaintDesc.trim()) {
@@ -254,7 +254,7 @@ export default function SupportCenterClient() {
         alert(data.error || 'Đã có lỗi xảy ra khi gửi khiếu nại. Vui lòng thử lại!');
       }
     } catch {
-      alert('Lỗi kết nối máy chủ. Bạn có thể liên hệ trực tiếp qua Zalo hoặc Email!');
+      alert('Lỗi kết nối máy chủ. Bạn có thể liên hệ trực tiếp qua hotline hoặc Email!');
     } finally {
       setComplaintSubmitting(false);
     }
@@ -627,8 +627,8 @@ export default function SupportCenterClient() {
                   • <b>Thông tin liên hệ:</b> {complaintSuccess.contact}
                 </div>
                 <p style={{ margin: '8px 0 14px' }}>
-                  Bộ phận CSKH đã ghi nhận yêu cầu và đang kiểm tra đối soát. Chúng tôi sẽ phản hồi qua Zalo/SĐT của
-                  bạn trong thời gian sớm nhất.
+                  Bộ phận CSKH đã ghi nhận yêu cầu và đang kiểm tra đối soát. Chúng tôi sẽ phản hồi qua số điện
+                  thoại của bạn trong thời gian sớm nhất.
                 </p>
               </div>
               <button
@@ -669,7 +669,7 @@ export default function SupportCenterClient() {
                 </div>
                 <div>
                   <label style={labelStyle} htmlFor="support-complaint-contact">
-                    Số điện thoại hoặc Zalo nhận phản hồi <span style={{ color: '#f87171' }}>*</span>
+                    Số điện thoại nhận phản hồi <span style={{ color: '#f87171' }}>*</span>
                   </label>
                   <input
                     id="support-complaint-contact"
@@ -791,7 +791,7 @@ export default function SupportCenterClient() {
               • <b>Giờ trực hỗ trợ:</b> {LEGAL_INFO.supportHours}.
             </div>
             <div>
-              • <b>Hotline / Zalo CSKH:</b> <span style={{ color: '#fde047' }}>{LEGAL_INFO.hotline}</span>
+              • <b>Hotline CSKH:</b> <span style={{ color: '#fde047' }}>{LEGAL_INFO.hotline}</span>
             </div>
             <div>
               • <b>Email tiếp nhận:</b> <span style={{ color: '#7dd3fc' }}>{LEGAL_INFO.email}</span>
@@ -802,9 +802,7 @@ export default function SupportCenterClient() {
           </div>
           <div>
             <a
-              href="https://zalo.me"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`tel:${LEGAL_INFO.hotline}`}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -818,7 +816,7 @@ export default function SupportCenterClient() {
                 fontSize: '0.9rem'
               }}
             >
-              💬 Chat Zalo CSKH Ngay
+              📞 Gọi Hotline CSKH
             </a>
           </div>
         </div>

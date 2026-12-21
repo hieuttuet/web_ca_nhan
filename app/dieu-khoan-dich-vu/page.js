@@ -89,7 +89,7 @@ export default function TermsOfServicePage() {
             <b>Quyền xử lý vi phạm:</b> Chúng tôi có quyền gỡ bỏ, vô hiệu hóa đường link thiệp vi phạm mà không cần báo
             trước và không hoàn lại phí nếu phát hiện nội dung trái pháp luật, đồng thời phối hợp với cơ quan chức năng
             khi có yêu cầu. Phụ huynh hoặc cá nhân phát hiện nội dung vi phạm có thể yêu cầu gỡ bỏ qua email{' '}
-            <b>{LEGAL_INFO.email}</b> hoặc Zalo <b>{LEGAL_INFO.hotline}</b> (xử lý trong vòng 72 giờ làm việc).
+            <b>{LEGAL_INFO.email}</b> hoặc hotline <b>{LEGAL_INFO.hotline}</b> (xử lý trong vòng 72 giờ làm việc).
           </li>
         </ul>
       </LegalSection>

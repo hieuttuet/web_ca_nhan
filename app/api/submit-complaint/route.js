@@ -18,7 +18,7 @@ export async function POST(req) {
 
     if (!cleanContact) {
       return NextResponse.json(
-        { error: 'Vui lòng cung cấp Số điện thoại hoặc Zalo để CSKH liên hệ hỗ trợ.' },
+        { error: 'Vui lòng cung cấp Số điện thoại để CSKH liên hệ hỗ trợ.' },
         { status: 400 }
       );
     }
@@ -94,11 +94,11 @@ export async function POST(req) {
     return NextResponse.json({
       success: true,
       complaintCode,
-      message: 'Đã tiếp nhận khiếu nại thành công! Đội ngũ CSKH sẽ kiểm tra và liên hệ qua Zalo/SĐT của bạn trong vòng 5 - 15 phút.'
+      message: 'Đã tiếp nhận khiếu nại thành công! Đội ngũ CSKH sẽ kiểm tra và liên hệ qua số điện thoại của bạn trong vòng 5 - 15 phút.'
     });
   } catch (err) {
     return NextResponse.json(
-      { error: 'Đã xảy ra lỗi hệ thống, vui lòng thử lại hoặc liên hệ Zalo hỗ trợ.' },
+      { error: 'Đã xảy ra lỗi hệ thống, vui lòng thử lại hoặc gọi hotline hỗ trợ.' },
       { status: 500 }
     );
   }

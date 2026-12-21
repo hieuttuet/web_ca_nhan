@@ -3,7 +3,7 @@ import { LEGAL_INFO } from '../../lib/legal-config';
 
 export const metadata = {
   title: 'Hình thức hỗ trợ trực tuyến | Món Quà 3D',
-  description: 'Các kênh hỗ trợ trực tuyến: hotline/Zalo, email, phiếu khiếu nại và công cụ tự tra cứu đơn hàng.'
+  description: 'Các kênh hỗ trợ trực tuyến: hotline, email, phiếu khiếu nại và công cụ tự tra cứu đơn hàng.'
 };
 
 const LIST_STYLE = { margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' };
@@ -18,7 +18,7 @@ export default function OnlineSupportPage() {
       <LegalSection heading="1. Kênh liên hệ trực tiếp">
         <ul style={LIST_STYLE}>
           <li>
-            <b>Hotline / Zalo CSKH:</b> {LEGAL_INFO.hotline}.
+            <b>Hotline CSKH:</b> {LEGAL_INFO.hotline}.
           </li>
           <li>
             <b>Email:</b> {LEGAL_INFO.email}.

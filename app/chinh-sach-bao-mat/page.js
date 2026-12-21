@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPageLayout
       title="Chính sách bảo mật thông tin cá nhân"
-      subtitle="Cập nhật lần cuối: 15/12/2026"
+      subtitle="Cập nhật lần cuối: 21/12/2026"
       activePath="/chinh-sach-bao-mat"
     >
       <LegalSection heading="1. Đơn vị thu thập và quản lý thông tin">
@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
             <b>Người đại diện:</b> {LEGAL_INFO.representative}
           </li>
           <li>
-            <b>Điện thoại / Zalo hỗ trợ:</b> {LEGAL_INFO.hotline}
+            <b>Điện thoại hỗ trợ:</b> {LEGAL_INFO.hotline}
           </li>
           <li>
             <b>Email liên hệ:</b> {LEGAL_INFO.email}
@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage() {
             hàng của bạn; giao dịch được xử lý qua hệ thống chuyển khoản ngân hàng VietQR.
           </li>
           <li>
-            <b>Thông tin liên hệ</b> (Số điện thoại/Zalo, Email): Chỉ thu thập khi bạn chủ động cung cấp trong mục Gửi
+            <b>Thông tin liên hệ</b> (Số điện thoại, Email): Chỉ thu thập khi bạn chủ động cung cấp trong mục Gửi
             phiếu khiếu nại để nhận phản hồi hỗ trợ kỹ thuật hoặc xử lý hoàn tiền.
           </li>
           <li>
@@ -116,7 +116,7 @@ export default function PrivacyPolicyPage() {
           <li>
             <b>Yêu cầu hỗ trợ qua CSKH:</b> Trường hợp làm mất mã bảo mật hoặc cần hỗ trợ chỉnh sửa/xóa dữ liệu, bạn vui
             lòng gửi yêu cầu kèm ảnh chụp biên lai giao dịch qua mục Gửi phiếu khiếu nại, email{' '}
-            <b>{LEGAL_INFO.email}</b> hoặc Zalo <b>{LEGAL_INFO.hotline}</b>. Thời hạn xử lý của chúng tôi tuân thủ Nghị
+            <b>{LEGAL_INFO.email}</b> hoặc hotline <b>{LEGAL_INFO.hotline}</b>. Thời hạn xử lý của chúng tôi tuân thủ Nghị
             định 356/2025/NĐ-CP (xác nhận tiếp nhận trong 02 ngày làm việc; xử lý chỉnh sửa trong 10 ngày; hoàn tất xóa
             dữ liệu tối đa không quá 20 ngày).
           </li>
@@ -135,7 +135,7 @@ export default function PrivacyPolicyPage() {
             <b>Quyền riêng tư của trẻ em:</b> Dịch vụ không hướng tới người dưới 16 tuổi tự ý giao dịch nếu không có sự
             giám sát của cha, mẹ hoặc người giám hộ. Khi tải lên hình ảnh có trẻ em, người dùng phải có sự đồng ý của
             cha, mẹ/người giám hộ và của chính trẻ em từ đủ 07 tuổi trở lên theo quy định pháp luật. Nếu phát hiện hình
-            ảnh của trẻ em bị đăng tải trái phép, phụ huynh vui lòng liên hệ <b>{LEGAL_INFO.email}</b> hoặc Zalo{' '}
+            ảnh của trẻ em bị đăng tải trái phép, phụ huynh vui lòng liên hệ <b>{LEGAL_INFO.email}</b> hoặc hotline{' '}
             <b>{LEGAL_INFO.hotline}</b> để chúng tôi gỡ bỏ và xóa dữ liệu trong vòng 72 giờ làm việc.
           </li>
         </ul>

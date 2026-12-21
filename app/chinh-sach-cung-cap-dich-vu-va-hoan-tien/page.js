@@ -69,7 +69,7 @@ export default function RefundPolicyPage() {
           </li>
           <li>
             <b>Người mua yêu cầu chấm dứt qua kênh hỗ trợ:</b> Có hiệu lực từ thời điểm người mua gửi yêu cầu (email,
-            Zalo hoặc phiếu khiếu nại trực tuyến). Chúng tôi phản hồi xác nhận trong vòng 01 ngày làm việc. Việc hoàn
+            hotline hoặc phiếu khiếu nại trực tuyến). Chúng tôi phản hồi xác nhận trong vòng 01 ngày làm việc. Việc hoàn
             phí (nếu có) áp dụng theo Mục 3 – Mục 6 của chính sách này.
           </li>
           <li>
@@ -132,7 +132,7 @@ export default function RefundPolicyPage() {
         <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
           <li>
             <b>Bước 1 – Liên hệ hỗ trợ:</b> Gửi yêu cầu qua mục Gửi phiếu khiếu nại ở chân trang website, email{' '}
-            <b>{LEGAL_INFO.email}</b> hoặc Zalo CSKH <b>{LEGAL_INFO.hotline}</b>.
+            <b>{LEGAL_INFO.email}</b> hoặc hotline CSKH <b>{LEGAL_INFO.hotline}</b>.
           </li>
           <li>
             <b>Bước 2 – Cung cấp thông tin đơn hàng:</b> Ghi rõ Mã đơn hàng (<code>LOVE...</code>), thời gian chuyển

@@ -25,7 +25,7 @@ export default function GuideAndComplaintsPage() {
                 website.
               </li>
               <li>
-                <b>Hotline / Zalo CSKH:</b> {LEGAL_INFO.hotline} (Trực hỗ trợ: {LEGAL_INFO.supportHours}).
+                <b>Hotline CSKH:</b> {LEGAL_INFO.hotline} (Trực hỗ trợ: {LEGAL_INFO.supportHours}).
               </li>
               <li>
                 <b>Email:</b> {LEGAL_INFO.email}.

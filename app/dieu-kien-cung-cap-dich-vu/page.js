@@ -96,7 +96,7 @@ export default function ServiceConditionsPage() {
           </li>
           <li>
             Phụ huynh hoặc cá nhân phát hiện nội dung vi phạm có thể yêu cầu gỡ bỏ qua email <b>{LEGAL_INFO.email}</b>{' '}
-            hoặc Zalo <b>{LEGAL_INFO.hotline}</b> (xử lý trong vòng 72 giờ làm việc).
+            hoặc hotline <b>{LEGAL_INFO.hotline}</b> (xử lý trong vòng 72 giờ làm việc).
           </li>
         </ul>
       </LegalSection>

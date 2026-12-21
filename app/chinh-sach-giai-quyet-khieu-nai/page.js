@@ -49,49 +49,26 @@ export default function GuideAndComplaintsPage() {
           Thời gian tính từ lúc chúng tôi nhận được yêu cầu kèm mã đơn hàng. Giờ làm việc: {LEGAL_INFO.supportHours}.
           Phiếu khiếu nại trực tuyến được tiếp nhận 24/7.
         </p>
-        <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
-            <thead>
-              <tr>
-                <th style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.12)', textAlign: 'left' }}>Loại sự cố</th>
-                <th style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.12)', textAlign: 'left' }}>Phản hồi ban đầu</th>
-                <th style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.12)', textAlign: 'left' }}>Thời hạn xử lý dự kiến</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>Đã chuyển khoản nhưng link chưa mở khóa</td>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>02 giờ làm việc</td>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>01 ngày làm việc</td>
-              </tr>
-              <tr>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>Link lỗi, hiển thị sai mẫu hoặc mất ảnh/lời chúc</td>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>04 giờ làm việc</td>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>02 ngày làm việc; không khắc phục được thì hoàn tiền 100% trong 01 – 03 ngày làm việc</td>
-              </tr>
-              <tr>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>Bị trừ tiền nhiều lần cho cùng một đơn</td>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>01 ngày làm việc</td>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>Hoàn tiền trong 01 – 03 ngày làm việc</td>
-              </tr>
-              <tr>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>Yêu cầu chỉnh sửa, xóa dữ liệu hoặc mất mã bảo mật</td>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>02 ngày làm việc</td>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>Chỉnh sửa trong 10 ngày; xóa dữ liệu không quá 20 ngày</td>
-              </tr>
-              <tr>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>Yêu cầu chấm dứt dịch vụ</td>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>01 ngày làm việc</td>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>Theo mục Chấm dứt dịch vụ tại Chính sách cung cấp dịch vụ, chấm dứt và hoàn tiền</td>
-              </tr>
-              <tr>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>Nội dung vi phạm, hình ảnh trẻ em bị đăng tải trái phép</td>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>24 giờ</td>
-                <td style={{ padding: '8px 10px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', verticalAlign: 'top' }}>Gỡ bỏ trong vòng 72 giờ</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <ul style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <li>
+            <b>Đã chuyển khoản nhưng link chưa mở khóa:</b> phản hồi ban đầu trong 02 giờ làm việc; thời hạn xử lý dự kiến: 01 ngày làm việc.
+          </li>
+          <li>
+            <b>Link lỗi, hiển thị sai mẫu hoặc mất ảnh/lời chúc:</b> phản hồi ban đầu trong 04 giờ làm việc; thời hạn xử lý dự kiến: 02 ngày làm việc; không khắc phục được thì hoàn tiền 100% trong 01 – 03 ngày làm việc.
+          </li>
+          <li>
+            <b>Bị trừ tiền nhiều lần cho cùng một đơn:</b> phản hồi ban đầu trong 01 ngày làm việc; thời hạn xử lý dự kiến: hoàn tiền trong 01 – 03 ngày làm việc.
+          </li>
+          <li>
+            <b>Yêu cầu chỉnh sửa, xóa dữ liệu hoặc mất mã bảo mật:</b> phản hồi ban đầu trong 02 ngày làm việc; thời hạn xử lý dự kiến: chỉnh sửa trong 10 ngày; xóa dữ liệu không quá 20 ngày.
+          </li>
+          <li>
+            <b>Yêu cầu chấm dứt dịch vụ:</b> phản hồi ban đầu trong 01 ngày làm việc; thời hạn xử lý dự kiến: theo mục Chấm dứt dịch vụ tại Chính sách cung cấp dịch vụ, chấm dứt và hoàn tiền.
+          </li>
+          <li>
+            <b>Nội dung vi phạm, hình ảnh trẻ em bị đăng tải trái phép:</b> phản hồi ban đầu trong 24 giờ; thời hạn xử lý dự kiến: gỡ bỏ trong vòng 72 giờ.
+          </li>
+        </ul>
       </LegalSection>
     </LegalPageLayout>
   );

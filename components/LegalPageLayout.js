@@ -181,10 +181,10 @@ export default function LegalPageLayout({ title, subtitle, activePath, topNav, c
             href={LEGAL_INFO.bctUrl}
             target="_blank"
             rel="noopener noreferrer"
-            title="Xem thông tin website trên Cổng thông tin Bộ Công Thương"
+            title="Đã xác nhận với Bộ Công Thương"
             style={{ display: 'inline-block', lineHeight: 0 }}
           >
-            <img src="/logo_bct.png" alt="Đã thông báo Bộ Công Thương" width={150} height={56} loading="lazy" style={{ display: 'block' }} />
+            <img src="https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png" alt="Đã xác nhận" style={{ height: '44px', display: 'block' }} />
           </a>
         </footer>
       </main>

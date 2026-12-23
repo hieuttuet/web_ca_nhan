@@ -72,6 +72,7 @@ export async function generateMetadata({ params }) {
       title,
       description,
       type: 'website',
+      url: `/q/${encodeURIComponent(code)}`,
       images: [{ url: ogImageUrl, width: 1200, height: 630, alt: title }]
     },
     twitter: {

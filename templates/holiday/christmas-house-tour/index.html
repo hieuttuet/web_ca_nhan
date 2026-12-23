@@ -8,6 +8,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  <script src="../../../shared/graphics-kit.js"></script>
   <script src="../../../templates-catalog.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
   <script src="../../../shared/audio-policy-kit.js"></script>
@@ -97,9 +104,6 @@
         </div>
       </div>
       <button type="button" class="btn-primary-dock letter-back-btn" id="btn-letter-back">🏡 Trở lại ngôi nhà</button>
-      <a id="gift-remake-cta" class="gift-remake-cta hidden" href="index.html?create=1">
-        🎁 Bạn cũng muốn tặng ai đó? Tạo ngôi nhà Giáng Sinh của riêng bạn →
-      </a>
     </div>
   </div>
 
@@ -178,6 +182,7 @@
   <script>
     (() => {
       'use strict';
+      GraphicsKit.roundBoxes(); // bo cạnh mọi khối hộp, gọi trước khi dựng cảnh
 
       // =========================================================================
       // 1. TRẠNG THÁI & NỘI DUNG
@@ -477,6 +482,10 @@
       const scene = new THREE.Scene();
       scene.fog = new THREE.FogExp2(0x0a1428, 0.02);
       const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.05, 160);
+      // Ánh sáng môi trường đêm tuyết (trời xanh lạnh, ánh cửa sổ ấm) + viền sáng + bloom cho đèn/lửa
+      GraphicsKit.envLight(renderer, scene, { top: 0x223a6a, horizon: 0x8a7a9a, bottom: 0x14141e, skyK: 0.45, intensity: 0.9, panels: [{ pos: [-6, 8, 8], color: 0xcfe0ff, k: 1.5, size: 8 }, { pos: [5, 3, -6], color: 0xffb060, k: 1.5, size: 6 }] });
+      GraphicsKit.rim({ color: 0xffd8a8, strength: 0.12 });
+      const fx = GraphicsKit.post(renderer, scene, camera, { bloom: { strength: 0.6, radius: 0.5, threshold: 0.85 }, grade: { grain: 0.015, vignette: 0.25, tint: [1.02, 1.0, 0.98] } });
 
       const hemi = new THREE.HemisphereLight(0x8fa8d8, 0x1b2233, 0.6);
       scene.add(hemi);
@@ -2636,7 +2645,7 @@
         updateNameCloud(dt, t);
         updateCamera(dt);
         POINT_SCALE.value = renderer.domElement.height / 2 / Math.tan((camera.fov * Math.PI) / 360) / 2.2;
-        renderer.render(scene, camera);
+        fx.render();
       }
 
       function onResize() {
@@ -2647,6 +2656,7 @@
         camera.fov = aspect < 0.8 ? 60 : 48;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
+        fx.setSize(w, h);
       }
       window.addEventListener('resize', onResize);
       onResize();
@@ -3104,7 +3114,6 @@
 
         if (result.mode === 'expired') return;
         appState.isViewerMode = result.mode === 'recipient';
-        if (appState.isViewerMode) $('gift-remake-cta').classList.remove('hidden');
 
         if (IS_PREVIEW) {
           // Thẻ xem thử ở trang chủ: vào thẳng khoảnh khắc mở cửa, không thư mời
@@ -3124,6 +3133,7 @@
         audio.setEnabled(true);
         audio.startWind();
       }
+      GraphicsKit.scaleLights(scene, { dir: 0.85, hemi: 0.5 }); // đã có IBL nên giảm đèn gốc
       init();
     })();
   </script>

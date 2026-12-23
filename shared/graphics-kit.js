@@ -4,6 +4,7 @@
 // - rim(): viền sáng fresnel cho MeshStandardMaterial
 // - gradePass(): hậu kỳ màu (tương phản, ấm/lạnh, vignette, hạt phim)
 // - scaleLights(): cân lại đèn của template khi đã có IBL
+// - post(): bloom + hậu kỳ màu, tự hạ chất lượng khi máy chậm (cần nạp EffectComposer/UnrealBloomPass)
 (function () {
   const T = () => window.THREE;
 
@@ -164,7 +165,7 @@
         '  float mx = max(col.r, max(col.g, col.b)); float mn = min(col.r, min(col.g, col.b));',
         '  col = mix(vec3(l), col, 1.0 + vibrance * (1.0 - (mx - mn)));',
         '  vec2 d = vUv - 0.5; col *= 1.0 - vignette * smoothstep(0.25, 0.85, dot(d, d) * 2.2);',
-        '  col += (hash(vUv * 731.0) - 0.5) * grain;',
+        '  col += (hash(vUv * 731.0) - 0.5) * grain * c.a;', // canvas trong suốt: không rắc hạt lên nền CSS
         '  gl_FragColor = vec4(clamp(col, 0.0, 1.0), c.a);',
         '}'
       ].join('\n')
@@ -199,5 +200,64 @@
     }
   }
 
-  window.GraphicsKit = { roundBoxes, envLight, rim, gradePass, scaleLights };
+  // Hậu kỳ dùng chung: bloom + chỉnh màu. Trả về { render(), setSize(w, h) } thay cho renderer.render.
+  // Đo fps sau 4s đầu; dưới ~40fps thì hạ lần lượt: pixelRatio 1.5 -> tắt hậu kỳ -> pixelRatio 1.
+  function post(renderer, scene, camera, o = {}) {
+    const THREE = T();
+    let composer = null;
+    if (THREE.EffectComposer && THREE.RenderPass && THREE.UnrealBloomPass) {
+      const rtOpts = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat, encoding: renderer.outputEncoding, stencilBuffer: true };
+      // Màn hình mật độ cao thì răng cưa khó thấy: bỏ MSAA cho nhẹ
+      const msaa = renderer.capabilities.isWebGL2 && renderer.getPixelRatio() < 1.5;
+      const rt = msaa ? new THREE.WebGLMultisampleRenderTarget(1, 1, rtOpts) : new THREE.WebGLRenderTarget(1, 1, rtOpts);
+      composer = new THREE.EffectComposer(renderer, rt);
+      composer.addPass(new THREE.RenderPass(scene, camera));
+      const b = o.bloom || {};
+      const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), b.strength === undefined ? 0.7 : b.strength, b.radius === undefined ? 0.5 : b.radius, b.threshold === undefined ? 0.8 : b.threshold);
+      // Bloom chỉ là vệt mờ: tính ở nửa độ phân giải (ít hơn 4 lần điểm ảnh)
+      const bloomSize = bloom.setSize.bind(bloom);
+      bloom.setSize = (w, h) => bloomSize(Math.max(1, Math.round(w / 2)), Math.max(1, Math.round(h / 2)));
+      // Blur của r128 trả alpha = 1 làm đen nền CSS sau canvas trong suốt: đặt alpha = độ sáng vệt (hòa kiểu screen)
+      const cm = bloom.compositeMaterial;
+      cm.fragmentShader = cm.fragmentShader.replace(/}\s*$/, '  gl_FragColor.a = max(gl_FragColor.r, max(gl_FragColor.g, gl_FragColor.b));\n}');
+      cm.needsUpdate = true;
+      composer.addPass(bloom);
+      if (o.grade !== false) gradePass(composer, o.grade || {});
+      // Truyền render target riêng thì EffectComposer r128 đặt pixelRatio = 1 (cảnh bị mờ, hạt to gấp đôi): gán lại cho đúng
+      composer.setPixelRatio(renderer.getPixelRatio());
+      composer.setSize(window.innerWidth, window.innerHeight);
+    }
+    const syncPR = () => { if (composer) composer.setPixelRatio(renderer.getPixelRatio()); };
+    const steps = [
+      () => renderer.setPixelRatio(Math.min(renderer.getPixelRatio(), 1.5)),
+      () => { composer = null; },
+      () => renderer.setPixelRatio(1)
+    ];
+    let level = 0;
+    let last = performance.now();
+    const t0 = last;
+    let acc = 0;
+    let n = 0;
+    function render() {
+      const now = performance.now();
+      const dt = now - last;
+      last = now;
+      if (level < steps.length && now - t0 > 4000 && !document.hidden) {
+        acc += Math.min(dt, 100);
+        n++;
+        if (acc > 2000) {
+          if (acc / n > 25) { steps[level++](); syncPR(); }
+          acc = 0;
+          n = 0;
+        }
+      }
+      if (composer) composer.render();
+      else renderer.render(scene, camera);
+    }
+    // Template có thể tự đổi pixelRatio: đồng bộ lại mỗi lần resize
+    function setSize(w, h) { if (composer) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); } }
+    return { render, setSize, get level() { return level; } };
+  }
+
+  window.GraphicsKit = { roundBoxes, envLight, rim, gradePass, scaleLights, post };
 })();

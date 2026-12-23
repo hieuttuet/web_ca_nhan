@@ -10,6 +10,13 @@
 
   <script src="../../../templates-catalog.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  <script src="../../../shared/graphics-kit.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
   <script src="../../../shared/audio-policy-kit.js"></script>
   <script src="../../../shared/sample-photo-kit.js"></script>
@@ -611,7 +618,7 @@
     const stageEl = document.getElementById('three-stage');
     const budHintEl = document.getElementById('bud-hint-tag');
 
-    let scene, camera, renderer, raycaster, pointer;
+    let scene, camera, renderer, raycaster, pointer, fx;
     let branchGroup, budGroup, budCoreMesh, budHaloMesh, budRing1, budRing2, budHitSphere;
     let petalMeshes = [];
     let mistSprites = [];
@@ -1313,6 +1320,9 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
       stageEl.innerHTML = '';
       stageEl.appendChild(renderer.domElement);
+      // Ánh sáng môi trường ấm cho hoa/cành + bloom cho nụ sáng, đom đóm
+      GraphicsKit.envLight(renderer, scene, { top: 0xffd6e0, horizon: 0xffe8c8, bottom: 0x3a1a2a, skyK: 0.5, intensity: 0.6, panels: [{ pos: [-5, 6, 8], color: 0xfff0e0, k: 2, size: 8 }] });
+      fx = GraphicsKit.post(renderer, scene, camera, { bloom: { strength: 0.45, radius: 0.4, threshold: 0.85 }, grade: { grain: 0, vignette: 0.15, tint: [1.02, 1.0, 0.98] } });
 
       raycaster = new THREE.Raycaster();
       pointer = new THREE.Vector2();
@@ -1575,6 +1585,7 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      fx.setSize(window.innerWidth, window.innerHeight);
     }
 
     function animate3D() {
@@ -1698,7 +1709,7 @@
         }
       }
 
-      renderer.render(scene, camera);
+      fx.render();
     }
 
     /**

@@ -128,9 +128,6 @@
         <button type="button" id="btn-letter-ask" class="btn-primary-dock letter-next-btn hidden">🎉 Ăn bánh thôi ›</button>
       </div>
       <button type="button" class="btn-secondary-dock letter-back-btn" id="btn-letter-back">🧁 Quay lại tiệm bánh</button>
-      <a id="gift-remake-cta" class="gift-remake-cta hidden" href="index.html?create=1">
-        🧸 Bạn cũng muốn đặt bánh tặng ai đó? Tạo của riêng bạn →
-      </a>
     </div>
   </div>
 
@@ -480,10 +477,14 @@
       let composer = null;
       if (THREE.EffectComposer && THREE.UnrealBloomPass) {
         const rtOpts = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat, encoding: THREE.sRGBEncoding, stencilBuffer: true }; // có stencil để được depth 24-bit
-        const rt = renderer.capabilities.isWebGL2 ? new THREE.WebGLMultisampleRenderTarget(1, 1, rtOpts) : new THREE.WebGLRenderTarget(1, 1, rtOpts);
+        const rt = renderer.capabilities.isWebGL2 && renderer.getPixelRatio() < 1.5 ? new THREE.WebGLMultisampleRenderTarget(1, 1, rtOpts) : new THREE.WebGLRenderTarget(1, 1, rtOpts);
         composer = new THREE.EffectComposer(renderer, rt);
         composer.addPass(new THREE.RenderPass(scene, camera));
-        composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), 0.5, 0.5, 0.92));
+        composer.setPixelRatio(renderer.getPixelRatio()); // composer tự đặt pixelRatio = 1 khi truyền render target riêng: phải đặt lại, nếu không cảnh bị mờ
+        const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), 0.5, 0.5, 0.92);
+        const bloomSetSize = bloom.setSize.bind(bloom);
+        bloom.setSize = (w, h) => bloomSetSize(Math.ceil(w / 2), Math.ceil(h / 2)); // bloom nửa độ phân giải: nhẹ hơn, độ tỏa giữ như cũ
+        composer.addPass(bloom);
         composer.addPass(new THREE.ShaderPass(THREE.CopyShader));
         GraphicsKit.gradePass(composer, { tint: [1.03, 1.0, 0.96] });
       }
@@ -2720,7 +2721,10 @@
         camera.fov = w / h < 0.8 ? 56 : 42;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
-        if (composer) composer.setSize(w, h);
+        if (composer) {
+          composer.setPixelRatio(renderer.getPixelRatio());
+          composer.setSize(w, h);
+        }
       }
       window.addEventListener('resize', onResize);
       onResize();
@@ -3162,7 +3166,6 @@
         loadPhotos();
         if (result.mode === 'expired') return;
         appState.isViewerMode = result.mode === 'recipient';
-        if (appState.isViewerMode) $('gift-remake-cta').classList.remove('hidden');
         if (IS_PREVIEW) {
           hideIntro();
           audio.startMusic();

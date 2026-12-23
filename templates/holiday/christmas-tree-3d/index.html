@@ -14,6 +14,13 @@
   <script src="../../../shared/sample-photo-kit.js"></script>
   <script src="../../../shared/frost-reveal-kit.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  <script src="../../../shared/graphics-kit.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
@@ -542,7 +549,7 @@
       heartSize: 40
     };
 
-    let scene, camera, renderer;
+    let scene, camera, renderer, fx;
     let groupGold, groupRed, groupGift, dustPoints, snowPoints;
     let photoMeshes = [];
     let starMesh, loveTextMesh;
@@ -565,6 +572,9 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       container.appendChild(renderer.domElement);
+      // Ánh sáng môi trường cho ngôi sao/khung ảnh kim loại + bloom cho hạt sáng
+      GraphicsKit.envLight(renderer, scene, { top: 0x1a2a4a, horizon: 0xffd9a0, bottom: 0x0a0f1e, skyK: 0.6, intensity: 1.2, panels: [{ pos: [-6, 8, 8], color: 0xfff0d0, k: 3, size: 8 }] });
+      fx = GraphicsKit.post(renderer, scene, camera, { bloom: { strength: 0.5, radius: 0.35, threshold: 0.82 }, grade: { grain: 0, vignette: 0.2, tint: [1.03, 1.0, 0.97] } });
 
       setupSceneLights();
       buildParticleSystems();
@@ -1045,7 +1055,7 @@
         });
       }
 
-      renderer.render(scene, camera);
+      fx.render();
     }
 
     /**
@@ -1177,6 +1187,7 @@
           camera.lookAt(0, 0, 0);
           camera.updateProjectionMatrix();
           renderer.setSize(window.innerWidth, window.innerHeight);
+          fx.setSize(window.innerWidth, window.innerHeight);
         }
       });
 

@@ -8,6 +8,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  <script src="../../../shared/graphics-kit.js"></script>
   <script src="../../../shared/payment-qr-kit.js"></script>
   <script src="../../../shared/audio-policy-kit.js"></script>
   <script src="../../../shared/sample-photo-kit.js"></script>
@@ -1085,6 +1092,8 @@
         camera.updateProjectionMatrix();
       }
       updateCameraForAspect();
+      // Bloom cho đồng xu vàng, đèn lồng, hào quang Thần Tài (môi trường studio đã có sẵn)
+      const fx = GraphicsKit.post(renderer, scene, camera, { bloom: { strength: 0.5, radius: 0.45, threshold: 0.88 }, grade: { grain: 0, vignette: 0.15, tint: [1.02, 1.0, 0.98] } });
 
       // Lighting (balanced warm studio lighting without blowing out seal)
       scene.add(new THREE.AmbientLight(0xfff1d6, 1.0));
@@ -2577,12 +2586,13 @@
         frontWarmFill.position.set(-2.2 + smoothTiltX * 4.5, -1.2 + smoothTiltY * 3.5, 4.8);
         keyLight.position.set(4.5 + smoothTiltX * 3.0, 6.5 + smoothTiltY * 2.5, 5.5);
 
-        renderer.render(scene, camera);
+        fx.render();
       }
       animate();
 
       window.addEventListener('resize', () => {
         renderer.setSize(window.innerWidth, window.innerHeight);
+        fx.setSize(window.innerWidth, window.innerHeight);
         updateCameraForAspect();
         positionLanternsForAspect();
         positionEnvelopesForAspect();

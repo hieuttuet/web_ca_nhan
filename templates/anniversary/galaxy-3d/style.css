@@ -709,7 +709,7 @@ body.tiktok-clean-mode #btn-tiktok-mode:hover {
 /* Toast Notification */
 .toast {
   position: fixed;
-  top: 24px;
+  top: 150px; /* dưới cụm tiêu đề (dịp, tên, gợi ý), không đè chữ */
   left: 50%;
   transform: translateX(-50%) translateY(-20px);
   z-index: 100;
@@ -742,6 +742,18 @@ body.tiktok-clean-mode #btn-tiktok-mode:hover {
 }
 
 @media (max-width: 520px) {
+  /* Dòng gợi ý chừa cột nút bên phải, không bị nút che chữ */
+  .hud-hint {
+    max-width: calc(100% - 80px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .toast {
+    top: 150px;
+    width: max-content;
+    max-width: calc(100% - 100px);
+    text-align: center;
+  }
   .hud-bottom-bar {
     gap: 4px;
     padding: 5px 5px;

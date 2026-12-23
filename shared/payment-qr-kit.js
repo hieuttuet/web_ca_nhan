@@ -320,7 +320,7 @@
 
     g.fillStyle = '#fef08a';
     g.textAlign = 'center';
-    g.font = '800 28px "Cinzel", Georgia, serif';
+    g.font = '800 28px "Cinzel", "Playfair Display SC", Georgia, serif';
     g.fillText(opts.cardTitle || '✨ THIỆP QUÀ TẶNG 3D ✨', 300, 90);
 
     g.fillStyle = '#ffe4e6';

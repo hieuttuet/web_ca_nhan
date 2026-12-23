@@ -337,7 +337,8 @@
     g.fillRect(145, 195, 310, 310);
 
     const shareUrl = opts.shareUrl || window.location.href;
-    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=${encodeURIComponent(shareUrl)}`;
+    // QR đỏ đậm trên nền trắng: hợp tông thiệp, vẫn đủ tương phản để quét
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&color=9f1239&data=${encodeURIComponent(shareUrl)}`;
     const qrImg = new Image();
     qrImg.crossOrigin = 'anonymous';
     qrImg.onload = () => {

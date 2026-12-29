@@ -3450,7 +3450,7 @@
                 if (order.payload.honorific) state.honorific = order.payload.honorific;
                 if (order.payload.startDate) state.startDate = order.payload.startDate;
                 if (order.payload.theme && THEMES[order.payload.theme]) state.theme = order.payload.theme;
-                if (Array.isArray(order.payload.photos)) state.photos = order.payload.photos.slice(0, 6);
+                if (Array.isArray(order.payload.photos)) state.photos = order.payload.photos.slice(0, 6).map((x) => (x && x.url) || x);
                 if (Array.isArray(order.payload.memories) && order.payload.memories.length) {
                   state.memories = order.payload.memories.map((m) => ({ ...m }));
                 }

@@ -145,6 +145,7 @@
         <img id="letter-polaroid-img" src="" alt="Kỷ niệm đôi ta" />
       </div>
       <p class="letter-card-body" id="letter-card-body"></p>
+      <div class="letter-card-sign" id="letter-card-sign"></div>
       <button type="button" class="btn-close-letter-pill" id="btn-close-letter-pill">Đóng lá thư</button>
     </article>
   </div>
@@ -1350,6 +1351,7 @@
         document.getElementById('letter-card-heading').textContent = `Gửi ${appState.receiver}`;
         document.getElementById('letter-card-kicker').textContent = appState.introTitle.toUpperCase();
         document.getElementById('letter-card-body').textContent = appState.message;
+        document.getElementById('letter-card-sign').textContent = `— ${appState.sender}`;
         document.getElementById('letter-polaroid-img').src = getActivePhotos()[0];
       }
 
@@ -1632,7 +1634,7 @@
               const p = o.payload || o.customData || {};
               if (p.introTitle) appState.introTitle = p.introTitle;
               if (Array.isArray(p.lyrics) && p.lyrics.length > 0) appState.lyrics = p.lyrics;
-              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 6);
+              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 6).map((x) => (x && x.url) || x);
               syncTextsAndPhotos();
             }
           } catch (_) {}

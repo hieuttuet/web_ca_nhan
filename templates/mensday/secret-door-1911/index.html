@@ -251,6 +251,11 @@
         <input type="text" id="inp-lock-hint" maxlength="64" placeholder="Gợi ý: Ngày chính thức yêu, sinh nhật... ♥" />
       </div>
 
+      <div class="form-field">
+        <label for="inp-sender">Tên người gửi</label>
+        <input type="text" id="inp-sender" maxlength="28" placeholder="VD: Minh Quân" />
+      </div>
+
       <div class="form-grid">
         <div class="form-field">
           <label for="inp-greeting">Lời chào đầu thư (VD: Gửi anh ,)</label>
@@ -403,6 +408,7 @@
         greeting: PRESETS.lover.greeting,
         clouds: [...PRESETS.lover.clouds],
         letter: PRESETS.lover.letter,
+        sender: '',
         sign: PRESETS.lover.sign,
         photos: [],
         stage: 1, // 1: front door, 2: walk to door, 3: locked + date keypad, 4: doors open zoom, 5: 360 cosmos, 6: envelope, 7: final letter
@@ -1207,6 +1213,7 @@
         document.getElementById('inp-anniv-date').value = appState.anniversaryDate;
         document.getElementById('inp-lock-hint').value = appState.lockHint;
         document.getElementById('inp-greeting').value = appState.greeting;
+        document.getElementById('inp-sender').value = appState.sender;
         document.getElementById('inp-sign').value = appState.sign;
         document.getElementById('inp-clouds').value = appState.clouds.join('\n');
         document.getElementById('inp-letter').value = appState.letter;
@@ -1280,6 +1287,7 @@
         appState.anniversaryDate = normalizeDateInput(document.getElementById('inp-anniv-date').value);
         appState.lockHint = document.getElementById('inp-lock-hint').value.trim() || PRESETS.lover.lockHint;
         appState.greeting = document.getElementById('inp-greeting').value.trim() || 'Gửi anh ,';
+        appState.sender = document.getElementById('inp-sender').value.trim();
         appState.sign = document.getElementById('inp-sign').value.trim() || 'mãi iu anhhh ♡';
         const lines = document.getElementById('inp-clouds').value.split('\n').map((s) => s.trim()).filter(Boolean);
         if (lines.length > 0) appState.clouds = lines;
@@ -1301,7 +1309,7 @@
         return {
           templateId: 'mensday_secret_door_1911',
           templateType: 'mensday',
-          senderName: 'Em',
+          senderName: appState.sender || 'Người thương',
           receiverName: appState.greeting.replace(/Gửi\s*|,/gi, '').trim() || 'Anh',
           occasion: 'Quốc Tế Nam Giới 19/11 • Cánh Cửa Kỷ Niệm 360°',
           message: appState.letter,
@@ -1431,9 +1439,10 @@
               if (p.anniversaryDate) appState.anniversaryDate = normalizeDateInput(p.anniversaryDate);
               if (p.lockHint) appState.lockHint = p.lockHint;
               if (p.greeting) appState.greeting = p.greeting;
+              appState.sender = o.sender_name || appState.sender;
               if (p.sign) appState.sign = p.sign;
               if (Array.isArray(p.clouds) && p.clouds.length > 0) appState.clouds = p.clouds;
-              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 6);
+              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 6).map((x) => (x && x.url) || x);
               syncAllContent();
             }
           } catch (_) {}

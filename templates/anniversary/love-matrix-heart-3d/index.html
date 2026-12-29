@@ -167,6 +167,11 @@
         </div>
       </div>
 
+      <div class="form-field">
+        <label for="inp-sender">Tên người gửi</label>
+        <input type="text" id="inp-sender" maxlength="28" placeholder="VD: Minh Quân" />
+      </div>
+
       <div class="form-grid">
         <div class="form-field">
           <label for="inp-greeting">Lời chào đầu thư</label>
@@ -290,6 +295,7 @@
         polaroidCaption: PRESETS.oneYear.polaroidCaption,
         greeting: PRESETS.oneYear.greeting,
         letter: PRESETS.oneYear.letter,
+        sender: '',
         sign: PRESETS.oneYear.sign,
         photos: [],
         stage: 1, // 1: loader, 2: matrix morph, 3: heart burst, 4: 9x9 mosaic, 5: wax envelope, 6: paper letter
@@ -879,6 +885,7 @@
         document.getElementById('inp-heart-caption').value = appState.heartCaption;
         document.getElementById('inp-polaroid-cap').value = appState.polaroidCaption;
         document.getElementById('inp-greeting').value = appState.greeting;
+        document.getElementById('inp-sender').value = appState.sender;
         document.getElementById('inp-sign').value = appState.sign;
         document.getElementById('inp-letter').value = appState.letter;
         renderThumbs();
@@ -950,6 +957,7 @@
         appState.heartCaption = document.getElementById('inp-heart-caption').value.trim() || PRESETS.oneYear.heartCaption;
         appState.polaroidCaption = document.getElementById('inp-polaroid-cap').value.trim() || PRESETS.oneYear.polaroidCaption;
         appState.greeting = document.getElementById('inp-greeting').value.trim() || 'Gửi em của anh,';
+        appState.sender = document.getElementById('inp-sender').value.trim();
         appState.sign = document.getElementById('inp-sign').value.trim() || 'mãi yêu em ♥';
         appState.letter = document.getElementById('inp-letter').value.trim() || PRESETS.oneYear.letter;
 
@@ -962,7 +970,7 @@
         return {
           templateId: 'anniversary_love_matrix_heart_3d',
           templateType: 'anniversary',
-          senderName: 'Anh',
+          senderName: appState.sender || 'Người thương',
           receiverName: appState.greeting.replace(/Gửi\s*|,/gi, '').trim() || 'Em',
           occasion: `${appState.word1} ${appState.word2} • Ma Trận Tình Yêu 3D`,
           message: appState.letter,
@@ -1121,8 +1129,9 @@
               if (p.heartCaption) appState.heartCaption = p.heartCaption;
               if (p.polaroidCaption) appState.polaroidCaption = p.polaroidCaption;
               if (p.greeting) appState.greeting = p.greeting;
+              appState.sender = o.sender_name || appState.sender;
               if (p.sign) appState.sign = p.sign;
-              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 6);
+              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 6).map((x) => (x && x.url) || x);
               syncAllContent();
             }
           } catch (_) {}

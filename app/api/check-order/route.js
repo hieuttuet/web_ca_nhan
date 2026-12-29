@@ -37,7 +37,10 @@ export async function GET(req) {
     );
 
     const rows = await findRes.json();
-    if (!Array.isArray(rows) || rows.length === 0) {
+    if (!Array.isArray(rows)) {
+      return NextResponse.json({ error: 'Không đọc được đơn hàng' }, { status: 500 });
+    }
+    if (rows.length === 0) {
       return NextResponse.json({ error: 'Không tìm thấy đơn hàng' }, { status: 404 });
     }
 

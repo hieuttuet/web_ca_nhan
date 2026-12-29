@@ -1304,7 +1304,7 @@
               if (p.sender) appState.sender = p.sender;
               if (p.reasonsDesc) appState.reasonsDesc = p.reasonsDesc;
               if (p.ticketFooter) appState.ticketFooter = p.ticketFooter;
-              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 4);
+              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 4).map((x) => (x && x.url) || x);
               syncAllContent();
             }
           } catch (_) {}

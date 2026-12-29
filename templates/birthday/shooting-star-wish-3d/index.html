@@ -1691,7 +1691,7 @@
               const p = o.payload || o.customData || {};
               if (p.birthDate) appState.birthDate = p.birthDate;
               if (Array.isArray(p.wishes) && p.wishes.length >= 4) appState.wishes = p.wishes.slice(0, 4);
-              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 6);
+              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 6).map((x) => (x && x.url) || x);
               appState.selectedWish = appState.wishes[0];
               syncDynamicTexts();
               buildMosaicHeart();

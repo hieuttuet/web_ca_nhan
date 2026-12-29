@@ -1325,7 +1325,7 @@
               if (p.tagLabel) appState.tagLabel = p.tagLabel;
               if (p.wish1) appState.wish1 = p.wish1;
               if (p.wish2) appState.wish2 = p.wish2;
-              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 8);
+              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 8).map((x) => (x && x.url) || x);
               syncAllContent();
             }
           } catch (_) {}

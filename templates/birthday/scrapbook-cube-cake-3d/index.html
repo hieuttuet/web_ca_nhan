@@ -270,6 +270,11 @@
       </div>
 
       <div class="form-field">
+        <label for="inp-sender">Tên người gửi</label>
+        <input type="text" id="inp-sender" maxlength="28" placeholder="VD: Minh Quân" />
+      </div>
+
+      <div class="form-field">
         <label for="inp-letter-body">Lời chúc Tâm Thư viết tay</label>
         <textarea id="inp-letter-body" rows="5" maxlength="550"></textarea>
       </div>
@@ -369,6 +374,7 @@
         bannerTitle: PRESETS.sweetBabe.bannerTitle,
         letterTitle: PRESETS.sweetBabe.letterTitle,
         receiverName: PRESETS.sweetBabe.receiverName,
+        sender: '',
         letterBody: PRESETS.sweetBabe.letterBody,
         photos: [],
         cutCount: 0,
@@ -1472,6 +1478,7 @@
         document.getElementById('inp-banner-title').value = appState.bannerTitle.replace(/\n/g, ' ');
         document.getElementById('inp-letter-title').value = appState.letterTitle;
         document.getElementById('inp-receiver-name').value = appState.receiverName;
+        document.getElementById('inp-sender').value = appState.sender;
         document.getElementById('inp-letter-body').value = appState.letterBody;
         renderThumbs();
       }
@@ -1542,6 +1549,7 @@
         }
         appState.letterTitle = document.getElementById('inp-letter-title').value.trim() || PRESETS.sweetBabe.letterTitle;
         appState.receiverName = document.getElementById('inp-receiver-name').value.trim() || 'Bé Iu';
+        appState.sender = document.getElementById('inp-sender').value.trim();
         appState.letterBody = document.getElementById('inp-letter-body').value.trim() || PRESETS.sweetBabe.letterBody;
 
         syncAllContent();
@@ -1554,7 +1562,7 @@
         return {
           templateId: 'birthday_scrapbook_cube_cake_3d',
           templateType: 'birthday',
-          senderName: 'Anh',
+          senderName: appState.sender || 'Người thương',
           receiverName: appState.receiverName || 'Bé Iu',
           occasion: `${appState.letterTitle || 'Happy Birthday'} • Sinh Nhật Scrapbook 3D`,
           message: appState.letterBody,
@@ -1773,7 +1781,8 @@
               if (p.bannerTitle) appState.bannerTitle = p.bannerTitle;
               if (p.letterTitle) appState.letterTitle = p.letterTitle;
               if (p.receiverName) appState.receiverName = p.receiverName;
-              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 8);
+              appState.sender = o.sender_name || appState.sender;
+              if (Array.isArray(p.photos)) appState.photos = p.photos.slice(0, 8).map((x) => (x && x.url) || x);
               syncAllContent();
               loadAllPhotoTextures();
             }

@@ -1319,17 +1319,31 @@
     }
   }
 
-  function showExpiredOverlay() {
+  const UNAVAILABLE_TEXT = {
+    expired: ['⏳', 'Đường link món quà đã hết thời hạn lưu trữ', 'Món quà 3D này đã kết thúc chu kỳ lưu giữ trực tuyến. Bạn có thể quay về trang chủ để tạo món quà mới nhé!'],
+    deleted: ['🧹', 'Thiệp này đã được xóa', 'Chủ sở hữu đã yêu cầu xóa nội dung món quà này.'],
+    missing: ['🔍', 'Không tìm thấy món quà', 'Bạn kiểm tra lại đường link hoặc mã QR nhé!']
+  };
+
+  // Link không còn quà để mở: trả về lý do, hoặc '' nếu đơn vẫn dùng được / lỗi tạm thời
+  function getUnavailableKind(res, data) {
+    if (data && data.status === 'EXPIRED') return 'expired';
+    if (data && data.status === 'DELETED') return 'deleted';
+    return res.status === 404 ? 'missing' : '';
+  }
+
+  function showUnavailableOverlay(kind) {
+    const [icon, title, desc] = UNAVAILABLE_TEXT[kind];
     if (document.getElementById('pqk-expired-overlay')) return;
     const div = document.createElement('div');
     div.id = 'pqk-expired-overlay';
     div.style.cssText =
       'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#3b0d16 0%,#140508 65%,#070204 100%);color:#fffbeb;font-family:"Plus Jakarta Sans",sans-serif;';
     div.innerHTML = `
-      <div style="font-size:3.2rem;margin-bottom:12px;">⏳</div>
-      <h2 style="font-size:1.45rem;color:#fef08a;margin:0 0 10px;">Đường link món quà đã hết thời hạn lưu trữ</h2>
+      <div style="font-size:3.2rem;margin-bottom:12px;">${icon}</div>
+      <h2 style="font-size:1.45rem;color:#fef08a;margin:0 0 10px;">${title}</h2>
       <p style="font-size:0.92rem;color:#fde68a;opacity:0.88;max-width:420px;margin:0 0 22px;line-height:1.55;">
-        Món quà 3D này đã kết thúc chu kỳ lưu giữ trực tuyến. Bạn có thể quay về trang chủ để tạo món quà mới nhé!
+        ${desc}
       </p>
       <a href="/" style="padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#b91c1c,#dc2626 55%,#d97706);border:1.5px solid #fde047;color:#fffbeb;text-decoration:none;font-weight:700;font-size:0.9rem;">✨ Về Kho Mẫu Quà Tặng 3D</a>
     `;
@@ -1352,9 +1366,10 @@
       const res = await fetch(`/api/check-order${qs}`);
       const data = await res.json();
 
-      if (data && data.status === 'EXPIRED') {
-        if (document.body) showExpiredOverlay();
-        else window.addEventListener('DOMContentLoaded', showExpiredOverlay);
+      const unavailable = getUnavailableKind(res, data);
+      if (unavailable) {
+        if (document.body) showUnavailableOverlay(unavailable);
+        else window.addEventListener('DOMContentLoaded', () => showUnavailableOverlay(unavailable));
         return;
       }
 
@@ -1598,8 +1613,9 @@
           : `?code=${encodeURIComponent(orderId)}`;
         const res = await fetch(`/api/check-order${qs}`);
         const data = await res.json();
-        if (data && data.status === 'EXPIRED') {
-          showExpiredOverlay();
+        const unavailable = getUnavailableKind(res, data);
+        if (unavailable) {
+          showUnavailableOverlay(unavailable);
           return { mode: 'expired' };
         }
         if (res.ok && data.status === 'PAID' && data.order) {

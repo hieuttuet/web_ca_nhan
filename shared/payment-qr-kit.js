@@ -1276,7 +1276,7 @@
       '#btn-submit-modal',
       '#btn-submit-order',
       '.cta-create',
-      '.primary-cta'
+      '.primary-cta:not(#btn-enter-gift)'
     ];
     paySelectors.forEach((sel) => {
       document.querySelectorAll(sel).forEach((btn) => {
@@ -1697,6 +1697,17 @@
       @media (max-width: 520px) {
         .std-dock-btn.std-dock-btn.std-dock-btn { height: 36px; padding: 0 10px; font-size: 0.74rem; gap: 4px; }
         .dock-price-badge[data-price-badge] { margin-left: 2px; padding: 1px 5px; font-size: 0.66rem; }
+        .bottom-dock .dock-btn-row.dock-btn-row > button { height: 36px; padding: 0 11px; font-size: 0.76rem; }
+      }
+      @media (max-width: 400px) {
+        .bottom-dock.bottom-dock.bottom-dock { gap: 4px; }
+        .bottom-dock .dock-btn-row.dock-btn-row { gap: 4px; padding: 5px; }
+        .std-dock-btn.std-dock-btn.std-dock-btn.std-dock-btn,
+        .bottom-dock .dock-btn-row.dock-btn-row > button { padding: 0 8px; font-size: 0.7rem; gap: 3px; letter-spacing: 0; }
+      }
+      @media (max-width: 370px) {
+        .std-dock-btn.std-dock-btn.std-dock-btn.std-dock-btn,
+        .bottom-dock .dock-btn-row.dock-btn-row > button { padding: 0 6px; font-size: 0.68rem; }
       }
     `;
     (document.head || document.documentElement).appendChild(style);

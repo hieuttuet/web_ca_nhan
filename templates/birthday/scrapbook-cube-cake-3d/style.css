@@ -380,8 +380,13 @@ body {
 
 .sub-hint-text {
   font-size: 12px;
-  color: rgba(122, 24, 34, 0.72);
+  color: #7a1822;
   font-weight: 500;
+  text-align: center;
+  text-wrap: balance;
+  padding: 3px 12px;
+  border-radius: 12px;
+  background: rgba(255, 246, 248, 0.9);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -394,7 +399,7 @@ body {
 .letter-stage-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 48;
+  z-index: 72; /* trên cột nút HUD để bấm được nút đóng thư */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -865,10 +870,18 @@ body.preview-mode #btn-tiktok-mode {
   .stk-lips { top: 12%; right: 3%; width: 42px; }
   .stk-camera { top: 66%; right: 2%; width: 48px; }
   .stk-sketchheart { bottom: 14%; right: 4%; width: 42px; }
-  .stk-vtext { top: 16%; left: 16%; width: 34px; }
+  .stk-vtext { top: 27%; left: 5%; width: 34px; }
   .stk-env { top: 75%; left: 15%; width: 38px; }
-  .stk-minicake { display: none; }
+  .stk-minicake,
+  .sparkle-dot { display: none; }
   .stk-guitar { top: 24%; right: 5%; width: 34px; }
+
+  /* Thư dài thì cuộn trong khung, không tràn khỏi màn hình */
+  .letter-torn-paper {
+    max-height: calc(100vh - 150px);
+    max-height: calc(100dvh - 150px);
+    overflow-y: auto;
+  }
 
   .letter-paper-grid {
     grid-template-columns: 1fr;

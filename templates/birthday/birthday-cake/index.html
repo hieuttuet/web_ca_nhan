@@ -799,14 +799,33 @@
         const centerY = isMobile ? height * 0.28 : height * 0.29;
         const y1 = centerY - fontSize1 * 1.25;
         const y2 = centerY + 4;
-        const y3 = centerY + fontSize2 * 1.15 + 16;
+        // Tên quá dài so với bề ngang: tách thành 2 dòng cho dễ đọc
+        const words = line2.split(' ');
+        octx.font = `800 ${fontSize2}px "Quicksand", sans-serif`;
+        const nameW = octx.measureText(line2).width + line2.length * letterSpacing2;
+        const nameLines = nameW > width * 1.25 && words.length > 3
+          ? [words.slice(0, Math.ceil((words.length - 1) / 2)).join(' '), words.slice(Math.ceil((words.length - 1) / 2)).join(' ')]
+          : [line2];
+        const nameExtra = (nameLines.length - 1) * fontSize2 * 1.05;
+        const y3 = centerY + fontSize2 * 1.15 + 16 + nameExtra;
 
         // Vẽ từng chữ cái độc lập kèm khoảng cách giãn nét chuẩn
         const renderTextWithSpacing = (str, fontSize, y, letterSpacing) => {
-          octx.font = `800 ${fontSize}px "Quicksand", sans-serif`;
-          let totalW = 0;
-          for (let i = 0; i < str.length; i++) {
-            totalW += octx.measureText(str[i]).width + (i < str.length - 1 ? letterSpacing : 0);
+          const measure = () => {
+            octx.font = `800 ${fontSize}px "Quicksand", sans-serif`;
+            let w = 0;
+            for (let i = 0; i < str.length; i++) {
+              w += octx.measureText(str[i]).width + (i < str.length - 1 ? letterSpacing : 0);
+            }
+            return w;
+          };
+          let totalW = measure();
+          // Tự co cho vừa màn hình; dòng ngang tầm cột nút bên phải thì chừa thêm
+          const maxW = width - (isMobile && y < 185 ? 104 : 28);
+          if (totalW > maxW) {
+            letterSpacing *= maxW / totalW;
+            fontSize *= maxW / totalW;
+            totalW = measure();
           }
           let startX = (width - totalW) / 2;
           for (let i = 0; i < str.length; i++) {
@@ -822,7 +841,7 @@
         octx.fillStyle = '#ffffff';
 
         renderTextWithSpacing(line1, fontSize1, y1, letterSpacing1);
-        renderTextWithSpacing(line2, fontSize2, y2, letterSpacing2);
+        nameLines.forEach((line, i) => renderTextWithSpacing(line, fontSize2, y2 + i * fontSize2 * 1.05, letterSpacing2));
         renderTextWithSpacing(line3, fontSize3, y3, letterSpacing3);
 
         const imgData = octx.getImageData(0, 0, width, height);
@@ -839,8 +858,8 @@
             const alpha = data[idx + 3];
             if (alpha >= 115) {
               let lineType = 1;
-              if (y > (y1 + y2) / 2 && y <= (y2 + y3) / 2) lineType = 2;
-              else if (y > (y2 + y3) / 2) lineType = 3;
+              if (y > (y1 + y2) / 2 && y <= (y2 + nameExtra + y3) / 2) lineType = 2;
+              else if (y > (y2 + nameExtra + y3) / 2) lineType = 3;
 
               points.push({
                 x, y,

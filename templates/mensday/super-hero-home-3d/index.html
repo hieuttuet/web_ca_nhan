@@ -1475,9 +1475,10 @@
         el.className = 'comic-pop' + (blue ? ' blue' : '');
         el.textContent = fillTokens(text);
         const [x, y] = project(at);
-        el.style.left = `${Math.max(70, Math.min(window.innerWidth - 70, x))}px`;
-        el.style.top = `${Math.max(120, y)}px`;
         $('comic-layer').appendChild(el);
+        const half = Math.min(window.innerWidth / 2, el.offsetWidth / 2);
+        el.style.left = `${Math.max(half, Math.min(window.innerWidth - half, x))}px`;
+        el.style.top = `${Math.max(120, y)}px`;
         setTimeout(() => el.remove(), 1400);
       }
       function heroHead() {

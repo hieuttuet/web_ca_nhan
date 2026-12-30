@@ -962,15 +962,33 @@ const HOLIDAY_TEMPLATES = [
     id: 'spring_blossom_3d',
     category: 'holiday',
     salesCount: 'Mới ra mắt',
-    title: 'Hoa Đào / Hoa Mai Rơi 3D • Hái Lộc Đầu Xuân',
-    subtitle: 'Camera bay xuyên màn mưa cánh hoa 3D hiệu ứng Bokeh, chạm Nụ Hoa Vàng mở cuốn thư pháp đỏ & tùy chọn Bắc/Nam',
+    title: 'Chạm Đến Đâu, Hoa Nở Đến Đó • Đào Mai 3D',
+    subtitle: 'Cành khô trong đêm chờ người nhận đánh thức: vuốt tới đâu hoa nở tới đó, trời sáng dần, hái 5 phong bao có ảnh & lời chúc, rồi cánh hoa bay lên xếp thành tên',
     badge: '🌸 VIP Tết 2027',
     price: 50000,
     oldPrice: 89000,
     engineUrl: 'templates/holiday/spring-blossom-3d/index.html',
     previewGradient: 'linear-gradient(135deg, #3b0722 0%, #991b1b 52%, #f59e0b 100%)',
     previewEmoji: '🌸',
-    features: ['Three.js 3D + Bokeh điện ảnh', 'Chạm Nụ Hoa Vàng mở Thư Pháp Đỏ', 'Nhạc Sáo Bắc / Đàn Tranh Nam'],
+    features: ['Vuốt tới đâu, hoa nở tới đó', 'Hái 5 phong bao có ảnh & lời chúc riêng', 'Cánh hoa xếp thành tên người nhận'],
+    preset: {
+      occasion: 'Chúc Mừng Năm Mới 2027',
+      theme: 'gold'
+    }
+  },
+  {
+    id: 'ong_do_cho_chu_3d',
+    category: 'holiday',
+    salesCount: 'Mới ra mắt',
+    title: 'Ông Đồ Cho Chữ • Tự Tay Viết Tên 3D',
+    subtitle: 'Người nhận mài mực rồi cầm bút lông viết tên mình lên giấy đỏ, đóng triện của bạn, được ông đồ tặng một chữ nhũ vàng & treo lên tường cùng câu đối, ảnh kỷ niệm',
+    badge: '🖌️ Xin Chữ Đầu Xuân',
+    price: 50000,
+    oldPrice: 89000,
+    engineUrl: 'templates/holiday/ong-do-cho-chu/index.html',
+    previewGradient: 'linear-gradient(135deg, #7f1d1d 0%, #c8161d 50%, #e2a63e 100%)',
+    previewEmoji: '🖌️',
+    features: ['Mài mực, bút lông viết từng nét tên', 'Triện khắc tên người gửi', 'Chữ nhũ vàng, câu đối & ảnh treo tường'],
     preset: {
       occasion: 'Chúc Mừng Năm Mới 2027',
       theme: 'gold'

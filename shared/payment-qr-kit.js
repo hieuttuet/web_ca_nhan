@@ -70,6 +70,7 @@
     holiday_fireworks: 25000,
     reindeer_sleigh_magic: 35000,
     spring_blossom_3d: 50000,
+    ong_do_cho_chu_3d: 50000,
     red_envelope_3d: 39000,
     snow_globe_magic: 39000,
     christmas_house_tour: 39000,

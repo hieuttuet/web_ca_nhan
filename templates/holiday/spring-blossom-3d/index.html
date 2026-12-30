@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Hoa Đào / Hoa Mai Rơi 3D 🌸 Hái Lộc Đầu Xuân VIP</title>
+  <title>Chạm Đến Đâu, Hoa Nở Đến Đó 🌸 Hoa Đào / Hoa Mai 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display+SC:wght@400;700;900&display=swap" rel="stylesheet">
@@ -28,8 +28,20 @@
   <!-- THREE.JS 3D STAGE -->
   <div id="three-stage"></div>
 
-  <!-- FLOATING HAND POINTER FOR GOLDEN BUD -->
-  <div id="bud-hint-tag" class="hidden" aria-label="Chạm vào nụ hoa để hái lộc" title="Chạm vào nụ hoa">👆</div>
+  <!-- LỜI DẪN -->
+  <div id="story-hint" class="story-hint">
+    <div id="story-hint-title" class="story-hint-title"></div>
+    <div id="story-hint-sub" class="story-hint-sub"></div>
+  </div>
+
+  <!-- NÚT MÀN CUỐI -->
+  <div id="finale-actions" class="finale-actions">
+    <button type="button" id="btn-finale-letter" class="scroll-btn scroll-btn-gold">💌 Mở thư xuân</button>
+    <button type="button" id="btn-save-shot" class="scroll-btn scroll-btn-outline">📷 Lưu ảnh</button>
+  </div>
+
+  <!-- BÀN TAY GỢI Ý -->
+  <div id="bud-hint-tag" class="hidden" aria-hidden="true">👆</div>
 
   <!-- TOP HUD -->
   <div class="top-hud">
@@ -89,6 +101,16 @@
     </div>
   </div>
 
+  <!-- PHONG BAO ĐÃ MỞ -->
+  <div id="lixi-overlay" class="memory-overlay">
+    <div class="lixi-card">
+      <div id="lixi-title" class="lixi-title"></div>
+      <div id="lixi-photo" class="lixi-photo"><img id="lixi-photo-img" src="" alt="Ảnh kỷ niệm" /></div>
+      <div id="lixi-wish" class="lixi-wish"></div>
+      <button type="button" id="btn-lixi-next" class="scroll-btn scroll-btn-gold">Hái tiếp</button>
+    </div>
+  </div>
+
   <!-- MEMORY POLAROID OVERLAY -->
   <div id="memory-overlay" class="memory-overlay" style="touch-action: none;">
     <div class="polaroid-card">
@@ -109,14 +131,14 @@
   <div id="modal-creator" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-close-corner" onclick="closeModal('modal-creator')">✕</div>
-      <h3 class="modal-title">🌸 Thiết Kế Thiệp Hoa Đào / Mai 3D VIP</h3>
+      <h3 class="modal-title">🌸 Thiết Kế Thiệp Hoa Xuân 3D</h3>
       <p class="modal-subtitle">
-        Không gian 3D camera xuyên qua màn mưa cánh hoa có hiệu ứng Bokeh điện ảnh, chạm Nụ Hoa Vàng hái lộc mở cuốn thư pháp đỏ!
+        Người nhận vuốt cho hoa nở, hái 5 phong bao, rồi cánh hoa xếp thành tên.
       </p>
 
       <!-- NÚT CHUYỂN ĐỔI NAM / BẮC -->
       <div class="form-group">
-        <label class="form-label">Chọn vùng miền & phong cách nhạc dân tộc</label>
+        <label class="form-label">Loại hoa & nhạc</label>
         <div class="region-switch-box">
           <button type="button" class="region-opt-btn active" data-region="north">
             🌸 Hoa Đào (Bắc)<br><span style="font-size:0.72rem; font-weight:500; opacity:0.85;">Sương mờ • Sáo trúc</span>
@@ -150,16 +172,27 @@
 
       <div class="form-group">
         <div class="form-label">
-          <span>Lời chúc trong Cuốn Thư Pháp Đỏ</span>
+          <span>Lời chúc trong cuốn thư</span>
           <button type="button" id="btn-ai-wish" class="ai-btn">🪄 AI Viết Lời Chúc</button>
         </div>
         <textarea rows="5" id="in-message" class="form-textarea" placeholder="Nhập lời chúc Tết ấm áp gửi tới người nhận..."></textarea>
       </div>
 
       <div class="form-group">
+        <div class="form-label"><span>5 lời chúc trong phong bao</span></div>
+        <div class="wish-list">
+          <label class="wish-row"><span>Sức Khỏe</span><input id="in-wish-0" type="text" class="form-input" maxlength="80" /></label>
+          <label class="wish-row"><span>Tài Lộc</span><input id="in-wish-1" type="text" class="form-input" maxlength="80" /></label>
+          <label class="wish-row"><span>Bình An</span><input id="in-wish-2" type="text" class="form-input" maxlength="80" /></label>
+          <label class="wish-row"><span>Yêu Thương</span><input id="in-wish-3" type="text" class="form-input" maxlength="80" /></label>
+          <label class="wish-row"><span>Như Ý</span><input id="in-wish-4" type="text" class="form-input" maxlength="80" /></label>
+        </div>
+      </div>
+
+      <div class="form-group">
         <div class="form-label">
-          <span>Ảnh kỷ niệm đính kèm (tùy chọn)</span>
-          <span id="photo-count-badge" style="color: #fde047; font-size: 0.78rem;">4/6 ảnh</span>
+          <span>Ảnh (5 ảnh đầu vào phong bao)</span>
+          <span id="photo-count-badge" style="color: #fde047; font-size: 0.78rem;">5/6 ảnh</span>
         </div>
         <div id="photo-upload-grid" class="photo-grid"></div>
         <input id="in-photo-file" type="file" accept="image/*" multiple style="display:none;" />
@@ -191,8 +224,18 @@
       receiver: 'Minh Anh',
       occasion: 'Chúc Mừng Năm Mới 2027',
       message: 'Chúc bạn một năm mới vạn sự bình an, tâm luôn an nhiên, lộc xuân gõ cửa mỗi ngày và mọi ước mơ đều nở hoa rực rỡ như mùa xuân này!',
+      wishes: [],
       photos: []
     };
+
+    const DEFAULT_WISHES = [
+      'Sức khỏe dồi dào, ngày nào cũng vui',
+      'Tiền vào như nước, việc gì cũng thuận',
+      'Bình an trong từng khoảnh khắc',
+      'Yêu thương đầy nhà, tiếng cười đầy ngõ',
+      'Điều ước năm nay sẽ thành sự thật'
+    ];
+    appState.wishes = DEFAULT_WISHES.slice();
 
     const AI_WISHES = [
       (rec) => `Xuân sang én lượn, chúc ${rec} năm mới sức khỏe dồi dào, công việc hanh thông, tiền vào như nước và luôn giữ nụ cười rạng rỡ trên môi!`,
@@ -235,7 +278,8 @@
         { url: generateFestivePhoto('Lộc Xuân 2027', 'An Khang Thịnh Vượng', '🌸', '#4a0424', '#9d174d'), caption: 'Khai Xuân Rực Rỡ' },
         { url: generateFestivePhoto('Hái Lộc Đầu Năm', 'Vạn Sự Như Ý', '🧧', '#7f1d1d', '#b45309'), caption: 'Lộc Biếc Đầu Xuân' },
         { url: generateFestivePhoto('Bình An Hạnh Phúc', 'Tết Sum Vầy', '🏮', '#581c87', '#be185d'), caption: 'Khoảnh Khắc Đoàn Viên' },
-        { url: generateFestivePhoto('Xuân An Nhiên', 'Cát Tường Như Ý', '🌼', '#78350f', '#b91c1c'), caption: 'Nắng Ấm Ngày Xuân' }
+        { url: generateFestivePhoto('Xuân An Nhiên', 'Cát Tường Như Ý', '🌼', '#78350f', '#b91c1c'), caption: 'Nắng Ấm Ngày Xuân' },
+        { url: generateFestivePhoto('Yêu Thương Đầy Nhà', 'Xuân Đong Đầy', '💮', '#831843', '#c2410c'), caption: 'Mùa Xuân Bên Nhau' }
       ];
 
       // Ảnh mẫu từ kho shared/sample-photos chỉ để hiển thị; khi tạo đơn sẽ đổi lại thành tranh lễ hội (fallbackUrl)
@@ -520,6 +564,32 @@
         });
       },
 
+      // Gió xuân cuốn cánh hoa lên
+      playWind() {
+        if (!this.ctx || !this.enabled) return;
+        const t = this.ctx.currentTime;
+        const len = Math.floor(this.ctx.sampleRate * 4.5);
+        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.Q.value = 1.4;
+        bp.frequency.setValueAtTime(260, t);
+        bp.frequency.exponentialRampToValueAtTime(1300, t + 2.2);
+        bp.frequency.exponentialRampToValueAtTime(320, t + 4.4);
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.16, t + 1.6);
+        g.gain.linearRampToValueAtTime(0.0001, t + 4.4);
+        src.connect(bp);
+        bp.connect(g);
+        g.connect(this.dryBus);
+        src.start(t);
+      },
+
       startLoop() {
         if (this.schedTimer) clearInterval(this.schedTimer);
         if (!this.ctx) return;
@@ -563,7 +633,7 @@
           { f: 587.33, bass: 146.83 }, { f: 0 }, { f: 440.00, arp: 293.66 }, { f: 0 }
         ];
 
-        this.nextNoteTime = this.ctx.currentTime + 0.05;
+        this.nextNoteTime = this.ctx.currentTime + 0.1; // Nốt luyến gảy sớm 0.055s nên phải chừa đủ khoảng
         const scheduleAhead = 0.18;
 
         const scheduler = () => {
@@ -618,22 +688,27 @@
     const stageEl = document.getElementById('three-stage');
     const budHintEl = document.getElementById('bud-hint-tag');
 
-    let scene, camera, renderer, raycaster, pointer, fx;
-    let branchGroup, budGroup, budCoreMesh, budHaloMesh, budRing1, budRing2, budHitSphere;
-    let petalMeshes = [];
-    let mistSprites = [];
-    let blossomPopList = [];
-    let pixiePoints, pixieAttrPos, pixieVelocities = [];
-    let burstGroup, burstParticles = [];
-    let petalMaterialNorth, petalMaterialSouth, mistTexture;
-    let curvedPetalGeo, leafGeo;
+    const LIXI_TITLES = ['Sức Khỏe', 'Tài Lộc', 'Bình An', 'Yêu Thương', 'Như Ý'];
+    const FALL_PETALS = 150;
+    const NAME_PETALS = 1500;
+    const FIREFLIES = 110;
+    const AUTO_PLAY = /[?&]preview=1(?:&|$)/.test(window.location.search);
 
-    let branchGrowProgress = 0;
-    let budBloomed = false;
-    let cameraDragX = 0, cameraDragY = 0;
-    let targetDragX = 0, targetDragY = 0;
-    let isDragging = false, lastPtrX = 0, lastPtrY = 0, dragMoved = 0;
-    let clock = new THREE.Clock();
+    let scene, camera, renderer, fx, view;
+    let tree, mainCurve, skyMat, ambientLight, sunLight;
+    let flowerMesh, stamenMesh, budMesh, leafMesh, openAttr;
+    let petalMesh, nameMesh, nameGlow, pixiePoints;
+    let petalMaterial, nameMaterial, petalTex, curvedPetalGeo;
+    let flowers = [], lixis = [];
+    const petals = [], nameData = [], pixieVelocities = [];
+    const clock = new THREE.Clock();
+
+    // wait (cành khô) -> bloom (đang vuốt) -> lixi (hái lộc) -> finale (xếp tên) -> done
+    let stage = 'wait';
+    let sceneReady = false; // Chờ tải xong đơn mới cho chơi, trong lúc đó vẫn thấy cảnh đêm
+    let bloomed = 0, pickedCount = 0, dawn = 0, pan = 0;
+    let idleTime = 0, finaleTime = 0, autoTime = 0, lastNoteAt = 0;
+    let flowersDirty = true, shotWanted = false;
 
     // Tạo texture PNG nền trong suốt cho cánh hoa Đào (có khía chữ V) hoặc hoa Mai (tròn mềm)
     function createPetalTexture(type = 'north') {
@@ -647,7 +722,7 @@
       g.translate(128, 132);
 
       g.beginPath();
-      if (type === 'north') {
+      if (type !== 'south') {
         // Cánh hoa đào có vết khía nhẹ ở đầu cánh
         g.moveTo(0, 92);
         g.bezierCurveTo(-68, 45, -82, -45, -24, -92);
@@ -664,11 +739,15 @@
       g.closePath();
 
       const grad = g.createRadialGradient(0, 48, 8, 0, -25, 115);
-      if (type === 'north') {
-        grad.addColorStop(0, '#be123c');
-        grad.addColorStop(0.35, '#fb7185');
-        grad.addColorStop(0.78, '#fecdd3');
-        grad.addColorStop(1, '#fff1f2');
+      if (type === 'pale') {
+        grad.addColorStop(0, '#fb7fa3');
+        grad.addColorStop(0.4, '#ffc9d8');
+        grad.addColorStop(1, '#fff5f8');
+      } else if (type === 'north') {
+        grad.addColorStop(0, '#b80f45');
+        grad.addColorStop(0.35, '#ee4f80');
+        grad.addColorStop(0.78, '#f98fb0');
+        grad.addColorStop(1, '#ffc4d6');
       } else {
         grad.addColorStop(0, '#d97706');
         grad.addColorStop(0.32, '#facc15');
@@ -727,7 +806,7 @@
           varying float vViewDist;
           void main() {
             vUv = uv;
-            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+            vec4 mvPosition = modelViewMatrix * instanceMatrix * vec4(position, 1.0);
             vViewDist = -mvPosition.z;
             gl_Position = projectionMatrix * mvPosition;
           }
@@ -740,7 +819,7 @@
 
           void main() {
             // Near-camera Bokeh blur khi cánh hoa bay sát ống kính (< 6.4)
-            float nearBlur = smoothstep(6.4, 1.4, vViewDist);
+            float nearBlur = smoothstep(6.0, 1.4, vViewDist);
             // Far-distance atmospheric softness
             float farSoft = smoothstep(17.0, 28.0, vViewDist) * 0.45;
             float blur = clamp(nearBlur + farSoft, 0.0, 1.0);
@@ -761,6 +840,9 @@
             } else {
               texColor = texture2D(uMap, vUv);
             }
+
+            // Điểm trong suốt mang màu đen: chia lại theo alpha để viền cánh không bị ám tối
+            texColor.rgb /= max(texColor.a, 0.01);
 
             float nearFade = smoothstep(0.5, 1.35, vViewDist);
             float farFade = 1.0 - smoothstep(23.0, 32.0, vViewDist);
@@ -789,22 +871,6 @@
       }
       geo.computeVertexNormals();
       return geo;
-    }
-
-    function createMistTexture() {
-      const c = document.createElement('canvas');
-      c.width = 256;
-      c.height = 256;
-      const g = c.getContext('2d');
-      const grad = g.createRadialGradient(128, 128, 10, 128, 128, 128);
-      grad.addColorStop(0, 'rgba(255, 255, 255, 0.28)');
-      grad.addColorStop(0.45, 'rgba(255, 255, 255, 0.11)');
-      grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      g.fillStyle = grad;
-      g.fillRect(0, 0, 256, 256);
-      const tex = new THREE.CanvasTexture(c);
-      tex.needsUpdate = true;
-      return tex;
     }
 
     function createBarkTextures() {
@@ -926,54 +992,6 @@
       return geo;
     }
 
-    // Tạo bông hoa 3D nở rộ nhiều tầng + nhụy dài tinh xảo
-    function create3DBlossom(scale = 1, isNorth = true, isDouble = false) {
-      const flower = new THREE.Group();
-      const mat = new THREE.MeshStandardMaterial({
-        map: isNorth ? petalMaterialNorth.uniforms.uMap.value : petalMaterialSouth.uniforms.uMap.value,
-        transparent: true,
-        alphaTest: 0.08,
-        side: THREE.DoubleSide,
-        roughness: 0.4,
-        emissive: isNorth ? 0x4c0519 : 0x6b3400,
-        emissiveIntensity: 0.42
-      });
-
-      const layers = isDouble ? 2 : 1;
-      for (let l = 0; l < layers; l++) {
-        const count = 5;
-        const offsetAngle = l * 0.62;
-        const layerScale = l === 0 ? 0.88 : 0.65;
-        const cupTilt = l === 0 ? 0.52 : 0.78;
-        for (let i = 0; i < count; i++) {
-          const p = new THREE.Mesh(curvedPetalGeo, mat);
-          const angle = (i / count) * Math.PI * 2 + offsetAngle;
-          p.position.set(Math.cos(angle) * 0.17 * layerScale, Math.sin(angle) * 0.17 * layerScale, l * 0.04 + 0.02);
-          p.rotation.z = angle - Math.PI / 2;
-          p.rotation.x = cupTilt;
-          p.scale.setScalar(layerScale);
-          flower.add(p);
-        }
-      }
-
-      // Nhụy hoa vàng rực với tua nhỏ
-      const centerMat = new THREE.MeshBasicMaterial({ color: isNorth ? 0xfef08a : 0xfde047 });
-      const centerMesh = new THREE.Mesh(new THREE.SphereGeometry(0.048, 8, 8), centerMat);
-      centerMesh.position.z = 0.05;
-      flower.add(centerMesh);
-
-      for (let s = 0; s < 6; s++) {
-        const a = (s / 6) * Math.PI * 2;
-        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.02, 6, 6), centerMat);
-        tip.position.set(Math.cos(a) * 0.09, Math.sin(a) * 0.09, 0.08);
-        flower.add(tip);
-      }
-
-      flower.userData.targetScale = scale;
-      flower.scale.setScalar(0.001);
-      return flower;
-    }
-
     let leafTexture = null;
     function createLeafTexture() {
       if (leafTexture) return leafTexture;
@@ -1011,505 +1029,606 @@
       return leafTexture;
     }
 
-    function createSpringLeaf(scale = 1) {
-      if (!leafGeo) {
-        leafGeo = new THREE.PlaneGeometry(0.18, 0.36, 2, 3);
-        const pos = leafGeo.attributes.position;
-        for (let i = 0; i < pos.count; i++) {
-          const y = pos.getY(i);
-          pos.setZ(i, Math.sin(y * 7) * 0.035);
-        }
-        leafGeo.computeVertexNormals();
-      }
-      const mat = new THREE.MeshStandardMaterial({
-        map: createLeafTexture(),
-        transparent: true,
-        alphaTest: 0.08,
-        emissive: 0x14532d,
-        emissiveIntensity: 0.25,
-        side: THREE.DoubleSide,
-        roughness: 0.55
+    /**
+     * CẢNH: cành khô trong đêm -> vuốt tới đâu hoa nở tới đó -> bình minh -> hái 5 phong bao -> cánh hoa xếp tên
+     */
+    // Gộp nhiều mảnh hình thành một geometry để cả rừng hoa chỉ tốn vài lệnh vẽ
+    function mergeParts(parts) {
+      const pos = [];
+      const nor = [];
+      const uv = [];
+      const idx = [];
+      parts.forEach(({ geo, matrix }) => {
+        const g = geo.clone().applyMatrix4(matrix);
+        const base = pos.length / 3;
+        pos.push(...g.attributes.position.array);
+        nor.push(...g.attributes.normal.array);
+        uv.push(...g.attributes.uv.array);
+        g.index.array.forEach((v) => idx.push(base + v));
       });
-      const leaf = new THREE.Mesh(leafGeo, mat);
-      leaf.scale.setScalar(scale);
-      return leaf;
+      const out = new THREE.BufferGeometry();
+      out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+      out.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+      out.setIndex(idx);
+      return out;
     }
 
-    function createBudPetalTexture(isNorth = true) {
-      const c = document.createElement('canvas');
-      c.width = 256;
-      c.height = 256;
-      const g = c.getContext('2d');
-      g.clearRect(0, 0, 256, 256);
-
-      g.save();
-      g.translate(128, 138);
-      g.beginPath();
-      g.moveTo(0, 86);
-      g.bezierCurveTo(-58, 42, -64, -32, 0, -96);
-      g.bezierCurveTo(64, -32, 58, 42, 0, 86);
-      g.closePath();
-
-      const grad = g.createRadialGradient(0, 25, 6, 0, -15, 105);
-      if (isNorth) {
-        grad.addColorStop(0, 'rgba(255, 241, 245, 0.98)');
-        grad.addColorStop(0.38, 'rgba(253, 164, 175, 0.94)');
-        grad.addColorStop(0.76, 'rgba(244, 63, 94, 0.78)');
-        grad.addColorStop(1, 'rgba(190, 18, 60, 0)');
-      } else {
-        grad.addColorStop(0, 'rgba(255, 251, 235, 0.98)');
-        grad.addColorStop(0.38, 'rgba(254, 240, 138, 0.94)');
-        grad.addColorStop(0.76, 'rgba(251, 191, 36, 0.78)');
-        grad.addColorStop(1, 'rgba(245, 158, 11, 0)');
-      }
-      g.fillStyle = grad;
-      g.fill();
-      g.restore();
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.needsUpdate = true;
-      return tex;
+    function createFlowerGeometry() {
+      const parts = [];
+      const o = new THREE.Object3D();
+      [{ n: 5, r: 0.2, s: 0.95, tilt: 0.42, off: 0, z: 0 }, { n: 5, r: 0.13, s: 0.66, tilt: 0.8, off: 0.63, z: 0.05 }].forEach((l) => {
+        for (let i = 0; i < l.n; i++) {
+          const a = (i / l.n) * Math.PI * 2 + l.off;
+          o.position.set(Math.cos(a) * l.r, Math.sin(a) * l.r, l.z);
+          o.rotation.set(0, 0, a - Math.PI / 2);
+          o.rotateX(l.tilt);
+          o.scale.setScalar(l.s);
+          o.updateMatrix();
+          parts.push({ geo: curvedPetalGeo, matrix: o.matrix.clone() });
+        }
+      });
+      return mergeParts(parts);
     }
 
-    function buildBranchAndBud() {
-      if (branchGroup) scene.remove(branchGroup);
-      branchGroup = new THREE.Group();
-      blossomPopList = [];
+    function createStamenGeometry() {
+      const dot = new THREE.CircleGeometry(0.02, 6);
+      const parts = [{ geo: new THREE.CircleGeometry(0.042, 10), matrix: new THREE.Matrix4().makeTranslation(0, 0, 0.09) }];
+      for (let i = 0; i < 9; i++) {
+        const a = (i / 9) * Math.PI * 2;
+        const r = i % 2 ? 0.085 : 0.115;
+        parts.push({ geo: dot, matrix: new THREE.Matrix4().makeTranslation(Math.cos(a) * r, Math.sin(a) * r, 0.14) });
+      }
+      return mergeParts(parts);
+    }
 
-      const isNorth = appState.region === 'north';
-      const { diffTex, bumpTex } = createBarkTextures();
-      const barkMat = new THREE.MeshStandardMaterial({
-        map: diffTex,
-        bumpMap: bumpTex,
-        bumpScale: 0.055,
-        roughness: 0.94,
-        metalness: 0.02,
-        emissive: 0x140804,
-        emissiveIntensity: 0.22
-      });
+    const SKY = {
+      north: { nTop: 0x0a0f2c, nMid: 0x1f1c49, nHor: 0x4a2f5e, dTop: 0x4b4a97, dMid: 0xc9709c, dHor: 0xffc78f, sun: 0xffd9a0, hill: 0x2b1c40 },
+      south: { nTop: 0x08142f, nMid: 0x16305a, nHor: 0x3a4a6b, dTop: 0x1d5fa3, dMid: 0x58a5c9, dHor: 0xffdf9a, sun: 0xfff0b8, hill: 0x173a3d }
+    };
 
-      // Nhành chính vươn dài và uốn lượn dáng huyền rộng hơn
-      const mainR0 = 0.28;
-      const mainR1 = 0.034;
-      const mainCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-9.2, -5.4, -1.7),
-        new THREE.Vector3(-5.6, -2.2, -0.85),
-        new THREE.Vector3(-2.9, -2.15, -0.35),
-        new THREE.Vector3(-1.0, -0.55, 0.15),
-        new THREE.Vector3(0.55, -0.38, 0.55),
-        new THREE.Vector3(1.55, 0.48, 0.82)
-      ]);
-      branchGroup.add(new THREE.Mesh(createTaperedBranchGeometry(mainCurve, 54, mainR0, mainR1, 10), barkMat));
-
-      // 6 nhánh phụ dài hơn, vươn rộng hơn (lấy gốc chính xác từ mainCurve.getPointAt(u))
-      const twigSpecs = [
-        {
-          u: 0.34,
-          rEnd: 0.017,
-          offsets: [
-            new THREE.Vector3(-0.35, 1.15, 0.22),
-            new THREE.Vector3(-0.95, 2.35, 0.42),
-            new THREE.Vector3(-0.45, 3.45, 0.58)
-          ]
+    function createSky() {
+      const c = () => ({ value: new THREE.Color() });
+      skyMat = new THREE.ShaderMaterial({
+        depthTest: false,
+        depthWrite: false,
+        uniforms: {
+          uDawn: { value: 0 }, uTime: { value: 0 }, uAspect: { value: 1 }, uPan: { value: 0 },
+          nTop: c(), nMid: c(), nHor: c(), dTop: c(), dMid: c(), dHor: c(), sun: c(), hill: c()
         },
-        {
-          u: 0.46,
-          rEnd: 0.017,
-          offsets: [
-            new THREE.Vector3(0.25, 1.15, 0.25),
-            new THREE.Vector3(1.15, 2.25, 0.45),
-            new THREE.Vector3(1.95, 3.25, 0.62)
-          ]
-        },
-        {
-          u: 0.55,
-          rEnd: 0.016,
-          offsets: [
-            new THREE.Vector3(-0.1, -0.95, 0.22),
-            new THREE.Vector3(1.1, -1.38, 0.44),
-            new THREE.Vector3(2.45, -0.85, 0.64)
-          ]
-        },
-        {
-          u: 0.66,
-          rEnd: 0.016,
-          offsets: [
-            new THREE.Vector3(0.28, 1.05, 0.22),
-            new THREE.Vector3(1.15, 2.05, 0.44),
-            new THREE.Vector3(1.95, 2.75, 0.56)
-          ]
-        },
-        {
-          u: 0.77,
-          rEnd: 0.015,
-          offsets: [
-            new THREE.Vector3(0.88, -0.55, 0.2),
-            new THREE.Vector3(1.95, -0.45, 0.38),
-            new THREE.Vector3(2.75, 0.12, 0.52)
-          ]
-        },
-        {
-          u: 0.85,
-          rEnd: 0.014,
-          offsets: [
-            new THREE.Vector3(0.32, 0.85, 0.18),
-            new THREE.Vector3(1.05, 1.55, 0.32)
-          ]
-        }
-      ];
-
-      const branchEntries = [{ curve: mainCurve, rStart: mainR0, rEnd: mainR1, tier: 0 }];
-      twigSpecs.forEach((spec, tIdx) => {
-        const rootPt = mainCurve.getPointAt(spec.u);
-        const parentRadius = mainR0 * (1 - spec.u) + mainR1 * spec.u;
-        const rStart = parentRadius * 0.72;
-        const pts = [rootPt, ...spec.offsets.map((off) => rootPt.clone().add(off))];
-        const twigCurve = new THREE.CatmullRomCurve3(pts);
-        branchGroup.add(new THREE.Mesh(createTaperedBranchGeometry(twigCurve, 30, rStart, spec.rEnd, 8), barkMat));
-        branchEntries.push({ curve: twigCurve, rStart, rEnd: spec.rEnd, tier: 1 });
-
-        // Nhiều nhánh cây con (cấp 3) mọc dài & dày hơn từ trên các nhánh cây phụ
-        const subDirections = [
-          { su: 0.24, dir: new THREE.Vector3(-0.68, 0.52, 0.16) },
-          { su: 0.42, dir: new THREE.Vector3(0.62, 0.48, 0.16) },
-          { su: 0.60, dir: new THREE.Vector3(-0.55, 0.58, 0.18) },
-          { su: 0.78, dir: new THREE.Vector3(0.58, 0.55, 0.18) }
-        ];
-        if (tIdx % 2 === 0) {
-          subDirections.push({ su: 0.50, dir: new THREE.Vector3(0.28, -0.62, 0.16) });
-        }
-        subDirections.forEach((sd) => {
-          const subRoot = twigCurve.getPointAt(sd.su);
-          const twigRAtU = rStart * (1 - sd.su) + spec.rEnd * sd.su;
-          const subR0 = twigRAtU * 0.68;
-          const subMid = subRoot.clone().addScaledVector(sd.dir, 0.52).add(new THREE.Vector3(0.06, 0.1, 0.05));
-          const subTip = subRoot.clone().add(sd.dir);
-          const subCurve = new THREE.CatmullRomCurve3([subRoot, subMid, subTip]);
-          branchGroup.add(new THREE.Mesh(createTaperedBranchGeometry(subCurve, 16, subR0, 0.008, 6), barkMat));
-          branchEntries.push({ curve: subCurve, rStart: subR0, rEnd: 0.008, tier: 2 });
-        });
-      });
-
-      // Hoa nhỏ xinh hơn nhưng nở dày đặc sum suê hơn dọc thân chính, nhánh phụ và nhánh con!
-      const upRef = new THREE.Vector3(0, 0, 1);
-      branchEntries.forEach((entry, cIdx) => {
-        const count = entry.tier === 0 ? 10 : (entry.tier === 1 ? 7 : 4);
-        for (let i = 1; i <= count; i++) {
-          const t = Math.min(0.94, (i / (count + 0.55)) + (Math.random() - 0.5) * 0.04);
-          if (entry.tier === 0 && (t < 0.22 || t > 0.84)) continue;
-
-          const pt = entry.curve.getPointAt(t);
-          const tangent = entry.curve.getTangentAt(t).normalize();
-          const radiusAtT = entry.rStart * (1 - t) + entry.rEnd * t;
-
-          let sideA = new THREE.Vector3().crossVectors(tangent, upRef);
-          if (sideA.lengthSq() < 0.001) sideA.set(1, 0, 0);
-          sideA.normalize();
-          const sideB = new THREE.Vector3().crossVectors(tangent, sideA).normalize();
-
-          const aroundAngle = (i % 2 === 0 ? 1 : -1) * (0.45 + Math.random() * 0.8);
-          const outward = sideA.clone().multiplyScalar(Math.cos(aroundAngle))
-            .add(sideB.clone().multiplyScalar(Math.sin(aroundAngle)))
-            .add(new THREE.Vector3(0, 0, 0.65))
-            .normalize();
-
-          const isDouble = Math.random() > 0.42;
-          // Kích thước hoa nhỏ nhắn tinh tế hơn (~35% nhỏ hơn)
-          const flScale = 0.38 + Math.random() * 0.30;
-          const flower = create3DBlossom(flScale, isNorth, isDouble);
-
-          flower.position.copy(pt).addScaledVector(outward, radiusAtT + 0.09);
-          flower.lookAt(flower.position.clone().add(outward));
-          flower.rotateZ(Math.random() * Math.PI * 2);
-          flower.userData.popThreshold = 0.25 + (entry.tier * 0.12) + (t * 0.38);
-          branchGroup.add(flower);
-          blossomPopList.push(flower);
-
-          if (i % 2 === 0) {
-            const leafOut = sideA.clone().multiplyScalar(-Math.cos(aroundAngle))
-              .add(new THREE.Vector3(0, 0.35, 0.4))
-              .normalize();
-            const leaf = createSpringLeaf(0.55 + Math.random() * 0.28);
-            leaf.position.copy(pt).addScaledVector(leafOut, radiusAtT + 0.1);
-            leaf.lookAt(leaf.position.clone().add(leafOut));
-            leaf.rotateZ(0.4);
-            branchGroup.add(leaf);
+        vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 1.0, 1.0); }',
+        fragmentShader: `
+          uniform float uDawn; uniform float uTime; uniform float uAspect; uniform float uPan;
+          uniform vec3 nTop; uniform vec3 nMid; uniform vec3 nHor; uniform vec3 dTop; uniform vec3 dMid; uniform vec3 dHor;
+          uniform vec3 sun; uniform vec3 hill;
+          varying vec2 vUv;
+          float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+          float ridge(float x, float s, float f) { return sin(x * f + s) * 0.5 + sin(x * f * 2.3 + s * 1.7) * 0.26 + sin(x * f * 5.3 + s * 3.1) * 0.09; }
+          void main() {
+            vec2 p = vec2(vUv.x * uAspect, vUv.y + uPan);
+            vec3 top = mix(nTop, dTop, uDawn);
+            vec3 mid = mix(nMid, dMid, uDawn);
+            vec3 hor = mix(nHor, dHor, uDawn);
+            vec3 col = mix(hor, mid, smoothstep(0.16, 0.5, p.y));
+            col = mix(col, top, smoothstep(0.42, 1.0, p.y));
+            // Sao đêm mờ dần khi trời sáng
+            vec2 g = p * 46.0;
+            vec2 id = floor(g);
+            float h = hash(id);
+            float star = step(0.9, h) * smoothstep(0.16, 0.0, length(fract(g) - 0.5 - (vec2(hash(id + 3.0), hash(id + 7.0)) - 0.5) * 0.5));
+            col += star * (0.6 + 0.4 * sin(uTime * (1.0 + h * 2.0) + h * 40.0)) * (1.0 - uDawn) * smoothstep(0.35, 0.6, p.y);
+            // Mặt trời nhô lên sau núi
+            float d = length(p - vec2(uAspect * 0.66, mix(0.08, 0.36, uDawn)));
+            col += sun * exp(-d * 4.6) * 0.5 * uDawn;
+            col = mix(col, vec3(1.0, 0.94, 0.8), smoothstep(0.062, 0.054, d) * uDawn);
+            // Ba lớp núi mờ sương
+            for (int i = 0; i < 3; i++) {
+              float k = float(i);
+              float y = 0.29 - k * 0.075 + ridge(p.x, k * 4.7 + 1.0, 4.2 + k * 1.6) * (0.045 - k * 0.006);
+              float m = smoothstep(y + 0.003, y - 0.003, p.y);
+              vec3 hc = mix(mix(hor, hill, 0.42 + k * 0.24), hor, smoothstep(y - 0.02, y - 0.13, p.y) * 0.38);
+              col = mix(col, hc * mix(0.62, 1.0, uDawn), m);
+            }
+            col += (hash(vUv * 913.0) - 0.5) * 0.012;
+            gl_FragColor = vec4(col, 1.0);
           }
+        `
+      });
+      const sky = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), skyMat);
+      sky.frustumCulled = false;
+      sky.renderOrder = -10;
+      scene.add(sky);
+    }
+
+    function buildTree() {
+      tree = new THREE.Group();
+      scene.add(tree);
+      const { diffTex, bumpTex } = createBarkTextures();
+      const barkMat = new THREE.MeshStandardMaterial({ map: diffTex, bumpMap: bumpTex, bumpScale: 0.055, roughness: 0.94, metalness: 0.02 });
+      const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+      // Bố cục dọc cho điện thoại, dáng chữ S đi từ góc dưới trái lên trên phải
+      const r0 = 0.27;
+      const r1 = 0.034;
+      mainCurve = new THREE.CatmullRomCurve3([
+        V(-3.5, -5.6, -0.8), V(-2.1, -3.5, -0.4), V(-0.65, -2.35, 0), V(0.3, -0.85, 0.2),
+        V(-0.1, 0.7, 0.3), V(0.5, 1.9, 0.35), V(1.45, 2.75, 0.4)
+      ]);
+      tree.add(new THREE.Mesh(createTaperedBranchGeometry(mainCurve, 70, r0, r1, 10), barkMat));
+      const entries = [{ curve: mainCurve, rStart: r0, rEnd: r1, tier: 0 }];
+
+      const twigs = [
+        { u: 0.36, pts: [[0.8, 0.1, 0.2], [1.7, 0.35, 0.35], [2.45, 0.95, 0.4]] },
+        { u: 0.47, pts: [[-0.6, 0.65, 0.2], [-1.25, 1.15, 0.35], [-1.65, 1.95, 0.4]] },
+        { u: 0.58, pts: [[0.65, 0.3, 0.2], [1.3, 0.85, 0.35], [1.7, 1.55, 0.4]] },
+        { u: 0.69, pts: [[-0.6, 0.55, 0.15], [-1.15, 1.2, 0.3], [-1.55, 1.95, 0.35]] },
+        { u: 0.82, pts: [[0.55, -0.1, 0.15], [1.05, 0.05, 0.25], [1.45, -0.25, 0.3]] },
+        { u: 0.87, pts: [[-0.3, 0.55, 0.1], [-0.5, 1.15, 0.2]] }
+      ];
+      const twigCurves = twigs.map((tw, ti) => {
+        const root = mainCurve.getPointAt(tw.u);
+        const rs = (r0 * (1 - tw.u) + r1 * tw.u) * 0.7;
+        const curve = new THREE.CatmullRomCurve3([root, ...tw.pts.map((p) => root.clone().add(V(...p)))]);
+        tree.add(new THREE.Mesh(createTaperedBranchGeometry(curve, 28, rs, 0.015, 8), barkMat));
+        entries.push({ curve, rStart: rs, rEnd: 0.015, tier: 1 });
+        [[0.3, -0.5, 0.42], [0.48, 0.46, 0.4], [0.66, -0.42, 0.46], [0.84, 0.44, 0.42]].forEach(([su, dx, dy], si) => {
+          const sr = curve.getPointAt(su);
+          const dir = V(dx, (ti + si) % 5 === 4 ? -dy : dy, 0.14);
+          const sub = new THREE.CatmullRomCurve3([sr, sr.clone().addScaledVector(dir, 0.52).add(V(0.05, 0.08, 0.04)), sr.clone().add(dir)]);
+          const srad = (rs * (1 - su) + 0.015 * su) * 0.68;
+          tree.add(new THREE.Mesh(createTaperedBranchGeometry(sub, 12, srad, 0.008, 6), barkMat));
+          entries.push({ curve: sub, rStart: srad, rEnd: 0.008, tier: 2 });
+        });
+        return curve;
+      });
+
+      // Vị trí từng bông dọc các cành
+      flowers = [];
+      const up = V(0, 0, 1);
+      const o = new THREE.Object3D();
+      entries.forEach((en) => {
+        const count = en.tier === 0 ? 20 : en.tier === 1 ? 11 : 5;
+        for (let i = 1; i <= count; i++) {
+          const t = Math.min(0.99, i / count + (Math.random() - 0.5) * 0.05);
+          if (en.tier === 0 && t < 0.26) continue;
+          const pt = en.curve.getPointAt(t);
+          const tan = en.curve.getTangentAt(t);
+          const side = V(0, 0, 0).crossVectors(tan, up).normalize().multiplyScalar(i % 2 ? 1 : -1);
+          const out = side.multiplyScalar(0.5 + Math.random() * 0.6).add(V((Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.5, 0.9)).normalize();
+          const rad = en.rStart * (1 - t) + en.rEnd * t;
+          o.position.copy(pt).addScaledVector(out, rad + 0.05).add(V((Math.random() - 0.5) * 0.1, (Math.random() - 0.5) * 0.1, 0));
+          o.lookAt(o.position.clone().add(out));
+          o.rotateZ(Math.random() * Math.PI * 2);
+          flowers.push({ pos: o.position.clone(), quat: o.quaternion.clone(), scale: 0.44 + Math.random() * 0.26, open: 0, on: false, delay: 0 });
         }
       });
 
-      // NỤ HOA HÁI LỘC TO PHÁT SÁNG (Hoa Đào -> Nụ Đào Hồng Rực | Hoa Mai -> Nụ Mai Vàng Rực)
-      const budTip = mainCurve.getPointAt(1);
-      budGroup = new THREE.Group();
-      budGroup.position.copy(budTip);
+      const n = flowers.length;
+      const geo = createFlowerGeometry();
+      openAttr = new THREE.InstancedBufferAttribute(new Float32Array(n), 1);
+      geo.setAttribute('aOpen', openAttr);
+      const flowerMat = new THREE.MeshStandardMaterial({ transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.6, emissiveIntensity: 0.4 });
+      // Hoa khép lại thành nụ rồi xòe ra theo aOpen của từng bông
+      flowerMat.onBeforeCompile = (sh) => {
+        sh.vertexShader = 'attribute float aOpen;\n' + sh.vertexShader.replace('#include <begin_vertex>', `
+          vec3 transformed = vec3(position);
+          float rr = length(transformed.xy);
+          transformed.xy *= mix(0.3, 1.0, aOpen);
+          transformed.z += (1.0 - aOpen) * rr * 0.9;`);
+      };
+      flowerMesh = new THREE.InstancedMesh(geo, flowerMat, n);
+      stamenMesh = new THREE.InstancedMesh(createStamenGeometry(), new THREE.MeshBasicMaterial({ color: 0xffe066, side: THREE.DoubleSide }), n);
+      budMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 8, 6), new THREE.MeshStandardMaterial({ roughness: 0.6, emissiveIntensity: 0.35 }), n);
+      const leafShape = new THREE.PlaneGeometry(0.18, 0.38, 2, 3);
+      leafMesh = new THREE.InstancedMesh(leafShape, new THREE.MeshStandardMaterial({ map: createLeafTexture(), transparent: true, alphaTest: 0.3, side: THREE.DoubleSide, roughness: 0.55, emissive: 0x14532d, emissiveIntensity: 0.25 }), n);
+      const tint = new THREE.Color();
+      flowers.forEach((f, i) => {
+        const v = 0.88 + Math.random() * 0.14;
+        flowerMesh.setColorAt(i, tint.setRGB(v, v * (0.94 + Math.random() * 0.06), v));
+      });
+      [flowerMesh, stamenMesh, budMesh, leafMesh].forEach((m) => {
+        m.frustumCulled = false;
+        tree.add(m);
+      });
+      flowers.forEach((f, i) => writeFlower(f, i));
 
-      const budPetalTex = createBudPetalTexture(isNorth);
-      const softCoreTex = createPixieTexture();
+      // 5 phong bao treo ở các nhánh, trải đều màn hình
+      const anchors = [twigCurves[0].getPointAt(0.82), twigCurves[1].getPointAt(0.85), twigCurves[2].getPointAt(0.8), twigCurves[3].getPointAt(0.8), twigCurves[5].getPointAt(0.9)];
+      const front = createLixiTexture();
+      const lixiGeo = new THREE.BoxGeometry(0.62, 0.88, 0.05);
+      const red = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.55, emissive: 0x5c0b0b, emissiveIntensity: 0.4 });
+      const face = new THREE.MeshStandardMaterial({ map: front, roughness: 0.55, emissive: 0xffffff, emissiveMap: front, emissiveIntensity: 0.35 });
+      const cordMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+      const glowTex = createPixieTexture();
+      lixis = anchors.map((anchor) => {
+        const g = new THREE.Group();
+        const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.5, 5), cordMat);
+        cord.position.y = -0.25;
+        const env = new THREE.Mesh(lixiGeo, [red, red, red, red, face, face]);
+        env.position.y = -0.92;
+        const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+        glow.position.set(0, -0.92, -0.1);
+        g.add(cord, glow, env);
+        g.visible = false;
+        scene.add(g);
+        return { group: g, glow, anchor: anchor.clone().add(V(0, 0, 0.45)), show: 0, delay: 0, picked: false };
+      });
+    }
 
-      // Lõi ngọc sáng dịu bên trong
-      budCoreMesh = new THREE.Sprite(new THREE.SpriteMaterial({
-        map: softCoreTex,
-        color: isNorth ? 0xffe4e6 : 0xfffbeb,
-        transparent: true,
-        opacity: 0.96,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      }));
-      budCoreMesh.scale.set(0.65, 0.65, 1);
-      budGroup.add(budCoreMesh);
+    function createLixiTexture() {
+      const c = document.createElement('canvas');
+      c.width = 248;
+      c.height = 352;
+      const g = c.getContext('2d');
+      const bg = g.createLinearGradient(0, 0, 0, 352);
+      bg.addColorStop(0, '#e11d2e');
+      bg.addColorStop(1, '#a30f1c');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, 248, 352);
+      g.strokeStyle = '#fcd34d';
+      g.lineWidth = 7;
+      g.strokeRect(12, 12, 224, 328);
+      g.beginPath();
+      g.moveTo(12, 12);
+      g.quadraticCurveTo(124, 150, 236, 12);
+      g.stroke();
+      g.fillStyle = '#fcd34d';
+      g.beginPath();
+      g.arc(124, 200, 66, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#b91c1c';
+      g.font = '700 76px "Dancing Script", cursive';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('Lộc', 122, 204);
+      return new THREE.CanvasTexture(c);
+    }
 
-      // 2 lớp cánh hoa to mềm mại (Hồng đào khi là Miền Bắc / Vàng mai khi là Miền Nam)
-      for (let layer = 0; layer < 2; layer++) {
-        const cnt = 5;
-        for (let i = 0; i < cnt; i++) {
-          const petalMat = new THREE.MeshBasicMaterial({
-            map: budPetalTex,
-            color: isNorth
-              ? (layer === 0 ? 0xffccd8 : 0xfb7185)
-              : (layer === 0 ? 0xfef9c3 : 0xfde047),
-            transparent: true,
-            opacity: layer === 0 ? 0.94 : 0.82,
-            side: THREE.DoubleSide,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false
-          });
-          const p = new THREE.Mesh(curvedPetalGeo, petalMat);
-          const a = (i / cnt) * Math.PI * 2 + layer * 0.58;
-          const r = layer === 0 ? 0.15 : 0.22;
-          p.position.set(Math.cos(a) * r, Math.sin(a) * r, layer === 0 ? 0.05 : 0.01);
-          p.rotation.z = a - Math.PI / 2;
-          p.rotation.x = layer === 0 ? 0.68 : 0.44;
-          p.scale.setScalar(layer === 0 ? 0.88 : 1.18);
-          budGroup.add(p);
+    const tmpObj = new THREE.Object3D();
+    const tmpV = new THREE.Vector3();
+    function writeFlower(f, i) {
+      const e = f.open;
+      const s = 1.70158;
+      const pop = e <= 0 ? 0 : 1 + (s + 1) * Math.pow(e - 1, 3) + s * Math.pow(e - 1, 2);
+      tmpObj.position.copy(f.pos);
+      tmpObj.quaternion.copy(f.quat);
+      tmpObj.scale.setScalar(Math.max(0.0001, f.scale * pop));
+      tmpObj.updateMatrix();
+      flowerMesh.setMatrixAt(i, tmpObj.matrix);
+      stamenMesh.setMatrixAt(i, tmpObj.matrix);
+      openAttr.array[i] = e * e * (3 - 2 * e);
+      // Nụ thu nhỏ khi hoa xòe
+      tmpObj.scale.set(0.8, 0.8, 1.15).multiplyScalar(Math.max(0.0001, (1 - e) * (0.5 + f.scale * 0.55)));
+      tmpObj.updateMatrix();
+      budMesh.setMatrixAt(i, tmpObj.matrix);
+      // Cứ 3 bông có 1 lá non
+      tmpObj.scale.setScalar(i % 3 === 0 ? Math.max(0.0001, e * 0.9) : 0.0001);
+      tmpObj.translateX(0.2 * f.scale);
+      tmpObj.translateZ(-0.06);
+      tmpObj.rotateZ(-1.2);
+      tmpObj.updateMatrix();
+      leafMesh.setMatrixAt(i, tmpObj.matrix);
+    }
+
+    // ---- Bố cục theo khung hình ----
+    function applyLayout() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const aspect = w / h;
+      const tan = Math.tan((camera.fov * Math.PI) / 360);
+      const portrait = aspect < 1;
+      const dist = portrait ? Math.max(5.05 / tan, 2.62 / (tan * aspect)) : 4.0 / tan;
+      view = { portrait, dist, halfH: dist * tan, halfW: dist * tan * aspect, panY: portrait ? 1.7 : 2.7 };
+      camera.aspect = aspect;
+      camera.updateProjectionMatrix();
+      // Màn ngang: ngả cành sang phải để trải rộng khung, gốc luôn nằm ngoài mép trái
+      tree.rotation.z = portrait ? 0 : -0.66;
+      tree.position.set(portrait ? 0 : Math.min(-0.3, 6.4 - view.halfW), portrait ? -0.35 : -0.5, 0);
+      tree.scale.setScalar(portrait ? 1 : 1.15);
+      skyMat.uniforms.uAspect.value = aspect;
+    }
+
+    function toScreen(v) {
+      v.project(camera);
+      return { x: (v.x * 0.5 + 0.5) * window.innerWidth, y: (-v.y * 0.5 + 0.5) * window.innerHeight };
+    }
+
+    // ---- Chạm tới đâu hoa nở tới đó ----
+    const BLOOM_NOTES = [440, 523.25, 587.33, 698.46, 783.99, 880, 1046.5, 1174.66];
+    function bloomAt(x, y) {
+      if (!sceneReady || (stage !== 'wait' && stage !== 'bloom')) return;
+      const radius = Math.max(46, Math.min(window.innerWidth, window.innerHeight) * 0.13);
+      let hit = 0;
+      tree.updateMatrixWorld();
+      flowers.forEach((f) => {
+        if (f.on) return;
+        const s = toScreen(tree.localToWorld(tmpV.copy(f.pos)));
+        const d = Math.hypot(s.x - x, s.y - y);
+        if (d < radius) {
+          f.on = true;
+          f.delay = (d / radius) * 0.28;
+          hit++;
         }
+      });
+      if (!hit) return;
+      stage = 'bloom';
+      idleTime = 0;
+      bloomed += hit;
+      const now = performance.now();
+      if (now - lastNoteAt > 95 && folkAudio.unlocked && folkAudio.enabled) {
+        lastNoteAt = now;
+        const step = Math.min(BLOOM_NOTES.length - 1, Math.floor((bloomed / flowers.length) * BLOOM_NOTES.length + Math.random() * 1.5));
+        folkAudio.playDanTranh(BLOOM_NOTES[step], folkAudio.ctx.currentTime + 0.01, 1.3, 0.1, false);
+      }
+      // Đủ 3/4 cành thì phần còn lại tự bung hết
+      if (bloomed >= flowers.length * 0.75) {
+        flowers.forEach((f) => {
+          if (f.on) return;
+          f.on = true;
+          f.delay = 0.2 + Math.random() * 1.1;
+        });
+        bloomed = flowers.length;
+        startLixi();
+      }
+    }
+
+    function startLixi() {
+      stage = 'lixi';
+      folkAudio.playHaiLocChime();
+      lixis.forEach((l, i) => { l.delay = 1.5 + i * 0.22; });
+      updateStoryHint();
+    }
+
+    function pickLixiAt(x, y) {
+      if (stage !== 'lixi') return false;
+      let best = null;
+      lixis.forEach((l, i) => {
+        if (l.picked || l.show < 0.8) return;
+        const s = toScreen(tmpV.copy(l.group.position).add(new THREE.Vector3(0, -0.92, 0)));
+        const d = Math.hypot(s.x - x, s.y - y);
+        if (d < 56 && (!best || d < best.d)) best = { i, d };
+      });
+      if (!best) return false;
+      openLixi(best.i);
+      return true;
+    }
+
+    function openLixi(i) {
+      lixis[i].picked = true;
+      pickedCount++;
+      folkAudio.playHaiLocChime();
+      const photo = appState.photos[i];
+      const imgWrap = document.getElementById('lixi-photo');
+      imgWrap.style.display = photo ? '' : 'none';
+      if (photo) document.getElementById('lixi-photo-img').src = photo.url;
+      document.getElementById('lixi-title').textContent = LIXI_TITLES[i];
+      document.getElementById('lixi-wish').textContent = appState.wishes[i];
+      document.getElementById('btn-lixi-next').textContent = pickedCount < lixis.length ? 'Hái tiếp' : 'Đón điều bất ngờ';
+      document.getElementById('lixi-overlay').classList.add('open');
+      updateStoryHint();
+    }
+
+    function closeLixi() {
+      document.getElementById('lixi-overlay').classList.remove('open');
+      if (stage === 'lixi' && pickedCount >= lixis.length) startFinale();
+    }
+
+    // ---- Cánh hoa xếp tên ----
+    function buildName() {
+      const name = appState.receiver.trim() || 'Bạn';
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      const g = c.getContext('2d');
+      const font = (s) => `700 ${s}px "Dancing Script", cursive`;
+      g.font = font(200);
+      let lines = [name];
+      // Tên dài tách 2 dòng để chữ vẫn to
+      const words = name.split(/\s+/);
+      if (view.portrait && words.length > 1 && g.measureText(name).width > 1300) {
+        const all = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')]);
+        lines = all.sort((a, b) => Math.max(...a.map((t) => g.measureText(t).width)) - Math.max(...b.map((t) => g.measureText(t).width)))[0];
+      }
+      let size = 270;
+      do {
+        size -= 6;
+        g.font = font(size);
+      } while (size > 60 && Math.max(...lines.map((t) => g.measureText(t).width)) > 930);
+      const lh = size * 1.12;
+      c.height = Math.ceil(lh * lines.length + size * 0.5);
+      const paint = (ctx, color) => {
+        ctx.font = font(size);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = color;
+        lines.forEach((t, i) => ctx.fillText(t, 512, c.height / 2 + (i - (lines.length - 1) / 2) * lh));
+      };
+      paint(g, '#fff');
+      const data = g.getImageData(0, 0, c.width, c.height).data;
+      const pts = [];
+      for (let y = 0; y < c.height; y += 4) {
+        for (let x = 0; x < 1024; x += 4) if (data[(y * 1024 + x) * 4 + 3] > 130) pts.push([x, y]);
       }
 
-      // Hào quang phát sáng quanh nụ hoa Hái Lộc
-      budHaloMesh = new THREE.Sprite(new THREE.SpriteMaterial({
-        map: softCoreTex,
-        color: isNorth ? 0xfb7185 : 0xfde047,
-        transparent: true,
-        opacity: 0.78,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      }));
-      budHaloMesh.scale.set(1.75, 1.75, 1);
-      budGroup.add(budHaloMesh);
+      // Lớp chữ sáng nằm dưới cánh hoa cho dễ đọc
+      const isNorth = appState.region === 'north';
+      g.clearRect(0, 0, c.width, c.height);
+      g.shadowColor = isNorth ? 'rgba(76, 5, 40, 0.75)' : 'rgba(74, 32, 0, 0.75)';
+      g.shadowBlur = 30;
+      paint(g, isNorth ? '#ffe3ea' : '#fff0a6');
+      if (nameGlow) {
+        nameGlow.material.map.dispose();
+        scene.remove(nameGlow);
+      }
+      const width = Math.min(view.halfW * 2 * (view.portrait ? 0.8 : 0.9), view.portrait ? 9 : 7.4);
+      const k = width / 1024;
+      const cy = view.panY + view.halfH * (view.portrait ? 0.52 : 0.5);
+      nameGlow = new THREE.Mesh(new THREE.PlaneGeometry(width, c.height * k), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: 0, depthTest: false }));
+      nameGlow.position.set(0, cy, 0);
+      nameGlow.renderOrder = 5;
+      scene.add(nameGlow);
 
-      budRing1 = null;
-      budRing2 = null;
+      const from = new THREE.Vector3();
+      tree.updateMatrixWorld();
+      for (let i = 0; i < NAME_PETALS; i++) {
+        const p = pts[Math.floor(Math.random() * pts.length)];
+        tree.localToWorld(from.copy(flowers[i % flowers.length].pos));
+        nameData[i] = {
+          x0: from.x + (Math.random() - 0.5) * 2, y0: from.y - Math.random() * 2, z0: from.z + Math.random() * 1.5,
+          x1: (p[0] - 512) * k, y1: cy - (p[1] - c.height / 2) * k, z1: 0.05 + Math.random() * 0.1,
+          delay: Math.random() * 1.6, turn: 3 + Math.random() * 3, rad: 1.2 + Math.random() * 1.8, spin: Math.random() * 6, s: 0.13 + Math.random() * 0.1
+        };
+      }
+    }
 
-      budHitSphere = new THREE.Mesh(
-        new THREE.SphereGeometry(0.85, 12, 12),
-        new THREE.MeshBasicMaterial({ visible: false })
-      );
-      budGroup.add(budHitSphere);
+    function startFinale() {
+      stage = 'finale';
+      finaleTime = 0;
+      buildName();
+      nameMesh.visible = true;
+      folkAudio.playWind();
+      updateStoryHint();
+    }
 
-      branchGroup.add(budGroup);
-      branchGroup.scale.setScalar(0.01);
-      scene.add(branchGroup);
+    function updateNamePetals(t, elapsed) {
+      for (let i = 0; i < NAME_PETALS; i++) {
+        const d = nameData[i];
+        const u = Math.max(0, Math.min(1, (t - d.delay) / 2.9));
+        const e = u * u * (3 - 2 * u);
+        // Xoáy lốc quanh trục giữa rồi khép dần vào nét chữ
+        const a = d.spin + e * d.turn * 2;
+        const r = d.rad * Math.sin(Math.PI * e);
+        const settle = u === 1 ? Math.sin(elapsed * 1.6 + d.spin * 3) * 0.012 : 0;
+        tmpObj.position.set(d.x0 + (d.x1 - d.x0) * e + Math.cos(a) * r, d.y0 + (d.y1 - d.y0) * e + settle, d.z0 + (d.z1 - d.z0) * e + Math.sin(a) * r * 0.6);
+        tmpObj.rotation.set((1 - e) * d.spin * 2 + Math.sin(elapsed * 1.3 + d.spin) * 0.25, (1 - e) * d.turn * 2, d.spin + elapsed * (1 - e));
+        tmpObj.scale.setScalar(u === 0 ? 0.0001 : d.s + (1 - e) * 0.25);
+        tmpObj.updateMatrix();
+        nameMesh.setMatrixAt(i, tmpObj.matrix);
+      }
+      nameMesh.instanceMatrix.needsUpdate = true;
+      nameGlow.material.opacity = Math.max(0, Math.min(0.92, (t - 2.6) / 1.6));
+    }
+
+    // ---- Lời dẫn trên màn hình ----
+    function updateStoryHint() {
+      const box = document.getElementById('story-hint');
+      const title = document.getElementById('story-hint-title');
+      const sub = document.getElementById('story-hint-sub');
+      const show = sceneReady && (stage === 'wait' || stage === 'bloom' || stage === 'lixi');
+      box.classList.toggle('show', show);
+      if (stage === 'lixi') {
+        title.textContent = 'Xuân về rồi!';
+        sub.textContent = `Chạm phong bao để hái lộc · ${pickedCount}/${lixis.length}`;
+      } else if (show) {
+        title.textContent = `Mùa xuân đang chờ ${appState.receiver} đánh thức`;
+        sub.textContent = 'Vuốt dọc cành cây cho hoa nở';
+      }
+      document.getElementById('finale-actions').classList.toggle('show', stage === 'done');
+      document.getElementById('btn-open-photos-direct').style.display = stage === 'done' && appState.photos.length ? 'inline-flex' : 'none';
+    }
+
+    // Bàn tay gợi ý: lúc đầu vuốt dọc cành, sau đó chỉ vào chỗ chưa nở hoặc phong bao chưa hái
+    function updateHand(elapsed) {
+      const idle = sceneReady && idleTime > (stage === 'wait' ? 1.2 : 3) && !document.querySelector('.memory-overlay.open, .scroll-stage.open');
+      let s = null;
+      if (idle && stage === 'wait') {
+        const t = (elapsed * 0.42) % 1;
+        s = toScreen(tree.localToWorld(mainCurve.getPointAt(0.3 + t * 0.66, tmpV)));
+      } else if (idle && stage === 'bloom') {
+        const f = flowers.find((x) => !x.on);
+        if (f) s = toScreen(tree.localToWorld(tmpV.copy(f.pos)));
+      } else if (idle && stage === 'lixi') {
+        const l = lixis.find((x) => !x.picked && x.show >= 1);
+        if (l) s = toScreen(tmpV.copy(l.group.position).add(new THREE.Vector3(0.12, -1.05, 0)));
+      }
+      budHintEl.classList.toggle('hidden', !s);
+      if (s) {
+        budHintEl.style.left = `${s.x}px`;
+        budHintEl.style.top = `${s.y}px`;
+      }
     }
 
     function init3DScene() {
       scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 80);
-      camera.position.set(0, 0.1, 6.2);
-
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 80);
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
       stageEl.innerHTML = '';
       stageEl.appendChild(renderer.domElement);
-      // Ánh sáng môi trường ấm cho hoa/cành + bloom cho nụ sáng, đom đóm
-      GraphicsKit.envLight(renderer, scene, { top: 0xffd6e0, horizon: 0xffe8c8, bottom: 0x3a1a2a, skyK: 0.5, intensity: 0.6, panels: [{ pos: [-5, 6, 8], color: 0xfff0e0, k: 2, size: 8 }] });
-      fx = GraphicsKit.post(renderer, scene, camera, { bloom: { strength: 0.45, radius: 0.4, threshold: 0.85 }, grade: { grain: 0, vignette: 0.15, tint: [1.02, 1.0, 0.98] } });
+      GraphicsKit.envLight(renderer, scene, { top: 0xffd6e0, horizon: 0xffe8c8, bottom: 0x3a1a2a, skyK: 0.5, intensity: 0.45, panels: [{ pos: [-5, 6, 8], color: 0xfff0e0, k: 2, size: 8 }] });
+      fx = GraphicsKit.post(renderer, scene, camera, { bloom: { strength: 0.32, radius: 0.45, threshold: 0.9 }, grade: { grain: 0, vignette: 0.18, tint: [1.02, 1.0, 0.99] } });
 
-      raycaster = new THREE.Raycaster();
-      pointer = new THREE.Vector2();
-
-      const ambient = new THREE.AmbientLight(0xffe4e6, 0.95);
-      scene.add(ambient);
-
-      const dirLight = new THREE.DirectionalLight(0xfef3c7, 1.45);
-      dirLight.position.set(4, 6, 5);
-      scene.add(dirLight);
-
-      const budPointLight = new THREE.PointLight(0xfbbf24, 2.4, 9);
-      budPointLight.position.set(1.1, 0.5, 1.8);
-      scene.add(budPointLight);
+      ambientLight = new THREE.AmbientLight(0xffeef2, 0.4);
+      sunLight = new THREE.DirectionalLight(0xfff0d8, 0.4);
+      sunLight.position.set(4, 6, 7);
+      scene.add(ambientLight, sunLight);
 
       curvedPetalGeo = createCurvedPetalGeometry();
-      petalMaterialNorth = createBokehPetalMaterial(createPetalTexture('north'), 0xffffff);
-      petalMaterialSouth = createBokehPetalMaterial(createPetalTexture('south'), 0xffffff);
-      mistTexture = createMistTexture();
+      petalTex = { north: createPetalTexture('north'), south: createPetalTexture('south'), pale: createPetalTexture('pale') };
+      petalMaterial = createBokehPetalMaterial(petalTex.north, 0xffffff);
+      nameMaterial = createBokehPetalMaterial(petalTex.pale, 0xffffff);
+      createSky();
+      buildTree();
 
-      // Lớp sương mù 3D & ánh sáng Bokeh nền tạo chiều sâu điện ảnh
-      for (let i = 0; i < 22; i++) {
-        const spMat = new THREE.SpriteMaterial({
-          map: mistTexture,
-          color: 0xfda4af,
-          transparent: true,
-          opacity: 0.16 + Math.random() * 0.16,
-          depthWrite: false
+      // Cánh hoa rơi: càng nở nhiều càng rơi dày
+      petalMesh = new THREE.InstancedMesh(curvedPetalGeo, petalMaterial, FALL_PETALS);
+      petalMesh.frustumCulled = false;
+      for (let i = 0; i < FALL_PETALS; i++) {
+        petals.push({
+          x: (Math.random() - 0.5) * 16, y: (Math.random() - 0.5) * 16, z: -8 + Math.random() * 15,
+          vx: (Math.random() - 0.3) * 0.5, vy: 0.5 + Math.random() * 0.8, vz: 0.15 + Math.random() * 0.4,
+          rx: Math.random() * 6, ry: Math.random() * 6, sx: (Math.random() - 0.5) * 2.4, sy: (Math.random() - 0.5) * 2.6,
+          s: 0.42 + Math.random() * 0.5, phase: Math.random() * 6
         });
-        const sp = new THREE.Sprite(spMat);
-        sp.position.set(
-          (Math.random() - 0.5) * 22,
-          (Math.random() - 0.5) * 11,
-          -18 + Math.random() * 14
-        );
-        const s = 4.5 + Math.random() * 7.5;
-        sp.scale.set(s * 1.5, s, 1);
-        sp.userData = { vx: (Math.random() - 0.5) * 0.18, phase: Math.random() * Math.PI * 2 };
-        scene.add(sp);
-        mistSprites.push(sp);
       }
+      scene.add(petalMesh);
 
-      // 300 cánh hoa 3D rơi & xoay vòng 3 trục + bay sát camera tạo hiệu ứng Bokeh
-      const petalCount = 300;
-      for (let i = 0; i < petalCount; i++) {
-        const mesh = new THREE.Mesh(curvedPetalGeo, petalMaterialNorth);
-        mesh.position.set(
-          (Math.random() - 0.5) * 18,
-          (Math.random() - 0.5) * 14,
-          -22 + Math.random() * 27.5
-        );
-        const s = 0.65 + Math.random() * 1.05;
-        mesh.scale.setScalar(s);
-        mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+      nameMesh = new THREE.InstancedMesh(curvedPetalGeo, nameMaterial, NAME_PETALS);
+      nameMesh.frustumCulled = false;
+      nameMesh.visible = false;
+      nameMesh.renderOrder = 6;
+      scene.add(nameMesh);
 
-        mesh.userData = {
-          vy: 0.6 + Math.random() * 1.1,
-          vx: (Math.random() - 0.3) * 0.55,
-          vz: 1.0 + Math.random() * 1.85,
-          rx: (Math.random() - 0.5) * 2.6,
-          ry: (Math.random() - 0.5) * 3.0,
-          rz: (Math.random() - 0.5) * 2.4,
-          phase: Math.random() * Math.PI * 2
-        };
-        scene.add(mesh);
-        petalMeshes.push(mesh);
+      // Đom đóm quanh cành
+      const pos = new Float32Array(FIREFLIES * 3);
+      for (let i = 0; i < FIREFLIES; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 9;
+        pos[i * 3 + 1] = -5 + Math.random() * 10;
+        pos[i * 3 + 2] = -3 + Math.random() * 6;
+        pixieVelocities.push({ vy: 0.15 + Math.random() * 0.35, sway: 0.4 + Math.random() * 1.2, phase: Math.random() * 6 });
       }
-
-      // 190 hạt sương lấp lánh (Pixie Dust) bay ngược từ dưới lên trên quanh nhành cây
-      const pixieCount = 190;
       const pixieGeo = new THREE.BufferGeometry();
-      const pixiePositions = new Float32Array(pixieCount * 3);
-      for (let i = 0; i < pixieCount; i++) {
-        pixiePositions[i * 3] = (Math.random() - 0.5) * 11;
-        pixiePositions[i * 3 + 1] = -4.8 + Math.random() * 9.6;
-        pixiePositions[i * 3 + 2] = -4 + Math.random() * 7.5;
-        pixieVelocities.push({
-          vy: 0.35 + Math.random() * 0.68,
-          sway: 0.4 + Math.random() * 1.2,
-          phase: Math.random() * Math.PI * 2
-        });
-      }
-      pixieGeo.setAttribute('position', new THREE.BufferAttribute(pixiePositions, 3));
-      pixieAttrPos = pixieGeo.attributes.position;
-
-      const pixieMat = new THREE.PointsMaterial({
-        size: 0.24,
-        map: createPixieTexture(),
-        transparent: true,
-        opacity: 0.92,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      });
-      pixiePoints = new THREE.Points(pixieGeo, pixieMat);
+      pixieGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      pixiePoints = new THREE.Points(pixieGeo, new THREE.PointsMaterial({ size: 0.2, map: createPixieTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
       scene.add(pixiePoints);
 
-      burstGroup = new THREE.Group();
-      scene.add(burstGroup);
-
+      applyLayout();
       applyRegionTheme();
       bindStagePointerEvents();
       window.addEventListener('resize', onWindowResize);
       animate3D();
     }
 
+    // Đổi Đào / Mai chỉ thay màu và vân hoa, giữ nguyên tiến độ đang chơi
     function applyRegionTheme() {
       const isNorth = appState.region === 'north';
       document.body.classList.toggle('region-north', isNorth);
       document.body.classList.toggle('region-south', !isNorth);
-
-      const badge = document.getElementById('hud-region-badge');
-      if (badge) {
-        badge.textContent = isNorth ? '🌸 Hoa Đào (Bắc)' : '🌼 Hoa Mai (Nam)';
-      }
-
-      document.querySelectorAll('.hud-region-btn').forEach((b) => {
+      document.getElementById('hud-region-badge').textContent = isNorth ? '🌸 Hoa Đào (Bắc)' : '🌼 Hoa Mai (Nam)';
+      document.querySelectorAll('.hud-region-btn, .region-opt-btn').forEach((b) => {
         b.classList.toggle('active', b.dataset.region === appState.region);
       });
-
-      if (scene) {
-        scene.fog = isNorth
-          ? new THREE.FogExp2(0x2d1430, 0.042) // Sương mù mờ ảo se lạnh miền Bắc
-          : new THREE.FogExp2(0x4d1408, 0.014); // Trời quang đãng rực rỡ miền Nam
-      }
-
-      mistSprites.forEach((sp) => {
-        sp.material.color.setHex(isNorth ? 0xfda4af : 0xfde047);
-        sp.material.opacity = isNorth ? 0.22 : 0.08;
-      });
-
-      const targetMat = isNorth ? petalMaterialNorth : petalMaterialSouth;
-      petalMeshes.forEach((m) => {
-        m.material = targetMat;
-      });
-
-      buildBranchAndBud();
-      branchGrowProgress = 0;
-      budBloomed = false;
+      const sky = SKY[appState.region];
+      Object.keys(sky).forEach((k) => skyMat.uniforms[k].value.setHex(sky[k]));
+      petalMaterial.uniforms.uMap.value = petalTex[appState.region];
+      nameMaterial.uniforms.uMap.value = isNorth ? petalTex.pale : petalTex.south;
+      flowerMesh.material.map = petalTex[appState.region];
+      flowerMesh.material.emissive.setHex(isNorth ? 0x6b1230 : 0x7a4a00);
+      flowerMesh.material.needsUpdate = true;
+      budMesh.material.color.setHex(isNorth ? 0xd9436f : 0xa3b83a);
+      budMesh.material.emissive.setHex(isNorth ? 0x7a1238 : 0x4d5a10);
+      if (nameGlow && nameMesh.visible) buildName();
       folkAudio.refreshStyle();
-    }
-
-    function spawnHaiLocBurst() {
-      if (!budGroup) return;
-      const origin = new THREE.Vector3();
-      budGroup.getWorldPosition(origin);
-
-      const isNorth = appState.region === 'north';
-      const mat = isNorth ? petalMaterialNorth : petalMaterialSouth;
-
-      for (let i = 0; i < 48; i++) {
-        const p = new THREE.Mesh(curvedPetalGeo, mat);
-        p.position.copy(origin);
-        p.scale.setScalar(0.45 + Math.random() * 0.65);
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.random() * Math.PI;
-        const speed = 1.8 + Math.random() * 3.8;
-        p.userData = {
-          vx: Math.sin(phi) * Math.cos(theta) * speed,
-          vy: Math.cos(phi) * speed + 1.2,
-          vz: Math.sin(phi) * Math.sin(theta) * speed,
-          rx: (Math.random() - 0.5) * 8,
-          ry: (Math.random() - 0.5) * 8,
-          life: 1.0
-        };
-        burstGroup.add(p);
-        burstParticles.push(p);
-      }
-    }
-
-    function triggerHaiLoc() {
-      if (budBloomed) {
-        openCalligraphyScroll();
-        return;
-      }
-      budBloomed = true;
-      budHintEl.classList.add('hidden');
-      folkAudio.playHaiLocChime();
-      spawnHaiLocBurst();
-
-      // Mở nụ hoa vàng bung nở trên cành
-      if (budCoreMesh) {
-        budCoreMesh.scale.set(0.78, 0.78, 1);
-      }
-
-      setTimeout(() => {
-        openCalligraphyScroll();
-      }, 420);
     }
 
     function openCalligraphyScroll() {
@@ -1520,10 +1639,7 @@
       document.getElementById('scroll-headline').textContent = `Năm mới bình an nhé, ${rec}`;
       document.getElementById('scroll-message').textContent = appState.message;
       document.getElementById('scroll-signature').textContent = `— ${snd} —`;
-
       document.getElementById('scroll-stage').classList.add('open');
-      document.getElementById('btn-open-scroll-direct').style.display = 'inline-flex';
-      document.getElementById('btn-open-photos-direct').style.display = appState.photos.length ? 'inline-flex' : 'none';
     }
 
     function closeCalligraphyScroll() {
@@ -1532,184 +1648,216 @@
 
     function replaySpringScene() {
       closeCalligraphyScroll();
-      branchGrowProgress = 0;
-      budBloomed = false;
-      if (branchGroup) branchGroup.scale.setScalar(0.01);
-      if (budCoreMesh) budCoreMesh.scale.set(0.48, 0.48, 1);
+      closeMemoryOverlay();
+      stage = 'wait';
+      document.getElementById('lixi-overlay').classList.remove('open');
+      bloomed = 0;
+      pickedCount = 0;
+      idleTime = 0;
+      flowers.forEach((f, i) => {
+        f.on = false;
+        f.open = 0;
+        writeFlower(f, i);
+      });
+      flowersDirty = true;
+      lixis.forEach((l) => {
+        l.picked = false;
+        l.show = 0;
+        l.group.visible = false;
+      });
+      nameMesh.visible = false;
+      if (nameGlow) nameGlow.material.opacity = 0;
+      updateStoryHint();
     }
 
     function bindStagePointerEvents() {
+      let down = null;
       stageEl.addEventListener('pointerdown', (e) => {
         folkAudio.tryUnlock();
-        isDragging = true;
-        lastPtrX = e.clientX;
-        lastPtrY = e.clientY;
-        dragMoved = 0;
+        down = { x: e.clientX, y: e.clientY };
+        bloomAt(e.clientX, e.clientY);
       });
-
-      window.addEventListener('pointermove', (e) => {
-        if (!isDragging) return;
-        const dx = e.clientX - lastPtrX;
-        const dy = e.clientY - lastPtrY;
-        dragMoved += Math.hypot(dx, dy);
-        lastPtrX = e.clientX;
-        lastPtrY = e.clientY;
-        targetDragX = Math.max(-0.55, Math.min(0.55, targetDragX + dx * 0.0022));
-        targetDragY = Math.max(-0.32, Math.min(0.32, targetDragY + dy * 0.0018));
+      // Chuột chỉ cần rê qua, cảm ứng thì vuốt
+      stageEl.addEventListener('pointermove', (e) => {
+        const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+        (evs.length ? evs : [e]).forEach((p) => bloomAt(p.clientX, p.clientY));
       });
-
-      window.addEventListener('pointerup', (e) => {
-        if (!isDragging) return;
-        isDragging = false;
-        if (dragMoved < 12 && budHitSphere) {
-          const rect = renderer.domElement.getBoundingClientRect();
-          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-          raycaster.setFromCamera(pointer, camera);
-          const hits = raycaster.intersectObject(budHitSphere, false);
-          if (hits.length > 0) {
-            triggerHaiLoc();
-          }
-        }
-      });
-
-      budHintEl.addEventListener('click', (e) => {
-        e.stopPropagation();
-        folkAudio.tryUnlock();
-        triggerHaiLoc();
+      stageEl.addEventListener('pointerup', (e) => {
+        if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 14) pickLixiAt(e.clientX, e.clientY);
+        down = null;
       });
     }
 
     function onWindowResize() {
-      if (!camera || !renderer) return;
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
       fx.setSize(window.innerWidth, window.innerHeight);
+      applyLayout();
+      if (nameMesh.visible) buildName();
+    }
+
+    // Thẻ demo ?preview=1: tự chơi hết câu chuyện rồi lặp lại
+    function autoPlay(dt) {
+      autoTime += dt;
+      if (stage === 'wait' || stage === 'bloom') {
+        const f = flowers.find((x) => !x.on);
+        if (autoTime > 0.12 && f) {
+          autoTime = 0;
+          const s = toScreen(tree.localToWorld(tmpV.copy(f.pos)));
+          bloomAt(s.x, s.y);
+        }
+      } else if (stage === 'lixi' && autoTime > 4.5) {
+        lixis.forEach((l) => { l.picked = true; });
+        autoTime = 0;
+        startFinale();
+      } else if (stage === 'done' && autoTime > 11) {
+        autoTime = 0;
+        replaySpringScene();
+      }
     }
 
     function animate3D() {
       requestAnimationFrame(animate3D);
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
+      idleTime += dt;
+      if (AUTO_PLAY && sceneReady) autoPlay(dt);
 
-      // 1. Nhành cây mọc vươn ra từ góc màn hình & hoa nở rộ dần trên cành
-      if (branchGroup && branchGrowProgress < 1) {
-        branchGrowProgress = Math.min(1, branchGrowProgress + dt * 0.48);
-        const eased = 1 - Math.pow(1 - branchGrowProgress, 3);
-        branchGroup.scale.setScalar(Math.max(0.01, eased));
+      // 1. Hoa nở
+      flowers.forEach((f, i) => {
+        if (!f.on || f.open >= 1) return;
+        f.delay -= dt;
+        if (f.delay > 0) return;
+        f.open = Math.min(1, f.open + dt / 0.8);
+        writeFlower(f, i);
+        flowersDirty = true;
+      });
+      if (flowersDirty) {
+        [flowerMesh, stamenMesh, budMesh, leafMesh].forEach((m) => { m.instanceMatrix.needsUpdate = true; });
+        openAttr.needsUpdate = true;
+        flowersDirty = false;
       }
 
-      for (let i = 0; i < blossomPopList.length; i++) {
-        const fl = blossomPopList[i];
-        const popT = Math.max(0, Math.min(1, (branchGrowProgress - fl.userData.popThreshold) / 0.25));
-        const popEased = 1 - Math.pow(1 - popT, 3);
-        fl.scale.setScalar(Math.max(0.001, fl.userData.targetScale * popEased));
+      // 2. Trời sáng dần theo số hoa đã nở
+      dawn += (bloomed / flowers.length - dawn) * Math.min(1, dt * 1.1);
+      skyMat.uniforms.uDawn.value = dawn;
+      skyMat.uniforms.uTime.value = elapsed;
+      ambientLight.intensity = 0.34 + dawn * 0.22;
+      sunLight.intensity = 0.34 + dawn * 0.42;
+      pixiePoints.material.opacity = 0.95 - dawn * 0.6;
+
+      // 3. Camera: đung đưa nhẹ, màn cuối ngước lên trời
+      const finale = stage === 'finale' || stage === 'done';
+      pan += ((finale ? 1 : 0) - pan) * Math.min(1, dt * 1.3);
+      const py = pan * view.panY;
+      skyMat.uniforms.uPan.value = pan * 0.12;
+      camera.position.set(Math.sin(elapsed * 0.35) * 0.16, py + Math.cos(elapsed * 0.28) * 0.1, view.dist);
+      camera.lookAt(0, py, 0);
+      camera.updateMatrixWorld();
+      tree.rotation.y = Math.sin(elapsed * 0.5) * 0.035;
+      tree.updateMatrixWorld();
+
+      // 4. Cánh hoa rơi
+      petalMesh.count = Math.round(14 + (FALL_PETALS - 14) * dawn);
+      for (let i = 0; i < petalMesh.count; i++) {
+        const p = petals[i];
+        p.y -= p.vy * dt;
+        p.x += (p.vx + Math.sin(elapsed * 1.3 + p.phase) * 0.45) * dt;
+        p.z += p.vz * dt;
+        p.rx += p.sx * dt;
+        p.ry += p.sy * dt;
+        if (p.y < py - 7 || p.z > view.dist - 1.5) {
+          p.y = py + 6.5 + Math.random() * 2;
+          p.x = (Math.random() - 0.5) * 16;
+          p.z = -8 + Math.random() * 13;
+        }
+        tmpObj.position.set(p.x, p.y, p.z);
+        tmpObj.rotation.set(p.rx, p.ry, p.phase);
+        tmpObj.scale.setScalar(p.s);
+        tmpObj.updateMatrix();
+        petalMesh.setMatrixAt(i, tmpObj.matrix);
       }
+      petalMesh.instanceMatrix.needsUpdate = true;
 
-      // 1b. Mây sương mù 3D trôi nhẹ tạo chiều sâu điện ảnh
-      for (let i = 0; i < mistSprites.length; i++) {
-        const sp = mistSprites[i];
-        sp.position.x += sp.userData.vx * dt;
-        sp.position.y += Math.sin(elapsed * 0.35 + sp.userData.phase) * 0.04 * dt;
-        if (sp.position.x > 13) sp.position.x = -13;
-        if (sp.position.x < -13) sp.position.x = 13;
+      // 5. Đom đóm
+      const arr = pixiePoints.geometry.attributes.position.array;
+      for (let i = 0; i < FIREFLIES; i++) {
+        const pv = pixieVelocities[i];
+        arr[i * 3 + 1] += pv.vy * dt;
+        arr[i * 3] += Math.sin(elapsed * pv.sway + pv.phase) * 0.28 * dt;
+        if (arr[i * 3 + 1] > 5.5) arr[i * 3 + 1] = -5;
       }
+      pixiePoints.geometry.attributes.position.needsUpdate = true;
 
-      // 2. Camera Fly-through 3D (dolly in nhẹ nhàng + tự lùi trên màn hình dọc điện thoại để toàn bộ nụ hái lộc nằm gọn trong khung)
-      const aspect = window.innerWidth / Math.max(1, window.innerHeight);
-      const isPortrait = aspect < 1;
-      const baseZ = isPortrait ? 6.2 + (1 - aspect) * 5.8 : 6.2;
-      const baseLookX = isPortrait ? -0.35 : 0.15;
+      // 6. Phong bao
+      lixis.forEach((l, i) => {
+        if (stage === 'lixi' && !l.picked) {
+          l.delay -= dt;
+          if (l.delay <= 0) l.show = Math.min(1, l.show + dt / 0.6);
+        } else {
+          l.show = Math.max(0, l.show - dt / 0.35);
+        }
+        l.group.visible = l.show > 0.01;
+        if (!l.group.visible) return;
+        tree.localToWorld(l.group.position.copy(l.anchor));
+        // Không để phong bao chìm dưới thanh nút
+        l.group.position.y = Math.max(l.group.position.y, 1.5 - view.halfH + (128 * view.halfH) / window.innerHeight);
+        const e = 1 - Math.pow(1 - l.show, 3);
+        l.group.scale.setScalar(e);
+        l.group.rotation.set(0, Math.sin(elapsed * 1.1 + i) * 0.3, Math.sin(elapsed * 1.7 + i * 1.3) * 0.09);
+        l.glow.scale.setScalar(1.9 + Math.sin(elapsed * 3 + i) * 0.25);
+      });
 
-      cameraDragX += (targetDragX - cameraDragX) * 0.06;
-      cameraDragY += (targetDragY - cameraDragY) * 0.06;
-      const dollyWave = Math.sin(elapsed * 0.25) * 0.42;
-      camera.position.x = (isPortrait ? -0.45 : 0) + Math.sin(elapsed * 0.35) * 0.22 - cameraDragX * 1.4;
-      camera.position.y = 0.15 + Math.cos(elapsed * 0.28) * 0.14 + cameraDragY * 1.1;
-      camera.position.z = baseZ - dollyWave;
-      camera.lookAt(baseLookX - cameraDragX * 0.4, 0.08 + cameraDragY * 0.3, 0);
-
-      // 3. Cánh hoa 3D rơi & xoay vòng quanh 3 trục + xuyên qua camera (Bokeh DOF)
-      for (let i = 0; i < petalMeshes.length; i++) {
-        const m = petalMeshes[i];
-        const u = m.userData;
-        m.position.y -= u.vy * dt;
-        m.position.x += (u.vx + Math.sin(elapsed * 1.3 + u.phase) * 0.45) * dt;
-        m.position.z += u.vz * dt; // bay về phía camera để tạo cảm giác camera fly-through!
-
-        m.rotation.x += u.rx * dt;
-        m.rotation.y += u.ry * dt;
-        m.rotation.z += u.rz * dt;
-
-        if (m.position.y < -7.5 || m.position.z > camera.position.z + 0.8) {
-          m.position.y = 6.8 + Math.random() * 2.5;
-          m.position.x = (Math.random() - 0.5) * 18;
-          m.position.z = -24 + Math.random() * 14;
+      // 7. Cánh hoa xoáy lên xếp tên
+      if (finale) {
+        finaleTime += dt;
+        updateNamePetals(finaleTime, elapsed);
+        if (stage === 'finale' && finaleTime > 5.2) {
+          stage = 'done';
+          autoTime = 0;
+          updateStoryHint();
         }
       }
 
-      // 4. Hạt sương lấp lánh (Magic Pixie Dust) bay ngược từ dưới lên trên
-      if (pixieAttrPos) {
-        const arr = pixieAttrPos.array;
-        for (let i = 0; i < pixieVelocities.length; i++) {
-          const pv = pixieVelocities[i];
-          arr[i * 3 + 1] += pv.vy * dt;
-          arr[i * 3] += Math.sin(elapsed * pv.sway + pv.phase) * 0.28 * dt;
-          if (arr[i * 3 + 1] > 4.8) {
-            arr[i * 3 + 1] = -4.5;
-            arr[i * 3] = (Math.random() - 0.5) * 10;
+      updateHand(elapsed);
+      fx.render();
+      if (shotWanted) {
+        shotWanted = false;
+        saveShot();
+      }
+    }
+
+    // Lưu khung hình có tên để khoe (gọi ngay sau khi vẽ vì canvas WebGL không giữ hình)
+    function saveShot() {
+      const src = renderer.domElement;
+      const c = document.createElement('canvas');
+      c.width = src.width;
+      c.height = src.height;
+      const g = c.getContext('2d');
+      g.drawImage(src, 0, 0);
+      const fs = Math.round(Math.min(c.width, c.height) * 0.05);
+      g.font = `700 ${fs}px "Dancing Script", cursive`;
+      g.textAlign = 'center';
+      g.fillStyle = '#fff7ed';
+      g.shadowColor = 'rgba(0, 0, 0, 0.7)';
+      g.shadowBlur = fs * 0.4;
+      g.fillText(`${appState.occasion} · ${appState.sender}`, c.width / 2, c.height - fs * 1.4, c.width * 0.92);
+      c.toBlob(async (blob) => {
+        const file = new File([blob], 'hoa-xuan.jpg', { type: 'image/jpeg' });
+        if (window.matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file] });
+            return;
+          } catch (e) {
+            if (e.name === 'AbortError') return;
           }
         }
-        pixieAttrPos.needsUpdate = true;
-      }
-
-      // 5. Nụ Hoa Vàng thở nhịp nhàng mềm mại & cập nhật vị trí nhãn "Chạm để hái lộc"
-      if (budGroup && budHaloMesh) {
-        const pulse = 1.2 + Math.sin(elapsed * 3.2) * 0.22;
-        budHaloMesh.scale.set(pulse, pulse, 1);
-        budGroup.rotation.z = Math.sin(elapsed * 1.35) * 0.08;
-        budGroup.rotation.x = Math.cos(elapsed * 1.1) * 0.05;
-        const breathe = 1 + Math.sin(elapsed * 2.4) * 0.05;
-        budGroup.scale.setScalar(breathe);
-
-        if (branchGrowProgress > 0.62 && !budBloomed) {
-          const worldPos = new THREE.Vector3();
-          budGroup.getWorldPosition(worldPos);
-          worldPos.x += 0.14;
-          worldPos.y -= 0.14;
-          worldPos.project(camera);
-          const rawSx = (worldPos.x * 0.5 + 0.5) * window.innerWidth;
-          const rawSy = (-worldPos.y * 0.5 + 0.5) * window.innerHeight;
-          const sx = Math.max(28, Math.min(window.innerWidth - 46, rawSx));
-          const sy = Math.max(70, Math.min(window.innerHeight - 95, rawSy));
-          budHintEl.style.left = `${sx}px`;
-          budHintEl.style.top = `${sy}px`;
-          budHintEl.classList.remove('hidden');
-        } else if (budBloomed) {
-          budHintEl.classList.add('hidden');
-        }
-      }
-
-      // 6. Hiệu ứng nổ cánh hoa khi chạm Hái Lộc
-      for (let i = burstParticles.length - 1; i >= 0; i--) {
-        const bp = burstParticles[i];
-        const u = bp.userData;
-        bp.position.x += u.vx * dt;
-        bp.position.y += u.vy * dt;
-        bp.position.z += u.vz * dt;
-        u.vy -= 2.4 * dt;
-        bp.rotation.x += u.rx * dt;
-        bp.rotation.y += u.ry * dt;
-        u.life -= dt * 0.75;
-        bp.scale.setScalar(Math.max(0.01, u.life * 0.85));
-        if (u.life <= 0) {
-          burstGroup.remove(bp);
-          burstParticles.splice(i, 1);
-        }
-      }
-
-      fx.render();
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = file.name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        showToast('Đã lưu ảnh');
+      }, 'image/jpeg', 0.92);
     }
 
     /**
@@ -1784,6 +1932,7 @@
           message: appState.message,
           payload: {
             region: appState.region,
+            wishes: appState.wishes,
             photos: (window.SamplePhotoKit ? SamplePhotoKit.stripSamples(appState.photos) : appState.photos)
           },
           emoji: isNorth ? '🌸' : '🌼',
@@ -1806,6 +1955,8 @@
       appState.receiver = document.getElementById('in-receiver').value.trim() || 'Minh Anh';
       appState.occasion = document.getElementById('in-occasion').value;
       appState.message = document.getElementById('in-message').value.trim() || appState.message;
+      appState.wishes = DEFAULT_WISHES.map((w, i) => document.getElementById(`in-wish-${i}`).value.trim() || w);
+      updateStoryHint();
     }
 
     function openModal(id) {
@@ -1832,6 +1983,7 @@
      */
     window.addEventListener('DOMContentLoaded', async () => {
       initDefaultPhotos();
+      init3DScene();
 
       const params = new URLSearchParams(window.location.search);
       const orderId = params.get('id');
@@ -1848,6 +2000,9 @@
             if (ord.payload) {
               if (ord.payload.region === 'north' || ord.payload.region === 'south') {
                 appState.region = ord.payload.region;
+              }
+              if (Array.isArray(ord.payload.wishes)) {
+                appState.wishes = DEFAULT_WISHES.map((w, i) => ord.payload.wishes[i] || w);
               }
               if (Array.isArray(ord.payload.photos) && ord.payload.photos.length > 0) {
                 appState.photos = ord.payload.photos;
@@ -1868,7 +2023,18 @@
         if (restored) folkAudio.mute(true);
       }
 
-      init3DScene();
+      applyRegionTheme();
+      sceneReady = true;
+      idleTime = 0;
+      updateStoryHint();
+      // Font viết tay tải xong thì vẽ lại chữ trên phong bao
+      if (document.fonts) {
+        document.fonts.load('700 76px "Dancing Script"', 'Lộc').then(() => {
+          const face = lixis[0].group.children[2].material[4];
+          face.map = face.emissiveMap = createLixiTexture();
+          face.needsUpdate = true;
+        }).catch(() => {});
+      }
 
       // Mở âm thanh ngay khi chạm lần đầu
       window.addEventListener('pointerdown', () => folkAudio.tryUnlock(), { once: true });
@@ -1878,6 +2044,9 @@
       // Cuộn thư pháp & Gallery ảnh
       document.getElementById('btn-scroll-close').addEventListener('click', closeCalligraphyScroll);
       document.getElementById('btn-open-scroll-direct').addEventListener('click', openCalligraphyScroll);
+      document.getElementById('btn-lixi-next').addEventListener('click', closeLixi);
+      document.getElementById('btn-finale-letter').addEventListener('click', openCalligraphyScroll);
+      document.getElementById('btn-save-shot').addEventListener('click', () => { shotWanted = true; });
       document.getElementById('btn-scroll-photos').addEventListener('click', () => openMemoryOverlay(0));
       document.getElementById('btn-open-photos-direct').addEventListener('click', () => openMemoryOverlay(0));
       document.getElementById('btn-close-photos').addEventListener('click', closeMemoryOverlay);
@@ -1891,6 +2060,7 @@
         document.getElementById('in-receiver').value = appState.receiver;
         document.getElementById('in-occasion').value = appState.occasion;
         document.getElementById('in-message').value = appState.message;
+        appState.wishes.forEach((w, i) => { document.getElementById(`in-wish-${i}`).value = w; });
         document.querySelectorAll('.region-opt-btn').forEach((b) => {
           b.classList.toggle('active', b.dataset.region === appState.region);
         });
@@ -1902,9 +2072,6 @@
       document.querySelectorAll('.hud-region-btn, .region-opt-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           appState.region = btn.dataset.region;
-          document.querySelectorAll('.region-opt-btn, .hud-region-btn').forEach((b) => {
-            b.classList.toggle('active', b.dataset.region === appState.region);
-          });
           applyRegionTheme();
         });
       });
